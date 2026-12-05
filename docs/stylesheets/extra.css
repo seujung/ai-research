@@ -1519,7 +1519,7 @@ body {
 }
 
 .md-typeset figure.arch-diagram img {
-  max-width: 580px;
+  max-width: 100%;
   margin-left: auto;
   margin-right: auto;
 }

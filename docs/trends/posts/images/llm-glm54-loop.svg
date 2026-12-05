@@ -1,81 +1,106 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 820" width="680" height="820">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 860" width="1080" height="860">
 <defs>
-  <marker id="arr-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/></marker>
-  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4a73a8"/></marker>
-  <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2e8564"/></marker>
-  <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7252b0"/></marker>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2c3539"/>
+  </marker>
 </defs>
-<rect width="680" height="820" fill="#ffffff"/>
-
-<rect x="185" y="18" width="310" height="40" rx="8" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.3"/>
-<text x="340.0" y="35.2" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">네이티브 멀티모달 입력</text>
-<text x="340.0" y="47.6" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">텍스트 · 이미지 · 영상 · 파일 통합</text>
-<path d="M 340 58 L 340 78" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<rect x="175" y="78" width="330" height="42" rx="8" fill="#e8f0fa" stroke="#6488b8" stroke-width="1.3"/>
-<text x="340.0" y="96.06" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">Prelude (1~26층 · 26층 × 1회)</text>
-<text x="340.0" y="109.08" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#33557a">고유 가중치 · 입력 임베딩을 잠재 표현으로 변환</text>
-<path d="M 340 120 L 340 150" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<rect x="24" y="144" width="632" height="536" rx="14" fill="#fafbfd" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
-<text x="340.0" y="168" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">Loop Block (중간 27~54층 · 28층 가중치 공유 ×2회 실행)</text>
-<rect x="46" y="180" width="588" height="178" rx="10" fill="#f3f7fc" stroke="#b6cde8" stroke-width="1.2"/>
-<text x="340.0" y="200" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#3b6594">PASS 1 · 1회차 (보수적 게이트로 전역 문맥 구축)</text>
-<path d="M 340 174 L 195 174" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 195 174 L 195 206" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<path d="M 195 192 L 76 192 L 76 332" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 76 332 L 182 332" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<rect x="108" y="206" width="254" height="48" rx="8" fill="#e8f0fa" stroke="#6488b8" stroke-width="1.3"/>
-<text x="235.0" y="226.64" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#1e3a5f">MLA + DSA 인덱서 (28층)</text>
-<text x="235.0" y="241.51999999999998" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#33557a">전역 top-k 인덱스 생성 · 희소 KV 저장</text>
-<rect x="402" y="210" width="196" height="40" rx="8" fill="#ede6f7" stroke="#8a6cc2" stroke-width="1.3"/>
-<text x="500.0" y="227.2" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#3b2369">보수적 게이트 α₁</text>
-<text x="500.0" y="239.6" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#553c9a">어려운 토큰만 크게 개방</text>
-<path d="M 362 230 L 402 230" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
-<path d="M 195 254 L 195 286 L 282 286" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<path d="M 500 250 L 500 286 L 308 286" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
-<circle cx="295" cy="286" r="13" fill="#ede6f7" stroke="#8a6cc2" stroke-width="1.5"/>
-<text x="295" y="291.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#3b2369">×</text>
-<path d="M 282 294 L 206 324" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<circle cx="195" cy="332" r="13" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
-<text x="195" y="337.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#1e293b">+</text>
-<text x="386" y="326" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#334155">Gated Progressive Update</text>
-<text x="386" y="343" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" fill="#64748b">1회차 출력 h⁽¹⁾ 생성</text>
-<path d="M 195 345 L 195 434" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<text x="208" y="395" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="11" font-weight="600" font-style="italic" fill="#1e3a5f">h⁽¹⁾</text>
-<rect x="274" y="372" width="166" height="38" rx="8" fill="#e3f3ec" stroke="#4b9b7b" stroke-width="1.3"/>
-<text x="357.0" y="388.34" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#14533d">DSA 인덱스 재사용</text>
-<text x="357.0" y="400.12" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10" font-weight="500" fill="#276749">재계산 0 · 1회차 top-k 공유</text>
-<rect x="454" y="372" width="174" height="38" rx="8" fill="#e3f3ec" stroke="#4b9b7b" stroke-width="1.3"/>
-<text x="541.0" y="388.34" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#14533d">전역 희소 KV 공유</text>
-<text x="541.0" y="400.12" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10" font-weight="500" fill="#276749">1M 먼 과거 캐시 재사용</text>
-<path d="M 357 358 L 357 372" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
-<path d="M 541 358 L 541 372" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round" stroke-dasharray="4,3" marker-end="url(#arr-green)"/>
-<path d="M 357 410 L 357 434" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-green)"/>
-<path d="M 541 410 L 541 434" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-green)"/>
-<rect x="46" y="422" width="588" height="236" rx="10" fill="#f6f3fc" stroke="#c7b8e6" stroke-width="1.2"/>
-<text x="340.0" y="442" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#6b4ca5">PASS 2 · 2회차 (동일 28층 가중치 · 추론 정교화)</text>
-<path d="M 195 436 L 76 436 L 76 626" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round"/>
-<path d="M 76 626 L 182 626" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
-<rect x="108" y="456" width="266" height="54" rx="8" fill="#e3f3ec" stroke="#4b9b7b" stroke-width="1.3"/>
-<text x="241.0" y="479.22" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#14533d">Hybrid KV + 공유 인덱스</text>
-<text x="241.0" y="495.96" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#276749">1회차 희소 KV + 최근 128창 KV만 기록</text>
-<rect x="406" y="460" width="194" height="44" rx="8" fill="#ede6f7" stroke="#8a6cc2" stroke-width="1.3"/>
-<text x="503.0" y="478.92" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#3b2369">개방형 게이트 α₂</text>
-<text x="503.0" y="492.56" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#553c9a">오류 수정 및 추론 정교화</text>
-<path d="M 374 482 L 406 482" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
-<path d="M 195 510 L 195 548 L 282 548" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-green)"/>
-<path d="M 503 504 L 503 548 L 308 548" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
-<circle cx="295" cy="548" r="13" fill="#ede6f7" stroke="#8a6cc2" stroke-width="1.5"/>
-<text x="295" y="553.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#3b2369">×</text>
-<path d="M 282 556 L 206 618" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
-<circle cx="195" cy="626" r="13" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
-<text x="195" y="631.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#1e293b">+</text>
-<text x="386" y="598" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#334155">최종 루프 출력 h⁽²⁾</text>
-<text x="386" y="615" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" fill="#64748b">추가 KV 비용 128토큰 창 상수</text>
-<path d="M 195 639 L 195 698" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<rect x="110" y="698" width="290" height="42" rx="8" fill="#e8f0fa" stroke="#6488b8" stroke-width="1.3"/>
-<text x="255.0" y="716.06" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">Coda (55~78층 · 24층 × 1회)</text>
-<text x="255.0" y="729.08" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#33557a">고유 가중치 · 출력 분포 정제</text>
-<path d="M 255 740 L 255 756" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
-<rect x="110" y="756" width="460" height="38" rx="8" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.3"/>
-<text x="340.0" y="779.5" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">다음 토큰 출력 (유효 106회 통과 · 최대 1M 문맥)</text>
+<rect width="1080" height="860" fill="#ffffff"/>
+<text x="345" y="52" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="30" font-weight="700" fill="#263c47">GLM-5.4 (~750B Loop)</text>
+<rect x="195" y="108" width="298" height="636" rx="28" fill="#e2e6e9" stroke="#2c3539" stroke-width="1.6"/>
+<text x="338" y="838" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#2c3539">입력 (텍스트 · 이미지 · 영상 · 파일)</text>
+<path d="M 338 822 L 338 796" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="258" y="764" width="160" height="30" rx="8" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<text x="338.0" y="783.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#2c3539">토큰화 입력</text>
+<path d="M 338 764 L 338 720" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="246" y="682" width="184" height="36" rx="9" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<text x="338.0" y="704.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#2c3539">토큰 임베딩 층</text>
+<path d="M 338 682 L 338 634" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="236" y="568" width="204" height="64" rx="12" fill="#bfd0d8" stroke="#2c3539" stroke-width="1.4"/>
+<text x="338.0" y="596.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">Prelude (1~26층)</text>
+<text x="338.0" y="612.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">26층 × 1회 통과</text>
+<path d="M 338 568 L 338 524" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="222" y="356" width="246" height="166" rx="18" fill="#bfd0d8" stroke="#2c3539" stroke-width="1.6"/>
+<rect x="240" y="404" width="188" height="74" rx="10" fill="#4c5458" stroke="#2c3539" stroke-width="1.4"/>
+<text x="334.0" y="429.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">Loop Block (27~54층)</text>
+<text x="334.0" y="445.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">28층 × 2회 반복</text>
+<text x="334.0" y="461.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">(MLA + DSA + MoE)</text>
+<path d="M 428 422 L 452 422 L 452 464 L 428 464" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="345" y="382" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#263c47">2회차 동일 28층 가중치 재사용</text>
+<path d="M 338 356 L 338 326" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="236" y="260" width="204" height="64" rx="12" fill="#bfd0d8" stroke="#2c3539" stroke-width="1.4"/>
+<text x="338.0" y="288.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">Coda (55~78층)</text>
+<text x="338.0" y="304.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">24층 × 1회 통과</text>
+<path d="M 338 260 L 338 224" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="264" y="192" width="148" height="30" rx="8" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<text x="338.0" y="211.14" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#2c3539">최종 RMSNorm</text>
+<path d="M 338 192 L 338 164" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="248" y="126" width="180" height="36" rx="9" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<text x="338.0" y="148.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#2c3539">선형 출력층 (다음 토큰)</text>
+<path d="M 338 126 L 338 90" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 187 262 Q 177.9 262 177.9 274 L 177.9 438.0 Q 177.9 446.0 174 446.0 Q 177.9 446.0 177.9 454.0 L 177.9 618 Q 177.9 630 187 630" fill="none" stroke="#2c3539" stroke-width="2.0" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="166" y="438" text-anchor="end" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#263c47">고유 78층</text>
+<text x="166" y="456" text-anchor="end" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#263c47">유효 106층</text>
+<text x="448" y="94.5" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#2c3539">최대 출력 128K</text>
+<path d="M 406 128 L 442 98" fill="none" stroke="#2c3539" stroke-width="2.0" stroke-dasharray="2.5,4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="14" y="236.39" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2c3539">Middle-Cycle 배치</text>
+<text x="14" y="251.89" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2c3539">연산 깊이 +35.9%</text>
+<path d="M 146 244 L 236 282" fill="none" stroke="#2c3539" stroke-width="2.0" stroke-dasharray="2.5,4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="14" y="646.39" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2c3539">문맥 길이 1M (권장 512K)</text>
+<text x="14" y="661.89" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2c3539">GLM-5 기반 이어 학습</text>
+<path d="M 165 646 L 236 614" fill="none" stroke="#2c3539" stroke-width="2.0" stroke-dasharray="2.5,4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="42" y="791.64" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2c3539">네이티브 멀티모달 입력</text>
+<text x="42" y="806.64" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2c3539">(영상·이미지·텍스트·파일)</text>
+<path d="M 178 772 L 254 714" fill="none" stroke="#2c3539" stroke-width="2.0" stroke-dasharray="2.5,4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 468 420 L 584 210" fill="none" stroke="#2c3539" stroke-width="2.0" stroke-dasharray="2.5,4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M 468 460 L 584 550" fill="none" stroke="#2c3539" stroke-width="2.0" stroke-dasharray="2.5,4.8" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="814" y="52" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#2c3539">Gated Progressive Updates</text>
+<rect x="584" y="68" width="460" height="284" rx="18" fill="#ffffff" stroke="#2c3539" stroke-width="1.6" stroke-dasharray="3,3.5"/>
+<rect x="670" y="284" width="150" height="26" rx="6" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<text x="745.0" y="300.96" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#2c3539">입력 은닉 상태 x</text>
+<path d="M 745 284 L 745 250" fill="none" stroke="#2c3539" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 820 297 L 964 297 L 964 166 L 828 166" fill="none" stroke="#2c3539" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="646" y="212" width="198" height="36" rx="7" fill="#fbf6df" stroke="#2c3539" stroke-width="1.4"/>
+<text x="745.0" y="233.96" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2c3539">28층 공유 블록 (MLA+DSA+MoE)</text>
+<path d="M 745 212 L 745 196 L 800 196" fill="none" stroke="#2c3539" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="856" y="212" width="166" height="36" rx="7" fill="#f6dc8d" stroke="#2c3539" stroke-width="1.4"/>
+<text x="939.0" y="227.03" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#2c3539">회차별 독립 토큰 게이트</text>
+<text x="939.0" y="240.53" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#2c3539">1회차: 보수적 · 2회차: 개방</text>
+<path d="M 856 230 L 828 196" fill="none" stroke="#2c3539" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<circle cx="814" cy="196" r="13" fill="#ffffff" stroke="#2c3539" stroke-width="1.5"/>
+<text x="814" y="201.44" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#2c3539">×</text>
+<path d="M 814 183 L 814 179" fill="none" stroke="#2c3539" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<circle cx="814" cy="166" r="13" fill="#ffffff" stroke="#2c3539" stroke-width="1.5"/>
+<text x="814" y="171.44" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#2c3539">+</text>
+<path d="M 814 153 L 814 128" fill="none" stroke="#2c3539" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<rect x="744" y="98" width="140" height="28" rx="6" fill="#cfd5da" stroke="#2c3539" stroke-width="1.4"/>
+<text x="814.0" y="115.96" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#2c3539">다음 회차 / Coda 출력</text>
+<text x="814" y="336" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#3a454a">반복 통과 시 활성화 노름 폭주 방지</text>
+<text x="814" y="388" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#2c3539">Hybrid KV Cache &amp; Index Reuse</text>
+<rect x="584" y="402" width="460" height="338" rx="18" fill="#ffffff" stroke="#2c3539" stroke-width="1.6" stroke-dasharray="3,3.5"/>
+<rect x="608" y="434" width="188" height="30" rx="7" fill="#cfd5da" stroke="#2c3539" stroke-width="1.4"/>
+<text x="702.0" y="453.14" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2c3539">1회차 (Pass 1)</text>
+<rect x="834" y="434" width="188" height="30" rx="7" fill="#cfd5da" stroke="#2c3539" stroke-width="1.4"/>
+<text x="928.0" y="453.14" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2c3539">2회차 (Pass 2)</text>
+<rect x="608" y="488" width="188" height="66" rx="8" fill="#f6dc8d" stroke="#2c3539" stroke-width="1.4"/>
+<text x="702.0" y="517.46" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2c3539">전역 희소 KV 캐시 저장</text>
+<text x="702.0" y="532.46" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2c3539">(원거리 문맥 기록)</text>
+<rect x="608" y="578" width="188" height="66" rx="8" fill="#f6dc8d" stroke="#2c3539" stroke-width="1.4"/>
+<text x="702.0" y="607.46" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2c3539">DSA top-k 인덱스 생성</text>
+<text x="702.0" y="622.46" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2c3539">(어텐션 대상 토큰 선택)</text>
+<rect x="834" y="488" width="188" height="66" rx="8" fill="#cfe3d8" stroke="#2c3539" stroke-width="1.4"/>
+<text x="928.0" y="517.46" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2c3539">1회차 희소 KV · 인덱스</text>
+<text x="928.0" y="532.46" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2c3539">그대로 재사용</text>
+<rect x="834" y="578" width="188" height="66" rx="8" fill="#df9b94" stroke="#2c3539" stroke-width="1.4"/>
+<text x="928.0" y="607.46" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2c3539">최근 128토큰 슬라이딩 창</text>
+<text x="928.0" y="622.46" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#2c3539">KV만 새로 저장</text>
+<path d="M 796 521 L 834 521" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<path d="M 796 611 L 834 535" fill="none" stroke="#2c3539" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" marker-end="url(#arr)"/>
+<text x="814" y="724" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" fill="#3a454a">1M 문맥 추가 KV: +3.94 MiB (+0.0044% 상수)</text>
+<text x="596" y="772" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="14.5" font-weight="700" fill="#2c3539">Middle-Cycle 실행 경로</text>
+<text x="596" y="796" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#2c3539">Prelude</text>
+<text x="712" y="796" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="500" fill="#3a454a">1~26층 (×1 = 26층)</text>
+<text x="596" y="816" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#2c3539">Loop</text>
+<text x="712" y="816" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="500" fill="#3a454a">27~54층 (×2 = 56층)</text>
+<text x="596" y="836" text-anchor="start" font-family="'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="600" fill="#2c3539">Coda</text>
+<text x="712" y="836" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="500" fill="#3a454a">55~78층 (×1 = 24층) → 총 106층</text>
 </svg>
