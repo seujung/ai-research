@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 850" width="680" height="850">
+<defs>
+  <marker id="arr-neutral" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748b"/></marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#4a73a8"/></marker>
+  <marker id="arr-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2e8564"/></marker>
+  <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#7252b0"/></marker>
+</defs>
+<rect width="680" height="850" fill="#ffffff"/>
+
+<rect x="185" y="18" width="310" height="40" rx="8" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="340.0" y="35.2" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">입력 토큰 (+ MoonViT 멀티모달)</text>
+<text x="340.0" y="47.6" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">K2.5·K3: 텍스트 · 이미지 통합</text>
+<path d="M 340 58 L 340 80" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="215" y="80" width="250" height="38" rx="8" fill="#e8f0fa" stroke="#6488b8" stroke-width="1.3"/>
+<text x="340.0" y="96.34" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e3a5f">토큰 임베딩</text>
+<text x="340.0" y="108.12" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#33557a">d = 7,168 (K3, 총 93층)</text>
+<path d="M 340 118 L 340 146" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="24" y="140" width="632" height="578" rx="14" fill="#fafbfd" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="6,4"/>
+<text x="340.0" y="164" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#1e293b">4층 반복 주기 (KDA 3층 : 게이트 NoPE MLA 1층)</text>
+<rect x="46" y="176" width="588" height="134" rx="10" fill="#f1f9f5" stroke="#a7d7c5" stroke-width="1.2"/>
+<text x="340.0" y="196" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#2d7a5e">KDA (KIMI DELTA ATTENTION) ×3층 · 위치 정보 담당</text>
+<path d="M 340 170 L 195 170" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 195 170 L 195 200" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 195 188 L 76 188 L 76 286" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 76 286 L 182 286" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<rect x="125" y="200" width="140" height="28" rx="8" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="195.0" y="218.14" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">RMSNorm</text>
+<path d="M 195 228 L 195 238" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<rect x="106" y="238" width="290" height="36" rx="8" fill="#e3f3ec" stroke="#4b9b7b" stroke-width="1.3"/>
+<text x="251.0" y="260.32" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#14533d">채널별 감쇠 델타 상태 (96×128×128)</text>
+<text x="416" y="252" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#334155">선형 순환 믹서</text>
+<text x="416" y="269" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" fill="#64748b">O(1) 상태 · 위치 표현 내재</text>
+<circle cx="195" cy="286" r="13" fill="#e3f3ec" stroke="#4b9b7b" stroke-width="1.5"/>
+<text x="195" y="291.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#14533d">+</text>
+<path d="M 195 299 L 195 338" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="46" y="322" width="588" height="166" rx="10" fill="#f6f3fc" stroke="#c7b8e6" stroke-width="1.2"/>
+<text x="340.0" y="342" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#6b4ca5">게이트 NoPE MLA ×1층</text>
+<path d="M 195 330 L 76 330 L 76 464" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 76 464 L 182 464" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<rect x="125" y="346" width="140" height="28" rx="8" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="195.0" y="364.14" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">RMSNorm</text>
+<path d="M 195 374 L 195 386" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<rect x="106" y="386" width="256" height="42" rx="8" fill="#ede6f7" stroke="#8a6cc2" stroke-width="1.3"/>
+<text x="234.0" y="404.06" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#3b2369">NoPE MLA (잠재 512)</text>
+<text x="234.0" y="417.08" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#553c9a">96헤드 · 위치 인코딩 없음</text>
+<rect x="406" y="388" width="180" height="38" rx="8" fill="#e8f0fa" stroke="#6488b8" stroke-width="1.3"/>
+<text x="496.0" y="404.34" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1e3a5f">출력 게이트 (K3)</text>
+<text x="496.0" y="416.12" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10" font-weight="500" fill="#33557a">Attention Residuals 블록 12</text>
+<path d="M 362 407 L 406 407" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<path d="M 496 426 L 496 444 L 308 444" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M 195 428 L 195 444 L 282 444" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<circle cx="295" cy="444" r="13" fill="#ede6f7" stroke="#8a6cc2" stroke-width="1.5"/>
+<text x="295" y="449.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#3b2369">×</text>
+<path d="M 282 450 L 206 462" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<circle cx="195" cy="464" r="13" fill="#ede6f7" stroke="#8a6cc2" stroke-width="1.5"/>
+<text x="195" y="469.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#3b2369">+</text>
+<path d="M 195 477 L 195 514" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<path d="M 195 500 L 76 500 L 76 688" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M 76 688 L 182 688" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="125" y="514" width="140" height="28" rx="8" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="195.0" y="532.14" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#1e293b">RMSNorm</text>
+<path d="M 195 542 L 195 562" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="92" y="554" width="540" height="112" rx="10" fill="#f6f3fc" stroke="#c7b8e6" stroke-width="1.2"/>
+<text x="362.0" y="574" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.04em" fill="#6b4ca5">LATENT MOE · SiTU-GLU (K3)</text>
+<rect x="106" y="582" width="174" height="54" rx="8" fill="#e3f3ec" stroke="#4b9b7b" stroke-width="1.3"/>
+<text x="193.0" y="605.22" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#14533d">공유 전문가 2개</text>
+<text x="193.0" y="621.96" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#276749">원래 폭 7,168 병렬 계산</text>
+<rect x="298" y="582" width="316" height="54" rx="8" fill="#ede6f7" stroke="#8a6cc2" stroke-width="1.3"/>
+<text x="456.0" y="605.22" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#3b2369">잠재 압축 (3,584) → 896 중 Top-16</text>
+<text x="456.0" y="621.96" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#553c9a">Quantile Balancing · 복원 투영</text>
+<path d="M 193 636 L 193 675" fill="none" stroke="#2e8564" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-green)"/>
+<path d="M 456 636 L 456 688 L 208 688" fill="none" stroke="#7252b0" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-purple)"/>
+<circle cx="195" cy="688" r="13" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+<text x="195" y="693.5" text-anchor="middle" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="16" font-weight="700" fill="#1e293b">+</text>
+<path d="M 195 701 L 195 742" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="110" y="742" width="260" height="38" rx="8" fill="#e8f0fa" stroke="#6488b8" stroke-width="1.3"/>
+<text x="240.0" y="765.5" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e3a5f">잔여 주기 반복 (총 93층)</text>
+<path d="M 240 780 L 240 796" fill="none" stroke="#4a73a8" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr-blue)"/>
+<rect x="125" y="796" width="430" height="38" rx="8" fill="#f3f4f6" stroke="#94a3b8" stroke-width="1.3"/>
+<text x="340.0" y="819.5" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">출력 로짓 (공개 가중치 MTP 모듈 없음)</text>
+</svg>

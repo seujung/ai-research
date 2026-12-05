@@ -73,6 +73,15 @@ flowchart LR
 
 ## 3. 아키텍처 한눈에 보기
 
+<figure class="arch-diagram" markdown>
+![DeepSeek-V3.2 / V4 아키텍처 흐름](images/llm-deepseek-arch.svg)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> DeepSeek-V3.2 / V4 아키텍처 흐름</span>
+
+MLA의 KV 잠재 압축과 희소/압축 어텐션(DSA · CSA · HCA)이 어텐션 서브레이어를 이루고, 공유 1개 + 라우팅 256개 중 8개의 DeepSeekMoE가 뒤따릅니다.
+</figcaption>
+</figure>
+
 | 구성 요소 | DeepSeek이 쓴 방식 | 설명 장 |
 | --- | --- | --- |
 | 어텐션 (V2~V3.2) | MLA. 키와 값을 512차원 잠재 벡터로 압축하고 흡수로 복원을 생략 | [MLA](../../ai/attention/05-mla.md) |
@@ -122,7 +131,7 @@ V4 보고서는 저장 정밀도(FP8, RoPE 차원만 BF16)까지 포함해 100�
 <figure markdown>
 ![층 하나가 저장하는 KV 원소 수](../../ai/attention/images/attn-deepseek-v4-cache.png)
 <figcaption markdown>
-<span class="fig-title"><b>Figure 2.</b> 층 하나가 저장하는 KV 원소 수</span>
+<span class="fig-title"><b>Figure 3.</b> 층 하나가 저장하는 KV 원소 수</span>
 
 MLA, CSA, HCA층 하나가 저장하는 원소 수입니다. 인덱서 키와 정밀도 차이는 넣지 않았습니다.
 </figcaption>

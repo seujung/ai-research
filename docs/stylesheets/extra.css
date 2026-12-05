@@ -1518,6 +1518,12 @@ body {
   box-sizing: border-box;
 }
 
+.md-typeset figure.arch-diagram img {
+  max-width: 580px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
 .md-typeset figcaption {
   max-width: 100%;
   margin: 10px 4px 0;

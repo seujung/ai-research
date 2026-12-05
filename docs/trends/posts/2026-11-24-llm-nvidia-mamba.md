@@ -76,6 +76,15 @@ flowchart LR
 
 ## 3. 아키텍처 한눈에 보기
 
+<figure class="arch-diagram" markdown>
+![Nemotron 3 하이브리드 아키텍처 흐름](images/llm-nvidia-mamba-flow.svg)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> Nemotron 3 하이브리드 아키텍처 흐름</span>
+
+첫 층 Mamba-2가 순서 정보를 만들어 NoPE GQA 어텐션을 가능하게 하고, Super · Ultra는 은닉 차원을 1/4로 줄여 라우팅하는 LatentMoE를 결합합니다.
+</figcaption>
+</figure>
+
 | 구성 요소 | NVIDIA Mamba가 쓴 방식 | 설명 장 |
 | --- | --- | --- |
 | 시퀀스 믹서 | Mamba-2(SSD) 43~46% + GQA 어텐션 7~11.5% 교차 배치 | [선형 어텐션과 Gated DeltaNet](../../ai/attention/07-linear-attention.md) |
@@ -149,7 +158,7 @@ Mamba-2의 길이 4 인과 합성곱(Conv1d) 상태는 SSM 상태의 약 1~2% �
 <figure markdown>
 ![Nemotron 3 세대별 캐시 크기](images/llm-nvidia-mamba-cache.svg)
 <figcaption markdown>
-<span class="fig-title"><b>Figure 2.</b> Nemotron 3 세대별 캐시 크기</span>
+<span class="fig-title"><b>Figure 3.</b> Nemotron 3 세대별 캐시 크기</span>
 
 회색 점선은 Ultra의 60개 시퀀스 믹서층(48 + 12)을 전부 2-KV-헤드 GQA로 두었을 때의 가상 기준선(1M에서 60.0 GiB)입니다. Ultra의 실제 하이브리드 구조는 1M 토큰에서 약 1/5인 12.38 GiB입니다.
 </figcaption>
