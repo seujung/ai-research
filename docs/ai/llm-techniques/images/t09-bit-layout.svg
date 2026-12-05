@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 340" width="780" height="340">
+  <rect width="780" height="340" fill="#ffffff"/>
+  <text x="390" y="28" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">수 표현 형식별 비트 배치와 7B 모델 가중치 메모리</text>
+
+  <!-- Legend -->
+  <rect x="145" y="46" width="12" height="12" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <text x="163" y="56" font-family="Inter, Pretendard, sans-serif" font-size="11" fill="#334155">부호 (Sign)</text>
+  <rect x="245" y="46" width="12" height="12" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="263" y="56" font-family="Inter, Pretendard, sans-serif" font-size="11" fill="#334155">지수 (Exponent)</text>
+  <rect x="370" y="46" width="12" height="12" rx="2" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="388" y="56" font-family="Inter, Pretendard, sans-serif" font-size="11" fill="#334155">가수 (Mantissa)</text>
+  <rect x="492" y="46" width="12" height="12" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="510" y="56" font-family="Inter, Pretendard, sans-serif" font-size="11" fill="#334155">정수 (Integer)</text>
+  <text x="688" y="56" text-anchor="middle" font-family="Inter, Pretendard, sans-serif" font-size="11" font-weight="600" fill="#475569">7B 가중치 크기</text>
+
+  <!-- Row 1: FP32 (1 + 8 + 23 = 32 bits, 13px step) -->
+  <text x="24" y="92" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#1e293b">FP32</text>
+  <text x="24" y="106" font-family="Inter, Pretendard, sans-serif" font-size="10.5" fill="#64748b">4 바이트 (32비트)</text>
+  <rect x="145" y="80" width="12" height="24" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="159" y="80" width="106" height="24" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="212" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1d4ed8">8 bits</text>
+  <rect x="267" y="80" width="308" height="24" rx="2" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="421" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#15803d">23 bits</text>
+  <rect x="615" y="81" width="140" height="22" rx="4" fill="#16a34a"/>
+  <text x="685" y="96" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#ffffff">28 GB</text>
+
+  <!-- Row 2: FP16 (1 + 5 + 10 = 16 bits) -->
+  <text x="24" y="136" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#1e293b">FP16</text>
+  <text x="24" y="150" font-family="Inter, Pretendard, sans-serif" font-size="10.5" fill="#64748b">2 바이트 (16비트)</text>
+  <rect x="145" y="124" width="12" height="24" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="159" y="124" width="66" height="24" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="192" y="140" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1d4ed8">5 bits</text>
+  <rect x="227" y="124" width="134" height="24" rx="2" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="294" y="140" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#15803d">10 bits</text>
+  <rect x="615" y="125" width="70" height="22" rx="4" fill="#16a34a"/>
+  <text x="694" y="140" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#1e293b">14 GB</text>
+
+  <!-- Row 3: BF16 (1 + 8 + 7 = 16 bits) -->
+  <text x="24" y="180" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#1e293b">BF16</text>
+  <text x="24" y="194" font-family="Inter, Pretendard, sans-serif" font-size="10.5" fill="#64748b">2 바이트 (16비트)</text>
+  <rect x="145" y="168" width="12" height="24" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="159" y="168" width="106" height="24" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="212" y="184" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#1d4ed8">8 bits</text>
+  <rect x="267" y="168" width="94" height="24" rx="2" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="314" y="184" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#15803d">7 bits</text>
+  <rect x="615" y="169" width="70" height="22" rx="4" fill="#16a34a"/>
+  <text x="694" y="184" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#1e293b">14 GB</text>
+
+  <!-- Row 4: FP8 E4M3 (1 + 4 + 3 = 8 bits) -->
+  <text x="24" y="224" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#1e293b">FP8 (E4M3)</text>
+  <text x="24" y="238" font-family="Inter, Pretendard, sans-serif" font-size="10.5" fill="#64748b">1 바이트 (8비트)</text>
+  <rect x="145" y="212" width="12" height="24" rx="2" fill="#fee2e2" stroke="#dc2626" stroke-width="1.2"/>
+  <rect x="159" y="212" width="52" height="24" rx="2" fill="#dbeafe" stroke="#2563eb" stroke-width="1.2"/>
+  <text x="185" y="228" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#1d4ed8">4</text>
+  <rect x="213" y="212" width="40" height="24" rx="2" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+  <text x="233" y="228" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#15803d">3</text>
+  <rect x="615" y="213" width="35" height="22" rx="4" fill="#16a34a"/>
+  <text x="659" y="228" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#1e293b">7 GB</text>
+
+  <!-- Row 5: INT8 (8 bits) -->
+  <text x="24" y="268" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#1e293b">INT8</text>
+  <text x="24" y="282" font-family="Inter, Pretendard, sans-serif" font-size="10.5" fill="#64748b">1 바이트 (8비트)</text>
+  <rect x="145" y="256" width="108" height="24" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="199" y="272" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="600" fill="#6d28d9">8 bits</text>
+  <rect x="615" y="257" width="35" height="22" rx="4" fill="#16a34a"/>
+  <text x="659" y="272" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#1e293b">7 GB</text>
+
+  <!-- Row 6: INT4 (4 bits) -->
+  <text x="24" y="312" font-family="'JetBrains Mono', ui-monospace, monospace" font-size="13" font-weight="700" fill="#1e293b">INT4</text>
+  <text x="24" y="326" font-family="Inter, Pretendard, sans-serif" font-size="10.5" fill="#64748b">0.5 바이트 (4비트)</text>
+  <rect x="145" y="300" width="54" height="24" rx="2" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+  <text x="172" y="316" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="600" fill="#6d28d9">4</text>
+  <rect x="615" y="301" width="17.5" height="22" rx="4" fill="#16a34a"/>
+  <text x="641" y="316" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" fill="#1e293b">3.5 GB</text>
+</svg>

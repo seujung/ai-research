@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 300" width="780" height="300">
+  <rect width="780" height="300" fill="#ffffff"/>
+  <text x="390" y="26" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="15" font-weight="700" fill="#0f172a">비트 수에 따른 7B 가중치 메모리와 품질 손실 추세</text>
+
+  <!-- Plot area: x from 90 to 690, y from 50 to 240 (height 190) -->
+  <!-- Sweet spot highlight around 5-bit and 4-bit -->
+  <rect x="368" y="50" width="160" height="190" rx="6" fill="#dcfce7" opacity="0.55" stroke="#16a34a" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <text x="448" y="67" text-anchor="middle" font-family="Inter, Pretendard, sans-serif" font-size="11.5" font-weight="700" fill="#15803d">균형 구간 (4~5비트)</text>
+
+  <!-- Axes -->
+  <line x1="90" y1="240" x2="690" y2="240" stroke="#334155" stroke-width="1.5"/>
+  <line x1="90" y1="50" x2="90" y2="240" stroke="#334155" stroke-width="1.2"/>
+  <line x1="690" y1="50" x2="690" y2="240" stroke="#dc2626" stroke-width="1.2"/>
+
+  <text x="40" y="145" text-anchor="middle" transform="rotate(-90 40 145)" font-family="Inter, Pretendard, sans-serif" font-size="11.5" font-weight="600" fill="#1d4ed8">7B 가중치 크기 (GB)</text>
+  <text x="738" y="145" text-anchor="middle" transform="rotate(90 738 145)" font-family="Inter, Pretendard, sans-serif" font-size="11.5" font-weight="600" fill="#dc2626">품질 손실 (개략 추세)</text>
+
+  <!-- 7 bars at x centers: 138, 224, 310, 396, 482, 568, 654
+       Memory: 14, 7.0, 5.2, 4.4, 3.5, 2.6, 1.8 GB
+       scale: 14 GB -> 165px height (y=75 to 240) -->
+  <!-- 16-bit: 14 GB -> h=165, y=75 -->
+  <rect x="114" y="75" width="48" height="165" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="138" y="69" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#1d4ed8">14 GB</text>
+  <text x="138" y="258" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#1e293b">16-bit</text>
+
+  <!-- 8-bit: 7.0 GB -> h=82.5, y=157.5 -->
+  <rect x="200" y="157.5" width="48" height="82.5" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="224" y="151.5" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#1d4ed8">7 GB</text>
+  <text x="224" y="258" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#1e293b">8-bit</text>
+
+  <!-- 6-bit: 5.2 GB -> h=61.3, y=178.7 -->
+  <rect x="286" y="178.7" width="48" height="61.3" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="310" y="172.7" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#1d4ed8">5.2 GB</text>
+  <text x="310" y="258" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#1e293b">6-bit</text>
+
+  <!-- 5-bit: 4.4 GB -> h=51.9, y=188.1 -->
+  <rect x="372" y="188.1" width="48" height="51.9" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="396" y="182.1" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#1d4ed8">4.4 GB</text>
+  <text x="396" y="258" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#1e293b">5-bit</text>
+
+  <!-- 4-bit: 3.5 GB -> h=41.3, y=198.7 -->
+  <rect x="458" y="198.7" width="48" height="41.3" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="482" y="192.7" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#1d4ed8">3.5 GB</text>
+  <text x="482" y="258" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#1e293b">4-bit</text>
+
+  <!-- 3-bit: 2.6 GB -> h=30.6, y=209.4 -->
+  <rect x="544" y="209.4" width="48" height="30.6" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="568" y="203.4" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#1d4ed8">2.6 GB</text>
+  <text x="568" y="258" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#1e293b">3-bit</text>
+
+  <!-- 2-bit: 1.8 GB -> h=21.2, y=218.8 -->
+  <rect x="630" y="218.8" width="48" height="21.2" rx="4" fill="#dbeafe" stroke="#2563eb" stroke-width="1.3"/>
+  <text x="654" y="212.8" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" fill="#1d4ed8">1.8 GB</text>
+  <text x="654" y="258" text-anchor="middle" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" fill="#1e293b">2-bit</text>
+
+  <!-- Illustrative quality loss curve -->
+  <polyline points="138,238 224,237 310,234 396,230 482,223 568,168 654,82" fill="none" stroke="#dc2626" stroke-width="2.4"/>
+  <g fill="#ffffff" stroke="#dc2626" stroke-width="2">
+    <circle cx="138" cy="238" r="4"/>
+    <circle cx="224" cy="237" r="4"/>
+    <circle cx="310" cy="234" r="4"/>
+    <circle cx="396" cy="230" r="4"/>
+    <circle cx="482" cy="223" r="4"/>
+    <circle cx="568" cy="168" r="4"/>
+    <circle cx="654" cy="82" r="4"/>
+  </g>
+  <text x="568" y="154" text-anchor="middle" font-family="Inter, Pretendard, sans-serif" font-size="10.5" font-weight="600" fill="#dc2626">3비트 이하에서 손실 급증</text>
+</svg>

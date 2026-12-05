@@ -93,7 +93,7 @@ hide:
       <span class="entry__cat">AI</span>
     </div>
     <h3 class="entry__title"><a href="ai/llm-techniques/">LLM 핵심 기법</a></h3>
-    <p class="entry__desc">RoPE, 긴 문맥 확장(YaRN 등), 정규화와 로짓 안정화(QK-Norm 등), 옵티마이저(Adam, AdamW, Muon), 전문가 혼합(MoE), 멀티 토큰 예측(MTP), Prefill과 Decode, 루프 아키텍처를 8개 장으로 정리합니다.</p>
+    <p class="entry__desc">RoPE, 긴 문맥 확장(YaRN 등), 정규화와 로짓 안정화(QK-Norm 등), 옵티마이저(Adam, AdamW, Muon), 전문가 혼합(MoE), 멀티 토큰 예측(MTP), Prefill과 Decode, 루프 아키텍처, 양자화를 9개 장으로 정리합니다.</p>
   </li>
 
   <li class="entry">
