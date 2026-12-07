@@ -1,30 +1,17 @@
 ---
-date: 2026-10-20T13:00:00
-slug: kimi-family
-authors:
-  - seujung
-categories:
-  - LLM Model
+title: Kimi 계열 정리
 tags:
   - kimi
   - moonshot
   - open-weights
-links:
-  - "LLM Model: Gemma 계열 정리": trends/posts/2026-10-20-llm-gemma.md
-  - "LLM Model: DeepSeek 계열 정리": trends/posts/2026-10-20-llm-deepseek.md
-  - "LLM Model: Qwen 계열 정리": trends/posts/2026-10-20-llm-qwen.md
-  - "LLM Model: GLM 계열 정리": trends/posts/2026-10-20-llm-glm.md
-  - "LLM Model: NVIDIA Mamba (Nemotron) 계열 정리": trends/posts/2026-11-24-llm-nvidia-mamba.md
 ---
-
 # LLM Model: Kimi 계열 정리
 
 Kimi는 Moonshot AI가 만드는 모델 계열입니다.
 Kimi K2는 DeepSeek-V3의 구조를 출발점으로 삼았습니다. 다만 전문가를 384개로 늘리고 어텐션 헤드를 64개로 줄였습니다. 1조 매개변수 모델을 Muon 계열 옵티마이저(MuonClip)로 학습했습니다.
-Kimi Linear는 Gated DeltaNet을 고친 [KDA(Kimi Delta Attention)](../../ai/attention/09-kda.md)를 MLA와 섞었고, Kimi K3는 이 하이브리드 구조를 2.8T 매개변수로 키웠습니다.
+Kimi Linear는 Gated DeltaNet을 고친 [KDA(Kimi Delta Attention)](../ai/attention/09-kda.md)를 MLA와 섞었고, Kimi K3는 이 하이브리드 구조를 2.8T 매개변수로 키웠습니다.
 이 글은 세대별 규모, 학습 방법, 에이전트 중심의 사후 학습, 공개 정책을 정리하고 구성 요소를 AI 섹션의 장으로 연결합니다.
 
-<!-- more -->
 
 ## 1. 한 문장 요약
 
@@ -89,18 +76,18 @@ KDA 3층마다 게이트 NoPE MLA 1층을 배치하고, K3는 은닉 7,168을 3,
 
 | 구성 요소 | Kimi가 쓴 방식 | 설명 장 |
 | --- | --- | --- |
-| 어텐션 (K2, K2.5) | MLA. 잠재 512 + RoPE 키 64, 쿼리 잠재 1,536. 헤드를 DeepSeek-V3의 128개에서 64개로 줄임 | [MLA](../../ai/attention/05-mla.md) |
-| 헤드 수 결정 (K2) | 128K 문맥에서 64헤드→128헤드는 추론 FLOPs가 약 83% 늘지만 검증 손실은 0.5~1.2%만 좋아져 64헤드를 고름 | [MLA](../../ai/attention/05-mla.md) |
-| 어텐션 (Kimi Linear, K3) | KDA와 MLA를 3 : 1로 교차. MLA층은 위치 인코딩을 쓰지 않음(NoPE). K3의 MLA층은 출력 게이트를 씀 | [KDA](../../ai/attention/09-kda.md), [선형 어텐션과 Gated DeltaNet](../../ai/attention/07-linear-attention.md), [어텐션 싱크와 게이트](../../ai/attention/08-attention-sink-gating.md) |
-| 위치 인코딩 | K2는 RoPE 기저 50,000, 64차원에만 적용. Kimi Linear와 K3는 KDA가 위치 정보를 맡고 MLA는 NoPE | [RoPE](../../ai/llm-techniques/01-rope.md) |
-| 긴 문맥 확장 | K2는 32K에서 YaRN으로 128K(설정의 계수 32, 원래 길이 4,096). K2.5 설정은 계수 64로 256K. Kimi Linear는 NoPE라 RoPE 조정이 필요 없다고 설명 | [긴 문맥 확장](../../ai/llm-techniques/02-long-context.md) |
-| 로짓 안정화 (K2) | QK-Clip. 헤드별 최대 로짓이 τ = 100을 넘으면 그 헤드의 쿼리·키 가중치를 줄임 | [정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md) |
-| 옵티마이저 (K2) | MuonClip = Muon + 가중치 감쇠 + QK-Clip. 갱신 RMS를 0.2로 맞춤 | [Muon](../../ai/llm-techniques/optimizer/03-muon.md) |
-| 학습률 (K2) | WSD. 워밍업 500스텝, 처음 10T 토큰은 $2\times10^{-4}$ 고정, 다음 5.5T 토큰에 코사인으로 $2\times10^{-5}$, 어닐링에서 $7\times10^{-6}$. 가중치 감쇠 0.1, 배치 67M 토큰 | [옵티마이저](../../ai/llm-techniques/optimizer/index.md) |
-| 옵티마이저 (K3) | 소개 글은 어텐션 헤드를 독립적으로 최적화하는 Per-Head Muon을 언급 | [Muon](../../ai/llm-techniques/optimizer/03-muon.md) |
-| FFN (K2) | MoE. 전문가 384개 중 8개 + 공유 1개, 앞 1층만 밀집, 전문가 그룹 제한 없음. 시그모이드 점수, `routed_scaling_factor` 2.827 | [MoE](../../ai/llm-techniques/05-moe.md) |
-| FFN (K3) | LatentMoE. 은닉 7,168을 3,584차원 잠재 공간으로 줄인 뒤 전문가 896개 중 16개에 보내고, 공유 전문가 2개는 원래 폭으로 계산. 균형은 Quantile Balancing | [MoE](../../ai/llm-techniques/05-moe.md) |
-| MTP | 공개 설정의 `num_nextn_predict_layers` 가 K2, K2.5, Kimi Linear, K3 모두 0. 공개 가중치에 MTP 모듈 없음 | [MTP와 추측 디코딩](../../ai/llm-techniques/06-mtp.md) |
+| 어텐션 (K2, K2.5) | MLA. 잠재 512 + RoPE 키 64, 쿼리 잠재 1,536. 헤드를 DeepSeek-V3의 128개에서 64개로 줄임 | [MLA](../ai/attention/05-mla.md) |
+| 헤드 수 결정 (K2) | 128K 문맥에서 64헤드→128헤드는 추론 FLOPs가 약 83% 늘지만 검증 손실은 0.5~1.2%만 좋아져 64헤드를 고름 | [MLA](../ai/attention/05-mla.md) |
+| 어텐션 (Kimi Linear, K3) | KDA와 MLA를 3 : 1로 교차. MLA층은 위치 인코딩을 쓰지 않음(NoPE). K3의 MLA층은 출력 게이트를 씀 | [KDA](../ai/attention/09-kda.md), [선형 어텐션과 Gated DeltaNet](../ai/attention/07-linear-attention.md), [어텐션 싱크와 게이트](../ai/attention/08-attention-sink-gating.md) |
+| 위치 인코딩 | K2는 RoPE 기저 50,000, 64차원에만 적용. Kimi Linear와 K3는 KDA가 위치 정보를 맡고 MLA는 NoPE | [RoPE](../ai/llm-techniques/01-rope.md) |
+| 긴 문맥 확장 | K2는 32K에서 YaRN으로 128K(설정의 계수 32, 원래 길이 4,096). K2.5 설정은 계수 64로 256K. Kimi Linear는 NoPE라 RoPE 조정이 필요 없다고 설명 | [긴 문맥 확장](../ai/llm-techniques/02-long-context.md) |
+| 로짓 안정화 (K2) | QK-Clip. 헤드별 최대 로짓이 τ = 100을 넘으면 그 헤드의 쿼리·키 가중치를 줄임 | [정규화와 로짓 안정화](../ai/llm-techniques/03-normalization.md) |
+| 옵티마이저 (K2) | MuonClip = Muon + 가중치 감쇠 + QK-Clip. 갱신 RMS를 0.2로 맞춤 | [Muon](../ai/llm-techniques/optimizer/03-muon.md) |
+| 학습률 (K2) | WSD. 워밍업 500스텝, 처음 10T 토큰은 $2\times10^{-4}$ 고정, 다음 5.5T 토큰에 코사인으로 $2\times10^{-5}$, 어닐링에서 $7\times10^{-6}$. 가중치 감쇠 0.1, 배치 67M 토큰 | [옵티마이저](../ai/llm-techniques/optimizer/index.md) |
+| 옵티마이저 (K3) | 소개 글은 어텐션 헤드를 독립적으로 최적화하는 Per-Head Muon을 언급 | [Muon](../ai/llm-techniques/optimizer/03-muon.md) |
+| FFN (K2) | MoE. 전문가 384개 중 8개 + 공유 1개, 앞 1층만 밀집, 전문가 그룹 제한 없음. 시그모이드 점수, `routed_scaling_factor` 2.827 | [MoE](../ai/llm-techniques/05-moe.md) |
+| FFN (K3) | LatentMoE. 은닉 7,168을 3,584차원 잠재 공간으로 줄인 뒤 전문가 896개 중 16개에 보내고, 공유 전문가 2개는 원래 폭으로 계산. 균형은 Quantile Balancing | [MoE](../ai/llm-techniques/05-moe.md) |
+| MTP | 공개 설정의 `num_nextn_predict_layers` 가 K2, K2.5, Kimi Linear, K3 모두 0. 공개 가중치에 MTP 모듈 없음 | [MTP와 추측 디코딩](../ai/llm-techniques/06-mtp.md) |
 
 ### 희소도 스케일링 법칙
 
@@ -162,7 +149,7 @@ K3의 93층이 모두 MLA였다면 1M 토큰에서 약 104.6GiB가 필요합니�
 
 ## 6. 다른 계열과 비교
 
-| 항목 | [Gemma](2026-10-20-llm-gemma.md) | [DeepSeek](2026-10-20-llm-deepseek.md) | [Qwen](2026-10-20-llm-qwen.md) | [GLM](2026-10-20-llm-glm.md) | Kimi |
+| 항목 | [Gemma](gemma.md) | [DeepSeek](deepseek.md) | [Qwen](qwen.md) | [GLM](glm.md) | Kimi |
 | --- | --- | --- | --- | --- | --- |
 | 어텐션 (최신) | 로컬·전역 GQA | CSA·HCA 압축 | Gated DeltaNet + 게이트 어텐션 | MLA + DSA + IndexShare | KDA + 게이트 MLA (3 : 1) |
 | 옵티마이저 (확인한 범위) | 명시 없음 | AdamW(V3) → Muon(V4) | 명시 없음 | Muon(GLM-4.5부터) | MuonClip(K2), Per-Head Muon(K3) |
@@ -170,7 +157,7 @@ K3의 93층이 모두 MLA였다면 1M 토큰에서 약 104.6GiB가 필요합니�
 | 라이선스 (최신) | Apache 2.0 | MIT | Apache 2.0 | MIT | Kimi K3 License |
 
 K2의 구조는 DeepSeek-V3와 가장 가깝습니다. 층 수(61)와 은닉 차원(7,168)이 같고, 전문가 수, 헤드 수, 밀집층 수만 다릅니다.
-Kimi Linear와 K3의 하이브리드 구조는 Qwen3-Next·Qwen3.5와 같은 3 : 1 비율입니다. 차이는 선형층의 감쇠 게이트(스칼라 대 채널별)와 남은 소프트맥스층의 종류(GQA 대 MLA)입니다. 두 선형층의 차이는 [KDA](../../ai/attention/09-kda.md) 장의 비교표에 정리했습니다.
+Kimi Linear와 K3의 하이브리드 구조는 Qwen3-Next·Qwen3.5와 같은 3 : 1 비율입니다. 차이는 선형층의 감쇠 게이트(스칼라 대 채널별)와 남은 소프트맥스층의 종류(GQA 대 MLA)입니다. 두 선형층의 차이는 [KDA](../ai/attention/09-kda.md) 장의 비교표에 정리했습니다.
 
 ## 참고 자료
 

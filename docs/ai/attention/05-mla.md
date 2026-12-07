@@ -302,7 +302,7 @@ print(out.shape)   # torch.Size([4, 8])
 - 흡수한 MLA는 산술 강도가 높아서 생성 비용이 헤드 수에 비례합니다. GLM-5는 헤드 수를 줄이고 헤드 차원을 키웠습니다.
 
 [6장](06-sparse-attention.md)은 MLA 위에서 읽는 토큰 수 자체를 줄이는 희소 어텐션을 다룹니다.
-MLA를 쓰는 모델의 전체 구조는 트렌드의 [DeepSeek](../../trends/posts/2026-10-20-llm-deepseek.md)과 [GLM](../../trends/posts/2026-10-20-llm-glm.md) 글에 있습니다.
+MLA를 쓰는 모델의 전체 구조는 LLM 구조 섹션의 [DeepSeek](../../llm-models/deepseek.md)과 [GLM](../../llm-models/glm.md) 글에 있습니다.
 
 ## 참고 자료
 

@@ -24,7 +24,7 @@ FFN 층은 전문가 혼합(MoE)으로 바꾸고, 다음 토큰 여러 개를 �
 !!! info "다른 교재와의 관계"
     - 어텐션 연산 자체(스케일드 내적, GQA, MLA, 희소·선형 어텐션)는 [어텐션 메커니즘](../attention/index.md)에서 다룹니다. 이 교재는 어텐션 바깥에서 모델 전체에 쓰이는 기법을 다룹니다.
     - 사인·코사인 위치 인코딩과 트랜스포머의 기본 구조는 [신경망 기초 8장](../d2l/08-attention-transformer.md)에, SGD와 Adam의 기초는 [신경망 기초 9장](../d2l/09-optimization.md)에 있습니다.
-    - 모델별 전체 특징은 트렌드의 LLM Model 글([Gemma](../../trends/posts/2026-10-20-llm-gemma.md), [DeepSeek](../../trends/posts/2026-10-20-llm-deepseek.md), [Qwen](../../trends/posts/2026-10-20-llm-qwen.md), [GLM](../../trends/posts/2026-10-20-llm-glm.md), [Kimi](../../trends/posts/2026-10-20-llm-kimi.md), [NVIDIA Mamba](../../trends/posts/2026-11-24-llm-nvidia-mamba.md))에 있습니다.
+    - 모델별 전체 특징은 LLM 구조 섹션의 글([Gemma](../../llm-models/gemma.md), [DeepSeek](../../llm-models/deepseek.md), [Qwen](../../llm-models/qwen.md), [GLM](../../llm-models/glm.md), [Kimi](../../llm-models/kimi.md), [NVIDIA Mamba](../../llm-models/nvidia-mamba.md))에 있습니다.
 
 ## 목차
 

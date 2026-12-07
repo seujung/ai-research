@@ -1,22 +1,10 @@
 ---
-date: 2026-10-20T10:00:00
-slug: deepseek-family
-authors:
-  - seujung
-categories:
-  - LLM Model
+title: DeepSeek 계열 정리
 tags:
   - deepseek
   - moe
   - open-weights
-links:
-  - "LLM Model: Gemma 계열 정리": trends/posts/2026-10-20-llm-gemma.md
-  - "LLM Model: Qwen 계열 정리": trends/posts/2026-10-20-llm-qwen.md
-  - "LLM Model: GLM 계열 정리": trends/posts/2026-10-20-llm-glm.md
-  - "LLM Model: Kimi 계열 정리": trends/posts/2026-10-20-llm-kimi.md
-  - "LLM Model: NVIDIA Mamba (Nemotron) 계열 정리": trends/posts/2026-11-24-llm-nvidia-mamba.md
 ---
-
 # LLM Model: DeepSeek 계열 정리
 
 DeepSeek은 중국의 DeepSeek-AI가 만드는 대규모 MoE 모델 계열입니다.
@@ -24,7 +12,6 @@ V2에서 MLA와 세분화 MoE를 내놓았고, V3에서 FP8 학습으로 671B �
 R1은 강화 학습만으로 추론 능력을 끌어낸 과정을 공개했습니다. V3.2와 V4는 희소·압축 어텐션으로 문맥을 100만 토큰까지 늘렸습니다.
 이 글은 세대별 규모와 학습 방법, 공개 정책을 정리하고, 구성 요소를 AI 섹션의 장으로 연결합니다.
 
-<!-- more -->
 
 ## 1. 한 문장 요약
 
@@ -84,20 +71,20 @@ MLA의 KV 잠재 압축과 희소/압축 어텐션(DSA · CSA · HCA)이 어텐�
 
 | 구성 요소 | DeepSeek이 쓴 방식 | 설명 장 |
 | --- | --- | --- |
-| 어텐션 (V2~V3.2) | MLA. 키와 값을 512차원 잠재 벡터로 압축하고 흡수로 복원을 생략 | [MLA](../../ai/attention/05-mla.md) |
-| 희소 선택 (V3.2) | DSA. 인덱서 64헤드 × 128차원, 쿼리마다 2,048토큰 | [희소 어텐션](../../ai/attention/06-sparse-attention.md) |
-| 압축 어텐션 (V4) | CSA(4토큰 압축 + top-k)와 HCA(128토큰 압축) 교차, 최근 128토큰 창 | [희소 어텐션](../../ai/attention/06-sparse-attention.md) |
-| 헤드 공유 (V4) | 압축 KV 하나를 쿼리 헤드 128개가 공유하는 MQA | [MQA와 GQA](../../ai/attention/03-mqa-gqa.md) |
-| 어텐션 싱크 (V4) | 헤드별 학습 싱크 로짓을 소프트맥스 분모에 추가 | [어텐션 싱크와 게이트](../../ai/attention/08-attention-sink-gating.md) |
-| 위치 인코딩 | 분리 RoPE. 위치 정보는 64차원에만 | [RoPE](../../ai/llm-techniques/01-rope.md) |
-| 긴 문맥 확장 | YaRN. V3은 4K → 32K → 128K 두 단계, V4는 4K → 16K → 64K → 1M | [긴 문맥 확장](../../ai/llm-techniques/02-long-context.md) |
-| 로짓 안정화 (V4) | 쿼리 헤드와 압축 KV에 RMSNorm | [정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md) |
-| FFN | DeepSeekMoE. 공유 전문가 1개 + 라우팅 전문가 256개 중 8개(V3), 보조 손실 없는 부하 분산 | [MoE](../../ai/llm-techniques/05-moe.md) |
-| MTP | V3부터 MTP 모듈 1개(`num_nextn_predict_layers: 1`). 학습 목표로 쓰고, 추론에서는 추측 디코딩에 재사용 | [MTP와 추측 디코딩](../../ai/llm-techniques/06-mtp.md) |
-| 옵티마이저 (V3) | AdamW ($\beta_1 = 0.9$, $\beta_2 = 0.95$, 가중치 감쇠 0.1) | [AdamW](../../ai/llm-techniques/optimizer/02-adamw.md) |
-| 학습률 (V3) | 2K 스텝 워밍업 → $2.2\times10^{-4}$ 를 10T 토큰까지 유지 → 4.3T 토큰 동안 코사인 감소로 $2.2\times10^{-5}$ → 마지막 500B 토큰은 $2.2\times10^{-5}$ 와 $7.3\times10^{-6}$ | [AdamW: 학습률 스케줄](../../ai/llm-techniques/optimizer/02-adamw.md) |
-| 옵티마이저 (V4) | 대부분 Muon(모멘텀 0.95, 가중치 감쇠 0.1, 갱신 RMS 0.18로 조정). 임베딩, 출력층, RMSNorm 가중치는 AdamW | [Muon](../../ai/llm-techniques/optimizer/03-muon.md) |
-| 학습률 (V4) | 2,000스텝 선형 워밍업, 코사인 감소. 최댓값 Flash $2.7\times10^{-4}$, Pro $2.0\times10^{-4}$, 최종값은 각각 1/10 | [AdamW: 학습률 스케줄](../../ai/llm-techniques/optimizer/02-adamw.md) |
+| 어텐션 (V2~V3.2) | MLA. 키와 값을 512차원 잠재 벡터로 압축하고 흡수로 복원을 생략 | [MLA](../ai/attention/05-mla.md) |
+| 희소 선택 (V3.2) | DSA. 인덱서 64헤드 × 128차원, 쿼리마다 2,048토큰 | [희소 어텐션](../ai/attention/06-sparse-attention.md) |
+| 압축 어텐션 (V4) | CSA(4토큰 압축 + top-k)와 HCA(128토큰 압축) 교차, 최근 128토큰 창 | [희소 어텐션](../ai/attention/06-sparse-attention.md) |
+| 헤드 공유 (V4) | 압축 KV 하나를 쿼리 헤드 128개가 공유하는 MQA | [MQA와 GQA](../ai/attention/03-mqa-gqa.md) |
+| 어텐션 싱크 (V4) | 헤드별 학습 싱크 로짓을 소프트맥스 분모에 추가 | [어텐션 싱크와 게이트](../ai/attention/08-attention-sink-gating.md) |
+| 위치 인코딩 | 분리 RoPE. 위치 정보는 64차원에만 | [RoPE](../ai/llm-techniques/01-rope.md) |
+| 긴 문맥 확장 | YaRN. V3은 4K → 32K → 128K 두 단계, V4는 4K → 16K → 64K → 1M | [긴 문맥 확장](../ai/llm-techniques/02-long-context.md) |
+| 로짓 안정화 (V4) | 쿼리 헤드와 압축 KV에 RMSNorm | [정규화와 로짓 안정화](../ai/llm-techniques/03-normalization.md) |
+| FFN | DeepSeekMoE. 공유 전문가 1개 + 라우팅 전문가 256개 중 8개(V3), 보조 손실 없는 부하 분산 | [MoE](../ai/llm-techniques/05-moe.md) |
+| MTP | V3부터 MTP 모듈 1개(`num_nextn_predict_layers: 1`). 학습 목표로 쓰고, 추론에서는 추측 디코딩에 재사용 | [MTP와 추측 디코딩](../ai/llm-techniques/06-mtp.md) |
+| 옵티마이저 (V3) | AdamW ($\beta_1 = 0.9$, $\beta_2 = 0.95$, 가중치 감쇠 0.1) | [AdamW](../ai/llm-techniques/optimizer/02-adamw.md) |
+| 학습률 (V3) | 2K 스텝 워밍업 → $2.2\times10^{-4}$ 를 10T 토큰까지 유지 → 4.3T 토큰 동안 코사인 감소로 $2.2\times10^{-5}$ → 마지막 500B 토큰은 $2.2\times10^{-5}$ 와 $7.3\times10^{-6}$ | [AdamW: 학습률 스케줄](../ai/llm-techniques/optimizer/02-adamw.md) |
+| 옵티마이저 (V4) | 대부분 Muon(모멘텀 0.95, 가중치 감쇠 0.1, 갱신 RMS 0.18로 조정). 임베딩, 출력층, RMSNorm 가중치는 AdamW | [Muon](../ai/llm-techniques/optimizer/03-muon.md) |
+| 학습률 (V4) | 2,000스텝 선형 워밍업, 코사인 감소. 최댓값 Flash $2.7\times10^{-4}$, Pro $2.0\times10^{-4}$, 최종값은 각각 1/10 | [AdamW: 학습률 스케줄](../ai/llm-techniques/optimizer/02-adamw.md) |
 
 ## 4. 공개 설정값
 
@@ -129,7 +116,7 @@ $$
 V4 보고서는 저장 정밀도(FP8, RoPE 차원만 BF16)까지 포함해 100만 토큰에서 V4-Pro가 V3.2의 10%, V4-Flash가 7%의 KV 캐시를 쓴다고 보고했습니다.
 
 <figure markdown>
-![층 하나가 저장하는 KV 원소 수](../../ai/attention/images/attn-deepseek-v4-cache.png)
+![층 하나가 저장하는 KV 원소 수](../ai/attention/images/attn-deepseek-v4-cache.png)
 <figcaption markdown>
 <span class="fig-title"><b>Figure 3.</b> 층 하나가 저장하는 KV 원소 수</span>
 
@@ -139,7 +126,7 @@ MLA, CSA, HCA층 하나가 저장하는 원소 수입니다. 인덱서 키와 �
 
 ## 6. 다른 계열과 비교
 
-| 항목 | [Gemma](2026-10-20-llm-gemma.md) | DeepSeek | [Qwen](2026-10-20-llm-qwen.md) | [GLM](2026-10-20-llm-glm.md) | [Kimi](2026-10-20-llm-kimi.md) |
+| 항목 | [Gemma](gemma.md) | DeepSeek | [Qwen](qwen.md) | [GLM](glm.md) | [Kimi](kimi.md) |
 | --- | --- | --- | --- | --- | --- |
 | 최신 주력 | Gemma 4 31B (밀집) | V4-Pro 1.6T/49B | Qwen3.5-397B-A17B | GLM-5.2 (약 744B/40B) | K3 2.8T/104B |
 | 문맥 (최신) | 256K | 1M | 262K (YaRN으로 1M) | 1M | 1M |

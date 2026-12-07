@@ -356,4 +356,4 @@ print(processor.decode(out[0], skip_special_tokens=True))
 - 속도 향상은 $\frac{1 - \alpha^{\gamma+1}}{(1-\alpha)(\gamma c + 1)}$ 로 계산합니다. 수용률이 낮으면 긴 초안이 오히려 손해입니다.
 - Gemma 4 드래프터는 4층짜리 별도 모델입니다. 본 모델의 임베딩, 마지막 은닉 상태, KV 캐시를 재사용하고, E2B·E4B에서는 클러스터 출력층으로 로짓 계산을 약 1/43로 줄입니다.
 
-관련 장: [MoE](05-moe.md), [어텐션 메커니즘 3장: KV 캐시, MQA, GQA](../attention/03-mqa-gqa.md), [Gemma 계열 정리](../../trends/posts/2026-10-20-llm-gemma.md), [DeepSeek 계열 정리](../../trends/posts/2026-10-20-llm-deepseek.md).
+관련 장: [MoE](05-moe.md), [어텐션 메커니즘 3장: KV 캐시, MQA, GQA](../attention/03-mqa-gqa.md), [Gemma 계열 정리](../../llm-models/gemma.md), [DeepSeek 계열 정리](../../llm-models/deepseek.md).

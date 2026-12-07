@@ -725,6 +725,6 @@ GPU마다 전문가 하나만 두고, 그중 64개 GPU는 중복 전문가와 �
 | 전문가 모양 | 잘게 쪼갠 전문가와 공유 전문가 1개가 표준이 되었습니다. 희소도는 16~51.2입니다. |
 | 시스템 | 학습은 all-to-all 통신이 병목이고, 추론은 배치가 작을 때 가중치 읽기가 병목입니다. 큰 배치와 중복 전문가로 대응합니다. |
 
-모델별 MoE 설정은 트렌드의 모델 글에서도 볼 수 있습니다. [Gemma](../../trends/posts/2026-10-20-llm-gemma.md), [DeepSeek](../../trends/posts/2026-10-20-llm-deepseek.md), [Qwen](../../trends/posts/2026-10-20-llm-qwen.md), [GLM](../../trends/posts/2026-10-20-llm-glm.md), [Kimi](../../trends/posts/2026-10-20-llm-kimi.md) 글입니다.
+모델별 MoE 설정은 LLM 구조 섹션의 글에서도 볼 수 있습니다. [Gemma](../../llm-models/gemma.md), [DeepSeek](../../llm-models/deepseek.md), [Qwen](../../llm-models/qwen.md), [GLM](../../llm-models/glm.md), [Kimi](../../llm-models/kimi.md) 글입니다.
 
 다음 장은 MoE 모델이 함께 쓰는 멀티 토큰 예측(MTP)과 추측 디코딩을 다룹니다.

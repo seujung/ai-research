@@ -292,7 +292,7 @@ KDA층은 헤드마다 $128 \times 128$ 상태를 들고 다닙니다. 상태는
 ### Kimi K3로의 확장
 
 Kimi K3의 공개 설정은 93층 중 KDA 69층, MLA 24층(4층마다 1층과 마지막 93층)입니다. KDA 헤드는 96개이고, MLA층은 NoPE이며 출력 게이트를 씁니다(`mla_use_output_gate: true`, [8장](08-attention-sink-gating.md)).
-모델 전체의 특징은 트렌드의 [Kimi](../../trends/posts/2026-10-20-llm-kimi.md) 글에서 정리합니다.
+모델 전체의 특징은 LLM 구조 섹션의 [Kimi](../../llm-models/kimi.md) 글에서 정리합니다.
 
 ## 정리
 

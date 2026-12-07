@@ -16,6 +16,7 @@ hide:
   <span class="chip chip--active">전체</span>
   <a class="chip" href="trends/">트렌드</a>
   <a class="chip" href="papers/">논문</a>
+  <a class="chip" href="llm-models/">LLM 구조</a>
   <a class="chip" href="ai/">AI</a>
   <a class="chip" href="math/">수학</a>
   <a class="chip" href="cs/">컴퓨터 과학</a>
@@ -26,19 +27,28 @@ hide:
 
   <li class="entry">
     <div class="entry__meta">
-      <time datetime="2026-11-24">2026년 11월 24일</time>
-      <span class="entry__cat">트렌드</span>
+      <time datetime="2026-12-07">2026년 12월 7일</time>
+      <span class="entry__cat">LLM 구조</span>
     </div>
-    <h3 class="entry__title"><a href="trends/2026/11/24/nvidia-mamba-family/">LLM Model: NVIDIA Mamba (Nemotron) 계열 정리</a></h3>
+    <h3 class="entry__title"><a href="llm-models/photon/">LLM Model: PHOTON 아키텍처 리뷰</a></h3>
+    <p class="entry__desc">수평적 토큰 단위 스캐닝을 수직적 다중 해상도 문맥 스캐닝으로 대체한 계층형 자기회귀 모델 PHOTON을 정리합니다. 상향식 청크 인코더, 청크 병렬 로컬 디코더, 최상위 잠재 스트림만 갱신하는 재귀 생성(RecGen)의 구조와 TPM 효율 분석을 다룹니다.</p>
+  </li>
+
+  <li class="entry">
+    <div class="entry__meta">
+      <time datetime="2026-11-24">2026년 11월 24일</time>
+      <span class="entry__cat">LLM 구조</span>
+    </div>
+    <h3 class="entry__title"><a href="llm-models/nvidia-mamba/">LLM Model: NVIDIA Mamba (Nemotron) 계열 정리</a></h3>
     <p class="entry__desc">NVIDIA의 2024년 Mamba-2-Hybrid 실증 연구에서 Nemotron-H, Nemotron Nano 2, 최신 Nemotron 3(Nano·Super·Ultra)까지의 계보를 정리합니다. Mamba-2와 소수 GQA 어텐션의 층 배치 비율, NoPE 설계, LatentMoE, NVFP4, MTP와 1M 문맥 캐시 크기를 AI 섹션의 해당 장과 연결해 다룹니다.</p>
   </li>
 
   <li class="entry">
     <div class="entry__meta">
       <time datetime="2026-11-24">2026년 11월 24일</time>
-      <span class="entry__cat">트렌드</span>
+      <span class="entry__cat">LLM 구조</span>
     </div>
-    <h3 class="entry__title"><a href="trends/2026/11/24/glm-5-4/">LLM Model: GLM-5.4 아키텍처 리뷰</a></h3>
+    <h3 class="entry__title"><a href="llm-models/glm-5-4/">LLM Model: GLM-5.4 아키텍처 리뷰</a></h3>
     <p class="entry__desc">Z.ai의 첫 상용 Loop Transformer GLM-5.4를 정리합니다. 78층 중 28개 중간층을 두 번 반복 실행하는 Middle-Cycle 배치, Gated Progressive Updates, 128토큰 창 Hybrid KV Cache와 Sparse Attention Index Reuse를 LLM 핵심 기법 8장과 연결해 다룹니다.</p>
   </li>
 
@@ -72,9 +82,9 @@ hide:
   <li class="entry">
     <div class="entry__meta">
       <time datetime="2026-10-20">2026년 10월 20일</time>
-      <span class="entry__cat">트렌드</span>
+      <span class="entry__cat">LLM 구조</span>
     </div>
-    <h3 class="entry__title"><a href="trends/category/llm-model/">LLM Model: Gemma, DeepSeek, Qwen, GLM, Kimi</a></h3>
+    <h3 class="entry__title"><a href="llm-models/">LLM Model: Gemma, DeepSeek, Qwen, GLM, Kimi</a></h3>
     <p class="entry__desc">다섯 오픈 모델 계열의 세대별 크기, 문맥, 학습 방법, 아키텍처를 정리합니다. 각 구성 요소는 AI 섹션의 해당 장으로 연결합니다.</p>
   </li>
 

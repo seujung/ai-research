@@ -52,14 +52,14 @@ flowchart LR
 
 ## 장과 모델의 대응
 
-모델별 전체 구조와 특징은 트렌드의 LLM Model 글에 정리했습니다. 각 글은 이 교재의 해당 장으로 연결됩니다.
+모델별 전체 구조와 특징은 LLM 구조 섹션의 글에 정리했습니다. 각 글은 이 교재의 해당 장으로 연결됩니다.
 
 | 모델 계열 | 어텐션 구성 | 관련 장 | 모델 글 |
 | --- | --- | --- | --- |
-| Gemma 2·3·4 | GQA + 로컬·전역 교차, K=V, 층 간 KV 공유 | 3, 4장 | [Gemma](../../trends/posts/2026-10-20-llm-gemma.md) |
-| DeepSeek V3·V3.2·V4 | MLA, DSA, CSA·HCA, 싱크 로짓 | 5, 6, 8장 | [DeepSeek](../../trends/posts/2026-10-20-llm-deepseek.md) |
-| Qwen3·3.5 | GQA, Gated DeltaNet 하이브리드, 출력 게이트 | 3, 7, 8장 | [Qwen](../../trends/posts/2026-10-20-llm-qwen.md) |
-| GLM-4.5·5·5.2 | 헤드를 늘린 GQA, MLA + DSA, IndexShare | 2, 3, 5, 6장 | [GLM](../../trends/posts/2026-10-20-llm-glm.md) |
-| Kimi K2·Kimi Linear | MLA, KDA·MLA 하이브리드 | 5, 7, 9장 | [Kimi](../../trends/posts/2026-10-20-llm-kimi.md) |
+| Gemma 2·3·4 | GQA + 로컬·전역 교차, K=V, 층 간 KV 공유 | 3, 4장 | [Gemma](../../llm-models/gemma.md) |
+| DeepSeek V3·V3.2·V4 | MLA, DSA, CSA·HCA, 싱크 로짓 | 5, 6, 8장 | [DeepSeek](../../llm-models/deepseek.md) |
+| Qwen3·3.5 | GQA, Gated DeltaNet 하이브리드, 출력 게이트 | 3, 7, 8장 | [Qwen](../../llm-models/qwen.md) |
+| GLM-4.5·5·5.2 | 헤드를 늘린 GQA, MLA + DSA, IndexShare | 2, 3, 5, 6장 | [GLM](../../llm-models/glm.md) |
+| Kimi K2·Kimi Linear | MLA, KDA·MLA 하이브리드 | 5, 7, 9장 | [Kimi](../../llm-models/kimi.md) |
 
 본문의 수치 예시는 모두 NumPy 또는 PyTorch로 직접 계산해 확인했습니다.

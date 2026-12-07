@@ -1,23 +1,10 @@
 ---
-date: 2026-10-20T12:00:00
-slug: glm-family
-authors:
-  - seujung
-categories:
-  - LLM Model
+title: GLM 계열 정리
 tags:
   - glm
   - zai
   - open-weights
-links:
-  - "LLM Model: GLM-5.4 아키텍처 리뷰": trends/posts/2026-11-24-llm-glm-5-4.md
-  - "LLM Model: Gemma 계열 정리": trends/posts/2026-10-20-llm-gemma.md
-  - "LLM Model: DeepSeek 계열 정리": trends/posts/2026-10-20-llm-deepseek.md
-  - "LLM Model: Qwen 계열 정리": trends/posts/2026-10-20-llm-qwen.md
-  - "LLM Model: Kimi 계열 정리": trends/posts/2026-10-20-llm-kimi.md
-  - "LLM Model: NVIDIA Mamba (Nemotron) 계열 정리": trends/posts/2026-11-24-llm-nvidia-mamba.md
 ---
-
 # LLM Model: GLM 계열 정리
 
 GLM은 Z.ai(옛 Zhipu AI)와 칭화대 연구진이 만드는 모델 계열입니다.
@@ -25,7 +12,6 @@ GLM-4.5부터 대형 MoE로 넘어갔고, 처음부터 Muon 옵티마이저로 �
 GLM-5는 DeepSeek의 MLA와 DSA를 가져와 고쳐 썼고, GLM-5.2는 인덱서 계산을 층 사이에서 공유해 문맥을 100만 토큰으로 늘렸습니다.
 이 글은 세대별 규모, 학습 설정, 에이전트 중심의 사후 학습, 공개 정책을 정리하고 구성 요소를 AI 섹션의 장으로 연결합니다.
 
-<!-- more -->
 
 ## 1. 한 문장 요약
 
@@ -69,7 +55,7 @@ flowchart LR
 - **GLM-5**: 사전학습 28.5T 토큰 뒤에, 중간 학습(mid-training)으로 문맥을 32K(1T 토큰), 128K(500B 토큰), 200K(50B 토큰)로 늘렸습니다. 사후 학습은 생성과 학습을 분리한 비동기 강화 학습 인프라 slime을 씁니다. SFT 단계에서 INT4 양자화 인식 학습을 적용했습니다. 모델 카드는 SWE-bench Verified 77.8, GPQA-Diamond 86.0, HLE(도구 사용) 50.4를 보고합니다.
 - **GLM-5.2**: GLM-5.1의 후속입니다. 모델 카드는 4개의 희소 어텐션층마다 인덱서 하나를 공유해 100만 토큰에서 토큰당 FLOPs를 2.9배 줄였다고 밝혔습니다. 개선한 MTP 층으로 추측 디코딩의 수락 길이가 최대 20% 늘었다고 합니다. 사고 노력 수준을 여러 단계로 고를 수 있습니다.
 - **GLM-5.3**: GLM-5 기반 모델에 대규모 사후 학습을 적용해 코딩과 장기 에이전트 작업 성능을 끌어올린 버전입니다.
-- **GLM-5.4**: GLM-5의 78층 중 중간 28층을 두 번 반복 실행하는 Loop Transformer로 전환하고, 영상·이미지·텍스트·파일을 함께 받는 네이티브 멀티모달 입력을 통합했습니다. 자세한 구조와 1M 문맥 KV 캐시 계산은 [GLM-5.4 아키텍처 리뷰](2026-11-24-llm-glm-5-4.md)에 정리했습니다.
+- **GLM-5.4**: GLM-5의 78층 중 중간 28층을 두 번 반복 실행하는 Loop Transformer로 전환하고, 영상·이미지·텍스트·파일을 함께 받는 네이티브 멀티모달 입력을 통합했습니다. 자세한 구조와 1M 문맥 KV 캐시 계산은 [GLM-5.4 아키텍처 리뷰](glm-5-4.md)에 정리했습니다.
 
 ## 3. 아키텍처 한눈에 보기
 
@@ -84,20 +70,20 @@ flowchart LR
 
 | 구성 요소 | GLM이 쓴 방식 | 설명 장 |
 | --- | --- | --- |
-| 헤드 공유 (GLM-4, 4.5) | GQA. GLM-4 9B는 쿼리 32 : KV 2, GLM-4.5는 쿼리 96 : KV 8 | [MQA와 GQA](../../ai/attention/03-mqa-gqa.md) |
-| 헤드 수 (GLM-4.5) | 은닉 5,120에 쿼리 헤드 96개(일반 설계의 약 2.5배). 학습 손실은 같았지만 추론 벤치마크가 올랐다고 보고 | [멀티헤드 어텐션](../../ai/attention/02-multi-head.md) |
-| 어텐션 (GLM-5) | MLA. 헤드 64개 × 쿼리·키 256(내용 192 + RoPE 64), 잠재 512 | [MLA](../../ai/attention/05-mla.md) |
-| 희소 선택 (GLM-5, 5.2) | DSA. 인덱서 32헤드 × 128, top-2,048. GLM-5.2는 IndexShare로 78층 중 21층만 인덱서 계산 | [희소 어텐션](../../ai/attention/06-sparse-attention.md) |
-| 위치 인코딩 | RoPE. GLM-4·4.5는 헤드 차원의 50%만, GLM-5는 64차원만 | [RoPE](../../ai/llm-techniques/01-rope.md) |
-| 긴 문맥 확장 | GLM-4.5는 32K로 늘릴 때 RoPE 기저를 $10^4$ 에서 $10^6$ 으로. GLM-5.2는 기저 $8\times10^6$ | [긴 문맥 확장](../../ai/llm-techniques/02-long-context.md) |
-| 로짓 안정화 | GLM-4.5는 QK-Norm. GLM-5는 Muon Split으로 별도 클리핑 없이 로짓 크기 안정 | [정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md) |
-| FFN | MoE. GLM-4.5는 전문가 160개 중 8개, GLM-5는 256개 중 8개 + 공유 1개. 앞 3층은 밀집 | [MoE](../../ai/llm-techniques/05-moe.md) |
-| MTP | GLM-4.5부터 MTP 층 1개(`num_nextn_predict_layers: 1`). GLM-4.5는 MTP 손실 가중치를 0.3에서 0.1로 낮춤 | [MTP와 추측 디코딩](../../ai/llm-techniques/06-mtp.md) |
-| 루프 아키텍처 (GLM-5.4) | Middle-Cycle(Prelude 26 + Loop Block 28×2 + Coda 24), Gated Progressive Updates, 128창 Hybrid KV Cache, Sparse Attention Index Reuse | [루프 아키텍처](../../ai/llm-techniques/08-loop-architecture.md) |
-| 옵티마이저 (GLM-4.5) | Muon(뉴턴-슐츠 5회, 모멘텀 0.95, 갱신 RMS 0.2로 조정). 임베딩, 편향, RMSNorm 가중치는 Muon에서 제외. 가중치 감쇠 0.1 | [Muon](../../ai/llm-techniques/optimizer/03-muon.md) |
-| 학습률 (GLM-4.5) | 0에서 $2.5\times10^{-4}$ 로 워밍업 후 코사인 감소로 중간 학습 끝에 $2.5\times10^{-5}$. WSD 스케줄은 안정 구간에서 과소적합해 쓰지 않았다고 보고 | [AdamW: 학습률 스케줄](../../ai/llm-techniques/optimizer/02-adamw.md) |
-| 옵티마이저 (GLM-5) | GLM-4.5 설정을 따르는 Muon. MLA 복원 행렬은 헤드별로 직교화(Muon Split) | [Muon](../../ai/llm-techniques/optimizer/03-muon.md) |
-| 학습률 (GLM-5) | 0에서 $2\times10^{-4}$ 로 워밍업, 코사인 감소로 사전학습 끝에 $4\times10^{-5}$, 중간 학습에서 $10^{-5}$ 까지 선형 감소 | [AdamW: 학습률 스케줄](../../ai/llm-techniques/optimizer/02-adamw.md) |
+| 헤드 공유 (GLM-4, 4.5) | GQA. GLM-4 9B는 쿼리 32 : KV 2, GLM-4.5는 쿼리 96 : KV 8 | [MQA와 GQA](../ai/attention/03-mqa-gqa.md) |
+| 헤드 수 (GLM-4.5) | 은닉 5,120에 쿼리 헤드 96개(일반 설계의 약 2.5배). 학습 손실은 같았지만 추론 벤치마크가 올랐다고 보고 | [멀티헤드 어텐션](../ai/attention/02-multi-head.md) |
+| 어텐션 (GLM-5) | MLA. 헤드 64개 × 쿼리·키 256(내용 192 + RoPE 64), 잠재 512 | [MLA](../ai/attention/05-mla.md) |
+| 희소 선택 (GLM-5, 5.2) | DSA. 인덱서 32헤드 × 128, top-2,048. GLM-5.2는 IndexShare로 78층 중 21층만 인덱서 계산 | [희소 어텐션](../ai/attention/06-sparse-attention.md) |
+| 위치 인코딩 | RoPE. GLM-4·4.5는 헤드 차원의 50%만, GLM-5는 64차원만 | [RoPE](../ai/llm-techniques/01-rope.md) |
+| 긴 문맥 확장 | GLM-4.5는 32K로 늘릴 때 RoPE 기저를 $10^4$ 에서 $10^6$ 으로. GLM-5.2는 기저 $8\times10^6$ | [긴 문맥 확장](../ai/llm-techniques/02-long-context.md) |
+| 로짓 안정화 | GLM-4.5는 QK-Norm. GLM-5는 Muon Split으로 별도 클리핑 없이 로짓 크기 안정 | [정규화와 로짓 안정화](../ai/llm-techniques/03-normalization.md) |
+| FFN | MoE. GLM-4.5는 전문가 160개 중 8개, GLM-5는 256개 중 8개 + 공유 1개. 앞 3층은 밀집 | [MoE](../ai/llm-techniques/05-moe.md) |
+| MTP | GLM-4.5부터 MTP 층 1개(`num_nextn_predict_layers: 1`). GLM-4.5는 MTP 손실 가중치를 0.3에서 0.1로 낮춤 | [MTP와 추측 디코딩](../ai/llm-techniques/06-mtp.md) |
+| 루프 아키텍처 (GLM-5.4) | Middle-Cycle(Prelude 26 + Loop Block 28×2 + Coda 24), Gated Progressive Updates, 128창 Hybrid KV Cache, Sparse Attention Index Reuse | [루프 아키텍처](../ai/llm-techniques/08-loop-architecture.md) |
+| 옵티마이저 (GLM-4.5) | Muon(뉴턴-슐츠 5회, 모멘텀 0.95, 갱신 RMS 0.2로 조정). 임베딩, 편향, RMSNorm 가중치는 Muon에서 제외. 가중치 감쇠 0.1 | [Muon](../ai/llm-techniques/optimizer/03-muon.md) |
+| 학습률 (GLM-4.5) | 0에서 $2.5\times10^{-4}$ 로 워밍업 후 코사인 감소로 중간 학습 끝에 $2.5\times10^{-5}$. WSD 스케줄은 안정 구간에서 과소적합해 쓰지 않았다고 보고 | [AdamW: 학습률 스케줄](../ai/llm-techniques/optimizer/02-adamw.md) |
+| 옵티마이저 (GLM-5) | GLM-4.5 설정을 따르는 Muon. MLA 복원 행렬은 헤드별로 직교화(Muon Split) | [Muon](../ai/llm-techniques/optimizer/03-muon.md) |
+| 학습률 (GLM-5) | 0에서 $2\times10^{-4}$ 로 워밍업, 코사인 감소로 사전학습 끝에 $4\times10^{-5}$, 중간 학습에서 $10^{-5}$ 까지 선형 감소 | [AdamW: 학습률 스케줄](../ai/llm-techniques/optimizer/02-adamw.md) |
 
 GLM-4.5는 배치 크기를 처음 500B 토큰 동안 16M에서 64M 토큰으로 늘렸습니다. GLM-5도 배치 워밍업을 쓴다고만 밝혔습니다.
 
@@ -134,11 +120,11 @@ GLM-5의 MLA 캐시는 GLM-4.5보다 훨씬 작습니다. 점선은 인덱서 �
 </figcaption>
 </figure>
 
-GLM-5.2의 IndexShare는 KV 캐시를 줄이지 않고 계산을 줄입니다. 계산량 추정은 [희소 어텐션](../../ai/attention/06-sparse-attention.md) 장에 있습니다.
+GLM-5.2의 IndexShare는 KV 캐시를 줄이지 않고 계산을 줄입니다. 계산량 추정은 [희소 어텐션](../ai/attention/06-sparse-attention.md) 장에 있습니다.
 
 ## 6. 다른 계열과 비교
 
-| 항목 | [Gemma](2026-10-20-llm-gemma.md) | [DeepSeek](2026-10-20-llm-deepseek.md) | [Qwen](2026-10-20-llm-qwen.md) | GLM | [Kimi](2026-10-20-llm-kimi.md) |
+| 항목 | [Gemma](gemma.md) | [DeepSeek](deepseek.md) | [Qwen](qwen.md) | GLM | [Kimi](kimi.md) |
 | --- | --- | --- | --- | --- | --- |
 | 어텐션 (최신) | 로컬·전역 GQA | CSA·HCA 압축 | Gated DeltaNet + 게이트 어텐션 | MLA + DSA + IndexShare | KDA + 게이트 MLA |
 | 옵티마이저 (확인한 범위) | 명시 없음 | AdamW(V3) → Muon(V4) | 명시 없음 | Muon(GLM-4.5부터) | MuonClip(K2), Per-Head Muon(K3) |
@@ -154,4 +140,4 @@ GLM-5 보고서는 슬라이딩 창과 Gated DeltaNet도 비교했습니다. 이
 - GLM-5 Team, [GLM-5: from Vibe Coding to Agentic Engineering](https://arxiv.org/abs/2602.15763), 2026. [모델 카드](https://huggingface.co/zai-org/GLM-5).
 - GLM-5.2 [모델 카드](https://huggingface.co/zai-org/GLM-5.2), [config.json](https://huggingface.co/zai-org/GLM-5.2/blob/main/config.json).
 - Sebastian Raschka, [GLM-5.2 and IndexShare for Long-Context Sparse Attention](https://www.sebastianraschka.com/blog/2026/glm-5-2-indexshare.html), 2026.
-- Z.ai, [GLM-5.4 Developer Guide](https://docs.z.ai/guides/llm/glm-5.4), 2026. [GLM-5.4 아키텍처 리뷰](2026-11-24-llm-glm-5-4.md).
+- Z.ai, [GLM-5.4 Developer Guide](https://docs.z.ai/guides/llm/glm-5.4), 2026. [GLM-5.4 아키텍처 리뷰](glm-5-4.md).

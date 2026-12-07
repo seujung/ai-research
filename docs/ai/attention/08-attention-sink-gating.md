@@ -281,7 +281,7 @@ flowchart LR
 - StreamingLLM은 싱크 토큰을 보존합니다. DeepSeek-V4와 gpt-oss는 분모에 싱크 로짓을 더합니다. Qwen3-Next와 Qwen3.5는 출력에 시그모이드 게이트를 곱합니다.
 - 출력 게이트는 쿼리마다 다르게 작동하고, 값 사상과 출력 사상 사이에 비선형성을 넣는 효과도 있습니다.
 
-게이트 어텐션을 쓰는 모델은 트렌드의 [Qwen](../../trends/posts/2026-10-20-llm-qwen.md) 글, 싱크 로짓을 쓰는 모델은 [DeepSeek](../../trends/posts/2026-10-20-llm-deepseek.md) 글에서 정리합니다.
+게이트 어텐션을 쓰는 모델은 LLM 구조 섹션의 [Qwen](../../llm-models/qwen.md) 글, 싱크 로짓을 쓰는 모델은 [DeepSeek](../../llm-models/deepseek.md) 글에서 정리합니다.
 
 ## 참고 자료
 

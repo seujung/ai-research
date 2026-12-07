@@ -387,7 +387,7 @@ V4는 압축으로 손실을 감수하는 대신 KV 캐시까지 줄였습니다
 - DeepSeek-V4의 CSA·HCA는 시퀀스 방향으로 4배·128배 압축하고, 최근 128토큰은 압축하지 않은 채로 봅니다.
 
 [7장](07-linear-attention.md)은 KV 캐시 자체를 고정 크기 상태로 바꾸는 선형 어텐션을 다룹니다.
-이 방법들을 쓰는 모델은 트렌드의 [DeepSeek](../../trends/posts/2026-10-20-llm-deepseek.md)과 [GLM](../../trends/posts/2026-10-20-llm-glm.md) 글에서 정리합니다.
+이 방법들을 쓰는 모델은 LLM 구조 섹션의 [DeepSeek](../../llm-models/deepseek.md)과 [GLM](../../llm-models/glm.md) 글에서 정리합니다.
 
 ## 참고 자료
 

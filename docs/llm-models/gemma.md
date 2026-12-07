@@ -1,22 +1,10 @@
 ---
-date: 2026-10-20T09:00:00
-slug: gemma-family
-authors:
-  - seujung
-categories:
-  - LLM Model
+title: Gemma 계열 정리
 tags:
   - gemma
   - google
   - open-weights
-links:
-  - "LLM Model: DeepSeek 계열 정리": trends/posts/2026-10-20-llm-deepseek.md
-  - "LLM Model: Qwen 계열 정리": trends/posts/2026-10-20-llm-qwen.md
-  - "LLM Model: GLM 계열 정리": trends/posts/2026-10-20-llm-glm.md
-  - "LLM Model: Kimi 계열 정리": trends/posts/2026-10-20-llm-kimi.md
-  - "LLM Model: NVIDIA Mamba (Nemotron) 계열 정리": trends/posts/2026-11-24-llm-nvidia-mamba.md
 ---
-
 # LLM Model: Gemma 계열 정리
 
 Gemma는 Google DeepMind가 공개하는 오픈 가중치 모델 계열입니다.
@@ -24,7 +12,6 @@ Gemma는 Google DeepMind가 공개하는 오픈 가중치 모델 계열입니다
 2024. 2.의 Gemma 1부터 2026. 4.의 Gemma 4까지 네 세대가 나왔습니다.
 이 글은 세대별 크기, 학습 방법, 멀티모달 지원, 라이선스를 정리합니다. 아키텍처의 각 구성 요소를 AI 섹션의 해당 장으로 연결합니다.
 
-<!-- more -->
 
 ## 1. 한 문장 요약
 
@@ -71,16 +58,16 @@ flowchart LR
 
 | 구성 요소 | Gemma가 쓴 방식 | 설명 장 |
 | --- | --- | --- |
-| 어텐션 헤드 공유 | Gemma 1은 MQA(2B)와 MHA(7B), Gemma 2부터 GQA. Gemma 4 전역층은 쿼리 8개가 KV 하나를 공유 | [MQA와 GQA](../../ai/attention/03-mqa-gqa.md) |
-| 어텐션 범위 | 로컬(슬라이딩 창)과 전역 어텐션 교차. 1 : 1(Gemma 2) → 5 : 1(Gemma 3, 4) | [슬라이딩 창 어텐션](../../ai/attention/04-sliding-window.md) |
-| KV 크기 줄이기 | Gemma 4 전역층의 K=V(값 사상 없음), E2B·E4B의 층 간 KV 공유 | [MQA와 GQA](../../ai/attention/03-mqa-gqa.md) |
-| 위치 인코딩 | RoPE. 로컬층 기저 $10^4$, 전역층 $10^6$. Gemma 4 전역층은 차원 쌍의 25%만 회전(p-RoPE) | [RoPE](../../ai/llm-techniques/01-rope.md) |
-| 긴 문맥 확장 | Gemma 3은 32K로 사전학습 후 RoPE 위치를 8배 선형 보간해 128K | [긴 문맥 확장](../../ai/llm-techniques/02-long-context.md) |
-| 로짓 안정화 | 소프트 캡핑(Gemma 2) → QK-Norm(Gemma 3) → QK-Norm + V-Norm(Gemma 4) | [정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md) |
-| 정규화 | RMSNorm | [정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md) |
-| FFN | 밀집. Gemma 4 26B A4B는 전문가 128개 중 8개 선택 | [MoE](../../ai/llm-techniques/05-moe.md) |
-| 추측 디코딩 | Gemma 4용 MTP 드래프터를 별도 공개. 본 모델의 활성값과 KV 캐시를 공유 | [MTP와 추측 디코딩](../../ai/llm-techniques/06-mtp.md) |
-| 옵티마이저·학습률 | Gemma 3 보고서에 명시 없음. Gemma 4는 확인한 공개 자료에 명시 없음 | [옵티마이저](../../ai/llm-techniques/optimizer/index.md) |
+| 어텐션 헤드 공유 | Gemma 1은 MQA(2B)와 MHA(7B), Gemma 2부터 GQA. Gemma 4 전역층은 쿼리 8개가 KV 하나를 공유 | [MQA와 GQA](../ai/attention/03-mqa-gqa.md) |
+| 어텐션 범위 | 로컬(슬라이딩 창)과 전역 어텐션 교차. 1 : 1(Gemma 2) → 5 : 1(Gemma 3, 4) | [슬라이딩 창 어텐션](../ai/attention/04-sliding-window.md) |
+| KV 크기 줄이기 | Gemma 4 전역층의 K=V(값 사상 없음), E2B·E4B의 층 간 KV 공유 | [MQA와 GQA](../ai/attention/03-mqa-gqa.md) |
+| 위치 인코딩 | RoPE. 로컬층 기저 $10^4$, 전역층 $10^6$. Gemma 4 전역층은 차원 쌍의 25%만 회전(p-RoPE) | [RoPE](../ai/llm-techniques/01-rope.md) |
+| 긴 문맥 확장 | Gemma 3은 32K로 사전학습 후 RoPE 위치를 8배 선형 보간해 128K | [긴 문맥 확장](../ai/llm-techniques/02-long-context.md) |
+| 로짓 안정화 | 소프트 캡핑(Gemma 2) → QK-Norm(Gemma 3) → QK-Norm + V-Norm(Gemma 4) | [정규화와 로짓 안정화](../ai/llm-techniques/03-normalization.md) |
+| 정규화 | RMSNorm | [정규화와 로짓 안정화](../ai/llm-techniques/03-normalization.md) |
+| FFN | 밀집. Gemma 4 26B A4B는 전문가 128개 중 8개 선택 | [MoE](../ai/llm-techniques/05-moe.md) |
+| 추측 디코딩 | Gemma 4용 MTP 드래프터를 별도 공개. 본 모델의 활성값과 KV 캐시를 공유 | [MTP와 추측 디코딩](../ai/llm-techniques/06-mtp.md) |
+| 옵티마이저·학습률 | Gemma 3 보고서에 명시 없음. Gemma 4는 확인한 공개 자료에 명시 없음 | [옵티마이저](../ai/llm-techniques/optimizer/index.md) |
 
 ## 4. 공개 설정값
 
@@ -134,7 +121,7 @@ Gemma 4 전역층의 K=V를 이용해 키 사상 결과 하나만 저장하는 �
 
 ## 6. 다른 계열과 비교
 
-| 항목 | Gemma | [DeepSeek](2026-10-20-llm-deepseek.md) | [Qwen](2026-10-20-llm-qwen.md) | [GLM](2026-10-20-llm-glm.md) | [Kimi](2026-10-20-llm-kimi.md) |
+| 항목 | Gemma | [DeepSeek](deepseek.md) | [Qwen](qwen.md) | [GLM](glm.md) | [Kimi](kimi.md) |
 | --- | --- | --- | --- | --- | --- |
 | 주력 크기 | 1B~31B | 284B~1.6T (MoE) | 0.6B~397B | 9B~744B | 48B~2.8T (MoE) |
 | KV 캐시 줄이는 방법 | 로컬층 비율 높이기 | 잠재 압축(MLA), 시퀀스 압축 | 선형 어텐션 층 섞기 | MLA + 희소 선택 | KDA(선형) + MLA 하이브리드 |

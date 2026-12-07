@@ -1,24 +1,12 @@
 ---
-date: 2026-11-24T21:00:00
-slug: nvidia-mamba-family
-authors:
-  - seujung
-categories:
-  - LLM Model
+title: NVIDIA Mamba (Nemotron) 계열 정리
 tags:
   - nvidia
   - mamba
   - nemotron
   - hybrid
   - open-weights
-links:
-  - "LLM Model: Gemma 계열 정리": trends/posts/2026-10-20-llm-gemma.md
-  - "LLM Model: DeepSeek 계열 정리": trends/posts/2026-10-20-llm-deepseek.md
-  - "LLM Model: Qwen 계열 정리": trends/posts/2026-10-20-llm-qwen.md
-  - "LLM Model: GLM 계열 정리": trends/posts/2026-10-20-llm-glm.md
-  - "LLM Model: Kimi 계열 정리": trends/posts/2026-10-20-llm-kimi.md
 ---
-
 # LLM Model: NVIDIA Mamba (Nemotron) 계열 정리
 
 NVIDIA는 2024년 6월 실증 연구에서 Mamba-2와 소수의 셀프 어텐션층을 섞은 **Mamba-2-Hybrid** 구조를 제안했습니다.
@@ -26,7 +14,6 @@ NVIDIA는 2024년 6월 실증 연구에서 Mamba-2와 소수의 셀프 어텐션
 최신 **Nemotron 3** 계열(2025. 12.~2026. 6.)은 Mamba-2 하이브리드 위에 세분화 MoE, 잠재 공간 라우팅(**LatentMoE**), **NVFP4** 네이티브 사전학습, 멀티 토큰 예측(**MTP**)을 결합해 100만 토큰 문맥을 처리합니다.
 이 글은 세대별 규모, 층 배치 원리, 최신 구조 특징을 정리하고 각 구성 요소를 AI 섹션의 해당 장으로 연결합니다.
 
-<!-- more -->
 
 ## 1. 한 문장 요약
 
@@ -87,16 +74,16 @@ flowchart LR
 
 | 구성 요소 | NVIDIA Mamba가 쓴 방식 | 설명 장 |
 | --- | --- | --- |
-| 시퀀스 믹서 | Mamba-2(SSD) 43~46% + GQA 어텐션 7~11.5% 교차 배치 | [선형 어텐션과 Gated DeltaNet](../../ai/attention/07-linear-attention.md) |
-| 어텐션 헤드 공유 | GQA. 8B·56B는 KV 8개, Nemotron 3 전 모델은 KV 2개 | [MQA와 GQA](../../ai/attention/03-mqa-gqa.md) |
-| 위치 인코딩 | 전 세대 NoPE(첫 층 Mamba-2의 인과 합성곱과 순환 상태가 위치 표현) | [RoPE](../../ai/llm-techniques/01-rope.md) |
-| 긴 문맥 확장 | Mamba-2 상태 공간 + 소수 NoPE GQA로 128K~1M 확장 | [긴 문맥 확장](../../ai/llm-techniques/02-long-context.md) |
-| 정규화 | RMSNorm | [정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md) |
-| FFN / 활성화 | Nemotron-H는 밀집 $\text{ReLU}^2$. Nemotron 3는 세분화 MoE + $\text{ReLU}^2$ | [MoE](../../ai/llm-techniques/05-moe.md) |
-| 전문가 라우팅 | Nano는 128 중 6 + 공유 1. Super·Ultra는 LatentMoE (512 중 22 + 공유 1) | [MoE](../../ai/llm-techniques/05-moe.md) |
-| MTP | Super(1층)·Ultra(2층)에 공유 가중치 MTP 내장 | [MTP와 추측 디코딩](../../ai/llm-techniques/06-mtp.md) |
-| 저정밀도 학습 | Nemotron-H·Nano 2는 FP8, Nemotron 3 Super·Ultra는 네이티브 NVFP4 | [Prefill과 Decode](../../ai/llm-techniques/07-prefill-decode.md) |
-| 옵티마이저·학습률 | AdamW ($\beta_1 = 0.9$, $\beta_2 = 0.95$, 가중치 감쇠 0.1) + WSD 스케줄 | [AdamW](../../ai/llm-techniques/optimizer/02-adamw.md) |
+| 시퀀스 믹서 | Mamba-2(SSD) 43~46% + GQA 어텐션 7~11.5% 교차 배치 | [선형 어텐션과 Gated DeltaNet](../ai/attention/07-linear-attention.md) |
+| 어텐션 헤드 공유 | GQA. 8B·56B는 KV 8개, Nemotron 3 전 모델은 KV 2개 | [MQA와 GQA](../ai/attention/03-mqa-gqa.md) |
+| 위치 인코딩 | 전 세대 NoPE(첫 층 Mamba-2의 인과 합성곱과 순환 상태가 위치 표현) | [RoPE](../ai/llm-techniques/01-rope.md) |
+| 긴 문맥 확장 | Mamba-2 상태 공간 + 소수 NoPE GQA로 128K~1M 확장 | [긴 문맥 확장](../ai/llm-techniques/02-long-context.md) |
+| 정규화 | RMSNorm | [정규화와 로짓 안정화](../ai/llm-techniques/03-normalization.md) |
+| FFN / 활성화 | Nemotron-H는 밀집 $\text{ReLU}^2$. Nemotron 3는 세분화 MoE + $\text{ReLU}^2$ | [MoE](../ai/llm-techniques/05-moe.md) |
+| 전문가 라우팅 | Nano는 128 중 6 + 공유 1. Super·Ultra는 LatentMoE (512 중 22 + 공유 1) | [MoE](../ai/llm-techniques/05-moe.md) |
+| MTP | Super(1층)·Ultra(2층)에 공유 가중치 MTP 내장 | [MTP와 추측 디코딩](../ai/llm-techniques/06-mtp.md) |
+| 저정밀도 학습 | Nemotron-H·Nano 2는 FP8, Nemotron 3 Super·Ultra는 네이티브 NVFP4 | [Prefill과 Decode](../ai/llm-techniques/07-prefill-decode.md) |
+| 옵티마이저·학습률 | AdamW ($\beta_1 = 0.9$, $\beta_2 = 0.95$, 가중치 감쇠 0.1) + WSD 스케줄 | [AdamW](../ai/llm-techniques/optimizer/02-adamw.md) |
 
 ### Mamba-2-Hybrid 층 배치와 상태 공간 모델
 
@@ -170,7 +157,7 @@ Mamba-2-Hybrid 8B 논문에서도 32층 표준 GQA 트랜스포머 대비 디코
 
 ## 6. 다른 계열과 비교
 
-| 항목 | [Gemma](2026-10-20-llm-gemma.md) | [DeepSeek](2026-10-20-llm-deepseek.md) | [Qwen](2026-10-20-llm-qwen.md) | [GLM](2026-10-20-llm-glm.md) | [Kimi](2026-10-20-llm-kimi.md) | NVIDIA Mamba |
+| 항목 | [Gemma](gemma.md) | [DeepSeek](deepseek.md) | [Qwen](qwen.md) | [GLM](glm.md) | [Kimi](kimi.md) | NVIDIA Mamba |
 | --- | --- | --- | --- | --- | --- | --- |
 | 최신 주력 | Gemma 4 31B | V4-Pro 1.6T/49B | Qwen3.5-397B-A17B | GLM-5.4 (~750B 루프) | K3 2.8T/104B | Nemotron 3 Ultra 550B/55B |
 | 긴 문맥 전략 | 로컬·전역 GQA | MLA + CSA·HCA 압축 | Gated DeltaNet : GQA (3 : 1) | MLA + DSA + IndexShare | KDA : MLA (3 : 1) | Mamba-2 : GQA (4~5 : 1) |

@@ -1,22 +1,10 @@
 ---
-date: 2026-10-20T11:00:00
-slug: qwen-family
-authors:
-  - seujung
-categories:
-  - LLM Model
+title: Qwen 계열 정리
 tags:
   - qwen
   - alibaba
   - open-weights
-links:
-  - "LLM Model: Gemma 계열 정리": trends/posts/2026-10-20-llm-gemma.md
-  - "LLM Model: DeepSeek 계열 정리": trends/posts/2026-10-20-llm-deepseek.md
-  - "LLM Model: GLM 계열 정리": trends/posts/2026-10-20-llm-glm.md
-  - "LLM Model: Kimi 계열 정리": trends/posts/2026-10-20-llm-kimi.md
-  - "LLM Model: NVIDIA Mamba (Nemotron) 계열 정리": trends/posts/2026-11-24-llm-nvidia-mamba.md
 ---
-
 # LLM Model: Qwen 계열 정리
 
 Qwen은 Alibaba의 Qwen 팀이 만드는 모델 계열입니다.
@@ -24,7 +12,6 @@ Qwen은 Alibaba의 Qwen 팀이 만드는 모델 계열입니다.
 Qwen3까지는 표준 GQA 트랜스포머를 다듬었고, Qwen3-Next와 Qwen3.5에서는 층의 3/4을 선형 어텐션으로 바꾼 하이브리드 구조로 넘어갔습니다.
 이 글은 세대별 규모, 학습 단계, 사고(thinking) 모드, 공개 정책을 정리하고 구성 요소를 AI 섹션의 장으로 연결합니다.
 
-<!-- more -->
 
 ## 1. 한 문장 요약
 
@@ -76,16 +63,16 @@ Gated DeltaNet 3층마다 시그모이드 출력 게이트를 붙인 GQA 어텐�
 
 | 구성 요소 | Qwen이 쓴 방식 | 설명 장 |
 | --- | --- | --- |
-| 헤드 공유 | GQA. Qwen2.5-72B는 쿼리 64 : KV 8, Qwen3-235B는 64 : 4, Qwen3.5-397B 어텐션층은 32 : 2 | [MQA와 GQA](../../ai/attention/03-mqa-gqa.md) |
-| 하이브리드 층 배치 | Qwen3-Next·3.5는 Gated DeltaNet 3층마다 게이트 어텐션 1층 | [선형 어텐션과 Gated DeltaNet](../../ai/attention/07-linear-attention.md) |
-| 어텐션 출력 게이트 | 헤드 출력에 시그모이드 게이트(`attn_output_gate`) | [어텐션 싱크와 게이트](../../ai/attention/08-attention-sink-gating.md) |
-| 위치 인코딩 | RoPE. Qwen3는 $b = 10^6$, Qwen3-Next·3.5는 $b = 10^7$ 에 헤드 차원의 25%만 회전 | [RoPE](../../ai/llm-techniques/01-rope.md) |
-| 긴 문맥 확장 | 기저 주파수 상향(ABF), YaRN, DCA | [긴 문맥 확장](../../ai/llm-techniques/02-long-context.md) |
-| 로짓 안정화 | Qwen2.5는 QKV 편향, Qwen3부터 편향을 없애고 QK-Norm | [정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md) |
-| 정규화 | RMSNorm. Qwen3-Next는 영점 중심·가중치 감쇠 LayerNorm | [정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md) |
-| FFN | Qwen3 MoE: 전문가 128개 중 8개, 공유 전문가 없음, 전역 배치 부하 분산 손실. Qwen3-Next: 512개 중 10개 + 공유 1개 | [MoE](../../ai/llm-techniques/05-moe.md) |
-| MTP | Qwen3-Next와 Qwen3.5. 사전학습 성능을 높이고, SGLang·vLLM에서 추측 디코딩에 사용 | [MTP와 추측 디코딩](../../ai/llm-techniques/06-mtp.md) |
-| 옵티마이저·학습률 | Qwen3 보고서에 옵티마이저 명시 없음. 학습률과 배치는 스케일링 법칙으로 정했고 S2에서 학습률 감소를 앞당겼다고만 적었습니다. Qwen3-Next·3.5는 확인한 공개 자료에 명시 없음 | [옵티마이저](../../ai/llm-techniques/optimizer/index.md) |
+| 헤드 공유 | GQA. Qwen2.5-72B는 쿼리 64 : KV 8, Qwen3-235B는 64 : 4, Qwen3.5-397B 어텐션층은 32 : 2 | [MQA와 GQA](../ai/attention/03-mqa-gqa.md) |
+| 하이브리드 층 배치 | Qwen3-Next·3.5는 Gated DeltaNet 3층마다 게이트 어텐션 1층 | [선형 어텐션과 Gated DeltaNet](../ai/attention/07-linear-attention.md) |
+| 어텐션 출력 게이트 | 헤드 출력에 시그모이드 게이트(`attn_output_gate`) | [어텐션 싱크와 게이트](../ai/attention/08-attention-sink-gating.md) |
+| 위치 인코딩 | RoPE. Qwen3는 $b = 10^6$, Qwen3-Next·3.5는 $b = 10^7$ 에 헤드 차원의 25%만 회전 | [RoPE](../ai/llm-techniques/01-rope.md) |
+| 긴 문맥 확장 | 기저 주파수 상향(ABF), YaRN, DCA | [긴 문맥 확장](../ai/llm-techniques/02-long-context.md) |
+| 로짓 안정화 | Qwen2.5는 QKV 편향, Qwen3부터 편향을 없애고 QK-Norm | [정규화와 로짓 안정화](../ai/llm-techniques/03-normalization.md) |
+| 정규화 | RMSNorm. Qwen3-Next는 영점 중심·가중치 감쇠 LayerNorm | [정규화와 로짓 안정화](../ai/llm-techniques/03-normalization.md) |
+| FFN | Qwen3 MoE: 전문가 128개 중 8개, 공유 전문가 없음, 전역 배치 부하 분산 손실. Qwen3-Next: 512개 중 10개 + 공유 1개 | [MoE](../ai/llm-techniques/05-moe.md) |
+| MTP | Qwen3-Next와 Qwen3.5. 사전학습 성능을 높이고, SGLang·vLLM에서 추측 디코딩에 사용 | [MTP와 추측 디코딩](../ai/llm-techniques/06-mtp.md) |
+| 옵티마이저·학습률 | Qwen3 보고서에 옵티마이저 명시 없음. 학습률과 배치는 스케일링 법칙으로 정했고 S2에서 학습률 감소를 앞당겼다고만 적었습니다. Qwen3-Next·3.5는 확인한 공개 자료에 명시 없음 | [옵티마이저](../ai/llm-techniques/optimizer/index.md) |
 
 ## 4. 공개 설정값
 
@@ -126,14 +113,14 @@ Qwen3.5-397B는 Qwen3-235B보다 총 매개변수가 1.7배이지만, 262K 문�
 
 ## 6. 다른 계열과 비교
 
-| 항목 | [Gemma](2026-10-20-llm-gemma.md) | [DeepSeek](2026-10-20-llm-deepseek.md) | Qwen | [GLM](2026-10-20-llm-glm.md) | [Kimi](2026-10-20-llm-kimi.md) |
+| 항목 | [Gemma](gemma.md) | [DeepSeek](deepseek.md) | Qwen | [GLM](glm.md) | [Kimi](kimi.md) |
 | --- | --- | --- | --- | --- | --- |
 | 크기 범위 | 1B~31B | 284B~1.6T | 0.6B~397B | 9B~744B | 48B~2.8T |
 | 긴 문맥 전략 | 로컬층 비율 | MLA, 압축·희소 | 선형 어텐션 하이브리드 | MLA + 희소 선택 | 선형 어텐션(KDA) 하이브리드 |
 | 사고 모드 | — | 3단계(V4) | 한 모델에서 전환(Qwen3), 기본 켜짐(3.5) | 사고·비사고 혼합(GLM-4.5), 노력 단계(GLM-5.2) | 사고·즉답(K2.5), 항상 켜짐·노력 3단계(K3) |
 
 Qwen은 다섯 계열 중 크기 선택지가 가장 넓습니다. 같은 세대 안에서 0.6B 밀집부터 수백 B MoE까지 내므로, 같은 구조를 여러 규모에서 비교하기 좋습니다.
-Kimi Linear와 K3도 Qwen3-Next·Qwen3.5와 같은 3 : 1 하이브리드 비율을 씁니다. 선형층은 채널별 감쇠 게이트([KDA](../../ai/attention/09-kda.md))이고, 남은 소프트맥스층은 MLA입니다.
+Kimi Linear와 K3도 Qwen3-Next·Qwen3.5와 같은 3 : 1 하이브리드 비율을 씁니다. 선형층은 채널별 감쇠 게이트([KDA](../ai/attention/09-kda.md))이고, 남은 소프트맥스층은 MLA입니다.
 
 ## 참고 자료
 

@@ -127,6 +127,16 @@ nav:
   - 논문:
       - papers/index.md
       - MOPD: papers/2026-mopd.md
+  - LLM 구조:
+      - llm-models/index.md
+      - Gemma 계열: llm-models/gemma.md
+      - DeepSeek 계열: llm-models/deepseek.md
+      - Qwen 계열: llm-models/qwen.md
+      - GLM 계열: llm-models/glm.md
+      - GLM-5.4 (Loop): llm-models/glm-5-4.md
+      - Kimi 계열: llm-models/kimi.md
+      - NVIDIA Mamba (Nemotron): llm-models/nvidia-mamba.md
+      - PHOTON (계층형): llm-models/photon.md
   - AI:
       - ai/index.md
       - 신경망 기초:

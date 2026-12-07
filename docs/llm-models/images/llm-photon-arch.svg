@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 680" width="1080" height="680">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2c3539"/>
+  </marker>
+</defs>
+<rect width="1080" height="680" fill="#ffffff"/>
+
+<!-- Left Panel: PHOTON Hierarchical Encoder-Decoder -->
+<text x="272" y="42" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="22" font-weight="700" fill="#263c47">PHOTON 계층 구조 (L=2, C₁=4, C₂=4)</text>
+<rect x="24" y="62" width="496" height="594" rx="22" fill="#e2e6e9" stroke="#2c3539" stroke-width="1.6"/>
+
+<!-- Input & Output Bottom Boxes -->
+<rect x="52" y="592" width="196" height="42" rx="9" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<text x="150" y="611" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">입력 임베딩 X⁽⁰⁾</text>
+<text x="150" y="626" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4c5458">시퀀스 길이 T</text>
+
+<rect x="296" y="592" width="196" height="42" rx="9" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<text x="394" y="611" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">복원 출력 X̂⁽⁰⁾ → 로짓</text>
+<text x="394" y="626" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4c5458">다음 토큰 예측 L_token</text>
+
+<!-- Encoder Level 1 -->
+<rect x="52" y="484" width="196" height="72" rx="12" fill="#bfd0d8" stroke="#2c3539" stroke-width="1.4"/>
+<text x="150" y="506" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">인코더 레벨 1 (E⁽¹⁾)</text>
+<text x="150" y="523" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#2c3539">청커 C⁽¹⁾(연결) → F⁽¹⁾</text>
+<text x="150" y="540" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4c5458">청크 수 M₁ = T / 4</text>
+
+<!-- Decoder Level 1 -->
+<rect x="296" y="484" width="196" height="72" rx="12" fill="#fbf6df" stroke="#2c3539" stroke-width="1.4"/>
+<text x="394" y="506" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">디코더 레벨 1 (D⁽¹⁾)</text>
+<text x="394" y="523" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#2c3539">변환기 U⁽¹⁾ → 로컬 G⁽¹⁾</text>
+<text x="394" y="540" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4c5458">청크 병렬 · 범위 R₁ + C₁</text>
+
+<!-- Encoder Level 2 -->
+<rect x="52" y="328" width="196" height="72" rx="12" fill="#bfd0d8" stroke="#2c3539" stroke-width="1.4"/>
+<text x="150" y="350" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">인코더 레벨 2 (E⁽²⁾)</text>
+<text x="150" y="367" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#2c3539">청커 C⁽²⁾(선형) → F⁽²⁾</text>
+<text x="150" y="384" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4c5458">청크 수 M₂ = T / 16</text>
+
+<!-- Decoder Level 2 -->
+<rect x="296" y="328" width="196" height="72" rx="12" fill="#fbf6df" stroke="#2c3539" stroke-width="1.4"/>
+<text x="394" y="350" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">디코더 레벨 2 (D⁽²⁾)</text>
+<text x="394" y="367" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#2c3539">변환기 U⁽²⁾ → 로컬 G⁽²⁾</text>
+<text x="394" y="384" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4c5458">청크 병렬 · 범위 R₂ + C₂</text>
+
+<!-- Top Latent State -->
+<rect x="130" y="138" width="284" height="76" rx="14" fill="#4c5458" stroke="#2c3539" stroke-width="1.6"/>
+<text x="272" y="166" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">최상위 잠재 스트림 X⁽²⁾</text>
+<text x="272" y="185" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#e2e6e9">전역 문맥 유지 (길이 T / 16)</text>
+<text x="272" y="201" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#f6dc8d">수직 다중 해상도 압축</text>
+
+<!-- Arrows Left Panel -->
+<path d="M 150 592 L 150 558" fill="none" stroke="#2c3539" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 150 484 L 150 402" fill="none" stroke="#2c3539" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="138" y="446" text-anchor="end" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#263c47">X⁽¹⁾</text>
+
+<path d="M 150 328 L 150 250 L 210 250 L 210 216" fill="none" stroke="#2c3539" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 334 214 L 334 250 L 394 250 L 394 326" fill="none" stroke="#2c3539" stroke-width="1.6" marker-end="url(#arr)"/>
+<path d="M 394 400 L 394 482" fill="none" stroke="#2c3539" stroke-width="1.6" marker-end="url(#arr)"/>
+<text x="406" y="446" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#263c47">X̂⁽¹⁾</text>
+<path d="M 394 556 L 394 590" fill="none" stroke="#2c3539" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<!-- Recursive Consistency Dashed Lines -->
+<path d="M 248 364 L 294 364" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-dasharray="3,3.5"/>
+<path d="M 248 520 L 294 520" fill="none" stroke="#2c3539" stroke-width="1.5" stroke-dasharray="3,3.5"/>
+<rect x="232" y="428" width="80" height="28" rx="6" fill="#f6dc8d" stroke="#2c3539" stroke-width="1.2"/>
+<text x="272" y="446" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#2c3539">재귀 손실 L_rec</text>
+<path d="M 272 428 L 272 364" fill="none" stroke="#2c3539" stroke-width="1.2" stroke-dasharray="2.5,3"/>
+<path d="M 272 456 L 272 520" fill="none" stroke="#2c3539" stroke-width="1.2" stroke-dasharray="2.5,3"/>
+
+<!-- Caption inside Left Panel -->
+<text x="272" y="96" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#2c3539">상향식 압축(인코더)과 청크 병렬 복원(디코더)</text>
+
+<!-- Right Panel: Recursive Generation (RecGen) -->
+<text x="806" y="42" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="22" font-weight="700" fill="#263c47">재귀 생성 (RecGen) 디코딩 일정</text>
+<rect x="556" y="62" width="500" height="594" rx="22" fill="#ffffff" stroke="#2c3539" stroke-width="1.6" stroke-dasharray="4,4"/>
+
+<!-- Step 0: One-time Prefill -->
+<rect x="586" y="88" width="440" height="80" rx="12" fill="#cfd5da" stroke="#2c3539" stroke-width="1.4"/>
+<text x="806" y="114" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#2c3539">1. 1회 계층 프리필 (프롬프트 1회 통과)</text>
+<text x="806" y="134" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#2c3539">최상위 캐시 KV⁽ᴸ⁾ 만 GPU에 유지 · 하위 인코더 캐시(1…L-1) 폐기</text>
+<text x="806" y="152" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4c5458">전역 캐시 크기 O(T / C_≤L)</text>
+
+<!-- Arrow to Step 1 -->
+<path d="M 806 168 L 806 204" fill="none" stroke="#2c3539" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<!-- Meta-context Loop Box -->
+<rect x="586" y="206" width="440" height="366" rx="16" fill="#f9f9f9" stroke="#2c3539" stroke-width="1.4"/>
+<text x="806" y="230" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#263c47">메타 문맥 스텝 g → g + 1 (C_≤L = 16 토큰 생성)</text>
+
+<!-- Step A: Top-down Decoder -->
+<rect x="614" y="248" width="384" height="74" rx="10" fill="#fbf6df" stroke="#2c3539" stroke-width="1.4"/>
+<text x="806" y="272" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">2. 하향식 디코더 병렬 실행 (X_g⁽ᴸ⁾ 조건)</text>
+<text x="806" y="290" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#2c3539">토큰 t_J_{g+1} 샘플링 + 병목 복원값 X̂⁽ᴸ⁻¹⁾ 획득</text>
+<text x="806" y="307" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#4c5458">로컬 KV 캐시는 청크 경계에서 폐기 (창 크기 고정)</text>
+
+<path d="M 806 322 L 806 356" fill="none" stroke="#2c3539" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<!-- Step B: Bypass Bottom-Up Re-encoding -->
+<rect x="614" y="358" width="384" height="72" rx="10" fill="#f6dc8d" stroke="#2c3539" stroke-width="1.4"/>
+<text x="806" y="382" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">3. 병목 요약 직접 계산 (상향식 재인코딩 생략)</text>
+<text x="806" y="400" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#2c3539">Â_{g+1}⁽ᴸ⁾ := C⁽ᴸ⁾(X̂⁽ᴸ⁻¹⁾)</text>
+<text x="806" y="417" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#2c3539">재귀 일관성(X̂⁽ᴸ⁻¹⁾ = X⁽ᴸ⁻¹⁾) 성립 시 HierGen과 분포 동치</text>
+
+<path d="M 806 430 L 806 464" fill="none" stroke="#2c3539" stroke-width="1.6" marker-end="url(#arr)"/>
+
+<!-- Step C: Coarsest Stream Update -->
+<rect x="614" y="466" width="384" height="74" rx="10" fill="#4c5458" stroke="#2c3539" stroke-width="1.4"/>
+<text x="806" y="490" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#ffffff">4. 최상위 스트림 단일 스트리밍 갱신</text>
+<text x="806" y="508" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#e2e6e9">(X_{g+1}⁽ᴸ⁾, KV_{≤g+1}⁽ᴸ⁾) = STEP_F⁽ᴸ⁾(Â_{g+1}⁽ᴸ⁾, KV_{≤g}⁽ᴸ⁾)</text>
+<text x="806" y="525" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#f6dc8d">메타 문맥당 전역 KV 1회 갱신</text>
+
+<!-- Loop Back Arrow -->
+<path d="M 998 503 L 1014 503 L 1014 285 L 1000 285" fill="none" stroke="#2c3539" stroke-width="1.6" stroke-linejoin="round" marker-end="url(#arr)"/>
+
+<!-- Bottom Summary Box Right Panel -->
+<rect x="586" y="592" width="440" height="42" rx="9" fill="#bfd0d8" stroke="#2c3539" stroke-width="1.4"/>
+<text x="806" y="611" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#2c3539">결과: GPU 상주 모델 절반 축소 · 600M DE 기준 TPM 4.5배 (vs HierGen)</text>
+<text x="806" y="626" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="600" fill="#2c3539">전역 KV 읽기량 O((T / C_≤L)²)로 축소</text>
+</svg>
