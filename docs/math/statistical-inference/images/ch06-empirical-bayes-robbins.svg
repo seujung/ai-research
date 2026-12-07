@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0169cc"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d9534f"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="820" height="350" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">6장: 경험적 베이즈와 간접 증거의 결합</text>
+<text x="410.0" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" fill="#475569">전체 집단에서 추정한 주변 분포 f(x)를 통해 개별 모수 theta_i 의 사후 기댓값을 계산</text>
+<rect x="36" y="128" width="175" height="76" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="123.5" y="162.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">관측 데이터 x_1..x_N</text>
+<text x="123.5" y="180.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">예: 9,461건 보험 청구</text>
+<rect x="250" y="128" width="195" height="76" rx="8" fill="#eff6ff" stroke="#0169cc" stroke-width="1.5"/>
+<text x="347.5" y="162.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">주변 밀도 f(x) 추정</text>
+<text x="347.5" y="180.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">모수적(감마) 또는 비모수</text>
+<rect x="484" y="128" width="298" height="76" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="633.0" y="162.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">로빈스 공식 E[theta | x]</text>
+<text x="633.0" y="180.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">(x + 1) f(x + 1) / f(x)</text>
+<line x1="211" y1="166" x2="248" y2="166" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+<line x1="445" y1="166" x2="482" y2="166" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+<rect x="150" y="240" width="520" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.5"/>
+<text x="410.0" y="270.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">핵심 통찰: 다른 개인의 데이터(간접 증거)를 빌려와 극단값을 평균 쪽으로 수축</text>
+<text x="410.0" y="288.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">사전분포 g(theta)를 직접 알지 못해도 대규모 표본으로 베이즈 추론을 근사</text>
+<line x1="347" y1="204" x2="347" y2="238" stroke="#d97706" stroke-width="1.8" marker-end="url(#arr)"/>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0169cc"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d9534f"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="820" height="380" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">14장: 전후 통계 추론의 세 기둥 (베이즈–빈도주의–피셔 삼각형)</text>
+<text x="410.0" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" fill="#475569">1950~1990년대 핵심 방법론 15가지가 세 추론 철학 사이에서 차지하는 위치</text>
+<polygon points="410,88 140,336 680,336" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="410.0" y="76.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0169cc">베이즈 (Bayesian)</text>
+<text x="140.0" y="358.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0f766e">빈도주의 (Frequentist)</text>
+<text x="680.0" y="358.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#d9534f">피셔주의 (Fisherian)</text>
+<circle cx="410" cy="125" r="4" fill="#0169cc"/>
+<text x="410.0" y="117.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">객관적 베이즈 / MCMC</text>
+<circle cx="320" cy="175" r="4" fill="#0169cc"/>
+<text x="320.0" y="167.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">경험적 베이즈</text>
+<circle cx="295" cy="225" r="4" fill="#0f766e"/>
+<text x="295.0" y="217.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">제임스–스타인 / 리지</text>
+<circle cx="410" cy="215" r="4" fill="#d9534f"/>
+<text x="410.0" y="207.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">EM 알고리즘</text>
+<circle cx="515" cy="195" r="4" fill="#0169cc"/>
+<text x="515.0" y="187.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">BIC / 베이즈 인자</text>
+<circle cx="230" cy="285" r="4" fill="#0f766e"/>
+<text x="230.0" y="277.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">부트스트랩 / 잭나이프</text>
+<circle cx="270" cy="318" r="4" fill="#0f766e"/>
+<text x="270.0" y="310.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">교차 검증 / Cp</text>
+<circle cx="420" cy="280" r="4" fill="#d9534f"/>
+<text x="420.0" y="272.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">GLM / 생존 분석</text>
+<circle cx="560" cy="275" r="4" fill="#d9534f"/>
+<text x="560.0" y="267.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">BCa 신뢰 구간</text>
+<circle cx="540" cy="315" r="4" fill="#d9534f"/>
+<text x="540.0" y="307.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#1e293b">조건부·피두셜 추론</text>
+</svg>

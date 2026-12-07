@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0169cc"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d9534f"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="820" height="360" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">9장: 카플란–마이어 생존 곡선과 EM 알고리즘</text>
+<text x="410.0" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" fill="#475569">우측 중도절단 자료의 계단형 생존 함수 추정 및 E-단계·M-단계 반복 수렴</text>
+<rect x="24" y="66" width="376" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="212.0" y="88.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">카플란–마이어 생존 곡선 S(t)</text>
+<line x1="68" y1="295" x2="368" y2="295" stroke="#64748b" stroke-width="1.3"/>
+<line x1="68" y1="295" x2="68" y2="120" stroke="#64748b" stroke-width="1.3"/>
+<text x="218.0" y="317.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">시간 t (월)</text>
+<path d="M 68.00 120.00 L 113.00 120.00 L 113.00 141.00 L 173.00 141.00 L 173.00 165.50 L 242.00 165.50 L 242.00 186.50 L 323.00 186.50 L 323.00 200.50 L 362.00 200.50" fill="none" stroke="#0169cc" stroke-width="2.4"/>
+<path d="M 68.00 120.00 L 98.00 120.00 L 98.00 155.00 L 152.00 155.00 L 152.00 190.00 L 212.00 190.00 L 212.00 221.50 L 293.00 221.50 L 293.00 246.00 L 362.00 246.00" fill="none" stroke="#d9534f" stroke-width="2.4"/>
+<line x1="143.0" y1="136.0" x2="143.0" y2="146.0" stroke="#0169cc" stroke-width="1.8"/>
+<line x1="278.0" y1="181.5" x2="278.0" y2="191.5" stroke="#0169cc" stroke-width="1.8"/>
+<text x="288.0" y="160.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0169cc">Arm A (+ 중도절단)</text>
+<text x="288.0" y="230.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#d9534f">Arm B</text>
+<rect x="420" y="66" width="376" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="608.0" y="88.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">결측 데이터와 EM 알고리즘 순환</text>
+<rect x="468" y="114" width="280" height="56" rx="8" fill="#eff6ff" stroke="#0169cc" stroke-width="1.5"/>
+<text x="608.0" y="138.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">E-단계 (기댓값)</text>
+<text x="608.0" y="156.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">현재 모수로 결측치의 조건부 기댓값 채움</text>
+<rect x="468" y="224" width="280" height="56" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="608.0" y="248.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">M-단계 (최대화)</text>
+<text x="608.0" y="266.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">완전해진 데이터로 우도 최대화해 모수 갱신</text>
+<path d="M 690 170 C 735 190, 735 205, 690 224" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+<path d="M 526 224 C 481 205, 481 190, 526 170" fill="none" stroke="#1e293b" stroke-width="2" marker-end="url(#arr)"/>
+<text x="608.0" y="306.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#475569">매 반복마다 관측 우도가 단조 증가 (자기 일관성)</text>
+</svg>

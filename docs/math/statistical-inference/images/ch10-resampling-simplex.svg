@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0169cc"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d9534f"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="820" height="350" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">10장: 비모수 부트스트랩(플러그인 원리)과 리샘플링 단체</text>
+<text x="410.0" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" fill="#475569">실제 세계(F -&gt; theta)를 부트스트랩 세계(F_hat -&gt; theta*)로 모방하고 가중치 벡터 p*로 표현</text>
+<rect x="24" y="66" width="390" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="219.0" y="88.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">플러그인 원리와 부트스트랩 세계</text>
+<rect x="48" y="116" width="150" height="56" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="123.0" y="140.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">모분포 F</text>
+<text x="123.0" y="158.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">미지의 실제 분포</text>
+<rect x="240" y="116" width="150" height="56" rx="8" fill="#eff6ff" stroke="#0169cc" stroke-width="1.5"/>
+<text x="315.0" y="140.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">표본 x -&gt; 통계량</text>
+<text x="315.0" y="158.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">추정량 theta_hat = t(F_hat)</text>
+<rect x="48" y="226" width="150" height="56" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="123.0" y="250.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">경험분포 F_hat</text>
+<text x="123.0" y="268.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">표본에 1/n 가중치</text>
+<rect x="240" y="226" width="150" height="56" rx="8" fill="#fef2f2" stroke="#d9534f" stroke-width="1.5"/>
+<text x="315.0" y="250.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">부트스트랩 표본 x*</text>
+<text x="315.0" y="268.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">재추출 통계량 theta*</text>
+<line x1="198" y1="144" x2="238" y2="144" stroke="#1e293b" stroke-width="1.8" marker-end="url(#arr)"/>
+<line x1="198" y1="254" x2="238" y2="254" stroke="#d9534f" stroke-width="1.8" marker-end="url(#arr-red)"/>
+<line x1="315" y1="172" x2="140" y2="224" stroke="#0f766e" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#arr-teal)"/>
+<rect x="434" y="66" width="362" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="615.0" y="88.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">n=3 리샘플링 단체 S_3</text>
+<polygon points="615,114 505,294 725,294" fill="#f8fafc" stroke="#64748b" stroke-width="1.8"/>
+<circle cx="615.0" cy="234.0" r="5" fill="#0169cc"/>
+<text x="615.0" y="224.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#0169cc">p0 = (1/3, 1/3, 1/3)</text>
+<circle cx="560" cy="204" r="4.5" fill="#0f766e"/>
+<circle cx="670" cy="204" r="4.5" fill="#0f766e"/>
+<circle cx="615" cy="294" r="4.5" fill="#0f766e"/>
+<text x="615.0" y="314.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="500" fill="#475569">초록: 잭나이프, 파랑: 원표본, 내부 격자: 부트스트랩 p*</text>
+</svg>

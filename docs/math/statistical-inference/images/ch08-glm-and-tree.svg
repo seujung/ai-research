@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 360" width="820" height="360">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0169cc"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d9534f"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="820" height="360" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">8장: 일반화 선형 모형(GLM) 3단계와 회귀 트리 분할</text>
+<text x="410.0" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" fill="#475569">매개적 선형 모형(로지스틱·포아송 회귀)과 비모수 재귀 분할(트리)의 대비</text>
+<rect x="24" y="66" width="376" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="212.0" y="88.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">GLM 모형화 3단계</text>
+<rect x="48" y="108" width="328" height="54" rx="8" fill="#f8fafc" stroke="#64748b" stroke-width="1.5"/>
+<text x="212.0" y="131.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">1. 고전 최소제곱 회귀</text>
+<text x="212.0" y="149.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">정규 오차, 선형 예측자</text>
+<rect x="48" y="178" width="328" height="54" rx="8" fill="#eff6ff" stroke="#0169cc" stroke-width="1.5"/>
+<text x="212.0" y="201.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">2. 일반화 선형 모형 (GLM)</text>
+<text x="212.0" y="219.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">지수족 분포 + 연결함수 g(mu) = X alpha</text>
+<rect x="48" y="248" width="328" height="54" rx="8" fill="#f0fdfa" stroke="#0f766e" stroke-width="1.5"/>
+<text x="212.0" y="271.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">3. 일반화 가법 모형 (GAM)</text>
+<text x="212.0" y="289.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">비선형 평활 항의 합</text>
+<rect x="420" y="66" width="376" height="270" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="608.0" y="88.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">회귀 트리: 특징 공간의 재귀 분할</text>
+<rect x="468" y="112" width="280" height="180" fill="#ffffff" stroke="#1e293b" stroke-width="1.6"/>
+<line x1="588" y1="112" x2="588" y2="292" stroke="#d9534f" stroke-width="2.2"/>
+<line x1="588" y1="207" x2="748" y2="207" stroke="#0169cc" stroke-width="2.2"/>
+<line x1="468" y1="182" x2="588" y2="182" stroke="#0f766e" stroke-width="2.2"/>
+<text x="528.0" y="152.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f766e">영역 R1</text>
+<text x="528.0" y="242.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">영역 R2</text>
+<text x="668.0" y="164.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0169cc">영역 R3</text>
+<text x="668.0" y="254.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#d9534f">영역 R4</text>
+<text x="608.0" y="316.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">축에 평행한 직사각형 분할로 각 영역 평균을 예측</text>
+</svg>

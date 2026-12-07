@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0169cc"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d9534f"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="820" height="350" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">20장: 모형 선택 이후의 추론과 트위디 공식의 편향 보정</text>
+<text x="410.0" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" fill="#475569">동시 신뢰 구간(셰페/BY)으로 선택 후 피복률을 유지하고 트위디 공식으로 선택 편향을 수축</text>
+<rect x="24" y="66" width="376" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="212.0" y="88.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">단순 구간 대 선택 후 보정 구간</text>
+<text x="95.0" y="135.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#475569">단순 구간</text>
+<line x1="155" y1="131" x2="295" y2="131" stroke="#475569" stroke-width="4"/>
+<text x="305.0" y="135.0" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#d9534f">과소 피복 위험</text>
+<text x="95.0" y="195.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0169cc">BY_q 보정</text>
+<line x1="140" y1="191" x2="310" y2="191" stroke="#0169cc" stroke-width="4"/>
+<text x="318.0" y="195.0" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#0169cc">FCR &lt;= q 보장</text>
+<text x="95.0" y="255.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#0f766e">셰페 구간</text>
+<line x1="125" y1="251" x2="325" y2="251" stroke="#0f766e" stroke-width="4"/>
+<text x="332.0" y="255.0" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#0f766e">모든 선형 조합</text>
+<rect x="420" y="66" width="376" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="608.0" y="88.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">트위디 공식에 의한 선택 편향 보정</text>
+<rect x="450" y="114" width="316" height="68" rx="8" fill="#eff6ff" stroke="#0169cc" stroke-width="1.5"/>
+<text x="608.0" y="144.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#1e293b">E[mu | z] = z + sigma^2 d/dz log f(z)</text>
+<text x="608.0" y="162.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="500" fill="#475569">가장 큰 z 값들을 주변 밀도 기울기 방향으로 수축</text>
+<line x1="460" y1="245" x2="756" y2="245" stroke="#64748b" stroke-width="1.4"/>
+<circle cx="720" cy="245" r="5" fill="#d9534f"/>
+<text x="720.0" y="233.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#d9534f">극단 관측 z_max</text>
+<circle cx="645" cy="245" r="5" fill="#0f766e"/>
+<text x="645.0" y="263.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="10.5" font-weight="700" fill="#0f766e">트위디 추정 E[mu|z]</text>
+<line x1="714" y1="242" x2="653" y2="242" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+</svg>

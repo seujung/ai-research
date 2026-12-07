@@ -23,6 +23,7 @@ tags:
 | 선형대수 | Strang, *Linear Algebra and Its Applications* | 1~8장, 부록 정리 | [바로 가기](linear-algebra/index.md) |
 | 확률론 | Evans & Rosenthal, *Probability and Statistics* | 1~11장 정리 | [바로 가기](probability/index.md) |
 | 볼록 최적화 | Boyd & Vandenberghe, *Convex Optimization* | 1~11장 정리 | [바로 가기](convex-optimization/index.md) |
+| 통계 추론 | Efron & Hastie, *Computer Age Statistical Inference* | 1~21장, 에필로그 정리 | [바로 가기](statistical-inference/index.md) |
 
 ## 새 주제를 추가하는 방법
 

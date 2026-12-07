@@ -28,6 +28,15 @@ hide:
   <li class="entry">
     <div class="entry__meta">
       <time datetime="2026-12-07">2026년 12월 7일</time>
+      <span class="entry__cat">수학</span>
+    </div>
+    <h3 class="entry__title"><a href="math/statistical-inference/">통계 추론</a></h3>
+    <p class="entry__desc">Efron과 Hastie의 Computer Age Statistical Inference를 21개 장과 에필로그로 정리합니다. 빈도주의·베이즈·피셔 추론의 기초부터 경험적 베이즈, 제임스–스타인 수축, GLM, EM 알고리즘, 부트스트랩과 BCa, 교차 검증, MCMC, FDR, 라쏘, 랜덤 포레스트와 부스팅, 딥러닝, SVM, 모형 선택 후 추론까지 수식과 그림으로 따라갑니다.</p>
+  </li>
+
+  <li class="entry">
+    <div class="entry__meta">
+      <time datetime="2026-12-07">2026년 12월 7일</time>
       <span class="entry__cat">LLM 구조</span>
     </div>
     <h3 class="entry__title"><a href="llm-models/photon/">LLM Model: PHOTON 아키텍처 리뷰</a></h3>

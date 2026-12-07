@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 350" width="820" height="350">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0169cc"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d9534f"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="820" height="350" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">12장: 겉보기 오차, 교차 검증, 그리고 공분산 페널티(Cp)</text>
+<text x="410.0" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" fill="#475569">모형 복잡도가 커질수록 훈련 오차(err)는 감소하지만 실제 예측 오차(Err)는 U자형으로 증가</text>
+<rect x="24" y="66" width="772" height="260" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.1"/>
+<text x="410.0" y="88.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#1e293b">자유도(모형 복잡도)에 따른 오차 곡선</text>
+<line x1="90" y1="288" x2="730" y2="288" stroke="#64748b" stroke-width="1.4"/>
+<line x1="90" y1="288" x2="90" y2="123" stroke="#64748b" stroke-width="1.4"/>
+<text x="410.0" y="310.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="500" fill="#475569">모형 복잡도 / 유효 자유도 df</text>
+<path d="M 90.00 143.96 L 100.67 149.71 L 111.33 155.20 L 122.00 160.45 L 132.67 165.45 L 143.33 170.22 L 154.00 174.78 L 164.67 179.13 L 175.33 183.28 L 186.00 187.24 L 196.67 191.03 L 207.33 194.63 L 218.00 198.08 L 228.67 201.37 L 239.33 204.50 L 250.00 207.50 L 260.67 210.36 L 271.33 213.08 L 282.00 215.69 L 292.67 218.17 L 303.33 220.54 L 314.00 222.81 L 324.67 224.97 L 335.33 227.03 L 346.00 229.00 L 356.67 230.87 L 367.33 232.67 L 378.00 234.38 L 388.67 236.01 L 399.33 237.57 L 410.00 239.05 L 420.67 240.47 L 431.33 241.83 L 442.00 243.12 L 452.67 244.35 L 463.33 245.53 L 474.00 246.65 L 484.67 247.73 L 495.33 248.75 L 506.00 249.73 L 516.67 250.66 L 527.33 251.55 L 538.00 252.40 L 548.67 253.21 L 559.33 253.98 L 570.00 254.72 L 580.67 255.43 L 591.33 256.10 L 602.00 256.74 L 612.67 257.35 L 623.33 257.94 L 634.00 258.50 L 644.67 259.03 L 655.33 259.54 L 666.00 260.02 L 676.67 260.49 L 687.33 260.93 L 698.00 261.35 L 708.67 261.75 L 719.33 262.14 L 730.00 262.50" fill="none" stroke="#0169cc" stroke-width="2.4"/>
+<path d="M 90.00 143.96 L 100.67 149.68 L 111.33 155.08 L 122.00 160.17 L 132.67 164.97 L 143.33 169.50 L 154.00 173.75 L 164.67 177.75 L 175.33 181.51 L 186.00 185.02 L 196.67 188.31 L 207.33 191.38 L 218.00 194.24 L 228.67 196.90 L 239.33 199.36 L 250.00 201.63 L 260.67 203.73 L 271.33 205.65 L 282.00 207.40 L 292.67 208.98 L 303.33 210.41 L 314.00 211.69 L 324.67 212.83 L 335.33 213.82 L 346.00 214.67 L 356.67 215.40 L 367.33 215.99 L 378.00 216.46 L 388.67 216.81 L 399.33 217.05 L 410.00 217.17 L 420.67 217.18 L 431.33 217.09 L 442.00 216.89 L 452.67 216.59 L 463.33 216.20 L 474.00 215.71 L 484.67 215.13 L 495.33 214.46 L 506.00 213.70 L 516.67 212.86 L 527.33 211.93 L 538.00 210.93 L 548.67 209.84 L 559.33 208.68 L 570.00 207.44 L 580.67 206.13 L 591.33 204.74 L 602.00 203.29 L 612.67 201.77 L 623.33 200.18 L 634.00 198.52 L 644.67 196.80 L 655.33 195.01 L 666.00 193.17 L 676.67 191.26 L 687.33 189.29 L 698.00 187.26 L 708.67 185.17 L 719.33 183.03 L 730.00 180.83" fill="none" stroke="#d9534f" stroke-width="2.6"/>
+<line x1="570.0" y1="254.7" x2="570.0" y2="207.4" stroke="#0f766e" stroke-width="2" marker-end="url(#arr-teal)"/>
+<text x="580.0" y="231.1" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0f766e">낙관성 2 cov(mu_hat, y)</text>
+<text x="240.0" y="250.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#0169cc">겉보기 오차 err (과소평가)</text>
+<text x="350.0" y="158.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#d9534f">실제 오차 Err / Cp / CV 추정</text>
+</svg>

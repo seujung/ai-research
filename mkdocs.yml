@@ -232,6 +232,30 @@ nav:
           - 9. 제약 없는 최소화: math/convex-optimization/09-unconstrained.md
           - 10. 등식 제약 최소화: math/convex-optimization/10-equality-constrained.md
           - 11. 내부점법: math/convex-optimization/11-interior-point.md
+      - 통계 추론:
+          - math/statistical-inference/index.md
+          - 1. 알고리즘과 추론: math/statistical-inference/01-algorithms-inference.md
+          - 2. 빈도주의 추론: math/statistical-inference/02-frequentist-inference.md
+          - 3. 베이즈 추론: math/statistical-inference/03-bayesian-inference.md
+          - 4. 피셔 추론과 최대 우도 추정: math/statistical-inference/04-fisherian-mle.md
+          - 5. 모수 모형과 지수족: math/statistical-inference/05-parametric-exponential-families.md
+          - 6. 경험적 베이즈: math/statistical-inference/06-empirical-bayes.md
+          - 7. 제임스–스타인 추정과 리지 회귀: math/statistical-inference/07-james-stein-ridge.md
+          - 8. 일반화 선형 모형과 회귀 트리: math/statistical-inference/08-glm-regression-trees.md
+          - 9. 생존 분석과 EM 알고리즘: math/statistical-inference/09-survival-em.md
+          - 10. 잭나이프와 부트스트랩: math/statistical-inference/10-jackknife-bootstrap.md
+          - 11. 부트스트랩 신뢰 구간: math/statistical-inference/11-bootstrap-confidence-intervals.md
+          - 12. 교차 검증과 Cp 예측 오차 추정: math/statistical-inference/12-cross-validation-cp.md
+          - 13. 객관적 베이즈 추론과 MCMC: math/statistical-inference/13-objective-bayes-mcmc.md
+          - 14. 전후 통계 추론과 방법론의 지도: math/statistical-inference/14-postwar-inference-summary.md
+          - 15. 대규모 가설 검정과 FDR: math/statistical-inference/15-large-scale-testing-fdr.md
+          - 16. 희소 모형과 라쏘: math/statistical-inference/16-sparse-modeling-lasso.md
+          - 17. 랜덤 포레스트와 부스팅: math/statistical-inference/17-random-forests-boosting.md
+          - 18. 신경망과 딥러닝: math/statistical-inference/18-neural-networks-deep-learning.md
+          - 19. 서포트 벡터 머신과 커널 방법: math/statistical-inference/19-svm-kernel-methods.md
+          - 20. 모형 선택 이후의 추론: math/statistical-inference/20-post-selection-inference.md
+          - 21. 경험적 베이즈 추정 전략: math/statistical-inference/21-empirical-bayes-strategies.md
+          - 에필로그. 통계학, 데이터 과학, 그리고 삼각형: math/statistical-inference/22-epilogue.md
   - 컴퓨터 과학:
       - cs/index.md
       - 알고리즘:

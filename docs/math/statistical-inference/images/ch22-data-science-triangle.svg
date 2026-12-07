@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 380" width="820" height="380">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1e293b"/>
+  </marker>
+  <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0169cc"/>
+  </marker>
+  <marker id="arr-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#d9534f"/>
+  </marker>
+  <marker id="arr-teal" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#0f766e"/>
+  </marker>
+</defs>
+<rect width="820" height="380" fill="#ffffff" rx="10" stroke="#cbd5e1" stroke-width="1.2"/>
+<text x="410.0" y="30" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="16" font-weight="700" fill="#1e293b">22장(에필로그): 응용–수학–계산 삼각형 위의 역사적 궤적</text>
+<text x="410.0" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" fill="#475569">19세기 고전 통계에서 2016년 데이터 과학까지, 세 축이 번갈아 견인한 통계 추론의 진화</text>
+<polygon points="410,88 130,336 690,336" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+<text x="410.0" y="76.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0f766e">응용 (Applications)</text>
+<text x="130.0" y="358.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#0169cc">수학 (Mathematics)</text>
+<text x="690.0" y="358.0" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="14" font-weight="700" fill="#d9534f">계산 (Computation)</text>
+<path d="M 330.00 260.00 L 290.00 240.00 L 450.00 250.00 L 510.00 270.00 L 560.00 255.00 L 535.00 195.00" fill="none" stroke="#0169cc" stroke-width="2.4"/>
+<circle cx="330" cy="260" r="5" fill="#0169cc"/>
+<text x="340.0" y="254.0" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0169cc">19세기/1900</text>
+<circle cx="290" cy="240" r="5" fill="#0169cc"/>
+<text x="300.0" y="234.0" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0169cc">1950 (수리통계)</text>
+<circle cx="450" cy="250" r="5" fill="#0169cc"/>
+<text x="460.0" y="244.0" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0169cc">1979 (부트스트랩)</text>
+<circle cx="510" cy="270" r="5" fill="#0169cc"/>
+<text x="520.0" y="264.0" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0169cc">1995 (MCMC/Lasso)</text>
+<circle cx="560" cy="255" r="5" fill="#0169cc"/>
+<text x="570.0" y="249.0" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#0169cc">2001 (RF/Boosting)</text>
+<circle cx="535" cy="195" r="5" fill="#d9534f"/>
+<text x="545.0" y="189.0" text-anchor="start" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#d9534f">2016a (데이터 과학)</text>
+</svg>
