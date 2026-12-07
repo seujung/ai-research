@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560">
+<defs>
+  <marker id="arr" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+    <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2c3539"/>
+  </marker>
+</defs>
+<rect width="1080" height="560" fill="#ffffff"/>
+
+<!-- Left Panel: Transformer (Horizontal Full Scan) -->
+<rect x="24" y="24" width="496" height="420" rx="20" fill="#e2e6e9" stroke="#2c3539" stroke-width="1.6"/>
+<path d="M 24 44 Q 24 24 44 24 L 500 24 Q 520 24 520 44 L 520 82 L 24 82 Z" fill="#4c5458" stroke="#2c3539" stroke-width="1.6"/>
+<text x="272" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Transformer (가로 방향 전체 탐색)</text>
+<text x="272" y="71" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#e2e6e9">문맥 전체의 토큰을 참조해 중요도 가중치를 계산</text>
+
+<!-- Current Query Box -->
+<rect x="192" y="114" width="160" height="36" rx="8" fill="#4c5458" stroke="#2c3539" stroke-width="1.4"/>
+<text x="272" y="137" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#ffffff">현재 질의</text>
+
+<!-- Radial Lines to 8 Past Tokens -->
+<line x1="272" y1="150" x2="76" y2="232" stroke="#5d5d5d" stroke-width="1.2"/>
+<line x1="272" y1="150" x2="132" y2="232" stroke="#5d5d5d" stroke-width="1.2"/>
+<line x1="272" y1="150" x2="188" y2="232" stroke="#5d5d5d" stroke-width="1.2"/>
+<line x1="272" y1="150" x2="244" y2="232" stroke="#5d5d5d" stroke-width="1.2"/>
+<line x1="272" y1="150" x2="300" y2="232" stroke="#2c3539" stroke-width="3.6"/>
+<line x1="272" y1="150" x2="356" y2="232" stroke="#5d5d5d" stroke-width="1.2"/>
+<line x1="272" y1="150" x2="412" y2="232" stroke="#5d5d5d" stroke-width="1.2"/>
+<line x1="272" y1="150" x2="468" y2="232" stroke="#5d5d5d" stroke-width="1.2"/>
+
+<!-- 8 Past Token Boxes -->
+<rect x="58" y="232" width="36" height="36" rx="5" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<rect x="114" y="232" width="36" height="36" rx="5" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<rect x="170" y="232" width="36" height="36" rx="5" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<rect x="226" y="232" width="36" height="36" rx="5" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<rect x="282" y="232" width="36" height="36" rx="5" fill="#4c5458" stroke="#2c3539" stroke-width="1.8"/>
+<rect x="338" y="232" width="36" height="36" rx="5" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<rect x="394" y="232" width="36" height="36" rx="5" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+<rect x="450" y="232" width="36" height="36" rx="5" fill="#ffffff" stroke="#2c3539" stroke-width="1.4"/>
+
+<text x="272" y="294" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#2c3539">과거의 모든 토큰 (굵은 선: 핵심 정보)</text>
+
+<!-- Bottom Summary Left -->
+<rect x="58" y="330" width="428" height="84" rx="10" fill="#ffffff" stroke="#2c3539" stroke-width="1.3"/>
+<text x="272" y="362" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#263c47">문맥 전체에서 필요한 정보를 추출</text>
+<text x="272" y="388" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="600" fill="#4c5458">장문일수록 참조 대상이 늘어나 연산·메모리 부하 증가</text>
+
+<!-- Right Panel: Fujitsu Kozuchi PHOTON (Vertical Hierarchical Search) -->
+<rect x="556" y="24" width="500" height="420" rx="20" fill="#fbf6df" stroke="#2c3539" stroke-width="1.6"/>
+<path d="M 556 44 Q 556 24 576 24 L 1036 24 Q 1056 24 1056 44 L 1056 82 L 556 82 Z" fill="#263c47" stroke="#2c3539" stroke-width="1.6"/>
+<text x="806" y="50" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="18" font-weight="700" fill="#ffffff">Fujitsu Kozuchi PHOTON (세로 방향 계층 탐색)</text>
+<text x="806" y="71" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#f6dc8d">전체 요약에서 필요한 부분만 세부·원문으로 내려감</text>
+
+<!-- Query & Top Summary Level -->
+<text x="676" y="110" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#263c47">현재 질의</text>
+<path d="M 676 116 L 676 138" fill="none" stroke="#2c3539" stroke-width="2.2" marker-end="url(#arr)"/>
+<text x="850" y="116" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#263c47">질의에 따른 세로 방향 탐색</text>
+
+<!-- Level 1: Coarse Summaries -->
+<rect x="588" y="142" width="176" height="36" rx="7" fill="#bfd0d8" stroke="#2c3539" stroke-width="1.6"/>
+<text x="676" y="165" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#2c3539">요약 (영역 A)</text>
+
+<rect x="794" y="142" width="166" height="36" rx="7" fill="#ffffff" stroke="#2c3539" stroke-width="1.3"/>
+<text x="877" y="165" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="600" fill="#4c5458">요약 (영역 B)</text>
+<text x="877" y="196" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#4c5458">관련 없으면 요약 그대로 참조</text>
+
+<!-- Level 2: Detail / Summary -->
+<path d="M 662 178 L 634 220" fill="none" stroke="#2c3539" stroke-width="2.4" marker-end="url(#arr)"/>
+<path d="M 692 178 L 722 220" fill="none" stroke="#5d5d5d" stroke-width="1.2"/>
+
+<rect x="592" y="222" width="84" height="34" rx="7" fill="#f6dc8d" stroke="#2c3539" stroke-width="1.6"/>
+<text x="634" y="243" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12" font-weight="700" fill="#2c3539">세부 A-1</text>
+
+<rect x="692" y="222" width="72" height="34" rx="7" fill="#ffffff" stroke="#2c3539" stroke-width="1.3"/>
+<text x="728" y="243" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="600" fill="#4c5458">요약</text>
+
+<!-- Level 3: Raw Text / Summary -->
+<path d="M 624 256 L 606 296" fill="none" stroke="#2c3539" stroke-width="2.4" marker-end="url(#arr)"/>
+<path d="M 644 256 L 664 296" fill="none" stroke="#5d5d5d" stroke-width="1.2"/>
+
+<rect x="582" y="298" width="48" height="36" rx="6" fill="#4c5458" stroke="#2c3539" stroke-width="1.6"/>
+<text x="606" y="320" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="700" fill="#ffffff">원문</text>
+
+<rect x="640" y="298" width="48" height="36" rx="6" fill="#ffffff" stroke="#2c3539" stroke-width="1.3"/>
+<text x="664" y="320" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#4c5458">요약</text>
+
+<!-- Granularity Axis on Right -->
+<text x="1008" y="164" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#263c47">거친 해상도</text>
+<path d="M 1008 176 L 1008 302" fill="none" stroke="#263c47" stroke-width="2" marker-end="url(#arr)"/>
+<text x="1008" y="322" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11.5" font-weight="700" fill="#263c47">세밀한 해상도</text>
+
+<!-- Callout Text Inside Right Panel -->
+<text x="840" y="280" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="12.5" font-weight="700" fill="#263c47">필요한 부분만 깊게 읽음</text>
+
+<!-- Bottom Summary Right -->
+<rect x="586" y="362" width="440" height="52" rx="10" fill="#ffffff" stroke="#2c3539" stroke-width="1.3"/>
+<text x="806" y="393" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13" font-weight="700" fill="#263c47">계층화로 연산·메모리 부하를 절감</text>
+
+<!-- Note & Model Conversion Banner -->
+<text x="540" y="470" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="11" font-weight="600" fill="#5d5d5d">※ 세로 방향은 문맥의 요약 계층을 뜻하며, 신경망의 층(layer) 깊이를 뜻하지 않습니다.</text>
+
+<rect x="24" y="488" width="1032" height="48" rx="10" fill="#263c47" stroke="#2c3539" stroke-width="1.6"/>
+<text x="540" y="517" text-anchor="middle" font-family="Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif" font-size="13.5" font-weight="700" fill="#ffffff">모델 변환 기술: 기존 첨단 모델의 지식·능력을 계승해 Fujitsu Kozuchi PHOTON 구조로 단계적으로 전환</text>
+</svg>

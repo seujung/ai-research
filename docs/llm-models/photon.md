@@ -24,6 +24,30 @@ PHOTON은 수평적 토큰 단위 스캐닝을 수직적 다중 해상도 문맥
 저자들은 자연어가 서브워드·단어·문장·문서로 이루어진 계층 구조라는 점에 주목했습니다.
 PHOTON은 전역 문맥을 압축된 상위 잠재 상태로 유지하고, 세밀한 토큰 생성은 크기가 고정된 로컬 어텐션 창으로 분리합니다.
 
+### 기존 Transformer와의 차별점: 가로 탐색 vs 세로 탐색
+
+<figure class="arch-diagram" markdown>
+![기존 Transformer와 Fujitsu Kozuchi PHOTON 탐색 방식 비교](images/llm-photon-vs-transformer.svg)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 기존 Transformer(가로 탐색)와 Fujitsu Kozuchi PHOTON(세로 계층 탐색) 비교</span>
+
+기존 Transformer는 과거 토큰 전체를 매 스텝 참조합니다. 반면 PHOTON은 문맥 요약 계층에서 질의에 필요한 부분만 세부·원문으로 내려가 읽습니다.
+</figcaption>
+</figure>
+
+| 구분 | 기존 Transformer | Fujitsu Kozuchi PHOTON |
+| --- | --- | --- |
+| 탐색 방향 | **가로 방향**: 과거 토큰 전체를 평평하게 훑음 | **세로 방향**: 전체 요약에서 필요한 세부·원문으로 내려감 |
+| 불필요한 문맥 처리 | 모든 과거 토큰에 어텐션 가중치를 계산 | 관련 없는 구간은 요약 그대로 참조하고 세부 탐색 생략 |
+| 장문 시 부하 변화 | 문장이 길수록 참조 대상이 늘어 부하 급증 | 계층화로 참조 대상을 줄여 연산·메모리 부하 절감 |
+| 모델 도입 방식 | 구조 변경 시 새로 학습하는 경우가 많음 | 모델 변환 기술로 기존 첨단 모델의 지식을 계승해 단계적 전환 |
+
+세로 축은 신경망의 층(layer) 깊이가 아니라 문맥의 요약 해상도 계층을 뜻합니다.
+Fujitsu는 `2026. 12. 4.` 보도자료에서 이 구조를 상용화한 **Fujitsu Kozuchi PHOTON**을 발표했습니다.
+보도자료는 기존 오픈 웨이트 Transformer를 PHOTON으로 바꾸는 모델 변환 기술을 소개합니다.
+이 기술을 약 100만 토큰의 장문 병렬 처리에 적용한 결과, 추론 처리량이 변환 전보다 약 10배 향상되었습니다.
+또한 풀스크래치로 학습한 `Fujitsu Kozuchi PHOTON 35B A3B`도 함께 공개했습니다.
+
 ## 2. 공개 사양과 모델 구성
 
 논문에 기록된 PHOTON의 학습 설정과 모델 구성은 다음과 같습니다.
@@ -58,7 +82,7 @@ PHOTON은 전역 문맥을 압축된 상위 잠재 상태로 유지하고, 세�
 <figure class="arch-diagram" markdown>
 ![PHOTON 계층 구조와 재귀 생성 흐름](images/llm-photon-arch.svg)
 <figcaption markdown>
-<span class="fig-title"><b>Figure 1.</b> PHOTON 계층 구조와 재귀 생성(RecGen) 흐름</span>
+<span class="fig-title"><b>Figure 2.</b> PHOTON 계층 구조와 재귀 생성(RecGen) 흐름</span>
 
 왼쪽은 $L=2$ 계층의 상향식 인코더($\mathcal{E}^{(1)}, \mathcal{E}^{(2)}$)와 청크 병렬 하향식 디코더($\mathcal{D}^{(2)}, \mathcal{D}^{(1)}$) 구조입니다. 오른쪽은 1회 프리필 뒤 최상위 캐시 $\mathrm{KV}^{(L)}$만 유지하고 디코더 병목 복원값으로 최상위 스트림을 갱신하는 RecGen 절차입니다.
 </figcaption>
@@ -205,6 +229,7 @@ PHOTON은 모든 규모와 PF·DE 환경에서 Block Transformer보다 높은 TP
 ## 참고 자료
 
 - Ichikawa et al., [PHOTON: Hierarchical Autoregressive Modeling for Lightspeed and Memory-Efficient Language Generation](https://arxiv.org/abs/2512.20687v2) (`arXiv:2512.20687v2`), 2026.
+- Fujitsu, [Fujitsu Kozuchi PHOTON 보도자료](https://global.fujitsu/ja-JP/pr/news/2026/12/04-02), `2026. 12. 4.`
 - Ho et al., [Block Transformer: Global-to-Local Language Modeling for Fast Inference](https://arxiv.org/abs/2406.02657), NeurIPS 2024.
 - [LLM 핵심 기법 7장: Prefill과 Decode](../ai/llm-techniques/07-prefill-decode.md).
 - [어텐션 메커니즘 3장: KV 캐시, MQA, GQA](../ai/attention/03-mqa-gqa.md).
