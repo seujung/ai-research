@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 510" width="1080" height="510">
+  <defs>
+    <marker id="arr-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#64748B"/>
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1565C0"/>
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6A1B9A"/>
+    </marker>
+    <style>
+      .f { font-family: Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="510" fill="#ffffff"/>
+
+  <!-- Top Banner: PPO vs Group Baseline -->
+  <rect x="24" y="18" width="1032" height="56" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.4"/>
+  <text x="540" y="42" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#1E293B">가치 망(크리틱) 없이 기준선 만들기: RLOO vs 그룹 평균</text>
+  <text x="540" y="62" text-anchor="middle" class="f" font-size="12" font-weight="500" fill="#475569">PPO는 정책과 비슷한 크기의 가치 망이 추가로 필요(메모리·연산 약 2배) → 같은 프롬프트의 응답 G=4개 보상만으로 기준선을 추정</text>
+
+  <!-- Common Prompt & 4 Responses Row -->
+  <rect x="24" y="90" width="176" height="68" rx="10" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.6"/>
+  <text x="112" y="119" text-anchor="middle" class="f" font-size="14" font-weight="700" fill="#1565C0">프롬프트 x</text>
+  <text x="112" y="140" text-anchor="middle" class="f" font-size="12" font-weight="500" fill="#1E293B">정책에서 G=4개 샘플</text>
+
+  <line x1="200" y1="124" x2="238" y2="124" stroke="#1565C0" stroke-width="1.8" marker-end="url(#arr-blue)"/>
+
+  <!-- Response Pills -->
+  <rect x="248" y="94" width="186" height="60" rx="10" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.6"/>
+  <text x="341" y="119" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#1E293B">y₁  →  r₁ = 1</text>
+  <text x="341" y="140" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#2E7D32">정답</text>
+
+  <rect x="452" y="94" width="186" height="60" rx="10" fill="#FEF0EC" stroke="#C62828" stroke-width="1.6"/>
+  <text x="545" y="119" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#1E293B">y₂  →  r₂ = 0</text>
+  <text x="545" y="140" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#C62828">오답</text>
+
+  <rect x="656" y="94" width="186" height="60" rx="10" fill="#FEF0EC" stroke="#C62828" stroke-width="1.6"/>
+  <text x="749" y="119" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#1E293B">y₃  →  r₃ = 0</text>
+  <text x="749" y="140" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#C62828">오답</text>
+
+  <rect x="860" y="94" width="196" height="60" rx="10" fill="#FEF0EC" stroke="#C62828" stroke-width="1.6"/>
+  <text x="958" y="119" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#1E293B">y₄  →  r₄ = 0</text>
+  <text x="958" y="140" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#C62828">오답</text>
+
+  <!-- Left Panel: RLOO (Leave-One-Out) -->
+  <rect x="24" y="176" width="504" height="314" rx="12" fill="#F8FAFC" stroke="#1565C0" stroke-width="1.6"/>
+  <path d="M 24 188 Q 24 176 36 176 L 516 176 Q 528 176 528 188 L 528 218 L 24 218 Z" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.6"/>
+  <text x="276" y="203" text-anchor="middle" class="f" font-size="15" font-weight="700" fill="#1565C0">RLOO (Leave-One-Out 기준선)</text>
+
+  <!-- RLOO Case 1: y1 -->
+  <rect x="44" y="234" width="464" height="78" rx="8" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="60" y="256" class="f" font-size="13" font-weight="700" fill="#2E7D32">y₁ (r₁ = 1) 기준선 계산: 자기 자신(r₁) 제외</text>
+  <text x="60" y="278" class="f" font-size="12.5" fill="#475569">나머지 평균 b₁ = (r₂ + r₃ + r₄) / 3 = (0 + 0 + 0) / 3 = 0.00</text>
+  <rect x="372" y="264" width="122" height="34" rx="6" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.4"/>
+  <text x="433" y="286" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#2E7D32">A₁ = +1.00</text>
+
+  <!-- RLOO Case 2: y2 -->
+  <rect x="44" y="324" width="464" height="78" rx="8" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="60" y="346" class="f" font-size="13" font-weight="700" fill="#C62828">y₂ (r₂ = 0) 기준선 계산: 자기 자신(r₂) 제외</text>
+  <text x="60" y="368" class="f" font-size="12.5" fill="#475569">나머지 평균 b₂ = (r₁ + r₃ + r₄) / 3 = (1 + 0 + 0) / 3 = 0.33</text>
+  <rect x="372" y="354" width="122" height="34" rx="6" fill="#FEF0EC" stroke="#C62828" stroke-width="1.4"/>
+  <text x="433" y="376" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#C62828">A₂ = -0.33</text>
+
+  <!-- RLOO Highlight -->
+  <rect x="44" y="416" width="464" height="58" rx="8" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.2"/>
+  <text x="276" y="440" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#1565C0">핵심 성질: 자기 샘플 yᵢ 와 독립 → 비편향 추정량</text>
+  <text x="276" y="460" text-anchor="middle" class="f" font-size="12" fill="#475569">E[ bᵢ · ∇ log π(yᵢ) ] = E[bᵢ] · E[ ∇ log π(yᵢ) ] = 0</text>
+
+  <!-- Right Panel: Group Mean Baseline -->
+  <rect x="552" y="176" width="504" height="314" rx="12" fill="#F8FAFC" stroke="#6A1B9A" stroke-width="1.6"/>
+  <path d="M 552 188 Q 552 176 564 176 L 1044 176 Q 1056 176 1056 188 L 1056 218 L 552 218 Z" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.6"/>
+  <text x="804" y="203" text-anchor="middle" class="f" font-size="15" font-weight="700" fill="#6A1B9A">그룹 평균 기준선 (자기 자신 포함)</text>
+
+  <!-- Group Mean Shared Calculation -->
+  <rect x="572" y="234" width="464" height="54" rx="8" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="804" y="257" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#1E293B">전체 평균 r̄ = (r₁ + r₂ + r₃ + r₄) / 4 = (1 + 0 + 0 + 0) / 4 = 0.25</text>
+  <text x="804" y="277" text-anchor="middle" class="f" font-size="12" fill="#475569">모든 응답이 같은 기준선 r̄ = 0.25 를 공유</text>
+
+  <!-- Group Mean Results -->
+  <rect x="572" y="300" width="224" height="102" rx="8" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="684" y="324" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#2E7D32">y₁ (r₁ = 1)</text>
+  <text x="684" y="346" text-anchor="middle" class="f" font-size="12.5" fill="#475569">r₁ - r̄ = 1 - 0.25</text>
+  <rect x="618" y="358" width="132" height="32" rx="6" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.4"/>
+  <text x="684" y="379" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#2E7D32">A₁ = +0.75</text>
+
+  <rect x="812" y="300" width="224" height="102" rx="8" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="924" y="324" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#C62828">y₂ (r₂ = 0)</text>
+  <text x="924" y="346" text-anchor="middle" class="f" font-size="12.5" fill="#475569">r₂ - r̄ = 0 - 0.25</text>
+  <rect x="858" y="358" width="132" height="32" rx="6" fill="#FEF0EC" stroke="#C62828" stroke-width="1.4"/>
+  <text x="924" y="379" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#C62828">A₂ = -0.25</text>
+
+  <!-- Identity Highlight -->
+  <rect x="572" y="416" width="464" height="58" rx="8" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.2"/>
+  <text x="804" y="440" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#6A1B9A">항등식: rᵢ - r̄ = ((G - 1) / G) · Aᵢ^(RLOO) = (3/4) · Aᵢ^(RLOO)</text>
+  <text x="804" y="460" text-anchor="middle" class="f" font-size="12" fill="#475569">방향은 같고 크기만 (G-1)/G 배 (+0.75 = 3/4·1.00, -0.25 = 3/4·(-0.33))</text>
+</svg>

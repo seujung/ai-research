@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 560" width="1080" height="560">
+  <defs>
+    <marker id="arr-p" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#6A1B9A"/>
+    </marker>
+    <style>
+      .f { font-family: Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="560" fill="#ffffff"/>
+
+  <!-- Top Panel: GRPO Token-Level Ratio & Clip -->
+  <rect x="24" y="20" width="1032" height="218" rx="12" fill="#F8FAFC" stroke="#C62828" stroke-width="1.5"/>
+  <path d="M 24 32 Q 24 20 36 20 L 1044 20 Q 1056 20 1056 32 L 1056 64 L 24 64 Z" fill="#FEF0EC" stroke="#C62828" stroke-width="1.5"/>
+  <text x="540" y="48" text-anchor="middle" class="f" font-size="15" font-weight="700" fill="#C62828">GRPO: 토큰 수준 중요도 비 w_{i,t} 와 토큰별 독립 클립 (불안정)</text>
+
+  <!-- 5 Token Boxes in GRPO -->
+  <rect x="48" y="84" width="144" height="84" rx="8" fill="#ffffff" stroke="#64748B" stroke-width="1.3"/>
+  <text x="120" y="108" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,1}</text>
+  <text x="120" y="130" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1565C0">w₁ = 0.94</text>
+  <text x="120" y="152" text-anchor="middle" class="f" font-size="11" font-weight="600" fill="#2E7D32">유지</text>
+
+  <rect x="212" y="84" width="144" height="84" rx="8" fill="#FEF0EC" stroke="#C62828" stroke-width="1.6"/>
+  <text x="284" y="108" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,2}</text>
+  <text x="284" y="130" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#C62828">w₂ = 1.35</text>
+  <text x="284" y="152" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#C62828">클립 (기울기 0)</text>
+
+  <rect x="376" y="84" width="144" height="84" rx="8" fill="#FEF0EC" stroke="#C62828" stroke-width="1.6"/>
+  <text x="448" y="108" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,3}</text>
+  <text x="448" y="130" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#C62828">w₃ = 0.71</text>
+  <text x="448" y="152" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#C62828">클립 (기울기 0)</text>
+
+  <rect x="540" y="84" width="144" height="84" rx="8" fill="#ffffff" stroke="#64748B" stroke-width="1.3"/>
+  <text x="612" y="108" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,4}</text>
+  <text x="612" y="130" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1565C0">w₄ = 1.08</text>
+  <text x="612" y="152" text-anchor="middle" class="f" font-size="11" font-weight="600" fill="#2E7D32">유지</text>
+
+  <rect x="704" y="84" width="144" height="84" rx="8" fill="#FEF0EC" stroke="#C62828" stroke-width="1.6"/>
+  <text x="776" y="108" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,5}</text>
+  <text x="776" y="130" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#C62828">w₅ = 1.29</text>
+  <text x="776" y="152" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#C62828">클립 (기울기 0)</text>
+
+  <!-- Side Callout GRPO -->
+  <rect x="868" y="84" width="166" height="84" rx="8" fill="#ffffff" stroke="#C62828" stroke-width="1.3"/>
+  <text x="951" y="112" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#C62828">위치별 1샘플 잡음</text>
+  <text x="951" y="132" text-anchor="middle" class="f" font-size="11.5" fill="#475569">길이 무관 std ≈ 0.078</text>
+  <text x="951" y="152" text-anchor="middle" class="f" font-size="11.5" fill="#475569">MoE 라우팅 10% 변동</text>
+
+  <text x="540" y="206" text-anchor="middle" class="f" font-size="12.5" font-weight="600" fill="#C62828">보상(Âᵢ)은 응답 단위인데 가중치(w_{i,t})는 토큰마다 출렁임 → 긴 응답에서 잡음 누적</text>
+
+  <!-- Bottom Panel: GSPO Sequence Geometric Mean Ratio & Clip -->
+  <rect x="24" y="258" width="1032" height="282" rx="12" fill="#F8FAFC" stroke="#6A1B9A" stroke-width="1.6"/>
+  <path d="M 24 270 Q 24 258 36 258 L 1044 258 Q 1056 258 1056 270 L 1056 302 L 24 302 Z" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.6"/>
+  <text x="540" y="286" text-anchor="middle" class="f" font-size="15" font-weight="700" fill="#6A1B9A">GSPO: 길이 정규화 시퀀스 기하 평균 비 sᵢ 와 응답 단위 클립 (안정)</text>
+
+  <!-- Aggregation Box -->
+  <rect x="48" y="320" width="520" height="72" rx="10" fill="#ffffff" stroke="#6A1B9A" stroke-width="1.4"/>
+  <text x="308" y="348" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#6A1B9A">sᵢ(θ) = ( π_θ(yᵢ|x) / π_old(yᵢ|x) )^(1/|yᵢ|) = exp( (1/|yᵢ|) ∑ log w_{i,t} )</text>
+  <text x="308" y="372" text-anchor="middle" class="f" font-size="12" fill="#475569">기하 평균으로 합산 → 로그 평균 분산이 1/|yᵢ| 로 감소 (길이 1,024에서 std ≈ 0.0024)</text>
+
+  <line x1="568" y1="356" x2="612" y2="356" stroke="#6A1B9A" stroke-width="2" marker-end="url(#arr-p)"/>
+
+  <!-- Sequence Clip Box -->
+  <rect x="622" y="320" width="412" height="72" rx="10" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="828" y="346" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#2E7D32">응답 단위 클립: [ 1 - 3×10⁻⁴,  1 + 4×10⁻⁴ ]</text>
+  <text x="828" y="370" text-anchor="middle" class="f" font-size="12" fill="#1E293B">예: sᵢ = 1.0002 → 응답의 모든 토큰이 함께 남거나 함께 잘림</text>
+
+  <!-- Unified 5 Token Boxes in GSPO -->
+  <rect x="48" y="410" width="144" height="58" rx="8" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.4"/>
+  <text x="120" y="434" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,1}</text>
+  <text x="120" y="454" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#6A1B9A">가중치 sᵢ = 1.0002</text>
+
+  <rect x="212" y="410" width="144" height="58" rx="8" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.4"/>
+  <text x="284" y="434" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,2}</text>
+  <text x="284" y="454" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#6A1B9A">가중치 sᵢ = 1.0002</text>
+
+  <rect x="376" y="410" width="144" height="58" rx="8" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.4"/>
+  <text x="448" y="434" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,3}</text>
+  <text x="448" y="454" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#6A1B9A">가중치 sᵢ = 1.0002</text>
+
+  <rect x="540" y="410" width="144" height="58" rx="8" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.4"/>
+  <text x="612" y="434" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,4}</text>
+  <text x="612" y="454" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#6A1B9A">가중치 sᵢ = 1.0002</text>
+
+  <rect x="704" y="410" width="144" height="58" rx="8" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.4"/>
+  <text x="776" y="434" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">토큰 y_{i,5}</text>
+  <text x="776" y="454" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#6A1B9A">가중치 sᵢ = 1.0002</text>
+
+  <rect x="868" y="410" width="166" height="58" rx="8" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.3"/>
+  <text x="951" y="435" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#2E7D32">MoE 안정화</text>
+  <text x="951" y="455" text-anchor="middle" class="f" font-size="11.5" fill="#1E293B">Routing Replay 불필요</text>
+
+  <!-- Footer Note -->
+  <rect x="48" y="484" width="986" height="38" rx="6" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="540" y="508" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#475569">GSPO-token: s_{i,t} = sg[sᵢ] · (π_θ(y_{i,t}) / sg[π_θ(y_{i,t})]) 로 값 sᵢ 는 유지하면서 토큰별 어드밴티지 Â_{i,t} 도 지원</text>
+</svg>

@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 620" width="1080" height="620">
+  <defs>
+    <marker id="arr-g" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2E7D32"/>
+    </marker>
+    <marker id="arr-b" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1565C0"/>
+    </marker>
+    <style>
+      .f { font-family: Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="620" fill="#ffffff"/>
+
+  <!-- Card 1 (Top-Left): Clip-Higher -->
+  <rect x="24" y="20" width="504" height="278" rx="12" fill="#F8FAFC" stroke="#1565C0" stroke-width="1.5"/>
+  <path d="M 24 32 Q 24 20 36 20 L 516 20 Q 528 20 528 32 L 528 64 L 24 64 Z" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="276" y="48" text-anchor="middle" class="f" font-size="14.5" font-weight="700" fill="#1565C0">① Clip-Higher: 비대칭 클립으로 탐험 보존</text>
+
+  <!-- Ratio Axis Diagram -->
+  <text x="48" y="92" class="f" font-size="12.5" font-weight="700" fill="#475569">GRPO 대칭 클립 (ε = 0.20)</text>
+  <line x1="60" y1="118" x2="492" y2="118" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="176" y="106" width="176" height="24" rx="4" fill="#E2E8F0" stroke="#64748B" stroke-width="1.3"/>
+  <text x="176" y="146" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#475569">0.80</text>
+  <text x="264" y="146" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#1E293B">1.00</text>
+  <text x="352" y="146" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#475569">1.20</text>
+
+  <text x="48" y="182" class="f" font-size="12.5" font-weight="700" fill="#1565C0">DAPO 비대칭 클립 (ε_low=0.20, ε_high=0.28)</text>
+  <line x1="60" y1="208" x2="492" y2="208" stroke="#CBD5E1" stroke-width="3"/>
+  <rect x="176" y="196" width="176" height="24" rx="4" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.3"/>
+  <rect x="352" y="196" width="72" height="24" rx="4" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.6"/>
+  <text x="388" y="212" text-anchor="middle" class="f" font-size="11" font-weight="700" fill="#2E7D32">+0.08 확장</text>
+  <text x="176" y="236" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#475569">0.80</text>
+  <text x="264" y="236" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#1E293B">1.00</text>
+  <text x="424" y="236" text-anchor="middle" class="f" font-size="11.5" font-weight="700" fill="#2E7D32">1.28</text>
+
+  <rect x="44" y="250" width="464" height="36" rx="6" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="276" y="272" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#1E293B">예: π_old=0.01 인 저확률 토큰의 상한이 0.012 → 0.0128 로 확대</text>
+
+  <!-- Card 2 (Top-Right): Dynamic Sampling -->
+  <rect x="552" y="20" width="504" height="278" rx="12" fill="#F8FAFC" stroke="#2E7D32" stroke-width="1.5"/>
+  <path d="M 552 32 Q 552 20 564 20 L 1044 20 Q 1056 20 1056 32 L 1056 64 L 552 64 Z" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="804" y="48" text-anchor="middle" class="f" font-size="14.5" font-weight="700" fill="#2E7D32">② 동적 샘플링: 그래디언트 0인 그룹 제거</text>
+
+  <!-- 3 Groups -->
+  <rect x="572" y="82" width="320" height="44" rx="8" fill="#FEF0EC" stroke="#C62828" stroke-width="1.4"/>
+  <text x="588" y="109" class="f" font-size="12.5" font-weight="700" fill="#C62828">그룹 A: [ 0, 0, 0, 0 ]  (전부 오답)</text>
+  <text x="878" y="109" text-anchor="end" class="f" font-size="12" font-weight="700" fill="#C62828">∇=0 → 버림 ✕</text>
+
+  <rect x="572" y="136" width="320" height="44" rx="8" fill="#FEF0EC" stroke="#C62828" stroke-width="1.4"/>
+  <text x="588" y="163" class="f" font-size="12.5" font-weight="700" fill="#C62828">그룹 B: [ 1, 1, 1, 1 ]  (전부 정답)</text>
+  <text x="878" y="163" text-anchor="end" class="f" font-size="12" font-weight="700" fill="#C62828">∇=0 → 버림 ✕</text>
+
+  <rect x="572" y="190" width="320" height="44" rx="8" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.6"/>
+  <text x="588" y="217" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">그룹 C: [ 1, 0, 1, 0 ]  (혼합)</text>
+  <text x="878" y="217" text-anchor="end" class="f" font-size="12" font-weight="700" fill="#2E7D32">유지 ✓</text>
+
+  <!-- Resampling Loop Box -->
+  <rect x="908" y="82" width="128" height="152" rx="8" fill="#ffffff" stroke="#2E7D32" stroke-width="1.4"/>
+  <text x="972" y="138" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">유효 배치</text>
+  <text x="972" y="156" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">가득 찰 때까지</text>
+  <text x="972" y="174" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">재샘플링</text>
+  <text x="972" y="200" text-anchor="middle" class="f" font-size="11.5" fill="#475569">0 &lt; k &lt; G</text>
+
+  <rect x="572" y="250" width="464" height="36" rx="6" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.1"/>
+  <text x="804" y="272" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#1E293B">AIME 2024 성능 향상에 가장 크게 기여 (42점 → 50점)</text>
+
+  <!-- Card 3 (Bottom-Left): Token-Level Loss -->
+  <rect x="24" y="318" width="504" height="282" rx="12" fill="#F8FAFC" stroke="#6A1B9A" stroke-width="1.5"/>
+  <path d="M 24 330 Q 24 318 36 318 L 516 318 Q 528 318 528 330 L 528 362 L 24 362 Z" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.5"/>
+  <text x="276" y="346" text-anchor="middle" class="f" font-size="14.5" font-weight="700" fill="#6A1B9A">③ 토큰 수준 손실: 전체 토큰 합 ∑|yⱼ| 로 나눔</text>
+
+  <!-- GRPO vs DAPO Token Weights -->
+  <rect x="44" y="380" width="464" height="86" rx="8" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.2"/>
+  <text x="60" y="404" class="f" font-size="12.5" font-weight="700" fill="#475569">GRPO (응답별 평균 1/|yᵢ| 후 1/G):</text>
+  <text x="60" y="426" class="f" font-size="12" fill="#1E293B">짧은 응답(|y₁|=4) 토큰 가중치 = 1/(4G)  ≠  긴 응답(|y₂|=12) = 1/(12G)</text>
+  <text x="60" y="448" class="f" font-size="11.5" font-weight="600" fill="#C62828">긴 응답의 추론·오답 토큰이 희석됨</text>
+
+  <rect x="44" y="478" width="464" height="104" rx="8" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.3"/>
+  <text x="60" y="502" class="f" font-size="12.5" font-weight="700" fill="#6A1B9A">DAPO (그룹 전체 토큰 수 ∑|yⱼ| 로 한 번에 나눔):</text>
+  <text x="60" y="526" class="f" font-size="12" fill="#1E293B">짧은 응답·긴 응답 구분 없이 모든 토큰이 동일 가중치 1 / ∑|yⱼ|</text>
+  <text x="60" y="550" class="f" font-size="11.5" font-weight="600" fill="#6A1B9A">긴 추론 체인의 개별 토큰도 동등하게 학습 반영</text>
+  <text x="60" y="568" class="f" font-size="11" fill="#475569">(분모를 공유하므로 긴 응답이 자기 가중치를 낮추는 약한 상관은 남음)</text>
+
+  <!-- Card 4 (Bottom-Right): Soft Overlong Penalty -->
+  <rect x="552" y="318" width="504" height="282" rx="12" fill="#F8FAFC" stroke="#D84315" stroke-width="1.5"/>
+  <path d="M 552 330 Q 552 318 564 318 L 1044 318 Q 1056 318 1056 330 L 1056 362 L 552 362 Z" fill="#FFF3E0" stroke="#D84315" stroke-width="1.5"/>
+  <text x="804" y="346" text-anchor="middle" class="f" font-size="14.5" font-weight="700" fill="#D84315">④ 과도한 길이 처리: 잘린 응답 필터 + 부드러운 벌점</text>
+
+  <!-- Piecewise Linear Plot -->
+  <rect x="572" y="378" width="464" height="156" rx="8" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.2"/>
+  <!-- Axes -->
+  <line x1="636" y1="406" x2="636" y2="496" stroke="#64748B" stroke-width="1.4"/>
+  <line x1="636" y1="414" x2="1008" y2="414" stroke="#64748B" stroke-width="1.4"/>
+  <!-- Y labels -->
+  <text x="626" y="418" text-anchor="end" class="f" font-size="11.5" font-weight="700" fill="#1E293B">0</text>
+  <text x="626" y="490" text-anchor="end" class="f" font-size="11.5" font-weight="700" fill="#C62828">-1</text>
+  <text x="588" y="454" text-anchor="middle" class="f" font-size="11" font-weight="600" fill="#475569">R_len</text>
+  <!-- Grid dashed lines -->
+  <line x1="776" y1="406" x2="776" y2="496" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="900" y1="406" x2="900" y2="496" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <line x1="636" y1="486" x2="1008" y2="486" stroke="#FEE2E2" stroke-width="1.2" stroke-dasharray="4 3"/>
+  <!-- Piecewise Curve -->
+  <polyline points="636,414 776,414 900,486 1004,486" fill="none" stroke="#D84315" stroke-width="3"/>
+  <circle cx="776" cy="414" r="4" fill="#D84315"/>
+  <circle cx="900" cy="486" r="4" fill="#D84315"/>
+  <!-- X labels -->
+  <text x="776" y="514" text-anchor="middle" class="f" font-size="11" font-weight="600" fill="#1E293B">L_max - L_cache (12,288)</text>
+  <text x="900" y="514" text-anchor="middle" class="f" font-size="11" font-weight="600" fill="#C62828">L_max (16,384)</text>
+  <text x="984" y="514" text-anchor="middle" class="f" font-size="11" font-weight="600" fill="#475569">|y|</text>
+
+  <!-- Bottom note inside Card 4 -->
+  <rect x="572" y="544" width="464" height="38" rx="6" fill="#FFF3E0" stroke="#D84315" stroke-width="1.2"/>
+  <text x="804" y="568" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#D84315">한도(20,480)에서 잘린 응답은 학습에서 제외 + 구간별 선형 벌점</text>
+</svg>

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 540" width="1080" height="540">
+  <defs>
+    <marker id="arr-down" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <style>
+      .f { font-family: Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="540" fill="#ffffff"/>
+
+  <!-- Left Card: Difficulty Bias (std normalization removed) -->
+  <rect x="24" y="20" width="504" height="500" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <path d="M 24 32 Q 24 20 36 20 L 516 20 Q 528 20 528 32 L 528 68 L 24 68 Z" fill="#FFF3E0" stroke="#D84315" stroke-width="1.5"/>
+  <text x="276" y="50" text-anchor="middle" class="f" font-size="15" font-weight="700" fill="#D84315">① 표준편차 정규화(÷ std) 제거 → 난이도 편향 해소</text>
+
+  <!-- GRPO Problem Box -->
+  <rect x="44" y="86" width="464" height="196" rx="10" fill="#FEF0EC" stroke="#C62828" stroke-width="1.4"/>
+  <text x="62" y="112" class="f" font-size="13.5" font-weight="700" fill="#C62828">GRPO: Â = (rᵢ - r̄) / √(q(1 - q))</text>
+  <text x="62" y="134" class="f" font-size="12" fill="#475569">정답 비율 q = k/G 에 따라 그룹 가중치 배율이 1/√(q(1-q)) 로 왜곡됨</text>
+
+  <!-- Bar comparison inside GRPO box -->
+  <rect x="62" y="152" width="428" height="46" rx="6" fill="#ffffff" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="76" y="180" class="f" font-size="12.5" font-weight="600" fill="#1E293B">중간 난이도 (q = 1/2)</text>
+  <rect x="248" y="164" width="132" height="22" rx="4" fill="#64748B"/>
+  <text x="392" y="180" class="f" font-size="12.5" font-weight="700" fill="#1E293B">2.00× 배율</text>
+
+  <rect x="62" y="206" width="428" height="46" rx="6" fill="#ffffff" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="76" y="234" class="f" font-size="12.5" font-weight="600" fill="#C62828">극단 난이도 (q = 1/8)</text>
+  <rect x="248" y="218" width="200" height="22" rx="4" fill="#C62828"/>
+  <text x="456" y="234" class="f" font-size="12.5" font-weight="700" fill="#C62828">3.02×</text>
+
+  <text x="276" y="272" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#C62828">거의 다 틀리거나 거의 다 맞히는 문제에 과도한 가중치 부여</text>
+
+  <!-- Arrow Down -->
+  <line x1="276" y1="286" x2="276" y2="318" stroke="#475569" stroke-width="2" marker-end="url(#arr-down)"/>
+
+  <!-- Dr. GRPO Solution Box -->
+  <rect x="44" y="324" width="464" height="176" rx="10" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="62" y="352" class="f" font-size="14" font-weight="700" fill="#2E7D32">Dr. GRPO: std 나눗셈 제거 → Â = rᵢ - r̄</text>
+  <text x="62" y="376" class="f" font-size="12.5" fill="#1E293B">• 모든 문제에 1.00× 원래 정책 그래디언트 가중치 유지</text>
+  <text x="62" y="400" class="f" font-size="12.5" fill="#1E293B">• 그룹 평균 기준선 REINFORCE와 정확히 같은 방향</text>
+  <text x="62" y="424" class="f" font-size="12.5" fill="#1E293B">• RLOO 추정량에 상수 (G-1)/G 를 곱한 비편향 방향</text>
+  <rect x="62" y="442" width="428" height="40" rx="6" fill="#ffffff" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="276" y="467" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">질문 수준 난이도 편향 제거 (목적 함수 J 의 참 그래디언트 복원)</text>
+
+  <!-- Right Card: Length Bias (1/|yi| removed) -->
+  <rect x="552" y="20" width="504" height="500" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <path d="M 552 32 Q 552 20 564 20 L 1044 20 Q 1056 20 1056 32 L 1056 68 L 552 68 Z" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.5"/>
+  <text x="804" y="50" text-anchor="middle" class="f" font-size="15" font-weight="700" fill="#1565C0">② 길이 정규화(1/|yᵢ|) 제거 → 길이 편향 해소</text>
+
+  <!-- GRPO Length Bias Box -->
+  <rect x="572" y="86" width="464" height="196" rx="10" fill="#FEF0EC" stroke="#C62828" stroke-width="1.4"/>
+  <text x="590" y="112" class="f" font-size="13.5" font-weight="700" fill="#C62828">GRPO: 응답 길이 |yᵢ| 로 토큰 손실을 나눔</text>
+
+  <!-- Short Correct Tokens -->
+  <text x="590" y="142" class="f" font-size="12" font-weight="700" fill="#2E7D32">짧은 정답 (|y|=4, A &gt; 0): 토큰당 가중치 1/4 = 0.25 (큼)</text>
+  <rect x="590" y="150" width="32" height="22" rx="4" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.4"/>
+  <rect x="626" y="150" width="32" height="22" rx="4" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.4"/>
+  <rect x="662" y="150" width="32" height="22" rx="4" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.4"/>
+  <rect x="698" y="150" width="32" height="22" rx="4" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.4"/>
+  <text x="744" y="166" class="f" font-size="11.5" font-weight="600" fill="#2E7D32">→ 짧게 답할수록 더 강하게 강화</text>
+
+  <!-- Long Wrong Tokens -->
+  <text x="590" y="198" class="f" font-size="12" font-weight="700" fill="#C62828">긴 오답 (|y|=12, A &lt; 0): 토큰당 가중치 1/12 = 0.08 (작음)</text>
+  <rect x="590" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="617" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="644" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="671" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="698" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="725" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="752" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="779" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="806" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="833" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="860" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <rect x="887" y="206" width="24" height="20" rx="3" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+
+  <text x="804" y="252" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#C62828">길게 틀릴수록 벌점이 희석 → 정책이 틀릴 때 장황하게 말함</text>
+  <text x="804" y="270" text-anchor="middle" class="f" font-size="11.5" fill="#475569">(toy 실험에서 오답 길이 22 → 102 토큰으로 증가)</text>
+
+  <!-- Arrow Down -->
+  <line x1="804" y1="286" x2="804" y2="318" stroke="#475569" stroke-width="2" marker-end="url(#arr-down)"/>
+
+  <!-- Dr. GRPO Length Solution Box -->
+  <rect x="572" y="324" width="464" height="176" rx="10" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.5"/>
+  <text x="590" y="352" class="f" font-size="14" font-weight="700" fill="#2E7D32">Dr. GRPO: 전역 상수 MAX_TOKENS 로 나눔</text>
+  <text x="590" y="376" class="f" font-size="12.5" fill="#1E293B">• mask.sum() 대신 생성 예산 상수 L_max 로 통일</text>
+
+  <!-- Uniform Token Boxes -->
+  <text x="590" y="404" class="f" font-size="12" font-weight="600" fill="#1E293B">짧은 응답·긴 응답 모두 동일한 토큰당 분모 (1 / L_max):</text>
+  <rect x="590" y="414" width="28" height="18" rx="3" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.3"/>
+  <rect x="622" y="414" width="28" height="18" rx="3" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.3"/>
+  <rect x="654" y="414" width="28" height="18" rx="3" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.3"/>
+  <rect x="686" y="414" width="28" height="18" rx="3" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.3"/>
+  <text x="726" y="427" class="f" font-size="11.5" font-weight="600" fill="#1565C0">모두 동일 가중치</text>
+
+  <rect x="590" y="442" width="428" height="40" rx="6" fill="#ffffff" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="804" y="467" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">응답 수준 길이 편향 제거 (toy 실험 오답 길이 22.1 유지)</text>
+</svg>

@@ -105,6 +105,15 @@ $$
 
 그룹 평균 기준선은 RLOO에 상수 $(G-1)/G$ 를 곱한 값과 정확히 같습니다. 방향은 같고 크기만 줄어듭니다. 따라서 기댓값이 $(G-1)/G$ 배로 편향되지만, 스텝 크기를 조정하면 RLOO와 같습니다. GRPO는 여기에 표준편차 정규화를 더합니다.
 
+<figure class="arch-diagram" markdown>
+![RLOO와 그룹 평균 기준선 비교](images/15-rloo-baseline.svg)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> RLOO와 그룹 평균 기준선 비교</span>
+
+$G = 4$ 인 그룹에서 자기 자신의 보상을 빼는 RLOO(비편향)와 전체 평균을 빼는 그룹 평균 기준선(RLOO의 $(G-1)/G$ 배)을 수치로 비교합니다.
+</figcaption>
+</figure>
+
 ### 실험: 기준선에 따른 그래디언트 추정
 
 행동 4개인 범주형 정책을 씁니다. 로짓은 $(0, 0.5, 0.5, 0.5)$ 이고, 0번 행동만 정답입니다. 정답 확률은 $p = 0.1682$ 입니다. 정답 행동 로짓에 대한 참 그래디언트는 $p(1-p) = 0.1399$ 입니다. 그룹 크기 $G$ 마다 그룹 200,000개를 뽑아 추정량의 평균과 표준편차를 구했습니다.
@@ -112,7 +121,7 @@ $$
 <figure markdown>
 ![기준선에 따른 그래디언트 추정](images/15-baseline-variance.png)
 <figcaption markdown>
-<span class="fig-title"><b>Figure 2.</b> 기준선에 따른 그래디언트 추정</span>
+<span class="fig-title"><b>Figure 3.</b> 기준선에 따른 그래디언트 추정</span>
 
 기준선별 그래디언트 추정의 평균(왼쪽)과 표준편차(오른쪽)를 참 그래디언트로 나눈 값입니다.
 </figcaption>
@@ -185,7 +194,7 @@ $k_1$ 도 비편향입니다. $k_3$ 은 $k_1$ 에 기댓값이 0인 $r - 1$ 을 
 <figure markdown>
 ![KL 추정량의 편향과 표준편차](images/15-kl-estimators.png)
 <figcaption markdown>
-<span class="fig-title"><b>Figure 3.</b> KL 추정량의 편향과 표준편차</span>
+<span class="fig-title"><b>Figure 4.</b> KL 추정량의 편향과 표준편차</span>
 
 분포 차이 $\mu$ 에 따른 세 추정량의 상대 편향(왼쪽)과 상대 표준편차(오른쪽)입니다. $\mu$ 가 크면 $k_3$ 곡선이 흔들립니다.
 </figcaption>
@@ -218,7 +227,7 @@ $$
 <figure markdown>
 ![그래디언트가 0인 그룹과 표준편차 정규화의 가중치](images/15-zero-gradient.png)
 <figcaption markdown>
-<span class="fig-title"><b>Figure 4.</b> 그래디언트가 0인 그룹과 표준편차 정규화의 가중치</span>
+<span class="fig-title"><b>Figure 5.</b> 그래디언트가 0인 그룹과 표준편차 정규화의 가중치</span>
 
 왼쪽은 정답률 $p$ 별로 그룹 보상이 전부 같아 그래디언트가 0일 확률, 오른쪽은 $G = 8$ 에서의 기대 갱신 크기입니다.
 </figcaption>
@@ -256,7 +265,7 @@ $n$ 은 기하 분포이고 $\mathbb{E}[n] = 1/\sigma$ 이므로 $\mathbb{E}[1 -
 <figure markdown>
 ![길이 정규화에 따른 응답 길이](images/15-length-bias.png)
 <figcaption markdown>
-<span class="fig-title"><b>Figure 5.</b> 길이 정규화에 따른 응답 길이</span>
+<span class="fig-title"><b>Figure 6.</b> 길이 정규화에 따른 응답 길이</span>
 
 보상이 길이와 무관해도 길이 정규화 방식에 따라 오답(왼쪽)과 정답(오른쪽) 응답의 기대 길이가 달라집니다.
 </figcaption>
@@ -280,6 +289,15 @@ $$
 
 토큰 손실은 응답마다 다른 길이 대신 전역 상수로 나눕니다. 논문은 마스크 평균의 분모 `mask.sum(axis=dim)` 을 생성 예산 같은 상수 `MAX_TOKENS` 로 바꾸라고 제안합니다. 이렇게 하면 목적이 원래 정책 그래디언트(그룹 평균 기준선 REINFORCE)와 같은 방향이 됩니다. 2절의 항등식에 따라 이것은 RLOO에 $(G-1)/G$ 를 곱한 값입니다.
 
+<figure class="arch-diagram" markdown>
+![Dr. GRPO의 두 가지 편향 제거](images/15-dr-grpo.svg)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 7.</b> Dr. GRPO의 두 가지 편향 제거</span>
+
+GRPO의 표준편차 정규화($\div \operatorname{std}$)와 길이 정규화($1/|y_i|$)를 제거해 질문 수준 난이도 편향과 응답 수준 길이 편향을 동시에 없앱니다.
+</figcaption>
+</figure>
+
 ### DAPO
 
 DAPO(Yu et al., 2025)는 대규모 RLVR 시스템에서 네 가지를 바꿉니다. 목적 함수는 다음과 같습니다.
@@ -298,6 +316,15 @@ R_{length}(y) = \begin{cases} 0, & |y| \le L_{max} - L_{cache} \\ \dfrac{(L_{max
 $$
 
 논문은 $L_{max} = 16{,}384$, $L_{cache} = 4{,}096$ 을 씁니다. 전체 생성 한도는 20,480토큰입니다. Qwen2.5-32B 기본 모델에서 DAPO는 AIME 2024 50점을 얻었고, 단순 GRPO는 30점이었다고 보고합니다. 논문의 단계별 절제 표는 기법을 하나씩 더한 점수를 보입니다. 잘린 응답 필터 36점, clip-higher 38점, 부드러운 길이 벌점 41점, 토큰 수준 손실 42점, 동적 샘플링 50점입니다. 가장 큰 증가는 동적 샘플링에서 나왔습니다.
+
+<figure class="arch-diagram" markdown>
+![DAPO의 네 가지 핵심 기법](images/15-dapo-methods.svg)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 8.</b> DAPO의 네 가지 핵심 기법</span>
+
+비대칭 클립(Clip-Higher), 그래디언트 0 그룹을 거르는 동적 샘플링, 전체 토큰 합 기반 손실 정규화, 잘린 응답 필터 및 부드러운 길이 벌점을 결합합니다.
+</figcaption>
+</figure>
 
 ## 5. GSPO: 시퀀스 수준 중요도 비
 
@@ -342,6 +369,15 @@ $$
 
 GSPO의 식은 $\nabla s_i = s_i \nabla \log s_i = s_i \cdot \frac{1}{|y_i|}\sum_t \nabla \log \pi_{i,t}$ 에서 바로 나옵니다. 차이는 토큰 가중치입니다. GRPO는 토큰마다 자기 비 $w_{i,t}$ 로 가중합니다. 이 값은 토큰마다 제각각 흔들립니다. GSPO는 한 응답의 모든 토큰에 같은 가중치 $s_i$ 를 줍니다. 논문은 이것이 GRPO의 불안정 요인을 없앤다고 말합니다.
 
+<figure class="arch-diagram" markdown>
+![GRPO의 토큰 수준 비와 GSPO의 시퀀스 수준 비 비교](images/15-gspo-sequence-ratio.svg)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 9.</b> GRPO의 토큰 수준 비와 GSPO의 시퀀스 수준 비 비교</span>
+
+GRPO는 토큰마다 흔들리는 $w_{i,t}$ 에 클립을 걸어 긴 응답과 MoE 라우팅에서 잡음이 커집니다. GSPO는 길이 정규화한 기하 평균 비 $s_i$ 를 한 응답의 모든 토큰에 똑같이 적용하고 응답 단위로 클립합니다.
+</figcaption>
+</figure>
+
 ### GSPO-token
 
 멀티턴 과제처럼 토큰마다 다른 어드밴티지 $\hat A_{i,t}$ 가 필요할 때가 있습니다. GSPO-token은 정지 그래디언트 연산자 $\operatorname{sg}[\cdot]$ 를 써서 비를 다음과 같이 정의합니다.
@@ -363,7 +399,7 @@ toy 시퀀스 정책을 만듭니다. 어휘는 32개입니다. 위치마다 옛
 <figure markdown>
 ![길이에 따른 중요도 비의 분산](images/15-ratio-variance.png)
 <figcaption markdown>
-<span class="fig-title"><b>Figure 6.</b> 길이에 따른 중요도 비의 분산</span>
+<span class="fig-title"><b>Figure 10.</b> 길이에 따른 중요도 비의 분산</span>
 
 응답 길이에 따른 세 중요도 비의 표준편차(왼쪽)와 길이 1,024에서의 분포(오른쪽)입니다.
 </figcaption>
@@ -401,6 +437,15 @@ toy 시퀀스 정책을 만듭니다. 어휘는 32개입니다. 위치마다 옛
 - **REINFORCE++** 는 프롬프트별 작은 그룹 대신 전역 배치 전체로 어드밴티지를 정규화합니다. 크리틱이 없는 방법입니다.
 - **VAPO** 는 반대 방향입니다. 가치 모델을 유지하고 가치 모델 편향, 길이가 제각각인 시퀀스, 희소 보상을 함께 다룹니다. 초록은 Qwen 32B 기반 AIME 2024 60.4점을 보고합니다.
 
+<figure class="arch-diagram" markdown>
+![최근 RLVR 변형 기법 비교](images/15-rlvr-variants.svg)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 11.</b> 최근 RLVR 변형 기법 비교</span>
+
+반성 토큰의 그래디언트를 살리는 CISPO(상단)와, 정규화·가치 모델·기하 평균·하이브리드 클립 등 GRPO의 각 요소를 변형한 후속 기법들(하단)입니다.
+</figcaption>
+</figure>
+
 ## 7. toy RLVR 실험
 
 ### 설정
@@ -416,7 +461,7 @@ toy 시퀀스 정책을 만듭니다. 어휘는 32개입니다. 위치마다 옛
 <figure markdown>
 ![toy RLVR 학습 곡선](images/15-toy-rlvr.png)
 <figcaption markdown>
-<span class="fig-title"><b>Figure 7.</b> toy RLVR 학습 곡선</span>
+<span class="fig-title"><b>Figure 12.</b> toy RLVR 학습 곡선</span>
 
 문제 64개의 평균 정답 확률(왼쪽)과 토큰당 평균 엔트로피(오른쪽)입니다(20번 평균).
 </figcaption>

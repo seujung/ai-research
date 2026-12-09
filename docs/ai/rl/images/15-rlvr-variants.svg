@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580">
+  <defs>
+    <style>
+      .f { font-family: Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="580" fill="#ffffff"/>
+
+  <!-- Top Wide Panel: CISPO -->
+  <rect x="24" y="20" width="1032" height="226" rx="12" fill="#F8FAFC" stroke="#1565C0" stroke-width="1.6"/>
+  <path d="M 24 32 Q 24 20 36 20 L 1044 20 Q 1056 20 1056 32 L 1056 64 L 24 64 Z" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.6"/>
+  <text x="540" y="48" text-anchor="middle" class="f" font-size="15" font-weight="700" fill="#1565C0">CISPO (MiniMax-M1): 클립 대신 정지 그래디언트 가중치 sg(r̂_{i,t}) 사용</text>
+
+  <!-- Left sub-box: PPO/GRPO -->
+  <rect x="44" y="80" width="484" height="148" rx="10" fill="#FEF0EC" stroke="#C62828" stroke-width="1.3"/>
+  <text x="286" y="106" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#C62828">PPO / GRPO 클립: 범위 밖 토큰 기울기 = 0</text>
+  <rect x="66" y="122" width="132" height="36" rx="6" fill="#ffffff" stroke="#C62828" stroke-width="1.3"/>
+  <text x="132" y="145" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#C62828">"Wait"</text>
+  <rect x="214" y="122" width="132" height="36" rx="6" fill="#ffffff" stroke="#C62828" stroke-width="1.3"/>
+  <text x="280" y="145" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#C62828">"However"</text>
+  <rect x="362" y="122" width="144" height="36" rx="6" fill="#ffffff" stroke="#C62828" stroke-width="1.3"/>
+  <text x="434" y="145" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#C62828">"Recheck"</text>
+  <text x="286" y="186" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#1E293B">저확률 반성 토큰은 첫 갱신 뒤 비가 커져 잘려 나감</text>
+  <text x="286" y="208" text-anchor="middle" class="f" font-size="11.5" fill="#C62828">→ 중요 추론 전환 토큰의 학습 신호 소실</text>
+
+  <!-- Right sub-box: CISPO -->
+  <rect x="552" y="80" width="484" height="148" rx="10" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.4"/>
+  <text x="794" y="106" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#2E7D32">CISPO: 목적 = sg(r̂_{i,t}) · Â_{i,t} · log π_θ(o_{i,t})</text>
+  <rect x="574" y="122" width="132" height="36" rx="6" fill="#ffffff" stroke="#2E7D32" stroke-width="1.4"/>
+  <text x="640" y="145" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">"Wait" ✓</text>
+  <rect x="722" y="122" width="132" height="36" rx="6" fill="#ffffff" stroke="#2E7D32" stroke-width="1.4"/>
+  <text x="788" y="145" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">"However" ✓</text>
+  <rect x="870" y="122" width="144" height="36" rx="6" fill="#ffffff" stroke="#2E7D32" stroke-width="1.4"/>
+  <text x="942" y="145" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">"Recheck" ✓</text>
+  <text x="794" y="186" text-anchor="middle" class="f" font-size="12" font-weight="600" fill="#1E293B">가중치 r̂ 만 자르고 log π_θ 의 그래디언트는 항상 유지</text>
+  <text x="794" y="208" text-anchor="middle" class="f" font-size="11.5" font-weight="600" fill="#2E7D32">→ 모든 반성 토큰이 그래디언트에 남음</text>
+
+  <!-- Bottom 2x2 Cards -->
+  <!-- Card 1: REINFORCE++ -->
+  <rect x="24" y="266" width="504" height="138" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="44" y="284" width="150" height="32" rx="6" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.3"/>
+  <text x="119" y="305" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#1565C0">REINFORCE++</text>
+  <text x="210" y="305" class="f" font-size="12" font-weight="600" fill="#475569">크리틱 없음 · 전역 배치 정규화</text>
+  <text x="44" y="344" class="f" font-size="12.5" fill="#1E293B">• 프롬프트별 소그룹(G) 대신 <tspan font-weight="700" fill="#1565C0">전역 배치 전체</tspan>의 평균·표준편차로 정규화</text>
+  <text x="44" y="370" class="f" font-size="12.5" fill="#1E293B">• 작은 그룹에서 생기는 기준선 잡음과 분산 변동을 완화</text>
+
+  <!-- Card 2: VAPO -->
+  <rect x="552" y="266" width="504" height="138" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="572" y="284" width="110" height="32" rx="6" fill="#FFF3E0" stroke="#D84315" stroke-width="1.3"/>
+  <text x="627" y="305" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#D84315">VAPO</text>
+  <text x="698" y="305" class="f" font-size="12" font-weight="600" fill="#475569">학습된 가치 모델(크리틱) 재도입</text>
+  <text x="572" y="344" class="f" font-size="12.5" fill="#1E293B">• 그룹 기준선 대신 <tspan font-weight="700" fill="#D84315">가치 모델</tspan>을 유지해 중간 토큰 신용 할당 강화</text>
+  <text x="572" y="370" class="f" font-size="12.5" fill="#1E293B">• 가치 편향, 가변 길이 시퀀스, 희소 보상 문제를 통합 해결</text>
+
+  <!-- Card 3: GMPO -->
+  <rect x="24" y="422" width="504" height="138" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="44" y="440" width="110" height="32" rx="6" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.3"/>
+  <text x="99" y="461" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#6A1B9A">GMPO</text>
+  <text x="170" y="461" class="f" font-size="12" font-weight="600" fill="#475569">토큰 목적의 기하 평균</text>
+  <text x="44" y="500" class="f" font-size="12.5" fill="#1E293B">• 토큰별 대리 목적을 산술 평균 대신 <tspan font-weight="700" fill="#6A1B9A">기하 평균</tspan>으로 결합</text>
+  <text x="44" y="526" class="f" font-size="12.5" fill="#1E293B">• 일부 극단적인 토큰 중요도 비가 전체 갱신을 흔드는 현상 억제</text>
+
+  <!-- Card 4: DHPO -->
+  <rect x="552" y="422" width="504" height="138" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <rect x="572" y="440" width="110" height="32" rx="6" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.3"/>
+  <text x="627" y="461" text-anchor="middle" class="f" font-size="13.5" font-weight="700" fill="#2E7D32">DHPO</text>
+  <text x="698" y="461" class="f" font-size="12" font-weight="600" fill="#475569">토큰 비 + 시퀀스 비 혼합</text>
+  <text x="572" y="500" class="f" font-size="12.5" fill="#1E293B">• GRPO의 토큰 비와 GSPO의 시퀀스 비를 <tspan font-weight="700" fill="#2E7D32">하이브리드로 혼합</tspan></text>
+  <text x="572" y="526" class="f" font-size="12.5" fill="#1E293B">• 각 갈래에 맞는 별도 클립을 적용해 안정성과 세밀함 절충</text>
+</svg>
