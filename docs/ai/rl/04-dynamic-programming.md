@@ -62,7 +62,7 @@ $v_\pi$ 는 이 갱신의 고정점입니다. $v_k = v_\pi$ 를 넣으면 벨만
 
     *직관*: 현재 추정표를 한 칸씩 주변 칸들의 평균과 즉시 보상으로 덮어쓰기를 반복하면, 결국 전체 표가 자기 모순 없는 참값에 수렴합니다.
 
-    - **관련 기초 문서**: [가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [기댓값](../../math/probability/03-expectation.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [3. 기댓값](../../math/probability/03-expectation.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 ### 기대 갱신
 
@@ -204,7 +204,7 @@ $$
 
     *직관*: "한 번만 새 정책을 써도 기존보다 낫다"는 조건을 매 시점 도미노처럼 이어 붙이면 결국 영원히 새 정책을 쓰는 편이 낫다는 결론에 닿습니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [확률 과정](../../math/probability/05-stochastic-processes.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 ### 탐욕적 개선
 
@@ -251,7 +251,7 @@ $$
 
     *직관*: 매 상태에서 당장 가장 점수가 높은 행동으로 갈아탔는데도 점수가 그대로라면, 이미 모든 상태에서 최선의 선택을 하고 있었다는 뜻입니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 확률적 정책에도 같은 논리가 통합니다. 최댓값 행동이 여럿이면 그 행동들에만 확률을 나누면 됩니다. 4×4 격자의 아랫줄 그림에서 화살표가 여럿인 칸이 이런 경우입니다.
 
@@ -335,7 +335,7 @@ $$
 
     *직관*: 441개 상태 쌍의 전이를 일일이 곱해 더하는 4중 반복문을 행렬 곱 두 번(`P1 @ V @ P2.T`)으로 압축해 계산 속도를 크게 높였습니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
 
 ```python
 W = P1 @ V @ P2.T                       # expected next value for each post-move state
@@ -402,7 +402,7 @@ $$
 
     *직관*: 매번 시험 점수를 완벽히 채점한 뒤 전략을 바꾸는 대신, 한 번 채점할 때마다 곧바로 최선의 행동 기준만 반영해 점수를 끌어올립니다.
 
-    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 1. 모든 $s \in \mathcal{S}^+$ 에서 $V(s)$ 를 초기화합니다. $V(\text{종료}) = 0$ 입니다.
 2. 반복합니다: $\Delta \leftarrow 0$. 각 $s$ 에서 $v \leftarrow V(s)$, $V(s) \leftarrow \max_a \sum_{s', r} p(s', r \mid s, a)[r + \gamma V(s')]$, $\Delta \leftarrow \max(\Delta, |v - V(s)|)$.
@@ -574,7 +574,7 @@ $T_\pi$ 의 증명은 더 쉽습니다. $\max_a$ 대신 $\pi(a \mid s)$ 가중 �
 
     *직관*: 벨만 연산자 $T_*$ 를 한 번 적용할 때마다 두 추정표 사이의 최대 오차가 할인율 $\gamma$ 비율 이상으로 쪼그라듭니다.
 
-    - **관련 기초 문서**: [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 ### 바나흐 고정점 정리로부터
 
@@ -618,7 +618,7 @@ $$
 
     *직관*: 매 스윕마다 남은 오차가 적어도 $\gamma$ 배로 줄어드므로, 초기 오차가 아무리 커도 지수적으로 빠르게 유일한 정답 $v_*$ 에 수렴합니다.
 
-    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 3장의 5×5 격자 세계($\gamma = 0.9$)에서 이 상한을 확인했습니다.
 

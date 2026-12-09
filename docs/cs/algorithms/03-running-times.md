@@ -389,7 +389,7 @@ $|\hat\phi| < 1$ 이므로 $|\hat\phi^i| / \sqrt{5} < 1/2$ 입니다. 따라서 
 
     **직관**: 점화식 $F_i = F_{i-1} + F_{i-2}$ 는 거듭제곱 $x^i$ 꼴의 해를 두 개 가집니다. 초기값이 두 해를 섞는 비율을 정합니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ## 4. 정리
 

@@ -101,7 +101,7 @@ $P$ 가 특이 행렬이어도 됩니다. $P$ 가 곡률을 주지 않는 방향
 
     한 줄 직관: **목적 함수의 곡률이 없는 평평한 방향($\mathcal{N}(P)$)이라 하더라도, 제약 조건이 그 방향의 이동을 막아 준다면($\mathcal{N}(A)$ 에 속하지 않는다면) KKT 연립방정식은 유일한 해를 가집니다.**
 
-    - **관련 기초 문서**: [5. 쌍대성](05-duality.md), [선형대수학 개요](../linear-algebra/index.md), [행렬 미적분학 개요](../matrix-calculus/index.md)
+    - **관련 기초 문서**: [5. 쌍대성](05-duality.md), [선형대수](../linear-algebra/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md)
 
 ## 2. 등식 제약을 다루는 세 가지 방법
 
@@ -212,7 +212,7 @@ $Ax = b$ 이므로 첫 식은 $A \Delta x = 0$ 입니다. 두 식을 모으면 �
 
     한 줄 직관: **곡면을 2차 그릇으로 근사해 제약 평면 위에서 바닥을 찾는 것과, 비선형 KKT 방정식을 1차로 선형화해 0이 되는 점을 찾는 것은 수학적으로 완전히 같은 KKT 시스템을 줍니다.**
 
-    - **관련 기초 문서**: [9. 제약 없는 최소화](09-unconstrained.md), [5. 쌍대성](05-duality.md), [행렬 미적분학 개요](../matrix-calculus/index.md)
+    - **관련 기초 문서**: [9. 제약 없는 최소화](09-unconstrained.md), [5. 쌍대성](05-duality.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md)
 
 ### Newton decrement
 
@@ -305,7 +305,7 @@ $$
 
     한 줄 직관: **$\lambda(x)^2 / 2$ 는 2차 그릇 모델에서 현재 위치와 바닥 사이의 높이 차이이고, 곡률($\nabla^2 f$)을 단위 행렬로 치환하면 그래디언트에서 제약 평면과 수직인 성분만 빼 버린 사영 경사 방향이 됩니다.**
 
-    - **관련 기초 문서**: [9. 제약 없는 최소화](09-unconstrained.md), [선형대수학 개요](../linear-algebra/index.md)
+    - **관련 기초 문서**: [9. 제약 없는 최소화](09-unconstrained.md), [선형대수](../linear-algebra/index.md)
 
 <figure markdown>
 ![등식 제약 아래의 뉴턴법](images/10-newton-2d.png)
@@ -427,7 +427,7 @@ $$
 
     한 줄 직관: **원시-쌍대 뉴턴 방향은 KKT 오차의 크기를 현재 오차 크기와 같은 속도로 줄여 주며, 선형 제약 덕분에 보폭 $t=1$ 을 한 번만 밟아도 등식 제약 위반이 즉시 0이 됩니다.**
 
-    - **관련 기초 문서**: [9. 제약 없는 최소화](09-unconstrained.md), [행렬 미적분학 개요](../matrix-calculus/index.md), [수치해석 개요](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [9. 제약 없는 최소화](09-unconstrained.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 ## 5. 예제: analytic center
 
@@ -542,7 +542,7 @@ $H^{-1}$ 계산이 $O(n)$ 이고, 전체 비용은 $AH^{-1}A^\top$ 를 만드는
 
     한 줄 직관: **변수 $v$ 를 먼저 치환해 없애면 부정부호였던 큰 KKT 시스템이 작고 양의 정부호인 $p \times p$ 시스템으로 바뀌어 가장 빠른 촐레스키 분해를 쓸 수 있습니다.**
 
-    - **관련 기초 문서**: [선형대수학 개요](../linear-algebra/index.md), [수치해석 개요](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 ## 핵심 정리
 

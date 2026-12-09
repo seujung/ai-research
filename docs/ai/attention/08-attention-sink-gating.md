@@ -184,7 +184,7 @@ $z'_h = 0$ 이면 분모에 1을 더하는 것과 같습니다. 이 형태는 "s
 
     5. 본문 표의 $z'_h = 0$인 경우는 $\exp(0) = 1$이므로 분모에 정확히 $1$을 더한 것과 같습니다.
     - **직관**: 분모에 $\exp(z'_h)$를 더하는 것은 "값이 $\mathbf{0}$인 투명 토큰"을 하나 두고 남는 확률을 그리로 흘려보내는 것과 같아서, 실제 토큰 간 비율은 유지한 채 전체 출력 크기만 줄여 줍니다.
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
 
 ### 수치 예제
 
@@ -282,7 +282,7 @@ $\mathbf{W}_O^{(i)}\mathbf{W}_V^{(i)}$ 는 랭크가 $d_h$ 이하인 선형 사�
 
     4. 반면 시그모이드 게이트 $\mathbf{g}_{t,i} = \sigma(\mathbf{x}_t\mathbf{W}_g^{(i)})$를 중간에 끼워 $\mathbf{W}_O^{(i)}(\mathbf{o}_{t,i} \odot \mathbf{g}_{t,i})$로 만들면, $\mathbf{g}_{t,i}$가 현재 토큰 $\mathbf{x}_t$에 따라 비선형으로 변하기 때문에 $\mathbf{W}_O^{(i)}$가 $\mathbf{W}_V^{(i)}$와 하나로 합쳐지지 않습니다.
     - **직관**: 게이트가 없으면 $\mathbf{W}_V$와 $\mathbf{W}_O$가 중간에 아무 방해 없이 한 덩어리 행렬로 합쳐지지만, 그 사이에 현재 토큰에 따라 열고 닫히는 시그모이드 밸브를 두면 비선형 표현력이 살아나고 원할 때 출력도 0으로 끌 수 있습니다.
-    - **관련 기초 문서**: [2. 멀티헤드 어텐션](02-multi-head.md), [선형대수 개관](../../math/linear-algebra/index.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
+    - **관련 기초 문서**: [2. 멀티헤드 어텐션](02-multi-head.md), [선형대수](../../math/linear-algebra/index.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
 
 **2. 희소성.** 논문은 학습된 게이트 값이 대부분 0 근처라고 보고했습니다. 헤드가 쿼리에 따라 출력을 끄는 데 게이트를 씁니다.
 

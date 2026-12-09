@@ -116,7 +116,7 @@ $i$ 가 없다면 해는 $e^{-\omega t}$ 처럼 지수적으로 줄어들 뿐입
 
     **직관**: 계수가 실수이면 해는 줄어들고, 계수가 순허수이면 해는 크기를 지킨 채 복소평면에서 돕니다. 전체 확률이 보존되려면 뒤쪽이어야 합니다.
 
-    - **관련 기초 문서**: [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 ## 2. 통계적 해석 (1.2절)
 
@@ -308,7 +308,7 @@ $\rho(x)\,dx$ 가 "$x$ 와 $x + dx$ 사이에서 발견할 확률"입니다. 이
 
     **직관**: 확률 밀도는 확률이 아니라 단위 길이당 확률입니다. 폭을 곱해야 확률이 됩니다. 그래서 $\rho$ 자체는 1보다 커도 됩니다.
 
-    - **관련 기초 문서**: [확률 변수와 분포](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 ## 4. 규격화 (1.4절)
 
@@ -732,7 +732,7 @@ $$
 
     **직관**: 가우스 함수의 푸리에 변환은 다시 가우스 함수입니다. 한쪽 폭이 다른 쪽 폭의 역수에 비례하므로 두 폭의 곱이 일정합니다. 수학 교재는 지수에 $2\pi$ 를 넣는 규약을 써서 상수가 조금 다릅니다.
 
-    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [확률 변수와 분포](../../math/probability/02-random-variables.md)
+    - **관련 기초 문서**: [3. 푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [2. 확률 변수와 분포](../../math/probability/02-random-variables.md)
 
 <figure markdown>
 ![가우스 파동 묶음의 위치 분포와 운동량 분포](images/01-gaussian-xp.png)

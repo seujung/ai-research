@@ -217,7 +217,7 @@ $$
 
     **직관**: 유도에 쓴 것은 확률 밀도의 두 성질과 결과가 $\pm 1$ 이라는 사실뿐입니다. 물리 법칙은 하나도 들어가지 않았습니다. 그래서 이 부등식이 깨지면 가정, 곧 국소 숨은 변수 자체가 틀린 것입니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 이것이 **벨 부등식**(Bell inequality)입니다. 어떤 숨은 변수든, 어떤 분포 $\rho$ 든, 국소적이기만 하면 이 부등식을 지켜야 합니다.
 
@@ -345,7 +345,7 @@ $|S| = 2\sqrt{2} \approx 2.828 > 2$ 입니다. 축 간격을 $\theta$ 로 두고
 
     **직관**: 고전 모형에서는 네 결과가 모두 미리 정해져 있어서 한 묶음이 $\pm 2$ 를 넘지 못합니다. 양자역학에서는 네 값을 한꺼번에 가진 $\lambda$ 가 없습니다. 네 상관 함수가 서로 다른 측정에서 나오므로 합이 $2$ 를 넘을 수 있습니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
 
 <figure markdown>
 ![축 간격에 따른 CHSH 값](images/12-chsh.png)
@@ -547,7 +547,7 @@ $n \to \infty$ 에서 생존 확률은 1로 갑니다. 측정을 멈추지 않�
 
     **직관**: 한 구간에서 떠날 확률이 $(T/n)^2$ 에 비례하면 $n$ 구간의 합은 $1/n$ 로 줄어듭니다. $T/n$ 에 비례하면 합이 $n$ 과 무관합니다. 제논 효과는 양자 전이가 짧은 시간에 $t^2$ 으로 시작한다는 사실에서 나옵니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
 
 ### 수치 예
 

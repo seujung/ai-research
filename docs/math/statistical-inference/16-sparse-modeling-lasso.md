@@ -57,7 +57,7 @@ $$
 
     즉, 라쏘의 $\ell_1$ 제약은 좌표축 위에 뾰족한 꼭짓점을 만들어 오차 등고선이 닿을 때 일부 계수를 자연스럽게 $0$에 걸리게 합니다.
 
-    - **관련 기초 문서**: [7장. 제임스-스타인 추정과 리지 회귀](07-james-stein-ridge.md), [볼록 최적화 개관](../convex-optimization/index.md), [선형대수학 개관](../linear-algebra/index.md)
+    - **관련 기초 문서**: [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [볼록 최적화](../convex-optimization/index.md), [선형대수](../linear-algebra/index.md)
 
 <figure markdown>
 ![16장: 라쏘(L1) 대 리지(L2)의 기하학과 LAR 정규화 경로](images/ch16-lasso-geometry-lar.svg)
@@ -133,7 +133,7 @@ $$
 
     즉, 활성 변수 목록과 부호가 유지되는 구간 동안 라쏘의 해는 $\lambda$가 변함에 따라 똑바른 직선을 그리며 움직입니다.
 
-    - **관련 기초 문서**: [볼록 최적화 개관](../convex-optimization/index.md), [행렬 미적분학 개관](../matrix-calculus/index.md), [선형대수학 개관](../linear-algebra/index.md)
+    - **관련 기초 문서**: [볼록 최적화](../convex-optimization/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [선형대수](../linear-algebra/index.md)
 
 ---
 
@@ -177,7 +177,7 @@ $$
 
     즉, 라쏘는 변수를 고르는 탐색 비용과 계수 크기를 깎는 수축 효과가 정확히 상쇄되어 선택된 변수 수만큼만 자유도를 씁니다.
 
-    - **관련 기초 문서**: [12장. 교차검증과 예측오차 추정](12-cross-validation-cp.md), [7장. 제임스-스타인 추정과 리지 회귀](07-james-stein-ridge.md), [확률론 개관](../probability/index.md)
+    - **관련 기초 문서**: [12. 교차 검증과 Cp 예측 오차 추정](12-cross-validation-cp.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [확률론](../probability/index.md)
 
 반면 수축 없는 전진 단계적 회귀는 탐색 비용 때문에 변수 하나를 고를 때마다 자유도를 $1$보다 크게 소모합니다.
 
@@ -232,7 +232,7 @@ $$
 
     즉, 좌표 하강법은 한 번에 한 변수만 떼어내 크기가 문턱값보다 작으면 $0$으로 잘라내고 크면 그만큼 줄여서 전체 문제를 아주 빠르게 풉니다.
 
-    - **관련 기초 문서**: [볼록 최적화 개관](../convex-optimization/index.md), [7장. 제임스-스타인 추정과 리지 회귀](07-james-stein-ridge.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [볼록 최적화](../convex-optimization/index.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 `spam` 데이터에 모든 쌍별 상호작용 항을 추가하면 예측 변수가 $p = 3061$개로 늘어납니다. 주효과만 넣은 라쏘의 검증 오차는 $0.071$이었습니다. 상호작용 항을 포함한 라쏘는 최대 활성 변수 $682$개를 거치며 $6$초 만에 적합되고 검증 오차를 $0.057$까지 낮춥니다. 반면 전진 단계적 로지스틱 회귀는 $134$개 변수에서 수렴 문제로 중단되었고 검증 오차는 $0.064$에 머물렀습니다.
 
@@ -270,7 +270,7 @@ $$
 
     즉, 라쏘가 특정 변수를 고른 사건은 데이터 공간의 선형 부등식 울타리 안에 들어온 것이므로, 그 울타리 안쪽만 남겨 재조정해야 거짓 양성 없는 $p$-값을 구할 수 있습니다.
 
-    - **관련 기초 문서**: [20장. 선택 후 추론](20-post-selection-inference.md), [확률론 개관](../probability/index.md), [선형대수학 개관](../linear-algebra/index.md)
+    - **관련 기초 문서**: [20. 모형 선택 이후의 추론](20-post-selection-inference.md), [확률론](../probability/index.md), [선형대수](../linear-algebra/index.md)
 
 `HIV` 약물 내성 데이터($30$개 돌연변이 후보 위치)에서 $10$-겹 교차검증($\lambda = 0.003$)으로 라쏘를 적합하면 $7$개 위치(`s5, s8, s9, s16, s25, s26, s28`)가 선택됩니다. 선택을 무시한 단순 $95\%$ 신뢰구간에서는 $3$개가 유의하고 $2$개가 경계에 걸칩니다. 그러나 선택 조건을 반영한 신뢰구간은 폭이 훨씬 넓어지며, `s25` 한 위치만 통계적으로 유의하게 남습니다.
 

@@ -65,7 +65,7 @@ $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 는 크기가 고정된 **상태(
 
     4. 계산량 기호 $O(\cdot)$는 입력 크기가 커질 때 연산과 메모리가 어떤 비율로 늘어나는지 나타냅니다. 이전 모든 키·값을 보관하면 토큰 수 $n$에 비례해 $O(nd)$ 비용이 들지만, 순환식에서는 $d_v \times d_k$ 행렬 하나만 갱신하고 곱하므로 토큰당 비용이 $O(d_k d_v)$로 문맥 길이 $n$과 무관해집니다.
     - **직관**: 곱하는 순서를 "(값) × (키·쿼리 숫자)"에서 "(값·키 행렬 누적) × (쿼리)"로 바꾸면, 과거 기억을 고정 크기 행렬 하나에 압축해 둘 수 있습니다.
-    - **관련 기초 문서**: [1. 스케일드 내적 어텐션](01-scaled-dot-product.md), [선형대수 개관](../../math/linear-algebra/index.md), [7. 상태 공간 모델(SSM)과 Mamba의 수학](../../math/differential-equations/07-ssm-mamba-ai.md)
+    - **관련 기초 문서**: [1. 스케일드 내적 어텐션](01-scaled-dot-product.md), [선형대수](../../math/linear-algebra/index.md), [7. 상태 공간 모델(SSM)과 Mamba의 수학](../../math/differential-equations/07-ssm-mamba-ai.md)
 
 <figure markdown>
 ![행렬 단위로 본 선형 어텐션의 전체 흐름](images/a07-pipeline.png)
@@ -144,7 +144,7 @@ $$
 
     3. $\mathbf{S}_t = \mathbf{S}_{t-1} + \mathbf{v}_t \phi(\mathbf{k}_t)^\top$와 $\mathbf{z}_t = \mathbf{z}_{t-1} + \phi(\mathbf{k}_t)$ 모두 직전 값에 새 토큰 항 하나만 더하면 되므로, 분자와 분모 모두 문맥 길이와 무관한 $O(1)$ 상태로 순환 계산됩니다.
     - **직관**: 분자는 "값·키 특징의 누적 행렬"로, 분모는 "키 특징의 누적 합 벡터"로 따로 압축해 두면, 나눗셈 정규화가 포함된 가중 평균도 순환식으로 계산할 수 있습니다.
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
 
 Katharopoulos et al.(2020)은 $\phi(x) = \operatorname{elu}(x) + 1$ 을 써서 가중치가 양수가 되게 했습니다.
 지수 함수는 무한 차원 특징 사상에 해당하므로 유한한 $\phi$ 로는 정확히 흉내 낼 수 없습니다. 선형 어텐션은 처음부터 다른 함수입니다.
@@ -220,7 +220,7 @@ $$
     $$
 
     - **직관**: 델타 규칙은 매 토큰마다 "상태 행렬이 현재 키-값 쌍을 맞추도록 제곱 오차를 경사 하강 한 걸음으로 줄이는 온라인 학습"입니다.
-    - **관련 기초 문서**: [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 ### 같은 예제를 델타 규칙으로
 
@@ -319,7 +319,7 @@ Hugging Face Transformers의 `modeling_qwen3_next.py` 에서 Gated DeltaNet층�
 
     5. 따라서 수직인 나머지 $d_k - 1$개 방향의 고윳값은 모두 $1$입니다. 여기에 $\alpha_t$를 곱하면 전체 전이 행렬 $\alpha_t(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top)$의 고윳값은 $\alpha_t(1-\beta_t)$와 $\alpha_t$가 됩니다. 또한 $e^A > 0$이고 $\operatorname{softplus}(a_t + \Delta) > 0$이므로 $g_t = -e^A\operatorname{softplus}(a_t + \Delta) < 0$이 보장되고, 지수 함수 $\alpha_t = e^{g_t}$는 항상 $(0, 1)$ 안에 머뭅니다.
     - **직관**: 키의 길이를 1로 맞추고 $\alpha_t, \beta_t \in (0, 1)$로 제한하면, 상태가 어떤 방향으로도 폭주하지 않고 "현재 키 방향은 $\alpha_t(1-\beta_t)$로 빨리 지우고 나머지 방향은 $\alpha_t$로 서서히 잊는" 안정적인 기억 장치가 됩니다.
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
 
 키 헤드보다 값 헤드가 많습니다(Qwen3.5-397B: 키 헤드 16, 값 헤드 64). 쿼리·키 헤드 하나를 값 헤드 4개가 공유하므로, [3장](03-mqa-gqa.md)의 GQA와 비슷한 공유 구조입니다.
 
@@ -414,7 +414,7 @@ $$
 
     5. $\mathbf{U}$를 구한 뒤 각 시점의 출력 $\mathbf{o}_t^\top = \mathbf{q}_t^\top\mathbf{S}_t^\top = \mathbf{q}_t^\top\mathbf{S}_0^\top + \sum_{i \le t}(\mathbf{q}_t^\top\mathbf{k}_i)\mathbf{u}_i^\top$를 행으로 모으면 $\mathbf{O} = \mathbf{Q}\mathbf{S}_0^\top + \operatorname{tril}(\mathbf{Q}\mathbf{K}^\top)\mathbf{U}$가 되고, 청크 끝 상태 $\mathbf{S}_C = \mathbf{S}_0 + \sum_{i=1}^C \mathbf{u}_i\mathbf{k}_i^\top$는 행렬 곱 $\mathbf{S}_C = \mathbf{S}_0 + \mathbf{U}^\top\mathbf{K}$로 계산됩니다.
     - **직관**: 청크 안의 순차 의존성을 "모든 미래 영향이 0인 하삼각 연립방정식" 하나로 바꿔 두면, 한 번의 행렬·삼각 연산으로 보정량 $\mathbf{U}$를 구해 다음 청크로 상태 $\mathbf{S}_C$만 넘길 수 있습니다.
-    - **관련 기초 문서**: [선형대수 개관](../../math/linear-algebra/index.md), [3. 행렬 지수와 상태 천이 행렬](../../math/differential-equations/03-matrix-exponential.md), [7. 상태 공간 모델(SSM)과 Mamba의 수학](../../math/differential-equations/07-ssm-mamba-ai.md)
+    - **관련 기초 문서**: [선형대수](../../math/linear-algebra/index.md), [3. 행렬 지수와 상태 천이 행렬](../../math/differential-equations/03-matrix-exponential.md), [7. 상태 공간 모델(SSM)과 Mamba의 수학](../../math/differential-equations/07-ssm-mamba-ai.md)
 
 ```mermaid
 flowchart LR

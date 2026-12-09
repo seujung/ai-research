@@ -141,7 +141,7 @@ $$
 
     한 줄 직관: **꺾이고 미분 불가능한 $\max$ 와 절댓값은, 상한 변수 $t$ 하나를 빌려 양쪽 벽($-t$ 와 $+t$) 사이에 가두는 선형 부등식으로 완전히 바꿀 수 있습니다.**
 
-    - **관련 기초 문서**: [볼록 함수](03-convex-functions.md), [선형대수 개요](../linear-algebra/index.md), [근사와 피팅](06-approximation.md)
+    - **관련 기초 문서**: [3. 볼록 함수](03-convex-functions.md), [선형대수](../linear-algebra/index.md), [6. 근사와 피팅](06-approximation.md)
 
 ## 3. 볼록 최적화 문제
 
@@ -235,7 +235,7 @@ $$
 
     한 줄 직관: **더 낮은 먼 점 $y$ 가 있다면 $x$ 와 $y$ 를 잇는 내리막 선분 위의 가까운 점 $z$ 도 반드시 $x$ 보다 낮아야 하므로, 갇히는 가짜 골짜기가 생길 수 없습니다.**
 
-    - **관련 기초 문서**: [볼록 집합](02-convex-sets.md), [볼록 함수](03-convex-functions.md), [신경망 최적화](../../ai/d2l/09-optimization.md)
+    - **관련 기초 문서**: [2. 볼록 집합](02-convex-sets.md), [3. 볼록 함수](03-convex-functions.md), [9. 최적화 알고리즘](../../ai/d2l/09-optimization.md)
 
 ### 미분 가능한 목적 함수의 최적성 조건
 
@@ -299,7 +299,7 @@ $x_i > 0$ 인 좌표에서는 그 방향의 기울기가 0이고, 기울기가 �
 
     한 줄 직관: **최적해에서는 가능 집합 안쪽의 어떤 방향으로도 내리막($\nabla f_0(x)^\top (y - x) < 0$)이 열려 있지 않아야 하며, 기울기가 $0$ 이 아니더라도 벽($Ax=b$ 또는 $x_i=0$)이 그 방향을 막고 있으면 최적입니다.**
 
-    - **관련 기초 문서**: [행렬 미적분 개요](../matrix-calculus/index.md), [선형대수 개요](../linear-algebra/index.md), [쌍대성](05-duality.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [선형대수](../linear-algebra/index.md), [5. 쌍대성](05-duality.md)
 
 ## 4. 표준 볼록 문제의 계층
 
@@ -410,7 +410,7 @@ $$
 
     한 줄 직관: **타원체 안에서 내적을 가장 크게 만드는 최악의 공격 방향은 언제나 $P_i^\top x$ 와 나란한 방향이며, 그 피해 크기는 정확히 $\lVert P_i^\top x \rVert_2$ 입니다.**
 
-    - **관련 기초 문서**: [선형대수 개요](../linear-algebra/index.md), [근사와 피팅](06-approximation.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [6. 근사와 피팅](06-approximation.md)
 
 ### 준정부호 계획(SDP)
 
@@ -500,7 +500,7 @@ $$
 
     한 줄 직관: **로그 치환 $y = \log x$ 는 곱셈과 거듭제곱을 덧셈과 상수배로 펴 주어, 비볼록인 기하 계획법을 매끈한 볼록 log-sum-exp 문제로 바꿉니다.**
 
-    - **관련 기초 문서**: [볼록 함수](03-convex-functions.md), [실해석학 개요](../real-analysis/index.md)
+    - **관련 기초 문서**: [3. 볼록 함수](03-convex-functions.md), [실해석학 기초](../real-analysis/index.md)
 
 교재의 상자 설계 예가 전형적입니다. 높이 $h$, 너비 $w$, 깊이 $d$ 인 상자의 부피 $hwd$ 를 최대화하되, 벽 면적
 $2(hw + hd) \le A_{\text{wall}}$, 바닥 면적 $wd \le A_{\text{flr}}$, 비율 $\alpha \le h/w \le \beta$ 를 지켜야 합니다.

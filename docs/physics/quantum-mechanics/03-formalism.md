@@ -99,7 +99,7 @@ $T \alpha = \lambda \alpha$ 를 만족하는 $\alpha \ne 0$ 을 **고유벡터**
 
     **직관**: 측정값은 실수여야 하고, 서로 다른 측정 결과에 해당하는 상태는 구별되어야 합니다. 에르미트 조건 하나가 두 요구를 모두 채웁니다. 함수 공간에서도 내적을 적분으로 바꾸면 같은 증명이 그대로 통합니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
 
 ### 손계산 예: 2×2 실수 대칭 행렬
 
@@ -385,7 +385,7 @@ $$
 
     **직관**: $k \ne 0$ 이면 $e^{ikx}$ 의 양과 음이 상쇄되고, $k = 0$ 에서만 값이 쌓입니다. 이 극한은 각 점에서 함숫값이 수렴한다는 뜻이 아닙니다. 매끄러운 함수와 곱해 적분한 값이 수렴한다는 뜻입니다.
 
-    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
+    - **관련 기초 문서**: [3. 푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [7. 함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
 
 $A = 1/\sqrt{2\pi\hbar}$ 로 잡으면 $\langle f_{p'} | f_p \rangle = \delta(p - p')$ 입니다. 크로네커 델타 $\delta_{mn}$ 자리에 디랙 델타가 들어간 셈입니다.
 이것을 **디랙 규격화**(Dirac normalization)라고 합니다. 위치의 고유 함수 $g_y(x) = \delta(x - y)$ 도 마찬가지로 $\langle g_{y'} | g_y \rangle = \delta(y - y')$ 입니다.
@@ -552,7 +552,7 @@ $$
 
     **직관**: 위치 표현과 운동량 표현은 같은 벡터를 다른 기저에서 본 성분입니다. 푸리에 변환은 두 기저 사이의 길이를 바꾸지 않는 좌표 변환입니다.
 
-    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [3. 푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 ## 4. 불확정성 원리 (3.4절)
 
@@ -598,7 +598,7 @@ $f = (\hat A - \langle A \rangle)\Psi$, $g = (\hat B - \langle B \rangle)\Psi$ �
 
     **직관**: 빗변은 밑변보다 짧을 수 없다는 피타고라스 정리입니다. $g$ 의 길이는 $f$ 방향 그림자의 길이보다 작을 수 없습니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 남은 것은 $|\langle f | g \rangle|^2$ 의 하한입니다. 복소수 $z = \langle f | g \rangle$ 를 실수부와 허수부로 씁니다. $z = x + iy$ 이면 $|z|^2 = x^2 + y^2 \ge y^2$ 입니다.
 $y$ 는 $y = \frac{z - z^*}{2i}$ 입니다.

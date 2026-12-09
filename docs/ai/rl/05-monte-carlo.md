@@ -58,7 +58,7 @@ $$
 
     *직관*: 과거 이득들을 전부 기억할 필요 없이, "기존 평균 + (1/횟수) × (새 결과 - 기존 평균)" 한 줄로 평균을 실시간으로 고쳐 나갑니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [표본과 극한 정리](../../math/probability/04-sampling-limits.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 DP와 비교하면 차이가 분명합니다. DP는 모든 다음 상태에 대한 기댓값을 모델로 계산합니다. MC는 샘플 하나의 실제 결과를 씁니다. 또한 MC는 다른 상태의 추정값을 쓰지 않습니다. 즉 **부트스트래핑(bootstrapping)** 을 하지 않습니다.
 
@@ -299,7 +299,7 @@ $$
 
     *직관*: 탐색용 최소 확률 $\varepsilon/m$ 을 떼어 놓고 남은 $(1-\varepsilon)$ 만큼의 확률을 전부 최고 행동에 몰아주기 때문에, 다른 어떤 $\varepsilon$-soft 정책보다도 기대 점수가 낮아질 수 없습니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [4. 동적 계획법](04-dynamic-programming.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 동적 계획법](04-dynamic-programming.md)
 
 알고리즘은 MC ES의 5번만 바꿉니다. 탐욕 행동 $A^* = \arg\max_a Q(S_t, a)$ 를 구하고 $\pi(\cdot \mid S_t)$ 를 위의 ε-탐욕 분포로 둡니다.
 
@@ -367,7 +367,7 @@ $$
 
     *직관*: 다른 사람($b$)이 겪은 경험이라도, 내($\pi$)가 그 행동을 했을 확률이 얼마나 더 높거나 낮은지 비율($\rho$)만큼 점수에 가중치를 곱해 주면 내 평균 점수를 정확히 추정할 수 있습니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [기댓값](../../math/probability/03-expectation.md), [확률 과정](../../math/probability/05-stochastic-processes.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [3. 기댓값](../../math/probability/03-expectation.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md)
 
 작은 수치 예를 봅니다. 행동이 둘이고 $b$ 는 균등합니다. $\pi$ 는 결정적입니다. 세 단계 동안 $b$ 가 우연히 $\pi$ 와 같은 행동을 했다면 $\rho = (1/0.5)^3 = 8$ 입니다. 한 번이라도 다른 행동을 했다면 $\rho = 0$ 입니다. 목표 정책이 할 법한 궤적은 크게 키우고, 하지 않을 궤적은 지웁니다.
 
@@ -418,7 +418,7 @@ $$
 
     *직관*: 보통 IS는 평균이 정확하지만 가끔 엄청난 배율($\rho$)이 나와 점수가 폭주할 수 있고, 가중 IS는 배율들의 합으로 나누어 점수가 폭주하지 않게 막는 대신 초반엔 행동 정책 쪽으로 약간 치우칩니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [표본과 극한 정리](../../math/probability/04-sampling-limits.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md)
 
 ### 단일 상태 블랙잭 예제
 
@@ -481,7 +481,7 @@ $$
 
     *직관*: 궤적 길이가 한 번 길어질 때마다 발생할 확률은 $0.45$ 배로 줄어드는데, 제곱된 보정 배율 $\rho^2$ 은 $4$ 배로 불어나므로 둘을 곱한 기여도가 오히려 $1.8$ 배씩 커져 분산이 폭발합니다.
 
-    - **관련 기초 문서**: [확률 변수](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 <figure markdown>
 ![무한 분산 예제](images/05-infinite-variance.png)
@@ -547,7 +547,7 @@ $$
 
     *직관*: 일반 증분 평균의 스텝 크기 $1/n$ 에서, 분자 $1$ 을 "새 표본의 비중 $W_n$"으로, 분모 $n$ 을 "지금까지 쌓인 총 비중 $C_n$"으로 바꾼 형태입니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [2. 다중 선택 밴딧](02-bandits.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [2. 다중 선택 밴딧](02-bandits.md)
 
 수치 예를 봅니다. 이득과 가중치가 $(G, W) = (1, 2), (-1, 4), (1, 0)$ 순서로 들어옵니다.
 

@@ -99,7 +99,7 @@ $k = 10$, $B = 300$ 이면 항상 계단은 10, 항상 엘리베이터는 30입�
 
     **직관**: 이미 낸 대여비가 구매비와 같아진 순간에 사면, 어떤 경우에도 최적 비용의 약 두 배 안에 머뭅니다. 경쟁비는 모든 입력에서 본 비율의 상한입니다.
 
-    - **관련 기초 문서**: [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 ## 3. 탐색 리스트 유지
 
@@ -212,7 +212,7 @@ FORESEE의 비용은 $x$ 의 위치 이상입니다. 그 위치는 $|BB| + |AB| 
 
     **직관**: 퍼텐셜은 MTF가 FORESEE보다 뒤처진 정도를 저축처럼 기록합니다. 저축이 0에서 시작해 음수가 되지 않으므로 총비용 비교가 성립합니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 !!! note "정리"
     MOVE-TO-FRONT는 4-경쟁적입니다. 즉 어떤 요청 열에서도 MTF의 총비용은 미래를 아는 어떤 알고리즘의 총비용의 4배 이하입니다.
@@ -320,7 +320,7 @@ $j$ 번째 옛 요청이 미스일 확률은 "그때까지 들어온 새 블록 
 
     **직관**: 구간이 진행될수록 표시되지 않은 옛 블록이 줄어 미스 확률의 분모가 $k, k-1, \ldots$ 로 내려갑니다. 그 역수의 합이 조화수입니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 시뮬레이션
 

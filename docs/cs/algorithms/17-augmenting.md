@@ -210,7 +210,7 @@ def os_rank(path_to_x):
 
     **직관**: 최댓값 하나가 기준보다 작으면 나머지도 모두 작습니다. 그래서 숫자 하나로 서브트리 전체를 건너뜁니다.
 
-    - **관련 기초 문서**: [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 **구간 트리(interval tree)** 는 동적 구간 집합에서 다음 세 연산을 지원합니다.
 

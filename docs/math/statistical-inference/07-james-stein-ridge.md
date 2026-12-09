@@ -67,7 +67,7 @@ $$
 
     5. **한 줄 직관**: 관측 오차(분산 $1$)가 섞인 개별 수치 $x_i$ 를 사전분포의 중심 $M$ 쪽으로 $1 - B = \frac{1}{A+1}$ 비율만큼 당겨 주면, 조금의 편향을 감수하는 대신 분산을 크게 줄여 전체 오차 제곱합이 $B$ 배로 작아집니다.
 
-    - **관련 기초 문서**: [3장 베이즈 추론](03-bayesian-inference.md), [5장 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [3. 베이즈 추론](03-bayesian-inference.md), [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론](../probability/index.md)
 
 사전분포의 모수 $(M, A)$를 모를 때는 주변분포 $x_i \sim \mathcal{N}(M, A + 1)$에서 이를 추정합니다. 표본평균 $\hat{M} = \bar{x}$를 쓰고, 제곱합 $S = \sum_{i=1}^N (x_i - \bar{x})^2 \sim (A + 1)\chi^2_{N-1}$의 성질을 이용하면 $N > 3$일 때 $B$의 비편향 추정량 $\hat{B} = 1 - (N - 3) / S$를 얻습니다. 이를 결합한 식이 **제임스–스타인 추정량**입니다.
 
@@ -117,7 +117,7 @@ $$
 
     5. **한 줄 직관**: 모수 $M$ 을 $\bar{x}$ 로 추정하느라 $1(1-B)$, 모수 $B$ 를 $\hat{B}$ 로 추정하느라 $2(1-B)$ 만큼의 비용이 들지만, $N \ge 4$ 이면 $NB + 3(1-B) < N$ 이 되어 여전히 MLE보다 유리합니다.
 
-    - **관련 기초 문서**: [6장 경험적 베이즈](06-empirical-bayes.md), [5장 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [6. 경험적 베이즈 (Empirical Bayes)](06-empirical-bayes.md), [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론](../probability/index.md)
 
 예를 들어 $N = 20, A = 1$($B = 0.5$)이면 MLE 위험은 $20$, 베이즈 위험은 $10$, 제임스–스타인 위험은 $11.5$가 됩니다. **제임스–스타인 정리**에 따르면 사전분포 가정이 없더라도 $x_i \mid \mu_i \sim \mathcal{N}(\mu_i, 1)$이 독립이고 $N \ge 4$이면, *모든* $\boldsymbol{\mu} \in \mathbb{R}^N$에 대해 다음 부등식이 성립합니다.
 
@@ -165,7 +165,7 @@ $$
 
     5. **한 줄 직관**: 확률이 $0$ 이나 $1$ 근처로 갈수록 원래 이항 분산이 작아지고 $0.5$ 근처에서 커지는데, 역사인 함수가 양 끝을 늘려 주면서 모든 타율 구간에서 관측 분산이 똑같이 $1$ 이 되도록 평탄화합니다.
 
-    - **관련 기초 문서**: [4장 피셔의 최대우도추정](04-fisherian-mle.md), [5장 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [4. 피셔 추론과 최대 우도 추정](04-fisherian-mle.md), [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론](../probability/index.md)
 
 변환된 값에 제임스–스타인 추정량을 적용하면 수축 계수 $\hat{B} = 0.34$를 얻습니다. 예측 결과를 남은 시즌 실제 타율과 비교한 총 제곱예측오차는 다음과 같습니다.
 
@@ -227,7 +227,7 @@ $$
 
     5. **한 줄 직관**: 변수들이 겹쳐 $\boldsymbol{S}$ 의 일부 고윳값 $d_j$ 가 $0$ 에 가까워져도, 분모에 $\lambda$ 를 더하면 $\frac{d_j}{d_j + \lambda}$ 비율로 불안정한 방향의 계수를 강하게 $0$ 쪽으로 수축시켜 폭주를 막아 줍니다.
 
-    - **관련 기초 문서**: [선형대수 기초](../linear-algebra/index.md), [행렬 미적분 기초](../matrix-calculus/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 당뇨병 진행도 데이터($n = 442$명, $p = 10$개 예측변수, $\hat{\sigma} = 54.1$)에서 최소제곱 추정량은 변수 간 강한 상관관계 때문에 불안정합니다. $\lambda = 0.1$로 리지 회귀를 적용하면 회귀계수와 표준편차가 크게 안정됩니다.
 
@@ -264,7 +264,7 @@ $$
 
     5. **한 줄 직관**: 제임스–스타인 회귀 규칙은 모든 회귀계수를 같은 비율로 줄이기 때문에 전체 예측 오차는 줄이지만, 공선성이 심한 특정 방향만 골라 강하게 눌러 주는 리지 회귀와 달리 개별 계수의 불안정성은 해결하지 못합니다.
 
-    - **관련 기초 문서**: [선형대수 기초](../linear-algebra/index.md), [16장 희소 모형과 라쏘](16-sparse-modeling-lasso.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [16장. 희소 모형과 라쏘](16-sparse-modeling-lasso.md)
 
 ---
 

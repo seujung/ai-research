@@ -81,7 +81,7 @@ Kimi Linear 보고서는 상태를 $\mathbf{S} \in \mathbb{R}^{d_k \times d_v}$ 
 
     5. $\mathbf{P} = \mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top$과 $\mathbf{D} = \operatorname{Diag}(\boldsymbol{\alpha}_t)$를 다시 대입하면 논문의 식 $\big(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top\big)\operatorname{Diag}(\boldsymbol{\alpha}_t)\mathbf{S}_{t-1}^\top + \beta_t\mathbf{k}_t\mathbf{v}_t^\top$와 정확히 일치합니다.
     - **직관**: 오른쪽에 대각 행렬을 곱하면 열(키 채널)마다 독립적으로 크기를 줄일 수 있고, 두 인자가 모두 대칭 행렬이라 행·열 방향을 뒤집어 써도 계산 내용은 완전히 같습니다.
-    - **관련 기초 문서**: [7. 선형 어텐션과 Gated DeltaNet](07-linear-attention.md), [선형대수 개관](../../math/linear-algebra/index.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
+    - **관련 기초 문서**: [7. 선형 어텐션과 Gated DeltaNet](07-linear-attention.md), [선형대수](../../math/linear-algebra/index.md), [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
 
 <figure markdown>
 ![행렬 단위로 본 KDA의 전체 흐름](images/a09-pipeline.png)
@@ -308,7 +308,7 @@ $\mathbf{M}_t$ 는 대각 행렬에서 랭크 1 행렬을 뺀 **DPLR(Diagonal-Pl
 
     5. 여기서 $\mathbf{a}_t = \beta_t\mathbf{k}_t$, $\mathbf{b}_t = \boldsymbol{\alpha}_t \odot \mathbf{k}_t$이므로, 두 벡터가 서로 독립이 아니라 모두 같은 키 $\mathbf{k}_t$에서 나온다는 제약이 걸려 있습니다.
     - **직관**: "채널별 감쇠 뒤 현재 키 방향 지우기"라는 두 단계 연산을 전개해 합치면 "대각 행렬 빼기 랭크-1 행렬"이라는 깔끔한 DPLR 전이 행렬 하나가 됩니다.
-    - **관련 기초 문서**: [7. 선형 어텐션과 Gated DeltaNet](07-linear-attention.md), [선형대수 개관](../../math/linear-algebra/index.md), [5. 고윳값, SVD와 반복 직교화](../../math/numerical-analysis/05-eigen-svd-iterative.md)
+    - **관련 기초 문서**: [7. 선형 어텐션과 Gated DeltaNet](07-linear-attention.md), [선형대수](../../math/linear-algebra/index.md), [5. 고윳값, SVD와 반복 직교화](../../math/numerical-analysis/05-eigen-svd-iterative.md)
 
 ### 보고서가 밝힌 효율
 

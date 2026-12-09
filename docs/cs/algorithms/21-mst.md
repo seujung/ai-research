@@ -117,7 +117,7 @@ $A \subseteq T$ 인 MST $T$ 가 있습니다. $(u, v) \in T$ 이면 증명이 �
 
     **직관**: 컷을 건너는 간선은 어차피 하나 필요합니다. 가장 가벼운 간선으로 바꿔도 트리는 유지되고 무게는 늘지 않습니다.
 
-    - **관련 기초 문서**: [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
+    - **관련 기초 문서**: [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
 
 ### 따름 정리: 연결 요소 단위로 보기
 
@@ -233,7 +233,7 @@ $|E| < |V|^2$ 이므로 $\lg E = O(\lg V)$ 이고, 전체 실행 시간은 $O(E 
 
     **직관**: 간선이 아무리 많아도 정점 수의 제곱을 넘지 못합니다. 로그를 취하면 제곱은 두 배가 될 뿐입니다.
 
-    - **관련 기초 문서**: [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 ## 3. Prim 알고리즘
 

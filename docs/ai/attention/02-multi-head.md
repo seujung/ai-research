@@ -60,7 +60,7 @@ $$
 
     **직관**: 헤드들을 이어 붙여 큰 행렬 $\mathbf{W}_O$ 한 번만 곱하는 구현 트릭은, 각 헤드가 각자의 출력 변환 $\mathbf{W}_O^{(i)}$ 를 거쳐 얻은 결과를 잔차 스트림에 독립적으로 더하는 것과 수학적으로 완전히 똑같습니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../../math/linear-algebra/index.md), [스케일드 내적 어텐션](01-scaled-dot-product.md)
+    - **관련 기초 문서**: [선형대수](../../math/linear-algebra/index.md), [1. 스케일드 내적 어텐션](01-scaled-dot-product.md)
 
 ## 2. 작동 원리: 텐서 모양 따라가기
 
@@ -167,7 +167,7 @@ $$
 
     **직관**: 쿼리를 $-i$ 칸, 키를 $+j$ 칸(여기에 키 내용의 $+1$ 칸) 돌렸으므로, 두 벡터가 이루는 사잇각은 오직 둘 사이의 상대 거리 $j - i + 1$ 에만 의존하고 자기 앞칸($j = i - 1$)에서 각도가 $0$ 이 되어 $\cos(0) = 1$ 로 최대 점수를 얻습니다.
 
-    - **관련 기초 문서**: [직교성과 내적](../../math/linear-algebra/03-orthogonality.md), [복소수와 회전](../../math/fourier-analysis/01-complex-rotation.md), [RoPE와 주파수 해석](../../math/fourier-analysis/07-rope-frequency-ai.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [7. AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md)
 
 | 거리 $j - i$ | $-1$ (바로 앞) | $0$ 또는 $-2$ | $-3$ | $-4$ | $-5$ |
 | --- | --- | --- | --- | --- | --- |
@@ -246,7 +246,7 @@ $$
 
     **직관**: 헤드 하나는 소프트맥스 분포 하나만 만들 수 있으므로, 두 기준을 한 헤드에 몰아넣으면 두 기준을 **따로 읽지 못하고 동시에 만족하는 토큰에만** 가중치가 쏠립니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../../math/linear-algebra/index.md), [직교성과 내적](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [선형대수](../../math/linear-algebra/index.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 쿼리 "가"(7)에서 "고양이"(6)는 5.39점, 자기 자신 "가"(7)는 $2.17 + 4.0 = 6.17$ 점, 앞의 "가"(2)는 $-0.90 + 4.0 = 3.10$ 점이 됩니다.
 소프트맥스는 자기 자신에 0.655, "고양이"에 0.30, 앞의 "가"에 0.031을 줍니다. 바로 앞 토큰도, 앞에 나온 같은 토큰도 분명하게 읽지 못합니다. 두 기준이 동시에 맞는 자기 자신에게 가중치가 몰립니다.
@@ -371,7 +371,7 @@ $h d_h = d_{\text{model}}$ 이면 네 사상 행렬의 매개변수는 합해서
 
     **직관**: 겉보기에는 $d_{\text{model}} \times d_{\text{model}}$ 크기의 큰 변환처럼 보여도, 중간에 $d_h$ 차원이라는 좁은 문을 지나기 때문에 헤드 하나가 한 번에 전달할 수 있는 독립 정보의 자유도는 최대 $d_h$ 차원으로 제한됩니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../../math/linear-algebra/index.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md)
+    - **관련 기초 문서**: [선형대수](../../math/linear-algebra/index.md), [2. 벡터 공간](../../math/linear-algebra/02-vector-spaces.md)
 
 ### 최근 모델의 선택
 

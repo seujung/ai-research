@@ -79,7 +79,7 @@ $$
 
     한 줄 직관: **미래 $1$ 개를 맞힐 때는 미래 자체의 무작위 잡음($1$)이 커서 추정 방법 차이가 가려지지만, 평균을 여러 개 예측할수록 추정 정확도의 차이가 그대로 드러납니다.**
 
-    - **관련 기초 문서**: [6. 경험적 베이즈 (Empirical Bayes)](06-empirical-bayes.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [6. 경험적 베이즈 (Empirical Bayes)](06-empirical-bayes.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [확률론](../probability/index.md)
 
 ## 12.2 교차 검증
 
@@ -120,7 +120,7 @@ $$
 
     한 줄 직관: **교차 검증은 '내 손에 있는 이 특정 모형'의 오차보다 '이 학습 알고리즘이 크기 $N(1-1/J)$ 데이터에서 평균적으로 내는 오차'를 편향 없이 추정합니다.**
 
-    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 초신성 데이터($N = 39$)에 13-겹(그룹 크기 3) 교차 검증을 적용하면 $\widehat{\mathrm{Err}}_{\mathrm{cv}} = 1.17$ 로 $\mathrm{err} = 0.72$ 보다 $62\%$ 크며, $R^2$ 는 $0.701$ 로 내려갑니다.
 스팸 데이터($N = 4061, p = 57$)의 로지스틱 회귀에서는 $\mathrm{err} = 0.064$(오분류 295건)가 10-겹 교차 검증 후 $\widehat{\mathrm{Err}}_{\mathrm{cv}} = 0.069$ 로 $8\%$ 증가합니다.
@@ -218,7 +218,7 @@ $$
 
     한 줄 직관: **예측값이 자기 데이터 $y_i$ 와 닮아지는 만큼($\mathrm{cov}$) 훈련 오차는 줄어들고, 정확히 그 $2$ 배만큼 겉보기 오차가 실제 예측 오차보다 낙관적으로 작아집니다.**
 
-    - **관련 기초 문서**: [확률론 기초](../probability/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 이 틀에서 주요 고전·현대 기법들이 통일됩니다.
 
@@ -280,7 +280,7 @@ $$
 
     한 줄 직관: **선형 모형의 자유도는 행렬 대각합 $\mathrm{tr}(M)$ 이고, 비선형 모형에서는 내 값 $y_i$ 가 내 예측값 $\hat{\mu}_i$ 를 끌어당기는 민감도 $\partial \hat{\mu}_i / \partial y_i$ 의 합이 곧 유효 자유도입니다.**
 
-    - **관련 기초 문서**: [선형대수학 기초](../linear-algebra/index.md), [행렬 미적분 기초](../matrix-calculus/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 ??? note "수식 배경과 전개: 공분산 페널티가 어떻게 아카이케 정보 기준(AIC)과 같아질까?"
 
@@ -317,7 +317,7 @@ $$
 
     한 줄 직관: **AIC의 모수 페널티 $+2p$ 는 공분산 페널티의 낙관성 보정항 $2\,\mathrm{cov}(\hat{\mu}_i, y_i)$ 를 로그우도 척도로 옮겨 적은 것입니다.**
 
-    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [8. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [정보이론 기초](../information-theory/index.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [8. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [정보 이론](../information-theory/index.md)
 
 모형 가정이 타당하다면 모수적 부트스트랩으로 $\widehat{\mathrm{Err}}_{\mathrm{cv}}$ 의 노이즈를 평균 낸 부트스트랩 평활(라오-블랙웰화)이 공분산 페널티 추정량과 가까워지며, 교차 검증보다 분산이 작습니다.
 

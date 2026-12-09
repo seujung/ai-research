@@ -67,7 +67,7 @@ $3p^2 - 2p^3 < p$ 를 풀면 $p < 1/2$ 일 때 부호화로 오류가 줄어듭�
 
     **직관**: 부호화하지 않으면 오류 확률이 $p$ 에 비례합니다. 부호화하면 오류 두 개가 겹쳐야 하므로 $p^2$ 에 비례합니다. $p$ 가 작을수록 $p^2$ 은 훨씬 더 작습니다.
 
-    - **관련 기초 문서**: [잡음 채널 부호화 정리](../../math/information-theory/05-noisy-channel.md), [확률 변수와 분포](../../math/probability/02-random-variables.md)
+    - **관련 기초 문서**: [5. 잡음 채널 부호화 정리](../../math/information-theory/05-noisy-channel.md), [2. 확률 변수와 분포](../../math/probability/02-random-variables.md)
 
 오류를 고칠 때 세 비트를 다 읽어 다수결을 내거나 원래 비트로 복호화(decoding)할 필요는 없습니다.
 첫째 비트와 둘째 비트의 패리티($b_1 \oplus b_2$), 첫째 비트와 셋째 비트의 패리티($b_1 \oplus b_3$)만 보조 비트(신드롬)에 기록하면 비트 값 자체를 모르고도 어느 비트가 뒤집혔는지 찾아 고칠 수 있습니다. 계산 내내 부호화된 상태로 연산하고 복구하는 설계를 **결함 허용**(fault-tolerant)이라고 부릅니다.
@@ -132,7 +132,7 @@ $$
 
     **직관**: $2 \times 2$ 행렬은 성분이 네 개이므로 기저 행렬 네 개로 모두 표현됩니다. $\{I, X, Z, XZ\}$ 가 그 기저이고, 어떤 1큐비트 오류도 이 네 가지의 조합입니다.
 
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [2. 벡터 공간](../../math/linear-algebra/02-vector-spaces.md)
 
 놀라운 결론이 여기서 나옵니다. 연속적인 미소 회전 오류(예: $R_x(\theta) = \cos\frac{\theta}{2}I - i\sin\frac{\theta}{2}X$)를 포함한 **모든** 1큐비트 오류는 이산적인 네 파울리 연산자 $\{I, X, Z, XZ(=-iY)\}$ 의 선형 결합입니다!
 양자 오류 정정 조건(Knill–Laflamme 조건, Equation 10.4.29)은 부호어 $\lvert 0_{\text{enc}} \rangle, \lvert 1_{\text{enc}} \rangle$ 와 정정 가능한 오류 집합 $\{\hat{E}_j^Q\}$ 에 대해 다음과 같습니다.
@@ -215,7 +215,7 @@ $$
 
     **직관**: 오류 상태가 이미 안정자의 고유상태이므로 신드롬 측정은 상태를 바꾸지 않습니다. 측정값은 $\alpha, \beta$ 와 무관하고 오류의 종류에만 의존합니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [잡음 채널 부호화 정리](../../math/information-theory/05-noisy-channel.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [5. 잡음 채널 부호화 정리](../../math/information-theory/05-noisy-channel.md)
 
 <figure markdown>
 ![3큐비트 비트 반전 부호의 부호화 및 비복호 신드롬 측정 회로](images/10-bitflip-code-circuit.png)
@@ -346,7 +346,7 @@ $$
 
     **직관**: 오류율은 단계마다 제곱되어 이중 지수적으로 줄어듭니다. 뉴턴법의 2차 수렴과 같은 꼴입니다. 비용은 단계마다 $d$ 배가 되어 지수적으로만 늘어납니다. 이 차이 때문에 필요한 단계 수가 적고 비용이 다항 로그에 그칩니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [비선형 방정식과 뉴턴법](../../math/numerical-analysis/06-nonlinear-roots-newton.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [6. 비선형 방정식과 뉴턴법](../../math/numerical-analysis/06-nonlinear-roots-newton.md)
 
 따라서 **임계값 정리**(Threshold Theorem, **Theorem 10.6.2**)가 성립합니다. 물리 게이트 오류율 $p$ 가 일정 임계값 $p_{\text{th}}$ 아래에 있기만 하면, $S$ 게이트 양자 회로를 오류 $\varepsilon$ 이하로 시뮬레이션하는 데 드는 총 게이트 수는 $O\left(S \log^m \frac{S}{\varepsilon}\right)$ 으로 **다항 로그 오버헤드**만 듭니다.
 

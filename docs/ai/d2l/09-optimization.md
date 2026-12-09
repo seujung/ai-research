@@ -106,7 +106,7 @@ $$
 
     **직관**: 볼록 함수는 그릇 모양입니다. 여러 점에서 잰 높이의 평균은 평균 위치에서 잰 높이보다 낮을 수 없습니다.
 
-    - **관련 기초 문서**: [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [변분 자유 에너지와 ELBO](../../math/information-theory/06-variational-free-energy.md)
+    - **관련 기초 문서**: [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md), [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [6. 변분 자유 에너지와 ELBO](../../math/information-theory/06-variational-free-energy.md)
 
 "함숫값의 평균은 평균의 함숫값보다 작지 않다"로 읽습니다. $X$ 가 1과 3을 같은 확률로 갖고 $f(x)=x^2$ 이면 $f(E[X]) = 2^2 = 4$ 이고 $E[f(X)] = (1+9)/2 = 5$ 입니다. 이 차이 $5-4=1$ 이 바로 $X$ 의 분산입니다. 젠센 부등식은 로그 우도의 하한(ELBO)을 유도할 때 자주 쓰입니다.
 
@@ -207,7 +207,7 @@ $\eta=0.2$ 는 0.06에 도착하지만, $\eta=0.05$ 는 느리고 $\eta=1.1$ 은
 
     **직관**: 경사 하강법 한 스텝은 오차를 일정 비율로 줄이는 축약 사상입니다. 학습률은 가장 가파른 방향에 맞춰 정하므로, 완만한 방향은 조건수가 클수록 오래 걸립니다.
 
-    - **관련 기초 문서**: [조건수와 수치적 안정성](../../math/numerical-analysis/03-condition-number.md), [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [비선형 계, 평형점과 리아푸노프 안정성](../../math/differential-equations/06-nonlinear-stability.md)
+    - **관련 기초 문서**: [3. 조건수와 수치적 안정성](../../math/numerical-analysis/03-condition-number.md), [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [6. 비선형 계, 평형점과 리아푸노프 안정성](../../math/differential-equations/06-nonlinear-stability.md)
 
 ### 뉴턴법과 전처리
 
@@ -258,7 +258,7 @@ $$
 
     **직관**: 경사 하강법은 기울기만 보고 정해진 보폭으로 움직입니다. 뉴턴법은 곡률로 보폭을 정합니다. 곡률이 큰 방향은 짧게, 작은 방향은 길게 움직입니다.
 
-    - **관련 기초 문서**: [헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md), [비선형 방정식과 뉴턴법](../../math/numerical-analysis/06-nonlinear-roots-newton.md), [제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [5. 헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md), [6. 비선형 방정식과 뉴턴법](../../math/numerical-analysis/06-nonlinear-roots-newton.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 이차 함수에서는 한 스텝 만에 최솟값에 도착합니다. 위 예에서 $(-5,-2)$ 는 바로 $(0,0)$ 이 됩니다. $f(x)=\cosh(0.5x)$, $x_0=1$ 로 비교합니다.
 
@@ -335,7 +335,7 @@ $$
 
     **직관**: 고정 학습률은 "빨리 다가가기"와 "덜 흔들리기"를 맞바꿉니다. 두 비용이 같아지는 지점이 최선이고, 그 값은 스텝 수의 제곱근에 반비례합니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 $\eta = r/(L\sqrt{T})$ 로 고정하면 우변은 $rL/\sqrt{T}$ 가 됩니다. 수렴 속도는 $O(1/\sqrt{T})$ 입니다. $r=1$, $L=2$ 이면 $T=100$ 에서 상한은 $0.2$ 이고 $T=10000$ 에서 $0.02$ 입니다. 스텝을 100배 늘려야 오차 상한이 10분의 1로 줄어듭니다.
 
@@ -459,7 +459,7 @@ $\beta=0$ 이면 일반 경사 하강법입니다. 조건수가 나쁜 이차 �
 
     **직관**: 모멘텀은 직전 이동을 기억하는 2차 점화식입니다. 진동하는 방향에서는 직전 이동이 다음 기울기와 반대 부호라서 서로 상쇄됩니다. 그만큼 더 큰 학습률을 견딥니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [비선형 계, 평형점과 리아푸노프 안정성](../../math/differential-equations/06-nonlinear-stability.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [6. 비선형 계, 평형점과 리아푸노프 안정성](../../math/differential-equations/06-nonlinear-stability.md)
 
 ## 7. Adagrad
 

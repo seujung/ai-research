@@ -200,7 +200,7 @@ $$
 
     **직관**: 5단계의 식은 6장의 1차 섭동 공식과 같은 꼴입니다. 짧은 시간 동안 해밀토니안이 바뀐 양을 섭동으로 보면, 에너지 변화는 그 섭동의 기댓값입니다. 4단계의 식은 6장의 1차 파동 함수 공식과 같은 꼴이고, 분모의 에너지 차도 같은 곳에서 나옵니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 따라서 계수 방정식은 다음과 같이 나뉩니다.
 
@@ -257,7 +257,7 @@ $$
 
     **직관**: 계수가 실수이면 해가 커지거나 줄어들고, 순허수이면 위상만 돕니다. 규격화 조건이 계수를 순허수로 묶어 두기 때문에 단열 과정에서는 점유 확률이 바뀌지 않습니다.
 
-    - **관련 기초 문서**: [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
+    - **관련 기초 문서**: [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
 
 $\gamma_m$ 은 실수입니다. 규격화 $\langle \psi_m | \psi_m \rangle = 1$ 을 미분하면 $\langle \psi_m | \dot{\psi}_m \rangle$ 이 순허수임을 알 수 있기 때문입니다.
 처음에 $c_n(0) = 1$ 이고 나머지가 0이었으면 다음이 결론입니다.
@@ -500,7 +500,7 @@ $$
 
     **직관**: 열린 경로의 위상은 양 끝에서 고유 상태의 위상을 어떻게 골랐는지에 따라 달라집니다. 닫힌 경로에서는 그 선택이 상쇄됩니다. 전자기학에서 벡터 퍼텐셜은 게이지에 따라 달라도 닫힌 경로를 지나는 선속은 같은 것과 같은 구조입니다.
 
-    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
+    - **관련 기초 문서**: [1. 스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
 
 ### 예: 스핀 ½ 의 베리 위상
 

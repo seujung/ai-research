@@ -64,7 +64,7 @@ $$
 
     **직관**: 인과 마스크 덕분에 과거 토큰들의 키·값은 변하지 않으므로 한 번 저장해 둔 $\mathbf{K}_{1:t}, \mathbf{V}_{1:t}$ 를 재사용할 수 있고, 디코드 한 걸음의 연산량은 $t^2$ 이 아니라 현재 길이 $t$ 에만 비례합니다.
 
-    - **관련 기초 문서**: [스케일드 내적 어텐션](01-scaled-dot-product.md), [선형대수학 개론](../../math/linear-algebra/index.md)
+    - **관련 기초 문서**: [1. 스케일드 내적 어텐션](01-scaled-dot-product.md), [선형대수](../../math/linear-algebra/index.md)
 
 ```python
 import torch
@@ -174,7 +174,7 @@ $$
 
     **직관**: 연속된 $r$ 개의 번호를 $r$ 로 나눈 뒤 소수점을 버리면, $0$ 번부터 $(r-1)$ 번까지는 $0$ 으로, $r$ 번부터 $(2r-1)$ 번까지는 $1$ 로 깔끔하게 묶여 그룹 번호가 됩니다.
 
-    - **관련 기초 문서**: [멀티헤드 어텐션](02-multi-head.md), [선형대수학 개론](../../math/linear-algebra/index.md)
+    - **관련 기초 문서**: [2. 멀티헤드 어텐션](02-multi-head.md), [선형대수](../../math/linear-algebra/index.md)
 
 **예제.** $h = 8$, $G = 2$ 이면 $r = 4$ 입니다. 쿼리 헤드 0~3은 KV 헤드 0을, 쿼리 헤드 4~7은 KV 헤드 1을 씁니다.
 같은 그룹의 쿼리 헤드 네 개는 같은 키를 보지만, 쿼리가 다르므로 어텐션 분포는 서로 다릅니다.
@@ -272,7 +272,7 @@ BF16($b = 2$)이면 산술 강도는 $r$ FLOP/바이트입니다.
 
     **직관**: 캐시 길이가 길어져도 읽어야 할 데이터와 계산량이 똑같이 $n$ 에 비례해 커지므로, 메모리 대역폭 대비 효율을 높이려면 한 번 읽은 KV 헤드를 $r$ 개의 쿼리 헤드가 함께 재사용하는 수밖에 없습니다.
 
-    - **관련 기초 문서**: [부동소수점 표현](../../math/numerical-analysis/01-floating-point.md), [스케일드 내적 어텐션](01-scaled-dot-product.md)
+    - **관련 기초 문서**: [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [1. 스케일드 내적 어텐션](01-scaled-dot-product.md)
 
 **예제.** $n = 32{,}768$, $d_h = 128$, $r = 8$ 이면 KV 헤드 하나에서 16MiB를 읽고 약 1억 3,400만 FLOPs를 계산합니다. 바이트당 8 FLOP입니다.
 
@@ -398,7 +398,7 @@ $$
 
     **직관**: RMSNorm은 평균을 빼지 않고 벡터의 크기(제곱평균제곱근)만 $1$ 로 맞추어, 같은 행렬 $\mathbf{P}$ 에서 나온 키와 값이 수치적으로 안정된 크기에서 각기 다른 후처리를 받도록 합니다.
 
-    - **관련 기초 문서**: [노름과 거리 공간](../../math/real-analysis/04-norms-metric-spaces.md), [RoPE와 주파수 해석](../../math/fourier-analysis/07-rope-frequency-ai.md)
+    - **관련 기초 문서**: [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [7. AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md)
 
 RoPE는 [LLM 핵심 기법 1장](../llm-techniques/01-rope.md), RMSNorm은 [3장](../llm-techniques/03-normalization.md)에서 다룹니다.
 

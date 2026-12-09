@@ -68,7 +68,7 @@ $$
 
     **직관**: 합성곱은 첨자의 합이 같은 쌍끼리 곱해 더하는 연산입니다. 쌍이 $n^2$ 개이므로 직접 계산하면 $\Theta(n^2)$ 입니다.
 
-    - **관련 기초 문서**: [합성곱 정리와 필터링](../../math/fourier-analysis/04-convolution-theorem.md), [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
+    - **관련 기초 문서**: [4. 합성곱 정리와 필터링](../../math/fourier-analysis/04-convolution-theorem.md), [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
 
 ### 점-값 표현
 
@@ -179,7 +179,7 @@ $$
 
     **직관**: 단위근의 곱셈은 각도의 덧셈입니다. 원을 고르게 나눈 점들을 모두 더하면 서로 상쇄되어 0이 됩니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 <figure markdown>
 ![8차 단위근과 반감 보조정리](images/30-roots-of-unity.png)
@@ -261,7 +261,7 @@ $$
 
     **직관**: 절반 크기의 결과 하나가 출력 두 개에 쓰입니다. 부호만 바꾸어 다시 쓰기 때문에 계산량이 절반으로 줄어듭니다.
 
-    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 ```python
 import cmath
@@ -326,7 +326,7 @@ $V_n^{-1} V_n$ 의 $(j', j)$ 성분은 $\frac{1}{n}\sum_k \omega_n^{k(j - j')}$ 
 
     **직관**: 서로 다른 주파수의 단위근 열은 곱해 더하면 0이 됩니다. 그래서 역변환이 원하는 계수 하나만 골라냅니다.
 
-    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 ### 합성곱 정리
 

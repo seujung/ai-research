@@ -226,7 +226,7 @@ $$
 
     **직관**: PPL이 $3.36$ 인 모델은 매 단계 후보 약 $3.36$ 개 가운데 하나를 균등하게 찍는 모델과 평균 손실이 같습니다.
 
-    - **관련 기초 문서**: [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [정보 이론과 머신러닝·LLM](../../math/information-theory/07-inference-learning.md)
+    - **관련 기초 문서**: [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [3. 교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [7. 정보 이론과 머신러닝·LLM](../../math/information-theory/07-inference-learning.md)
 
 PPL은 정답 토큰에 준 확률의 기하 평균의 역수입니다. 따라서 "모델이 매 단계 평균 몇 개의 후보 사이에서 고민하는가"로 읽을 수 있습니다. 세 기준점이 있습니다.
 
@@ -378,7 +378,7 @@ $$
 
     **직관**: 클리핑은 학습률을 그래디언트 크기에 맞춰 자동으로 줄이는 장치입니다. 방향은 믿되 한 번에 움직이는 거리는 $\eta\theta$ 로 제한합니다.
 
-    - **관련 기초 문서**: [연속성과 립시츠 연속, 평활도](../../math/real-analysis/03-continuity-lipschitz.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
+    - **관련 기초 문서**: [3. 연속성과 립시츠 연속, 평활도](../../math/real-analysis/03-continuity-lipschitz.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
 
 수치 예시로 $\theta = 1$ 입니다. $\mathbf{g} = (3, 4)$ 는 노름이 5이므로 $1/5$ 배가 되어 $(0.6, 0.8)$ 이 됩니다. $\mathbf{g} = (0.3, 0.4)$ 는 노름이 0.5이므로 그대로 둡니다.
 
@@ -471,7 +471,7 @@ $$
 
     **직관**: 먼 미래의 손실일수록 같은 행렬을 여러 번 통과해서 현재 은닉 상태에 닿습니다. 시퀀스 길이가 곧 이 곱의 최대 차수입니다.
 
-    - **관련 기초 문서**: [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md), [자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md)
+    - **관련 기초 문서**: [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [2. 벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md), [7. 자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md)
 
 가중치의 그래디언트는 이 값을 시간 단계마다 모아 더합니다.
 
@@ -549,7 +549,7 @@ $\mathbf{W}_{hh}$ 의 고윳값을 $\lambda_i$ 로 둡니다. $\mathbf{M}^k$ 의
 
     **직관**: 고유벡터 좌표에서는 행렬 곱이 좌표별 스칼라 곱으로 풀립니다. 그래디언트의 운명은 가장 큰 $|\lambda_i|$, 즉 스펙트럼 반경이 1보다 큰지 작은지로 정해집니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [선형 미분방정식 계와 고유모드](../../math/differential-equations/02-linear-ode-systems.md), [고윳값, SVD와 반복 직교화](../../math/numerical-analysis/05-eigen-svd-iterative.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [2. 선형 미분방정식 계와 고유모드](../../math/differential-equations/02-linear-ode-systems.md), [5. 고윳값, SVD와 반복 직교화](../../math/numerical-analysis/05-eigen-svd-iterative.md)
 
 | $\lvert\lambda\rvert$ | $k = 10$ | $k = 50$ | $k = 100$ |
 | --- | --- | --- | --- |

@@ -92,7 +92,7 @@ $$
 
     **직관**: 자리가 하나 올라갈 때마다 뒤집는 횟수가 절반이 됩니다. 절반씩 줄어드는 양을 모두 더해도 첫 항의 두 배를 넘지 못합니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 <figure markdown>
 ![이진 카운터의 비트 뒤집기](images/16-counter.png)
@@ -189,7 +189,7 @@ $$
 
     **직관**: 퍼텐셜은 통장 잔액입니다. 입금과 출금을 모두 더하면 마지막 잔액과 처음 잔액의 차이만 남습니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 다중 팝 스택
 
@@ -250,7 +250,7 @@ $$
 
     **직관**: 1인 비트마다 "나중에 0으로 바꿀 비용"이 하나씩 저축되어 있습니다. 긴 자리 올림은 그 저축으로 비용을 냅니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 세 방법의 관계
 
@@ -386,7 +386,7 @@ $\alpha$ 가 1에 닿으면 $\Phi = \mathit{size}$ 로 확장 비용을 냅니�
 
     **직관**: 적재율이 $1/2$ 에서 $1/4$ 로 내려가는 동안 삭제마다 1씩 저축합니다. 저축액 $s/4$ 가 축소 때 옮길 항목 수와 같습니다.
 
-    - **관련 기초 문서**: [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 <figure markdown>
 ![삽입과 삭제를 섞은 연산 열의 퍼텐셜](images/16-contraction.png)

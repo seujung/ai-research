@@ -76,7 +76,7 @@ $$
 
     **직관**: Adam은 모든 기울기를 그 좌표의 크기로 나눕니다. L2 항도 기울기에 섞여 들어가므로 함께 나뉩니다. AdamW는 감쇠를 나눗셈 밖에 둡니다.
 
-    - **관련 기초 문서**: [제임스–스타인 추정과 리지 회귀](../../../math/statistical-inference/07-james-stein-ridge.md), [스칼라와 편미분, 그래디언트](../../../math/matrix-calculus/01-scalar-partial-derivatives.md)
+    - **관련 기초 문서**: [7. 제임스–스타인 추정과 리지 회귀](../../../math/statistical-inference/07-james-stein-ridge.md), [1. 스칼라와 편미분, 그래디언트](../../../math/matrix-calculus/01-scalar-partial-derivatives.md)
 
 **AdamW**는 감쇠를 Adam 갱신 밖으로 뺍니다([Loshchilov and Hutter, 2017](https://arxiv.org/abs/1711.05101)).
 
@@ -155,7 +155,7 @@ DeepSeek V4와 Muon is Scalable 논문의 식도 이 형태($\eta_t\lambda\mathb
 
     **직관**: 분리된 감쇠는 미분방정식 $dw/dt = -\eta\lambda\,w$ 의 이산 형태입니다. 모든 좌표가 같은 시정수 $1/(\eta\lambda)$ 스텝으로 줄어듭니다.
 
-    - **관련 기초 문서**: [1계 상미분방정식과 적분 인자](../../../math/differential-equations/01-first-order-ode.md), [수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [1. 1계 상미분방정식과 적분 인자](../../../math/differential-equations/01-first-order-ode.md), [2. 수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md)
 
 <figure markdown>
 ![Adam + L2와 AdamW의 감쇠 비교](../images/t05w-l2-vs-decoupled.png)
@@ -245,7 +245,7 @@ DeepSeek V2·V3와 V4는 2,000스텝, Kimi K2는 500스텝을 썼습니다.
 
     **직관**: 코사인 곡선은 양 끝에서 평평하고 가운데에서 가장 가파릅니다. 따라서 학습률은 처음과 끝에서 천천히, 중간에서 빠르게 줄어듭니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md)
 
 **WSD(warmup-stable-decay)**는 워밍업, 상수 유지, 감쇠의 세 구간으로 나눕니다. Kimi K2 보고서가 이 이름을 씁니다.
 DeepSeek-V3와 V4는 이름을 붙이지 않았지만 같은 모양입니다. V3는 전체 14.8T 토큰 중 10T 토큰 동안 최고 학습률 $2.2 \times 10^{-4}$ 를 유지합니다.
@@ -317,7 +317,7 @@ $$
 
     **직관**: 클리핑은 기울기 벡터를 반지름 $c$ 인 공 안으로 끌어당깁니다. 공 안에 있던 벡터는 건드리지 않고, 밖에 있던 벡터는 같은 방향의 공 표면으로 옮깁니다.
 
-    - **관련 기초 문서**: [노름과 거리 공간, 완비성](../../../math/real-analysis/04-norms-metric-spaces.md), [직교성](../../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [4. 노름과 거리 공간, 완비성](../../../math/real-analysis/04-norms-metric-spaces.md), [3. 직교성](../../../math/linear-algebra/03-orthogonality.md)
 
 <figure markdown>
 ![전역 노름 클리핑](../images/t05w-clipping.png)

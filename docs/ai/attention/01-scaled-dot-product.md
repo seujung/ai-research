@@ -83,7 +83,7 @@ $a_{ij} \ge 0$ 이고 $\sum_j a_{ij} = 1$ 입니다. 이 "합이 1"이라는 제
 
     **직관**: 어텐션 출력은 각 토큰이 모든 키와 얼마나 닮았는지를 양수 비율(합 $1$)로 환산해, 그 비율대로 값 벡터들을 부드럽게 섞은 가중 평균입니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../../math/linear-algebra/index.md), [직교성과 내적](../../math/linear-algebra/03-orthogonality.md), [로그-미분과 소프트맥스](../../math/matrix-calculus/06-log-derivative-softmax.md)
+    - **관련 기초 문서**: [선형대수](../../math/linear-algebra/index.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
 
 ## 2. 작동 원리: 네 단계
 
@@ -169,7 +169,7 @@ $$
 
     **직관**: 분자와 분모에 같은 양수 $e^{-m_i}$ 를 곱해도 비율은 변하지 않으므로, 가장 큰 점수를 $0$ 으로 맞춰 계산하면 값은 100% 같으면서 숫자 폭발을 원천 차단할 수 있습니다.
 
-    - **관련 기초 문서**: [부동소수점 표현](../../math/numerical-analysis/01-floating-point.md), [반올림 오차와 상쇄](../../math/numerical-analysis/02-rounding-cancellation.md)
+    - **관련 기초 문서**: [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [2. 반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
 
 나머지 행도 같은 방법으로 계산합니다.
 
@@ -277,7 +277,7 @@ $\sqrt{d_k}$ 로 나누면 분산이 1로 돌아옵니다.
 
     **직관**: 차원 수만큼 성분들을 더하면 점수의 진폭이 $\sqrt{d_k}$ 배로 커지므로, 미리 $\sqrt{d_k}$ 로 나누어 소프트맥스가 한 토큰에만 100% 쏠리지 않게 조율하는 것입니다.
 
-    - **관련 기초 문서**: [기댓값과 분산](../../math/probability/03-expectation.md), [로그-미분과 소프트맥스](../../math/matrix-calculus/06-log-derivative-softmax.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
 
 실제 모델은 학습 중에 이 가정이 깨집니다. $\mathbf{q}$ 와 $\mathbf{k}$ 의 노름이 커지면 점수가 폭주합니다.
 소프트 캡핑, QK-Norm 같은 대응은 [LLM 핵심 기법 3장](../llm-techniques/03-normalization.md)에서 다룹니다.
@@ -327,7 +327,7 @@ $$
 
     **직관**: 시퀀스 길이 $n$ 이 $2$ 배가 되면 사상 비용은 $2$ 배만 늘지만, 모든 토큰 쌍을 비교하는 점수 행렬의 연산과 메모리는 $4$ 배($O(n^2)$)로 뜁니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../../math/linear-algebra/index.md), [부동소수점 표현](../../math/numerical-analysis/01-floating-point.md)
+    - **관련 기초 문서**: [선형대수](../../math/linear-algebra/index.md), [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md)
 
 <figure markdown>
 ![시퀀스 길이에 따른 점수 행렬과 Q·K·V의 메모리](images/attn-basics-memory.png)
@@ -399,7 +399,7 @@ $$
 
     **직관**: 최댓값이 $m$ 에서 $m'$ 으로 올라가면 과거의 모든 누적 값들을 $e^{m - m'}$ 배만큼 똑같이 줄여 주기만 하면 되므로, $n \times n$ 점수 행렬을 메모리에 들고 있을 필요가 전혀 없습니다.
 
-    - **관련 기초 문서**: [부동소수점 표현](../../math/numerical-analysis/01-floating-point.md), [반올림 오차와 상쇄](../../math/numerical-analysis/02-rounding-cancellation.md)
+    - **관련 기초 문서**: [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [2. 반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
 
 **예제 1: 3절의 쿼리 1.** 키 두 조각 $\{1, 2\}$, $\{3\}$ 으로 나눠 계산합니다. 점수는 $(1.414,\ 0,\ 0.707)$ 입니다.
 

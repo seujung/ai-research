@@ -164,7 +164,7 @@ ReLU는 $x=0$ 에서 미분할 수 없습니다. 실제 구현에서는 이 점�
 
     **직관**: 도함수 $s(1 - s)$ 는 출력이 0이나 1에 붙을수록 0에 가까워집니다. 가장 좋은 경우에도 $\frac{1}{4}$ 이므로 층을 지날 때마다 기울기가 4분의 1 이하로 줄어듭니다.
 
-    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
+    - **관련 기초 문서**: [1. 스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
 
 <figure markdown>
 ![활성화 함수와 도함수](images/03-activations.png)
@@ -244,7 +244,7 @@ $$
 
     **직관**: 은닉 유닛 하나가 꺾임 하나를 담당합니다. 유닛을 늘리면 꺾이는 점이 촘촘해지고, 꺾은선은 연속 함수에 더 가까이 붙습니다.
 
-    - **관련 기초 문서**: [연속성과 립시츠 연속, 평활도](../../math/real-analysis/03-continuity-lipschitz.md), [함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
+    - **관련 기초 문서**: [3. 연속성과 립시츠 연속, 평활도](../../math/real-analysis/03-continuity-lipschitz.md), [7. 함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
 
 <figure markdown>
 ![ReLU 합으로 만든 꺾은선 근사](images/03-universal-approx.png)
@@ -340,7 +340,7 @@ $$
 
     **직관**: 순전파에서 $\mathbf{W}$ 를 곱한 자리에 역전파는 $\mathbf{W}^\top$ 을 곱합니다. 가중치의 기울기는 항상 "위에서 온 기울기"와 "아래에서 온 입력"의 곱입니다.
 
-    - **관련 기초 문서**: [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md)
+    - **관련 기초 문서**: [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [4. 행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [7. 자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md)
 
 각 단계는 위층에서 받은 기울기에 지역 도함수를 곱해 아래층으로 넘깁니다.
 $\partial J / \partial \mathbf{z}$ 를 계산하려면 순전파에서 구한 $\mathbf{z}$ 가 필요합니다. 따라서 학습 중에는 순전파의 중간값을 역전파가 끝날 때까지 메모리에 보관해야 합니다.
@@ -431,7 +431,7 @@ $$
 
     **직관**: 층마다 배율이 1에서 조금만 벗어나도 깊이만큼 거듭제곱됩니다. 초기화와 정규화의 목표는 이 배율을 1 근처에 묶어 두는 일입니다.
 
-    - **관련 기초 문서**: [벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [조건수와 수치적 안정성](../../math/numerical-analysis/03-condition-number.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [2. 벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [3. 조건수와 수치적 안정성](../../math/numerical-analysis/03-condition-number.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 ### 기울기 소실
 
@@ -510,7 +510,7 @@ $$
 
     **직관**: 독립인 항 $n_\text{in}$ 개를 더하면 분산도 $n_\text{in}$ 배로 쌓입니다. 가중치의 분산을 $1/n_\text{in}$ 로 줄여야 이 증가가 상쇄됩니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md)
 
 출력 분산을 입력 분산과 같게 유지하려면 $n_\text{in}\sigma^2 = 1$ 이어야 합니다.
 역전파에서는 기울기가 $\mathbf{W}^\top$ 을 곱하며 거꾸로 흐릅니다. 같은 논리로 $n_\text{out}\sigma^2 = 1$ 이어야 기울기 분산이 유지됩니다.

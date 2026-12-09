@@ -67,7 +67,7 @@ $\rho_t$ 가 곱해지는 이유는 [5장](05-monte-carlo.md)과 같습니다. $
     3. 하지만 상태 $S_t$ 자체는 여전히 행동 정책 $b$ 가 방문하는 비율 $d_b(S_t)$ 로 등장합니다. 따라서 전체 상태에 대한 기대 갱신은 목표 정책의 분포 $d_\pi(S_t)$ 가 아닌 $d_b(S_t)$ 로 가중되며, 이 불일치가 함수 근사에서 발산의 원인이 됩니다.
     - **핵심 직관**: $\rho_t$ 는 각 상태에서 어떤 행동을 얼마나 자주 골랐는지는 교정하지만, 어떤 상태에 얼마나 자주 머무르는지까지는 교정하지 못합니다.
 
-    - **관련 기초 문서**: [기댓값과 조건부 기댓값](../../math/probability/03-expectation.md), [몬테카를로 방법](05-monte-carlo.md), [함수 근사](09-function-approximation.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [5. 몬테카를로 방법](05-monte-carlo.md), [9. 함수 근사](09-function-approximation.md)
 
 ### 행동 가치와 다단계 형태
 
@@ -187,7 +187,7 @@ DP 쪽은 무작위성이 전혀 없습니다. 그래도 1,000 스윕 뒤 $w_1 \
     5. 균등 분포 $d(s) = 1/7$ 일 때 $M$ 은 양의 고윳값($0.239, 0.022$)을 가지므로, 그 방향에서는 $\alpha > 0$ 인 한 $(1 + \alpha\lambda) > 1$ 이 되어 반드시 발산합니다. 반면 on-policy 분포($d(7)=1$)에서는 모든 고윳값이 $0$ 이하($-0.05, 0$)이므로 발산하지 않습니다.
     - **핵심 직관**: 행렬 $M$ 에 양의 고윳값이 하나라도 있으면, 그 고유벡터 방향으로 가중치가 매 단계 증폭되어 스텝 크기를 줄여도 발산을 막을 수 없습니다.
 
-    - **관련 기초 문서**: [고윳값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [함수 근사](09-function-approximation.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [9. 함수 근사](09-function-approximation.md)
 
 ## 3. 치명적 삼중주
 
@@ -278,7 +278,7 @@ $v_\pi$ 의 투영 $\Pi v_\pi$ 가 VE 최소점이고, MC 방법이 점근적으
     4. 이 $\mathbf{w}^*$ 로 만든 근사 가치 함수 $X\mathbf{w}^*$ 가 바로 $v$ 를 $X$ 가 펼치는 부분 공간으로 내린 **사영(투영)** $\Pi v$ 입니다. 따라서 사영 행렬은 $\Pi = X (X^\top D X)^{-1} X^\top D$ 입니다.
     - **핵심 직관**: $\Pi$ 는 우리가 표현할 수 없는 복잡한 함수 $v$ 에 가장 가까운 '선형 근사 평면 위의 그림자'를 찾아 주는 행렬입니다.
 
-    - **관련 기초 문서**: [직교성과 사영](../../math/linear-algebra/03-orthogonality.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [2. 벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 ### 벨만 오차와 투영 벨만 오차
 
@@ -325,7 +325,7 @@ $B_\pi v_{\mathbf{w}}$ 는 보통 부분 공간 밖으로 나갑니다. DP는 �
     4. 반면 $\overline{\mathrm{BE}}(\mathbf{w})$ 는 표현 불가능한 수직 성분 $\lVert (I - \Pi) B_\pi v_{\mathbf{w}} \rVert_\mu^2$ 까지 함께 줄이려 하므로, TD 고정점이나 가치 오차 최소점($\Pi v_\pi$)과 다른 곳에 멈춥니다.
     - **핵심 직관**: $\overline{\mathrm{BE}}$ 는 선형 근사가 닿을 수 없는 방향의 오차까지 억지로 줄이려 하지만, $\overline{\mathrm{PBE}}$ 는 근사 공간 안에서만 앞뒤 일관성($\Pi B_\pi v_{\mathbf{w}} = v_{\mathbf{w}}$)을 맞춥니다.
 
-    - **관련 기초 문서**: [직교성과 사영](../../math/linear-algebra/03-orthogonality.md), [함수 근사](09-function-approximation.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [9. 함수 근사](09-function-approximation.md)
 
 ### 세 상태 예제
 
@@ -423,7 +423,7 @@ $$
     4. 편향 없이 곱의 기댓값을 추정하려면 서로 독립인 두 다음 상태 $S_{t+1}^{(1)}, S_{t+1}^{(2)}$ 를 뽑아 앞 괄호에는 $S_{t+1}^{(1)}$, 뒤 괄호에는 $S_{t+1}^{(2)}$ 를 넣는 **이중 샘플링(double sampling)**이 필요합니다.
     - **핵심 직관**: 기댓값의 곱을 한 번의 경험으로 추정하면 두 항이 같은 무작위성을 공유해 가짜 상관관계(분산)가 섞이므로, 서로 독립인 두 번째 다음 상태가 반드시 필요합니다.
 
-    - **관련 기초 문서**: [기댓값과 분산](../../math/probability/03-expectation.md), [표본평균과 극한 정리](../../math/probability/04-sampling-limits.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md)
 
 ### 잔차 경사의 한계
 
@@ -561,7 +561,7 @@ $$
     6. $\mathbf{w}$ 갱신이 정확한 $\mathbf{v} \approx \mathbf{C}^{-1}\mathbf{b}$ 를 전제하므로, $\mathbf{v}$ 가 $\mathbf{w}$ 변화보다 훨씬 빠르게 따라잡도록 $\alpha / \beta \to 0$ 인 **이중 시간척도(two-timescale)** 조건을 둡니다.
     - **핵심 직관**: 이중 샘플링 대신 별도의 빠른 보조 학습기 $\mathbf{v}$ 로 기대 TD 오차의 사영을 따로 기억해 두면, 한 번의 샘플만으로도 PBE의 진짜 경사를 따라갈 수 있습니다.
 
-    - **관련 기초 문서**: [선형 연립방정식과 가우스 소거](../../math/linear-algebra/01-gaussian-elimination.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md), [함수 근사](09-function-approximation.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [9. 함수 근사](09-function-approximation.md)
 
 ```python
 delta = r + gamma * x_next @ w - x @ w
@@ -643,7 +643,7 @@ $$
     4. $\mathbf{f}$ 를 대각에 둔 행렬 $\mathrm{diag}(\mathbf{f})$ 로 기대 갱신 행렬을 만들면, 이 행렬이 양의 정부호 조건을 만족해 on-policy 때와 같은 수렴 보장을 회복합니다.
     - **핵심 직관**: $M_t$ 는 과거 상태에서 목표 정책을 따라 지금 상태까지 살아서 도착한 확률 흐름을 누적해, off-policy 데이터의 상태 분포를 on-policy 분포처럼 되살려 줍니다.
 
-    - **관련 기초 문서**: [확률 과정과 마르코프 연쇄](../../math/probability/05-stochastic-processes.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
+    - **관련 기초 문서**: [5. 확률 과정](../../math/probability/05-stochastic-processes.md), [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
 
 Baird 반례에서는 $P_\pi$ 가 모든 상태를 7번째 상태로 보냅니다. NumPy로 풀면 위쪽 상태는 $f = 1/7 = 0.143$, 7번째 상태는 $f = 99.14$ 입니다. 목표 정책은 7번째 상태에 머무르므로 그곳을 강하게 강조합니다. 기대 갱신은 $\mathbf{w} \leftarrow \mathbf{w} + \alpha X^\top \mathrm{diag}(\mathbf{f})\, \bar\delta_{\mathbf{w}}$ 입니다.
 

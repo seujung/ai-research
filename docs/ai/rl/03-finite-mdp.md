@@ -93,7 +93,7 @@ $$
         3. **전이별 기대 보상**: 다음 상태 $s'$ 까지 이미 주어졌을 때 보상 $r$ 의 조건부 확률은 베이즈 정의에 의해 $\Pr(R_{t+1}=r \mid s, a, s') = \frac{p(s', r \mid s, a)}{p(s' \mid s, a)}$ 입니다. 여기에 $r$ 을 곱해 더하면 $r(s, a, s')$ 가 됩니다.
         4. **직관**: 결합 확률 $p(s', r \mid s, a)$ 하나만 알면, 불필요한 변수를 합으로 없애거나(주변화) 조건부 확률로 나누어 상태 전이 확률과 기대 보상을 모두 이끌어 낼 수 있습니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [확률변수](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 ## 2. 목표와 보상
 
@@ -168,7 +168,7 @@ $\gamma = 0$ 이면 에이전트는 바로 다음 보상 $R_{t+1}$ 만 봅니다
         3. $0 \le \gamma < 1$ 이므로 $1 - \gamma > 0$ 으로 나눌 수 있어 $S = \frac{1}{1 - \gamma}$ 이 됩니다. 따라서 $|G_t| \le \frac{R_{\max}}{1 - \gamma}$ 로 항상 유한합니다.
         4. **직관**: 보상이 무한히 계속 들어오더라도 매 단계 $\gamma < 1$ 을 곱해 크기를 줄여 주면, 전체 합은 $\frac{R_{\max}}{1 - \gamma}$ 를 결코 넘지 못하고 안전한 유한값으로 수렴합니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 재귀식
 
@@ -205,7 +205,7 @@ $$
         3. 유한한 에피소드($t < T$)에서도 마지막 항이 $\gamma^{T-t-1} R_T = \gamma \cdot \gamma^{T-(t+1)-1} R_T$ 가 되고 $G_T = 0$ 으로 약속하면 같은 식 $G_t = R_{t+1} + \gamma G_{t+1}$ 이 성립합니다.
         4. **직관**: 앞으로 받을 총이득은 "당장 받을 보상 $R_{t+1}$"과 "한 단계 뒤에서 시작할 총이득 $G_{t+1}$ 을 $\gamma$ 만큼 할인한 값"의 합입니다.
 
-    - **관련 기초 문서**: [확률과정](../../math/probability/05-stochastic-processes.md), [1. 강화 학습 문제](01-rl-problem.md)
+    - **관련 기초 문서**: [5. 확률 과정](../../math/probability/05-stochastic-processes.md), [1. 강화 학습 문제](01-rl-problem.md)
 
 ### 수치 예시
 
@@ -292,7 +292,7 @@ $$
 
         4. **직관**: 현재 상태 $S_t$ 가 과거의 핵심 정보를 모두 압축해 담고 있으므로, 에이전트는 과거를 일일이 기억하지 않고 지금 상태만 보고도 최선의 결정을 내릴 수 있습니다.
 
-    - **관련 기초 문서**: [확률과정](../../math/probability/05-stochastic-processes.md), [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [5. 확률 과정](../../math/probability/05-stochastic-processes.md), [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 이 등식이 모든 $s'$, $r$, 역사에서 성립할 때 그 상태를 **마르코프 상태** 라고 합니다. 마르코프 상태는 과거를 버리지만 미래 예측에 필요한 정보는 모두 남깁니다. 체스의 현재 판 배치가 그렇습니다. 어떤 수순으로 이 배치에 왔는지는 앞으로의 게임에 영향을 주지 않습니다. 날아가는 포탄도 현재 위치와 속도만 알면 궤적이 정해집니다.
 
@@ -405,7 +405,7 @@ $$
 
         4. **직관**: $v_\pi(s)$ 는 각 행동의 가치 $q_\pi(s, a)$ 를 정책 확률로 평균 낸 값이고, $q_\pi(s, a)$ 는 한 걸음 나간 뒤 받는 보상 $r$ 과 다음 상태의 할인 가치 $\gamma v_\pi(s')$ 를 환경 확률로 평균 낸 값입니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [확률과정](../../math/probability/05-stochastic-processes.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md)
 
 ### 벨만 기대 방정식 유도
 
@@ -454,7 +454,7 @@ $$
 
         4. **직관**: 벨만 기대 방정식은 "현재 가치"와 "한 단계 뒤의 가치"가 반드시 만족해야 하는 자기 일관성(self-consistency) 등식입니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [4. 동적 계획법](04-dynamic-programming.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 동적 계획법](04-dynamic-programming.md)
 
 ### 백업 다이어그램
 
@@ -512,7 +512,7 @@ $$
         4. 따라서 $I - \gamma P_\pi$ 의 고윳값은 $1 - \gamma\lambda$ 꼴이며, $\gamma < 1$ 이므로 $|1 - \gamma\lambda| \ge 1 - \gamma|\lambda| \ge 1 - \gamma > 0$ 이 되어 고윳값 $0$ 을 갖지 않습니다. 즉 역행렬 $(I - \gamma P_\pi)^{-1}$ 이 반드시 존재합니다.
         5. **직관**: 상태 수가 작을 때는 벨만 기대 방정식이 중학교 때 배우는 연립일차방정식($Ax = b$)과 똑같은 구조이므로 행렬 역산 한 번으로 정확한 해 $v_\pi$ 를 구할 수 있습니다.
 
-    - **관련 기초 문서**: [가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [고윳값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 ## 8. 격자 세계와 재활용 로봇 풀기
 
@@ -644,7 +644,7 @@ $$
         5. **왜 비선형일까요?** $\max(x_1, x_2)$ 는 덧셈과 상수곱만으로 이루어진 선형 연산이 아니므로, 앞 절처럼 $(I - \gamma P)^{-1} r$ 한 번의 행렬 역산으로 풀 수 없고 반복 계산(동적 계획법 등)이 필요합니다.
         6. **직관**: 벨만 최적 방정식은 "지금 가장 좋은 행동을 고르고, 다음 상태에서도 계속 최선만 고른다면 가치가 얼마여야 하는가"를 적은 최적성의 자기 일관성 조건입니다.
 
-    - **관련 기초 문서**: [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [4. 동적 계획법](04-dynamic-programming.md)
+    - **관련 기초 문서**: [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md), [4. 동적 계획법](04-dynamic-programming.md)
 
 ### 최적 가치에서 최적 정책으로
 

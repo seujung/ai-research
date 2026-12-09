@@ -106,7 +106,7 @@ Figure 1의 루트 26에서 가장 긴 경로는 26 → 17 → 14 → 10 → 7 �
 
     **직관**: 검은 노드만 보면 모든 잎의 깊이가 같은 꽉 찬 트리입니다. 그래서 노드 수가 검은 높이에 지수적으로 늘어납니다. 빨강은 경로를 많아야 두 배로 늘립니다.
 
-    - **관련 기초 문서**: [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 이 보조 정리로 SEARCH, MINIMUM, MAXIMUM, SUCCESSOR, PREDECESSOR는 12장의 코드를 그대로 써도 $O(\lg n)$ 입니다.
 INSERT와 DELETE는 트리를 바꾸므로 성질이 깨질 수 있습니다. 2~4절은 깨진 성질을 $O(\lg n)$ 에 되돌리는 방법입니다.

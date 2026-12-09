@@ -104,7 +104,7 @@ $$
 
     **직관**: 한 상태에서 빠져나간 확률은 정확히 그만큼 다른 상태로 들어갑니다. 이 성질은 해밀토니안이 에르미트라는 조건에서 나옵니다. 본문이 말하듯 1차 근사는 이 보존을 2차 크기만큼 어깁니다.
 
-    - **관련 기초 문서**: [선형 미분방정식 계와 고유모드](../../math/differential-equations/02-linear-ode-systems.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [2. 선형 미분방정식 계와 고유모드](../../math/differential-equations/02-linear-ode-systems.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 ### 섭동 전개: 0차, 1차, 2차
 
@@ -161,7 +161,7 @@ $|c_a|^2 + |c_b|^2 = 1$ 은 정확한 해에서만 성립합니다. 1차 근사�
 
     **직관**: 정확한 해는 "넣으면 자기 자신이 나오는" 함수, 곧 적분 사상의 고정점입니다. 섭동 전개는 그 고정점을 향해 가는 반복의 처음 몇 걸음입니다. 미분방정식의 해가 존재하고 유일하다는 정리도 같은 반복으로 증명합니다.
 
-    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
+    - **관련 기초 문서**: [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
 
 ### 수치 예 1: 상수 섭동을 갑자기 켜기
 
@@ -449,7 +449,7 @@ $$
 
     **직관**: 창이 길수록 스펙트럼의 봉우리는 좁아지지만 넓이는 창의 길이에 비례해 커집니다. 넓은 띠의 빛에서 전이 확률이 시간에 비례하는 이유입니다. 수학 교재는 지수에 $2\pi$ 를 넣는 규약을 써서 3단계의 $2\pi$ 가 나타나지 않습니다.
 
-    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md)
+    - **관련 기초 문서**: [3. 푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md)
 
 <figure markdown>
 ![공명 봉우리의 폭과 높이](images/09-lorentzian-limit.png)
@@ -593,7 +593,7 @@ $$
 
     **직관**: 감소율이 남은 양에 비례하면 해는 항상 지수 함수입니다. 방출 시각은 지수 분포를 따르는 확률 변수이고, 수명은 그 분포의 평균입니다. 원자는 "나이"를 기억하지 않습니다.
 
-    - **관련 기초 문서**: [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [확률 변수와 분포](../../math/probability/02-random-variables.md)
+    - **관련 기초 문서**: [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [2. 확률 변수와 분포](../../math/probability/02-random-variables.md)
 
 ### 수치 예 5: 수소 2p → 1s 의 수명
 

@@ -92,7 +92,7 @@ $$
 
     **직관**: 보간은 위치 눈금을 $1/s$ 로 압축합니다. 먼 위치는 학습 범위에 들어오지만, 가까운 위치 사이의 간격도 함께 좁아집니다.
 
-    - **관련 기초 문서**: [AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [7. AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 단점은 빠른 쌍까지 느려진다는 점입니다. 쌍 0은 원래 이웃 토큰 사이에 1라디안 차이가 났지만, 보간 후에는 0.125라디안입니다.
 가까운 토큰의 순서를 구별하는 해상도가 1/8로 떨어집니다. 짧은 문맥 성능이 나빠질 수 있습니다.
@@ -160,7 +160,7 @@ $$
 
     **직관**: 각속도 비 $s^{-2i/(d-2)}$ 는 $i$ 가 커질수록 1에서 $1/s$ 까지 등비로 줄어듭니다. 빠른 쌍은 거의 그대로이고 느린 쌍일수록 많이 늦춥니다.
 
-    - **관련 기초 문서**: [AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [7. AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 | 쌍 $i$ | 0 | 16 | 32 | 40 | 48 | 63 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -257,7 +257,7 @@ $$
 
     **직관**: 보간으로 줄어든 점수 차이를 배율 $1/t$ 로 다시 벌립니다. 쿼리와 키에 나눠 곱하면 어텐션 커널을 고치지 않아도 됩니다.
 
-    - **관련 기초 문서**: [로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
+    - **관련 기초 문서**: [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
 
 | 확장 배율 $s$ | $\sqrt{1/t}$ | 점수 배율 $1/t$ | 쓰는 모델 |
 | --- | --- | --- | --- |

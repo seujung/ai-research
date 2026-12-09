@@ -83,7 +83,7 @@ $$
 
     한 줄 직관: **데이터를 $1$ 개씩 빼면 추정량은 원래 변동의 $1/(n-1)$ 만큼만 움직이므로, 제곱합에 $(n-1)/n$ 을 곱해야 원래 표준오차 크기로 복원됩니다.**
 
-    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론](../probability/index.md)
 
 잭나이프는 비모수적이며 자동화된 분산 상한 추정(Efron & Stein 1981)을 제공합니다. 다만 방향도함수 근사에 기반하므로 중앙값이나 국소 회귀 평활(`lowess`)의 꺾이는 지점(`age = 25`)처럼 매끄럽지 않은(unsmooth) 통계량에서는 일관성을 잃습니다.
 
@@ -134,7 +134,7 @@ $$
 
     한 줄 직관: **부트스트랩은 '경험분포 $\hat{F}$ 에서 나올 수 있는 모든 재표집의 분산'을 $B$ 번의 난수 모의실험으로 근사하는 방법입니다.**
 
-    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론](../probability/index.md)
 
 표준오차 계산에는 보통 $B = 200$회면 충분하고, 신뢰구간이나 분포 꼬리 추정에는 $B = 1{,}000 \sim 2{,}000$회를 씁니다.
 
@@ -196,7 +196,7 @@ $$
 
     한 줄 직관: **잭나이프는 중심 바로 옆($\sim 1/n$)만 살짝 찔러 보고, 부트스트랩은 그보다 $\sqrt{n}$ 배 넓은 영역($\sim 1/\sqrt{n}$)까지 가중치를 흔들어 봅니다.**
 
-    - **관련 기초 문서**: [선형대수학 기초](../linear-algebra/index.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [확률론](../probability/index.md)
 
 재표집 단체 위에서는 다양한 변형이 가능합니다.
 - **무한소 잭나이프(Infinitesimal jackknife)**: 중심에서 $\boldsymbol{P}_{(i)}$ 방향으로 $\epsilon \to 0$의 극한 기울기 $\tilde{D}_i$를 구해 $\widehat{\mathrm{se}}_{\mathrm{IJ}} = (\sum \tilde{D}_i^2 / n^2)^{1/2}$를 계산합니다.
@@ -245,7 +245,7 @@ $$
 
     한 줄 직관: **지수분포 난수로 만든 연속 가중치는 정수 복원추출과 거의 똑같이 움직이되, 분산과 공분산 크기만 $n/(n+1)$ 배로 살짝 줄어듭니다.**
 
-    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론](../probability/index.md)
 
 ---
 
@@ -313,7 +313,7 @@ $$
 
     한 줄 직관: **영향 함수는 관측치 한 개가 추정량에 주는 일차 미분 기울기이며, 복잡한 통계량도 큰 표본에서는 이 기울기들의 평균처럼 행동합니다.**
 
-    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [실해석학 기초](../real-analysis/index.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [실해석학 기초](../real-analysis/index.md), [확률론](../probability/index.md)
 
 `ALL` 백혈병 데이터($n = 47$)에 대해 절사 비율 $\alpha$별로 $B = 1{,}000$회 부트스트랩을 수행하면 $\alpha = 0$(평균)에서 $0.752$($\mathrm{sd} = 0.040$), $\alpha = 0.2$에서 $0.720$($\mathrm{sd} = 0.035$), $\alpha = 0.5$(중앙값)에서 $0.733$($\mathrm{sd} = 0.053$)을 얻어 $\alpha = 0.2$ 절사평균이 가장 낮은 분산을 보입니다. 경험적 영향 함수(무한소 잭나이프) 표준오차는 매끄러운 절사 구간($\alpha \le 0.3$)에서 부트스트랩과 일치하지만, 영향 함수가 불연속인 중앙값($\alpha = 0.5$)에서는 잘 맞지 않습니다.
 

@@ -85,7 +85,7 @@ $$
 
     한 줄 직관: 마지막에 이겼다는 결과($\delta_t > 0$)가 나오면, 직전에 둔 수들($\mathbf{z}_t$)에 거슬러 올라가며 점수를 함께 올려 줍니다.
 
-    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [7. 적격 흔적](07-eligibility-traces.md), [9. 함수 근사](09-function-approximation.md)
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [7. n단계 TD와 적격 흔적](07-eligibility-traces.md), [9. 함수 근사](09-function-approximation.md)
 
 경험은 **자기 대국(self-play)** 으로 얻었습니다. 수를 둘 때는 가능한 20여 수의 결과 위치, 즉 [6장](06-td-learning.md)의 사후 상태를 모두 평가하고 가치가 가장 큰 수를 고릅니다. 같은 망이 양쪽을 둡니다. 초기 가중치가 무작위라 처음 게임은 수백~수천 수가 걸렸지만, 수십 게임 뒤 빠르게 좋아졌습니다.
 
@@ -533,7 +533,7 @@ $$
 
     한 줄 직관: 옵션이 걸리는 다양한 시간과 할인을 전이 모델 $p(s'\mid s,\omega)$ 에 미리 녹여 넣으면, 여러 단계짜리 행동도 1단계 행동처럼 깔끔하게 벨만 방정식으로 풀 수 있습니다.
 
-    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [4. 동적 프로그래밍](04-dynamic-programming.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md)
+    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [4. 동적 계획법](04-dynamic-programming.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md)
 
 $\Omega(s)$ 가 기본 행동만 담으면 [4장](04-dynamic-programming.md)의 가치 반복입니다. 옵션을 더하면 한 번의 백업이 여러 단계를 건너뜁니다.
 

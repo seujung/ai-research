@@ -106,7 +106,7 @@ $$
 
     **직관**: 루프는 같은 사상을 은닉 상태에 거듭 적용하는 반복법입니다. 깊이는 반복 횟수로, 매개변수는 블록 크기로 따로 정합니다.
 
-    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
+    - **관련 기초 문서**: [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
 
 Huginn처럼 매 반복마다 Prelude 출력 $\mathbf{e} = \mathcal{P}(\mathbf{x})$ 를 Loop Block에 함께 넣는 변형도 있습니다.
 
@@ -205,7 +205,7 @@ Z.ai의 GLM-5.4 분석에 따르면 학습된 게이트는 회차별 역할 분�
 
     **직관**: 갱신식은 미분방정식 $d\mathbf{h}/d\tau = F(\mathbf{h})$ 를 걸음 크기 $\mathbf{g}^{(r)}$ 로 한 칸 전진시킨 전진 오일러 식과 모양이 같습니다. 게이트는 회차마다, 성분마다 걸음 크기를 따로 정합니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [연속 시스템의 이산화: ZOH와 쌍선형 변환](../../math/differential-equations/04-discretization-zoh.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [4. 연속 시스템의 이산화: ZOH와 쌍선형 변환](../../math/differential-equations/04-discretization-zoh.md)
 
 다른 안정화 기법으로 **층별 LoRA 완화(Layer-wise LoRA)**도 있습니다.
 Relaxed Recursive Transformers는 공유 가중치 $\mathbf{W}_{\text{shared}}$ 에 반복별 저랭크 행렬 $\Delta\mathbf{W}^{(r)} = \mathbf{A}^{(r)}\mathbf{B}^{(r)}$ 를 더해, 적은 추가 매개변수로 반복 회차마다 미세한 역할 분화를 허용합니다.

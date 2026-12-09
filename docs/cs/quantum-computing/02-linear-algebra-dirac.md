@@ -95,7 +95,7 @@ $$
 
     **직관**: 켤레 없이 성분을 그대로 제곱하면 $i^2 = -1$ 때문에 길이의 제곱이 음수가 될 수 있습니다. 켤레를 취하는 규칙이 복소 벡터에 길이를 부여합니다.
 
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 ### 손계산 예: 디랙 표기와 행렬 표기의 내적
 
@@ -244,7 +244,7 @@ $\langle \psi \mid \psi \rangle > 0$ 이므로 $\lambda^* = \lambda$, 즉 $\lamb
 
     **직관**: 에르미트 연산자의 고유값은 실수 직선 위에 놓이고, 유니터리 연산자의 고유값은 복소평면의 단위원 위에 놓입니다. 7장의 위상 추정은 이 각도 $\theta$ 를 읽어 내는 알고리즘입니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [직교성](../../math/linear-algebra/03-orthogonality.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 ### 대각합 (Trace)
 
@@ -350,7 +350,7 @@ $$
 
     **직관**: 고유벡터 기저에서 $T$ 는 각 축을 $\lambda_i$ 배 늘이기만 합니다. $m$ 번 적용하면 각 축이 $\lambda_i^m$ 배 늘어날 뿐 축끼리 섞이지 않습니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 이를 테일러 급수에 넣고 합의 순서를 바꿉니다.
 
@@ -481,7 +481,7 @@ $$
 
     **직관**: $M M^\dagger$ 는 에르미트 행렬이어서 고유값 문제로 풀 수 있습니다. 손으로 계산할 때는 특이값 분해보다 $2 \times 2$ 에르미트 행렬의 대각화가 쉽습니다.
 
-    - **관련 기초 문서**: [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [부록: 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md)
+    - **관련 기초 문서**: [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [부록. 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md)
 
 ### 손계산 예: 축소 행렬 대각화로 슈미트 분해 구하기 (부록 A.7)
 

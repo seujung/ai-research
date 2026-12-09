@@ -123,7 +123,7 @@ $$
 
     **직관**: 기울기 $\mathbf{X}^\top(\mathbf{X}\mathbf{w} - \mathbf{y})$ 의 각 성분은 잔차와 $\mathbf{X}$ 의 한 열의 내적입니다. 이 내적이 모두 0이면 잔차를 더 줄일 방향이 없습니다.
 
-    - **관련 기초 문서**: [행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [직교성](../../math/linear-algebra/03-orthogonality.md), [선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md)
+    - **관련 기초 문서**: [4. 행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [4. 선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md)
 
 해는 $\mathbf{X}$ 의 열들이 선형 독립일 때, 즉 $\mathbf{X}^\top\mathbf{X}$ 가 역행렬을 가질 때 하나로 정해집니다.
 
@@ -214,7 +214,7 @@ $$
 
     **직관**: 잔차는 "얼마나 틀렸는가"이고 특성 $\mathbf{x}$ 는 "어느 가중치가 그 예측에 관여했는가"입니다. 값이 큰 특성에 걸린 가중치가 더 많이 고쳐집니다.
 
-    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
+    - **관련 기초 문서**: [1. 스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
 
 $\eta$ 와 $|\mathcal{B}|$ 는 학습으로 정해지지 않고 사람이 고르는 **하이퍼파라미터(hyperparameter)** 입니다.
 
@@ -329,7 +329,7 @@ $$
 
     **직관**: $\mathbf{w}, b$ 는 둘째 항 $S/(2\sigma^2)$ 에만 들어 있습니다. $\sigma$ 가 무엇이든 $S$ 를 최소로 하는 $\mathbf{w}, b$ 가 우도를 최대로 합니다.
 
-    - **관련 기초 문서**: [우도 추론](../../math/probability/07-likelihood-inference.md), [피셔 추론과 최대 우도 추정](../../math/statistical-inference/04-fisherian-mle.md), [통계적 추정](../../math/convex-optimization/07-statistical-estimation.md)
+    - **관련 기초 문서**: [7. 우도 추론](../../math/probability/07-likelihood-inference.md), [4. 피셔 추론과 최대 우도 추정](../../math/statistical-inference/04-fisherian-mle.md), [7. 통계적 추정](../../math/convex-optimization/07-statistical-estimation.md)
 
 $\sigma$ 를 고정하면 첫째 항은 상수입니다. 둘째 항은 제곱 손실에 양의 상수 $1/\sigma^2$ 를 곱한 값입니다.
 따라서 음의 로그 우도를 최소로 하는 $\mathbf{w}, b$ 는 제곱 손실을 최소로 하는 $\mathbf{w}, b$ 와 같습니다.
@@ -539,7 +539,7 @@ $$
 
     **직관**: 손실이 붙잡아 주지 않는 가중치는 매 단계 같은 비율로 줄어듭니다. 손실을 줄이는 데 필요한 가중치만 $-\eta\mathbf{g}$ 항으로 크기를 유지합니다.
 
-    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [제임스–스타인 추정과 리지 회귀](../../math/statistical-inference/07-james-stein-ridge.md), [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
+    - **관련 기초 문서**: [1. 스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [7. 제임스–스타인 추정과 리지 회귀](../../math/statistical-inference/07-james-stein-ridge.md), [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
 
 갱신식의 첫 항은 매 단계에서 가중치를 $(1 - \eta\lambda)$ 배로 줄입니다. "감쇠"라는 이름은 여기서 나왔습니다.
 손실의 기울기가 가중치를 키우려 해도 감쇠 항이 계속 0 쪽으로 당깁니다. 따라서 손실을 크게 줄이는 방향의 가중치만 큰 값을 유지합니다.

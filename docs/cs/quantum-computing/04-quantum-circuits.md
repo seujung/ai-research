@@ -108,7 +108,7 @@ $$
 
     **직관**: 이 식은 오일러 공식 $e^{-i\phi} = \cos\phi - i\sin\phi$ 에서 수 $1$ 자리에 행렬 $A$ 를 넣은 꼴입니다. $A^2 = I$ 가 $1^2 = 1$ 과 같은 역할을 합니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 $R_z(\theta)$ 가 $z$ 축 회전임을 직접 확인합니다. 임의의 블로흐 상태 $\cos\frac{\sigma}{2}\lvert 0 \rangle + e^{i\tau}\sin\frac{\sigma}{2}\lvert 1 \rangle$ 에 $R_z(\theta)$ 를 곱합니다.
 
@@ -226,7 +226,7 @@ $$
 
     **직관**: 전역 위상은 상태 전체에 곱해질 때만 관측되지 않습니다. 제어 게이트에서는 $\lvert 1 \rangle$ 가지에만 곱해지므로 상대 위상이 되어 회로에 따로 넣어야 합니다.
 
-    - **관련 기초 문서**: [부록: 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [부록. 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 <figure markdown>
 ![ABC 분해로 구현한 제어-U 게이트 회로](images/04-controlled-u-abc.png)
@@ -294,7 +294,7 @@ $$
 
     **직관**: 유니터리 연산은 벡터의 길이를 늘리지 않으므로 앞 단계의 오차를 증폭하지 않습니다. 그래서 오차는 곱해지지 않고 더해지기만 합니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
 
 - **보편 게이트 집합**(Definition 4.3.1): 임의의 $n \ge 1$ 과 $n$ 큐비트 유니터리 $U$, 그리고 임의의 오차 $\varepsilon > 0$ 에 대해 $E(U, V) < \varepsilon$ 인 회로 $V$ 를 만들 수 있는 게이트 집합입니다.
 - **2큐비트 얽힘 게이트**: 어떤 곱 상태 $\lvert \psi \rangle\lvert \phi \rangle$ 를 얽힘 상태로 만드는 2큐비트 게이트(예: CNOT)입니다.
@@ -358,7 +358,7 @@ $T$ 의 회전각은 유리수 배($\pi/4$)이지만, $H$ 와 $T$ 를 번갈아 
 
     **직관**: $H$ 와 $T$ 는 각각 유리수 배 각도의 회전이지만 축이 다릅니다. 축이 다른 두 회전을 곱하면 새 축과 새 각도가 생기고, 이 각도는 $\pi$ 의 유리수 배가 아닙니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 ## 4. 솔로베이-키타예프 정리 (4.4절)
 

@@ -90,7 +90,7 @@ $$
 
     **직관**: 멱급수가 한 구간에서 항상 0이면 계수가 모두 0입니다. 그래서 방정식 하나가 차수마다 하나씩 무한히 많은 방정식으로 갈라집니다. 이 절차는 급수가 수렴한다고 가정합니다. 수렴하지 않는 경우에도 앞의 몇 항은 좋은 근사를 주는 일이 많습니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [7. 함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
 
 ### 1차 에너지
 
@@ -204,7 +204,7 @@ $$
 
     **직관**: 섭동 이론은 결합의 크기와 준위 간격의 비를 작은 수로 삼는 전개입니다. 결합이 간격의 절반을 넘으면 항을 더할수록 나빠집니다. 분모가 0이 되는 축퇴는 이 조건이 처음부터 깨진 경우입니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 ### 수치 예: 턱이 있는 무한 우물
 
@@ -357,7 +357,7 @@ $$
 
     **직관**: 에르미트 행렬의 고유값이 실수라는 일반 정리가 2×2 에서는 판별식의 부호로 보입니다. 비대각 성분은 두 고유값을 항상 벌립니다. 축퇴가 풀리는 이유입니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [행렬식](../../math/linear-algebra/04-determinants.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [4. 행렬식](../../math/linear-algebra/04-determinants.md)
 
 $W_{ab} = 0$ 이면 $E^1_+ = W_{aa}$, $E^1_- = W_{bb}$ 로, 비축퇴 공식 $E^1 = \langle \psi | H' | \psi \rangle$ 가 그대로 성립합니다. 축퇴 이론은 비축퇴 이론을 포함합니다.
 
@@ -494,7 +494,7 @@ $$
 
     **직관**: 전자의 속도가 광속의 $1/137$ 정도여서 전개 변수가 작습니다. 그래서 둘째 항까지만 써도 충분하고, 그 항을 섭동으로 다룰 수 있습니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [5. 헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md)
 
 첫 항이 비섭동 운동 에너지이고, 다음 항이 보정입니다.
 

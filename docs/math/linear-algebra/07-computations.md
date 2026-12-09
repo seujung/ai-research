@@ -104,7 +104,7 @@ $\lambda_1$ 만으로 민감도를 재면 안 됩니다. $A$ 에 1000을 곱하�
 
     **직관**: 원래 신호 $b$ 가 행렬에 의해 가장 크게 줄어드는 방향에 놓이고 오차 $\delta b$ 가 가장 크게 부풀려지는 방향에 놓일 때, 상대 오차가 최대 $\lambda_{\max}/\lambda_{\min}$ 배까지 증폭됩니다.
 
-    - **관련 기초 문서**: [6장 양의 정부호 행렬](06-positive-definite.md), [5장 고유값과 고유벡터](05-eigenvalues.md), [수치해석](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [6. 양의 정부호 행렬](06-positive-definite.md), [5. 고유값과 고유벡터](05-eigenvalues.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 위 예시 행렬의 고유값은 약 $5 \times 10^{-5}$ 과 $2$ 이므로 $c \approx 4 \times 10^4$ 입니다.
 실제 증폭률 $2 \times 10^4$ 는 상한의 절반입니다. 예시의 $x$ 와 $\delta b$ 가 최악의 방향과 $45°$ 를 이루기 때문입니다.
@@ -200,7 +200,7 @@ $$
 
     **직관**: 비대칭 행렬이라도 $A^\top A$ 를 통해 공간을 가장 많이 늘이는 방향($\sigma_{\max}$)과 가장 덜 늘이는 방향($\sigma_{\min}$)의 비율을 재면 오차 증폭 한계를 정확히 잡을 수 있습니다.
 
-    - **관련 기초 문서**: [3장 직교성](03-orthogonality.md), [6장 양의 정부호 행렬](06-positive-definite.md), [수치해석](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [3. 직교성](03-orthogonality.md), [6. 양의 정부호 행렬](06-positive-definite.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 $c$ 를 **조건수**라고 부릅니다. 대칭 양의 정부호이면 $\lambda_{\max}/\lambda_{\min}$ 과 같습니다. $A$ 자체가 $\delta A$ 만큼 바뀌는 경우에도 같은 $c$ 가 증폭률이 됩니다.
 
@@ -286,7 +286,7 @@ $$
 
     **직관**: 행렬을 계속 곱하면 가장 큰 고유값 성분이 다른 모든 성분보다 훨씬 빠르게 자라나므로, 결국 가장 우세한 고유벡터 방향 하나만 남습니다.
 
-    - **관련 기초 문서**: [5장 고유값과 고유벡터](05-eigenvalues.md), [수치해석](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](05-eigenvalues.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 $c_n \neq 0$ 이면 $u_k$ 는 $x_n$ 방향으로 수렴합니다. 오차는 **비율 $r = \lvert \lambda_{n-1} \rvert / \lvert \lambda_n \rvert$ 의 거듭제곱**으로 줄어듭니다.
 실제로는 매 단계 $u_k$ 를 첫 성분 $\alpha_k$ 로 나눠서 넘침을 막습니다. 이때 $\alpha_k$ 는 $\lambda_n$ 으로 수렴합니다.
@@ -370,7 +370,7 @@ $H$ 는 대칭이면서 직교인 행렬입니다. 즉 $H = H^\top = H^{-1}$ 입
 
     **직관**: 하우스홀더 행렬은 벡터 $v$ 에 수직인 거울 면을 세워 벡터 $x$ 를 반사시킴으로써, 길이는 보존한 채 첫 번째 축 이외의 성분을 모두 $0$ 으로 날려 보냅니다.
 
-    - **관련 기초 문서**: [3장 직교성](03-orthogonality.md), [수치해석](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [3. 직교성](03-orthogonality.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 첫 단계에서는 $A$ 의 첫 열 중 대각선 **아래** 성분 $(a_{21}, \ldots, a_{n1})$ 을 $x$ 로 씁니다. $n-1$ 차 $H$ 를 $U_1 = \operatorname{diag}(1, H)$ 에 넣고 $U_1^{-1} A U_1$ 을 계산합니다.
 같은 방법을 다음 열에 반복합니다. $Q = U_1 U_2 \cdots U_{n-2}$ 이고, 전체 비용은 $n^3$ 정도입니다.
@@ -485,7 +485,7 @@ $$
 
     **직관**: 스펙트럼 반지름 $\rho(S^{-1}T)$ 는 한 번의 반복이 오차를 줄이는 최대 배율이며, $\rho$ 가 $1$ 보다 작을수록 $0$ 에 가깝게 빠르게 수렴합니다.
 
-    - **관련 기초 문서**: [5장 고유값과 고유벡터](05-eigenvalues.md), [수치해석](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](05-eigenvalues.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 $\rho$ 가 작을수록 빠릅니다. 수렴률은 보통 $-\log \rho$ 로 정의합니다.
 $S$ 에 대한 두 요구는 서로 충돌합니다. $S = A$ 이면 $T = 0$ 이고 한 번에 수렴하지만, $Ax = b$ 를 푸는 것이 원래 어려운 문제입니다.
@@ -631,7 +631,7 @@ $$
 
     **직관**: 지그재그로 헤매는 일반 경사 하강법과 달리, 이전 이동 방향에 대한 오차를 완전히 다시 건드리지 않는 $A$-직교 방향을 골라 $n$ 차원 공간에서 최대 $n$ 걸음 안에 바닥에 도달합니다.
 
-    - **관련 기초 문서**: [6장 양의 정부호 행렬](06-positive-definite.md), [볼록 최적화](../convex-optimization/index.md), [수치해석](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [6. 양의 정부호 행렬](06-positive-definite.md), [볼록 최적화](../convex-optimization/index.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 시작값은 $x_0 = 0$, $r_0 = p_0 = b$ 입니다. 잔차들은 서로 직교하고, 탐색 방향들은 $A$-직교($p_i^\top A p_j = 0$)입니다.
 

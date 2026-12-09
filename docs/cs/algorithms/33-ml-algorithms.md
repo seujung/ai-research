@@ -90,7 +90,7 @@ $$
 
     **직관**: 거리 제곱 합은 중심에 대해 위로 열린 포물면입니다. 바닥이 평균이고, 평균에서 멀어진 거리의 제곱만큼 값이 올라갑니다.
 
-    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md)
+    - **관련 기초 문서**: [1. 스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [5. 헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md)
 
 ### Lloyd 절차
 
@@ -169,7 +169,7 @@ def lloyd(X, C):
 
     **직관**: 비트 하나는 후보를 절반으로 줄입니다. 후보가 $k$ 개이면 절반으로 줄이는 일을 $\lg k$ 번 해야 하나가 남습니다.
 
-    - **관련 기초 문서**: [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [소스 부호화 정리와 데이터 압축](../../math/information-theory/02-source-coding.md)
+    - **관련 기초 문서**: [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [2. 소스 부호화 정리와 데이터 압축](../../math/information-theory/02-source-coding.md)
 
 ## 2. 곱셈 가중치 알고리즘
 
@@ -254,7 +254,7 @@ $\ln(1 - x) \le -x$ 와 $\ln(1-x) \ge -x - x^2$ ($0 < x \le 1/2$)를 대입하�
 
     **직관**: 알고리즘이 틀릴 때마다 총합이 일정 비율로 줄어듭니다. 좋은 전문가의 가중치가 바닥을 받치고 있으므로 총합이 줄어들 수 있는 횟수에 한계가 있습니다.
 
-    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
+    - **관련 기초 문서**: [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
 
 상한의 뜻은 다음과 같습니다. 가장 좋은 전문가보다 약 두 배 많이 틀리고, 전문가 수에는 $\ln n$ 으로만 의존합니다.
 예를 들어 $n = 20$, $T = 1000$ 이고 최고 전문가가 50번 틀리면, $\gamma = 1/4$ 에서 상한은 $2 \cdot 1.25 \cdot 50 + 8 \ln 20 \approx 149$ 입니다.
@@ -400,7 +400,7 @@ $$
 
     **직관**: 보폭이 크면 기울기 항이 커지고, 작으면 출발점에서 멀리 가지 못합니다. 두 손해가 같아지는 보폭이 가장 좋은 상한을 줍니다.
 
-    - **관련 기초 문서**: [제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md), [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 수치로 읽는 상한
 

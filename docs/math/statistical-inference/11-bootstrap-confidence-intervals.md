@@ -81,7 +81,7 @@ $$
 
     한 줄 직관: **관측치 $\hat{\theta}$ 를 기준으로 '그보다 오른쪽/왼쪽 꼬리가 $2.5\%$ 가 되는 극단 모수 경계'를 찾으면, 거꾸로 참모수가 그 사이에 들어올 확률이 정확히 $95\%$ 가 됩니다.**
 
-    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론](../probability/index.md)
 
 네이만 신뢰 구간은 **변환 불변성**(transformation invariance)을 만족합니다.
 단조 증가 변환 $\phi = m(\theta)$ 와 $\hat{\phi} = m(\hat{\theta})$ 에 대해 $\theta$ 의 신뢰 구간 $C(\hat{\theta})$ 의 양 끝점을 변환하면 그대로 $\phi$ 의 신뢰 구간이 됩니다.
@@ -163,7 +163,7 @@ $$
 
     한 줄 직관: **단조 변환은 크기 순서를 보존하므로, 원래 척도에서 분위수를 자르는 것은 숨은 정규 척도에서 대칭 구간을 잘라 역변환하는 것과 완전히 같습니다.**
 
-    - **관련 기초 문서**: [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [확률론](../probability/index.md)
 
 부트스트랩 표본 크기 $B$ 는 표준 오차 추정($B \le 200$)과 달리 꼬리 분위수를 안정적으로 잡기 위해 $B = 2000$ 이상이 필요합니다.
 
@@ -236,7 +236,7 @@ $p_0 = 0.50$ 이면 $z_0 = 0$ 이 되어 백분위수 방법과 같아집니다.
 
     한 줄 직관: **$\hat{\theta}$ 가 $\theta$ 에서 $z_0$ 만큼 어긋나고 $\hat{\theta}^*$ 도 $\hat{\theta}$ 에서 다시 $z_0$ 만큼 같은 쪽으로 어긋나므로, 부트스트랩 분위수를 $2z_0$ 만큼 되돌려 주어야 두 편향이 모두 지워집니다.**
 
-    - **관련 기초 문서**: [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [확률론](../probability/index.md)
 
 | 방법 | 모수적 (.025, .975) | 비모수적 (.025, .975) |
 | --- | --- | --- |
@@ -314,7 +314,7 @@ $a = 0$ 이면 BCa는 BC로, $z_0 = 0$ 이면 백분위수로, $\hat{G}$ 가 정
 
     한 줄 직관: **가속도 $a$ 는 모수가 커질수록 분포 폭이 벌어지거나 좁아지는 비대칭 효과를 분모 $1 - a(z_0 + z^{(\alpha)})$ 로 보정해 양쪽 꼬리 확률을 정밀하게 맞춥니다.**
 
-    - **관련 기초 문서**: [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론](../probability/index.md)
 
 | 방법 | 하한 (.025) | 상한 (.975) | 위쪽 꼬리 확률 | 아래쪽 꼬리 확률 |
 | --- | --- | --- | --- | --- |

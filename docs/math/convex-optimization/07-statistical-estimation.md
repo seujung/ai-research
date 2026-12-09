@@ -175,7 +175,7 @@ $-l(a, b)$ 는 딥러닝에서 쓰는 **이진 교차 엔트로피(binary cross-
 
     이계 도함수 $g''(t)$ 가 항상 양수이므로 $\log(1+e^t)$ 는 아래로 볼록하고, 따라서 음의 로그 우도 $-l(a, b)$ 는 어떤 데이터셋에서도 골짜기가 단 하나뿐인 볼록 함수가 됩니다.
 
-    - **관련 기초 문서**: [신경망 기초 2. 선형 분류](../../ai/d2l/02-linear-classification.md), [3. 볼록 함수](03-convex-functions.md), [정보이론](../information-theory/index.md)
+    - **관련 기초 문서**: [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md), [3. 볼록 함수](03-convex-functions.md), [정보 이론](../information-theory/index.md)
 
 <figure markdown>
 ![로지스틱 회귀의 최대우도 추정](images/07-logistic.png)
@@ -237,7 +237,7 @@ $S$ 는 정밀도 행렬(precision matrix)이고, Gaussian을 지수족으로 �
 
     공분산 행렬 $\Sigma$ 대신 그 역행렬 $S$ 를 변수로 잡기만 해도, 어렵게 얽혀 있던 $\Sigma^{-1}$ 과 $-\log\det\Sigma$ 가 선형 항 $-\mathbf{tr}(SY)$ 와 오목 함수 $\log\det S$ 로 풀려 단번에 볼록 문제가 됩니다.
 
-    - **관련 기초 문서**: [선형대수학](../linear-algebra/index.md), [행렬 미적분](../matrix-calculus/index.md), [3. 볼록 함수](03-convex-functions.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [3. 볼록 함수](03-convex-functions.md)
 
 $S_{ij} = 0$ 은 나머지 변수가 주어졌을 때 $y_i$ 와 $y_j$ 가 조건부 독립이라는 뜻입니다. 희소한 $S$ 를 얻으려면
 $\ell_1$ 정규화를 더합니다. 이 방법을 **graphical lasso** 라고 합니다.

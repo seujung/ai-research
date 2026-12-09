@@ -96,7 +96,7 @@ $$
 
     한 줄 직관: **현(두 점을 이은 직선)의 기울기를 $\theta \to 0$ 으로 좁히면 접선이 되므로, 현이 그래프 위에 있다는 말은 곧 접선이 그래프 아래에 있다는 말과 같습니다.**
 
-    - **관련 기초 문서**: [행렬 미적분 개관](../matrix-calculus/index.md), [실해석학 개관](../real-analysis/index.md), [9. 제약 없는 최소화](09-unconstrained.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [실해석학 기초](../real-analysis/index.md), [9. 제약 없는 최소화](09-unconstrained.md)
 
 바로 나오는 결과가 있습니다. $\nabla f(x) = 0$ 이면 모든 $y$ 에서 $f(y) \ge f(x)$ 입니다.
 **정류점(stationary point)이 곧 전역 최솟점입니다.** 볼록이 아닌 함수에서는 정류점이 안장점이나 지역 최솟점일 수 있습니다.
@@ -228,7 +228,7 @@ $a_k = v_k \sqrt{z_k}$, $b_k = \sqrt{z_k}$ 로 두면 분자는 Cauchy-Schwarz �
 
     한 줄 직관: **$v^\top (\operatorname{diag}(p) - pp^\top)v$ 는 확률 $p$ 로 뽑은 $v_k$ 의 분산 $\mathbf{E}[v^2] - (\mathbf{E}[v])^2$ 과 같으며, 분산은 언제나 $0$ 이상입니다.**
 
-    - **관련 기초 문서**: [선형 분류와 소프트맥스](../../ai/d2l/02-linear-classification.md), [행렬 미적분 개관](../matrix-calculus/index.md), [확률론 개관](../probability/index.md)
+    - **관련 기초 문서**: [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [확률론](../probability/index.md)
 
 $\operatorname{diag}(p) - pp^\top$ 는 확률 $p$ 를 가진 범주형 분포의 공분산 행렬입니다. 공분산은 항상 PSD이므로
 결과가 자연스럽습니다. softmax의 야코비안과 같은 행렬입니다([신경망 기초 2장](../../ai/d2l/02-linear-classification.md) 참고).
@@ -303,7 +303,7 @@ $$
 
     한 줄 직관: **행렬 $Z + tV$ 의 좌표축을 고윳값 방향으로 회전해 맞추면, 행렬의 부피 변화($\det$)는 각 축 방향 배율 $(1 + t\lambda_i)$ 의 단순한 곱으로 쪼개집니다.**
 
-    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [8. 기하 문제](08-geometric-problems.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [8. 기하 문제](08-geometric-problems.md)
 
 ## 4. sublevel set, epigraph, Jensen 부등식
 
@@ -395,7 +395,7 @@ $$
 
     한 줄 직관: **로그 함수의 휘어짐($-\log$ 의 볼록성) 때문에 확률 비율의 평균 로그가 평균의 로그($\log 1 = 0$)보다 절대로 작아질 수 없습니다.**
 
-    - **관련 기초 문서**: [확률론 개관](../probability/index.md), [정보 이론 개관](../information-theory/index.md), [7. 통계적 추정](07-statistical-estimation.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [정보 이론](../information-theory/index.md), [7. 통계적 추정](07-statistical-estimation.md)
 
 ## 5. 볼록성을 보존하는 연산
 
@@ -469,7 +469,7 @@ $$
 
     한 줄 직관: **합성 함수가 아래로 볼록하려면 바깥 함수 $h$ 가 볼록이어야 하고, $h$ 가 오르막이면 안쪽 $g$ 도 볼록, $h$ 가 내리막이면 뒤집혀야 하므로 안쪽 $g$ 는 오목이어야 합니다.**
 
-    - **관련 기초 문서**: [실해석학 개관](../real-analysis/index.md), [4. 볼록 최적화 문제](04-convex-problems.md)
+    - **관련 기초 문서**: [실해석학 기초](../real-analysis/index.md), [4. 볼록 최적화 문제](04-convex-problems.md)
 
 두 항이 모두 0 이상이 되는 조건이 규칙입니다. 아래에서 $\tilde{h}$ 는 $h$ 의 extended-value extension입니다.
 
@@ -601,7 +601,7 @@ $$
 
     한 줄 직관: **log-sum-exp 는 단순한 $\max_i x_i$ (가장 큰 점수 하나에 확률 $1$ 몰아주기)에 엔트로피 보상 $-\sum p_i \log p_i$ 를 더해 확률을 부드럽게 분산시킨 결과입니다.**
 
-    - **관련 기초 문서**: [정보 이론 개관](../information-theory/index.md), [5. 쌍대성](05-duality.md), [선형 분류와 소프트맥스](../../ai/d2l/02-linear-classification.md)
+    - **관련 기초 문서**: [정보 이론](../information-theory/index.md), [5. 쌍대성](05-duality.md), [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md)
 
 ### Fenchel 부등식과 이중 켤레
 

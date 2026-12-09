@@ -118,7 +118,7 @@ $$
     4. $n$ 이 커지면 $(1-\alpha)^n \to 0$ 이므로 $w_{\text{소리}} \to 1$ 에 수렴합니다. 그 결과 2단계에서 빛을 함께 주어도 $\delta = 1 - (w_{\text{소리}} + w_{\text{빛}}) \approx 0$ 이 되어 $w_{\text{빛}}$ 은 거의 $0$ 에 머무릅니다(차단 현상).
     - **핵심 직관**: 학습은 자극의 동시 발생 자체가 아니라 '실제 결과와 총 예측 사이의 오차 $\delta_t$'가 $0$ 이 아닐 때만 일어나며, 이미 다른 자극이 그 오차를 설명해 버리면 새 자극은 배울 틈이 없습니다.
 
-    - **관련 기초 문서**: [비제약 최적화](../../math/convex-optimization/09-unconstrained.md), [함수 근사](09-function-approximation.md)
+    - **관련 기초 문서**: [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [9. 함수 근사](09-function-approximation.md)
 
 통제 집단은 처음부터 두 성분이 함께 나옵니다. 두 가중치는 같은 양씩 자라고, 합 $s = w_{\text{소리}}+w_{\text{빛}}$ 은 $s \leftarrow s + 2\alpha(1-s)$ 로 1에 다가갑니다. 대칭이므로 각각 $1/2$ 에 수렴합니다.
 
@@ -199,7 +199,7 @@ $$
 
     - **핵심 직관**: TD 학습은 다음 시점의 예측을 현재 시점의 목표로 삼는 부트스트래핑 덕분에, US 시점의 가치 $1$ 이 시간 축을 거꾸로 타고 $\gamma$ 배씩 줄어들며 CS 시작점까지 퍼져 나갑니다.
 
-    - **관련 기초 문서**: [시간차 학습](06-td-learning.md), [n단계 TD와 적격 흔적](07-eligibility-traces.md)
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [7. n단계 TD와 적격 흔적](07-eligibility-traces.md)
 
 예측은 US에 다가갈수록 지수적으로 커집니다. 동물의 CR도 US 시점에 가까울수록 커집니다. 토끼의 순막은 US가 올 시점에 가장 많이 닫힙니다.
 
@@ -335,7 +335,7 @@ Daw, Niv, Dayan(2005)은 계산적 설명을 제안했습니다. 뇌는 두 과�
     4. **과잉 훈련 후**: 모델 프리 시스템의 경험이 충분히 쌓여 $\sigma_{\mathrm{MF}}^2$ 가 아주 작아지면, 모델 기반 계획의 근사·가지치기 오차 때문에 오히려 $\sigma_{\mathrm{MF}}^2 < \sigma_{\mathrm{MB}}^2$ 가 역전됩니다. 그 결과 $w_{\mathrm{MB}} \to 0$ 으로 떨어져 습관으로 전환됩니다.
     - **핵심 직관**: 뇌는 목표 지향(모델 기반)과 습관(모델 프리) 중 '지금 시점에 덜 불확실하고 더 믿을 만한 쪽'에 더 큰 투표권($w_{\mathrm{MB}}$)을 주는 방식으로 두 시스템을 중재합니다.
 
-    - **관련 기초 문서**: [베이즈 추론](../../math/probability/08-bayesian-inference.md), [계획과 학습](08-planning-learning.md)
+    - **관련 기초 문서**: [8. 베이즈 추론](../../math/probability/08-bayesian-inference.md), [8. 계획과 학습](08-planning-learning.md)
 
 ## 9. 도파민과 보상 예측 오차 가설
 
@@ -415,7 +415,7 @@ $$
 
     - **핵심 직관**: 도파민의 위상성 발화는 보상 $R_t$ 자체가 아니라 '기대보다 얼마나 더 좋았는가($R_t + V_t - V_{t-1}$)'를 방송하며, 학습이 끝나면 놀람이 보상 시점에서 단서 시점으로 완전히 옮겨 갑니다.
 
-    - **관련 기초 문서**: [시간차 학습](06-td-learning.md), [기댓값과 조건부 기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 <figure markdown>
 ![TD 오차로 재현한 도파민 반응의 세 패턴](images/12-dopamine-td.png)
@@ -548,7 +548,7 @@ $\delta_t \ge D > 0$ 이 항상 성립하므로 오차가 음수가 될 수 없�
     4. **할인율 $\gamma$ 와 충동성**: 표준 RL의 지수 할인 $V = \gamma^k R$ 은 지연 시간 $k$ 에 따라 선호 순서가 뒤집히지 않지만, 행동경제학의 **쌍곡선 할인(hyperbolic discounting)** $V = \frac{R}{1 + \kappa k}$ ($\kappa > 0$)은 눈앞의 작은 보상(약물)이 먼 미래의 큰 보상(건강)을 역전하는 **선호 역전(preference reversal)**을 설명할 때 함께 쓰입니다.
     - **핵심 직관**: 정상 보상은 가치가 커지면 오차 $\delta_t$ 가 $0$ 으로 꺼져 브레이크가 걸리지만, 약물은 $\delta_t \ge D > 0$ 으로 브레이크를 고장 내어 가치가 끝없이 치솟게 만듭니다.
 
-    - **관련 기초 문서**: [시간차 학습](06-td-learning.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 <figure markdown>
 ![Redish 중독 모형](images/12-addiction.png)

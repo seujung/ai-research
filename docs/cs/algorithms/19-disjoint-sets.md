@@ -116,7 +116,7 @@ $$
 
     **직관**: 긴 리스트를 매번 통째로 고치면 삼각형 모양으로 비용이 쌓입니다. 삼각형의 넓이가 $n^2 / 2$ 입니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 ### 가중 합치기
 
@@ -225,7 +225,7 @@ FIND-SET은 **두 번 지나가는(two-pass)** 방법입니다. 재귀로 올라
 
     **직관**: 랭크가 1 오르려면 크기가 같은 급의 트리 두 개가 필요합니다. 그래서 랭크가 오를 때마다 노드 수가 두 배 이상이 됩니다.
 
-    - **관련 기초 문서**: [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 <figure markdown>
 ![휴리스틱 조합별 FIND-SET 비용](images/19-empirical-cost.png)
@@ -335,7 +335,7 @@ $k$ 를 **수준(level)** 이라고 부릅니다. 수준이 하나 오를 때마
 
     **직관**: 수준 0은 덧셈, 수준 1은 곱셈, 수준 2는 거듭제곱의 속도로 자랍니다. 수준이 오를 때마다 앞 수준을 반복하므로 증가 속도의 종류가 바뀝니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 $10^{80}$ 은 관측 가능한 우주의 원자 수로 흔히 드는 추정값입니다. 이 함수의 역함수를 다음과 같이 정의합니다.
 

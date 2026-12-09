@@ -66,7 +66,7 @@ $$
     4. 특정 행동 $a^*$ 의 선호도 $h(s, a^*, \theta)$ 가 다른 행동보다 $\Delta$ 만큼 크면 확률 비율은 $e^{\Delta}$ 배가 됩니다. 따라서 $\Delta \to \infty$ 로 커지면 $\pi(a^* \mid s, \theta) \to 1$ 로 결정적 정책에 자연스럽게 다가갈 수 있습니다.
     - **핵심 직관**: 소프트맥스는 제한 없는 실수 점수(선호도)를 양수 비율로 바꾼 뒤 합이 $1$ 이 되도록 정규화해, 부드럽고 미분 가능한 확률 분포를 만듭니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [다중 선택 밴딧](02-bandits.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [2. 다중 선택 밴딧](02-bandits.md)
 
 행동 가치에 소프트맥스를 씌우는 것과는 다릅니다. 행동 가치는 참값으로 수렴합니다. 참값의 차이는 유한하므로 확률도 0이나 1이 아닌 특정 값에 머뭅니다. 선호도는 특정 값으로 수렴할 필요가 없습니다. 최적 정책이 결정적이면 최적 행동의 선호도가 한없이 커지고, 정책은 결정적 정책에 다가갑니다. ε-탐욕은 언제나 ε의 확률로 무작위 행동을 합니다.
 
@@ -203,7 +203,7 @@ $$
     5. 마지막으로 전체 기대 방문 횟수 $L = \sum_{s'} \eta(s')$ 로 나누고 곱해 정규화된 분포 $\mu(x) = \eta(x)/L$ 로 쓰면 $\nabla J(\theta) = L \sum_x \mu(x) \sum_a q_\pi(x, a) \nabla \pi(a \mid x)$ 를 얻습니다.
     - **핵심 직관**: 상태 가치가 다음 상태의 가치로 이어지는 재귀 구조를 끝까지 펼치면, 복잡한 상태 분포의 미분 $\nabla \mu(s)$ 가 사라지고 on-policy 방문 비율 $\mu(s)$ 만 가중치로 남습니다.
 
-    - **관련 기초 문서**: [확률 과정과 마르코프 연쇄](../../math/probability/05-stochastic-processes.md), [MDP와 벨만 방정식](03-finite-mdp.md)
+    - **관련 기초 문서**: [5. 확률 과정](../../math/probability/05-stochastic-processes.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 ## 3. REINFORCE: 몬테카를로 정책 그래디언트
 
@@ -276,7 +276,7 @@ $$
     5. 두 항을 합치면 $\nabla \ln \pi(a \mid s, \theta) = \mathbf{x}(s, a) - \sum_b \pi(b \mid s, \theta)\,\mathbf{x}(s, b)$ 가 됩니다.
     - **핵심 직관**: 로그-미분 트릭은 모든 행동을 합산하는 식을 '실제 고른 행동 하나의 샘플'로 바꿔 주며, 소프트맥스에서는 '고른 행동의 특징 - 평균 특징'이라는 깔끔한 형태로 나타납니다.
 
-    - **관련 기초 문서**: [기댓값과 조건부 기댓값](../../math/probability/03-expectation.md), [피셔 가능도와 MLE](../../math/statistical-inference/04-fisherian-mle.md), [몬테카를로 방법](05-monte-carlo.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 피셔 추론과 최대 우도 추정](../../math/statistical-inference/04-fisherian-mle.md), [5. 몬테카를로 방법](05-monte-carlo.md)
 
 ### 알고리즘
 
@@ -364,7 +364,7 @@ $b^*$ 는 $\psi^2$ 으로 가중한 이득의 평균입니다. 가중치가 고�
 
     - **핵심 직관**: 기준선은 행동과 무관하므로 기댓값(방향)은 전혀 바꾸지 않으면서, 이득 $G_t$ 의 절대 크기를 줄여 학습의 흔들림(분산)만 크게 낮춥니다.
 
-    - **관련 기초 문서**: [기댓값과 분산](../../math/probability/03-expectation.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 짧은 복도에서 확인합니다. $p = 0.4$ 로 정책을 고정하고 에피소드 200,000개를 만들었습니다. 각 에피소드마다 $\sum_t (G_t - b)\psi_t$ 를 계산합니다. 이것은 $\theta_0$ 방향의 그래디언트 추정입니다. 해석적으로 구한 참 그래디언트는 $J'(p)\, p(1-p) = 4.67$ 입니다.
 
@@ -464,7 +464,7 @@ TD 오차는 어드밴티지의 불편 추정입니다. 따라서 $\delta_t$ 가
     3. REINFORCE에서 기준선 $v_\pi(s)$ 를 뺀 항 $G_t - v_\pi(s)$ 는 에피소드 끝까지 기다려야 하고 분산이 크지만, $\delta_t$ 는 한 단계 뒤의 크리틱 추정 $\hat v(S_{t+1})$ 을 써서 분산을 대폭 줄입니다.
     - **핵심 직관**: 크리틱의 1단계 TD 오차 $\delta_t$ 는 평균적으로 '방금 고른 행동이 기대보다 얼마나 더 좋았는가(어드밴티지)'와 정확히 일치합니다.
 
-    - **관련 기초 문서**: [기댓값과 조건부 기댓값](../../math/probability/03-expectation.md), [시간차 학습](06-td-learning.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [6. 시간차 학습](06-td-learning.md)
 
 ### 초안의 표 형식 액터-크리틱
 
@@ -546,7 +546,7 @@ $$
     4. $1/(1-\gamma)$ 는 정책 $\pi$ 와 무관한 양수 상수이므로, 할인율 $\gamma$ 를 아무리 바꿔도 어떤 정책이 더 나은지 순위는 전혀 바뀌지 않습니다.
     - **핵심 직관**: 시작 상태가 없는 연속형 과제에서는 할인을 써도 결국 평균 보상 $r(\pi)$ 에 상수 $1/(1-\gamma)$ 를 곱한 것과 같아지므로, 처음부터 평균 보상과 차분 이득을 쓰는 편이 깔끔합니다.
 
-    - **관련 기초 문서**: [확률 과정과 마르코프 연쇄](../../math/probability/05-stochastic-processes.md), [MDP와 벨만 방정식](03-finite-mdp.md)
+    - **관련 기초 문서**: [5. 확률 과정](../../math/probability/05-stochastic-processes.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 더 근본적인 문제도 있습니다. 함수 근사에서는 [4장](04-dynamic-programming.md)의 정책 개선 정리가 성립하지 않습니다. 한 상태의 할인 가치를 올려도 전체 정책이 나아진다는 보장이 없습니다. 정책 그래디언트 정리가 그 자리를 대신하는 보장입니다. 할인율 $\gamma$ 는 문제의 파라미터에서 해법의 파라미터로 바뀝니다.
 
@@ -697,7 +697,7 @@ $$
 
     - **핵심 직관**: 평균 $\mu$ 는 좋은 행동이 나온 방향으로 끌려가고, 표준편차 $\sigma$ 는 좋은 행동이 $\pm 1\sigma$ 바깥에 있으면 넓어지고 안쪽에 있으면 좁아집니다.
 
-    - **관련 기초 문서**: [확률 변수와 분포](../../math/probability/02-random-variables.md), [지수족 분포](../../math/statistical-inference/05-parametric-exponential-families.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [5. 모수 모형과 지수족](../../math/statistical-inference/05-parametric-exponential-families.md)
 
 ### 실험: 한 단계 연속 행동 과제
 
@@ -756,7 +756,7 @@ $$
     5. 어드밴티지 $\hat A_t > 0$ 일 때 $r_t(\theta) > 1+\epsilon$ 을 넘기면 $\min$ 이 값을 $1+\epsilon$ 에 고정해 더 이상 확률을 키우지 않습니다. 반대로 $\hat A_t < 0$ 일 때 $r_t(\theta) < 1-\epsilon$ 보다 내려가면 더 이상 확률을 줄이지 않아 정책 붕괴를 막습니다.
     - **핵심 직관**: TRPO는 KL 발산이라는 안전 울타리 안에서 자연 그래디언트로 걷고, PPO는 확률 비율이 $1 \pm \epsilon$ 울타리를 넘으면 기울기를 $0$ 으로 잘라 간편하게 같은 안전성을 얻습니다.
 
-    - **관련 기초 문서**: [쌍대성과 KKT 조건](../../math/convex-optimization/05-duality.md), [피셔 가능도와 MLE](../../math/statistical-inference/04-fisherian-mle.md), [RLVR과 GRPO](15-rlvr-grpo.md)
+    - **관련 기초 문서**: [5. 쌍대성](../../math/convex-optimization/05-duality.md), [4. 피셔 추론과 최대 우도 추정](../../math/statistical-inference/04-fisherian-mle.md), [15. 검증 가능한 보상의 강화 학습](15-rlvr-grpo.md)
 
 ## 정리
 

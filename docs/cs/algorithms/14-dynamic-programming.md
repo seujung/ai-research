@@ -107,7 +107,7 @@ def cut_rod(p, n):
 
     **직관**: 길이 $n$ 문제는 그보다 작은 모든 문제를 처음부터 다시 풉니다. 그래서 크기가 1 늘 때마다 일이 두 배가 됩니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 <figure markdown>
 ![막대 자르기의 재귀 트리와 부분 문제 그래프](images/14-rod-recursion.png)
@@ -267,7 +267,7 @@ def parens(s, i, j):
 
     **직관**: 부분 문제 $\Theta(n^2)$ 개마다 선택지가 평균 $n/3$ 개쯤 있습니다. 이 곱이 $n^3/6$ 을 만듭니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 ### 수치 예
 
@@ -484,7 +484,7 @@ $w(i, j) = w(i, j-1) + p_j + q_j$ 이므로 $w$ 도 표에 누적해 상수 시�
 
     **직관**: $w(i, j)$ 는 "이 부분 트리를 찾아 들어올 확률"입니다. 루트를 한 번 거칠 때마다 그 확률만큼 비용을 냅니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md)
 
 ```python
 def optimal_bst(p, q):

@@ -120,7 +120,7 @@ def dyna_q_step(Q, model, keys, s, env, n_plan, alpha, gamma, eps, rng):
 
     실제 환경과 1번 상호작용할 때마다 모델로 $n_{\text{plan}}$번의 가상 백업을 돌리므로, 목표 보상이 한 상태씩 거꾸로 퍼지는 속도가 최대 $n_{\text{plan}}$배 빨라집니다.
 
-    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 ### Dyna 구조의 구성 요소
 
@@ -340,7 +340,7 @@ $$
 
     4. 따라서 전체 평균 제곱 오차는 $\frac{b-1}{b\,t}$이고, 여기에 제곱근을 씌우면 $\mathrm{RMS}(t) = \sqrt{\frac{b-1}{b\,t}}$가 됩니다. 완전 백업이 $b$번의 연산을 한꺼번에 요구하는 동안, 샘플 백업은 $t \ll b$번만 계산해도 오차를 빠르게 줄일 수 있습니다.
 
-    - **관련 기초 문서**: [기댓값과 분산](../../math/probability/03-expectation.md), [표본과 극한 정리](../../math/probability/04-sampling-limits.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md)
 
 <figure markdown>
 ![완전 백업 대 샘플 백업](images/08-full-vs-sample.png)
@@ -455,7 +455,7 @@ $$
     2. **둘째 항 $c \sqrt{\frac{\ln N(s)}{N(s, a)}}$ (탐험 보너스, exploration)**: 분모에 $N(s, a)$가 있으므로, 어떤 행동 $a$가 다른 행동에 비해 적게 선택되면 분모가 작아져 보너스가 커집니다. 반대로 $a$를 많이 선택하면 분모가 커져 보너스가 줄어듭니다.
     3. 분자에 $\ln N(s)$가 있어, 다른 행동만 계속 선택되어 $N(s)$가 커지면 선택되지 않은 행동의 보너스가 조금씩 다시 커집니다. 따라서 모든 유망한 행동이 결국 한 번씩은 검증되면서도, 평균 이득이 높은 쪽에 대부분의 시뮬레이션이 집중됩니다.
 
-    - **관련 기초 문서**: [2. 다중 선택 밴딧](02-bandits.md), [표본과 극한 정리](../../math/probability/04-sampling-limits.md)
+    - **관련 기초 문서**: [2. 다중 선택 밴딧](02-bandits.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md)
 
 ### 작은 수치 예시
 

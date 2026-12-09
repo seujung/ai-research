@@ -237,7 +237,7 @@ def codes(tree, prefix=""):
 
     **직관**: 빈도가 큰 문자를 얕은 곳으로, 작은 문자를 깊은 곳으로 바꾸면 손해가 없습니다. 차이는 (빈도 차) × (깊이 차)입니다.
 
-    - **관련 기초 문서**: [소스 부호화 정리와 데이터 압축](../../math/information-theory/02-source-coding.md)
+    - **관련 기초 문서**: [2. 소스 부호화 정리와 데이터 압축](../../math/information-theory/02-source-coding.md)
 
 ??? note "수식 배경과 전개: 허프만 최적 부분 구조의 $B(T) = B(T') + x.\mathit{freq} + y.\mathit{freq}$"
     **기호와 배경**: 보조 정리 2는 두 잎 $x, y$ 를 문자 $z$ 하나로 합친 트리 $T'$ 과 원래 트리 $T$ 의 비용 관계를 씁니다.
@@ -271,7 +271,7 @@ def codes(tree, prefix=""):
 
     **직관**: 두 잎을 합치면 그 두 문자의 부호가 1비트씩 짧아진 문제가 남습니다. 줄어든 비용이 두 빈도의 합입니다.
 
-    - **관련 기초 문서**: [소스 부호화 정리와 데이터 압축](../../math/information-theory/02-source-coding.md)
+    - **관련 기초 문서**: [2. 소스 부호화 정리와 데이터 압축](../../math/information-theory/02-source-coding.md)
 
 두 보조 정리를 합치면 허프만 알고리즘이 최적 접두사 부호를 만듭니다.
 

@@ -132,7 +132,7 @@ $$
 
     **직관**: 셀 경로는 매 단계 값에 $f_t$ 만 곱하는 단순한 감쇠입니다. 감쇠 비율을 모델이 스스로 1 가까이 정할 수 있으므로 기울기가 먼 과거까지 닿습니다.
 
-    - **관련 기초 문서**: [행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
+    - **관련 기초 문서**: [4. 행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
 
 이 경로에는 가중치 행렬도 없고 $\tanh'$ 도 없습니다. 기울기의 크기는 망각 게이트 값의 곱으로만 정해집니다. 망각 게이트가 1에 가까우면 기울기는 수십 단계를 거슬러 올라가도 크기를 유지합니다. 게이트가 $\mathbf{H}_{t-1}$ 을 거쳐 $\mathbf{C}_{t-1}$ 에 의존하는 간접 경로도 있습니다. 간접 경로가 사라져도 직접 경로는 남으므로 기울기 전달이 끊기지 않습니다.
 
@@ -210,7 +210,7 @@ $\mathbf{Z}_t$ 는 LSTM의 망각 게이트 역할을 합니다. $1 - \mathbf{Z}
 
     **직관**: 업데이트 게이트는 성분마다 기억의 수명을 정합니다. $z$ 가 0.99인 성분은 약 100단계 동안 값을 유지하고, $z$ 가 0.5인 성분은 한두 단계 만에 새 입력으로 바뀝니다.
 
-    - **관련 기초 문서**: [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [연속 시스템의 이산화: ZOH와 쌍선형 변환](../../math/differential-equations/04-discretization-zoh.md)
+    - **관련 기초 문서**: [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [4. 연속 시스템의 이산화: ZOH와 쌍선형 변환](../../math/differential-equations/04-discretization-zoh.md)
 
 ### 수치 예시
 
@@ -451,7 +451,7 @@ $$
 
     **직관**: BLEU는 정밀도들의 가중 기하 평균에 길이 벌점을 곱한 값입니다. 로그 척도에서는 "길이 감점"과 "$n$ 별 감점"을 더한 총 감점입니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 직관
 
@@ -599,7 +599,7 @@ $$
 
     **직관**: 로그 확률은 토큰마다 쌓이는 감점입니다. 길이 정규화는 총 감점 대신 토큰당 감점에 가까운 값으로 후보를 비교하게 합니다.
 
-    - **관련 기초 문서**: [부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md), [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
+    - **관련 기초 문서**: [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [2. 반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md), [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
 
 보통 $\alpha = 0.75$ 를 씁니다. 예를 들어 로그 확률이 $-2.0$ 인 길이 2 후보와 $-2.8$ 인 길이 4 후보를 비교합니다. 정규화 전에는 길이 2 후보가 낫습니다. 정규화 후에는 $-2.0 / 2^{0.75} = -1.19$, $-2.8 / 4^{0.75} = -0.99$ 이므로 길이 4 후보가 낫습니다.
 

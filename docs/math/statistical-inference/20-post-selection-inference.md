@@ -66,7 +66,7 @@ $$
 
     게다가 $u$ 가 $v$ 와 같은 방향을 향하도록 잡으면 등호까지 성립하므로, "$\beta \in E$ 이다"와 "모든 $c$ 에 대해 $\beta_c \in \hat{\beta}_c \pm \hat{\sigma}(c^\top V c)^{1/2} k_{p, q}^{(\alpha)}$ 이다"는 완전히 동치입니다. **직관**: $p$ 차원 럭비공(타원체)을 어느 각도 $c$ 에서 그림자로 비춰도, 그 그림자의 폭은 럭비공 자체가 모든 방향에 대해 갖는 최대 너비를 넘지 못합니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../linear-algebra/index.md), [빈도주의 추론](02-frequentist-inference.md), [피셔의 최대우도추정](04-fisherian-mle.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [2. 빈도주의 추론](02-frequentist-inference.md), [4. 피셔 추론과 최대 우도 추정](04-fisherian-mle.md)
 
 당뇨병 데이터($p = 10, q = 432, \alpha = 0.95$)에서 $k_{10, 432}^{(.95)} = 4.30$ 이므로 셰페 구간은 $t$-구간보다 $2.19$ 배 넓습니다.
 데이터를 본 뒤에 어떤 선형 결합 $c$ 를 골라도 유효하지만, 구간이 지나치게 넓어지고 피셔적 관점에서 개별 사례에 대해서는 "정확하지만 올바르지 않은(accurate without being correct)" 결과를 냅니다.
@@ -109,7 +109,7 @@ $$
 
     3. **비교용 베이즈 사후 신용구간 $\frac{z_i - 3}{2} \pm \frac{1.96}{\sqrt{2}}$ 의 유도**: 본문 시뮬레이션의 비귀무 사전분포 $\mu \sim N(-3, 1)$ 과 관측 모형 $z \mid \mu \sim N(\mu, 1)$ 을 결합하면, 사후 정밀도(분산의 역수)는 사전 정밀도 $1$ 과 우도 정밀도 $1$ 의 합인 $2$ 가 됩니다. 따라서 사후분산은 $\frac{1}{2}$ (표준편차 $\frac{1}{\sqrt{2}}$), 사후평균은 정밀도 가중평균인 $\frac{1\cdot(-3) + 1\cdot z_i}{1+1} = \frac{z_i - 3}{2}$ 가 됩니다. **직관**: $\text{BY}_q$ 는 사전분포 정보 없이 어떤 선택 상황에서도 $\text{FCR} \le q$ 를 방어해야 하므로 수축 없이 폭만 2배로 넓혀 보수적인 구간을 내놓습니다.
 
-    - **관련 기초 문서**: [대규모 검정과 위발견율(FDR)](15-large-scale-testing-fdr.md), [베이즈 추론](03-bayesian-inference.md), [확률론 개론](../probability/index.md)
+    - **관련 기초 문서**: [15장. 대규모 가설 검정과 FDR](15-large-scale-testing-fdr.md), [3. 베이즈 추론](03-bayesian-inference.md), [확률론](../probability/index.md)
 
 원서의 시뮬레이션($N = 10,000$, 귀무 $9,000$ 개 $\mu_i = 0$, 비귀무 $1,000$ 개 $\mu_i \sim N(-3, 1)$, $q = 0.05$)에서 $\text{BY}_q$ 는 $z_i \le -2.77$ 인 $R = 565$ 개를 선택했습니다.
 이 중 $14$ 개가 실제 귀무 사례였고 비피복은 총 $17$ 건으로 $\text{FCR} = 17/565 = 0.030 \le 0.05$ 를 달성했습니다.
@@ -163,7 +163,7 @@ $$
 
     3. **표준오차 공식과 $\le 1$ 부등식**: 비모수 무한소 잭나이프 분산은 각 관측치 영향의 제곱합 $\widehat{\operatorname{var}}_{\text{IJ}} = \frac{1}{n^2}\sum_{j=1}^n \dot{S}_j^2$ 이므로, $\frac{\dot{S}_j}{n} \approx \text{cov}_j$ 를 대입해 제곱근을 취하면 $\widehat{\text{se}}_{\text{IJ}}[s_c(x)] = \left(\sum_{j=1}^n \text{cov}_j^2\right)^{1/2}$ 를 얻습니다. 또한 $t_b^*$ 를 $N_{b1}, \dots, N_{bn}$ 에 대해 최소제곱 선형 회귀로 설명한 성분(선형 투영)의 분산이 바로 $\widehat{\text{se}}_{\text{IJ}}^2$ 이므로, 선형 부분의 분산은 전체 $t_b^*$ 의 부트스트랩 분산 $\widehat{\text{se}}_{\text{boot}}^2$ 을 절대 넘을 수 없어 비율이 항상 $1$ 이하가 됩니다. **직관**: 어떤 데이터 $x_j$ 가 표본에 한 번 더 들어갈 때마다 배깅 예측치가 크게 흔들린다면($\text{cov}_j$ 가 크면) 전체 배깅 추정량도 그만큼 불안정하다는 뜻입니다.
 
-    - **관련 기초 문서**: [잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [부트스트랩 신뢰구간](11-bootstrap-confidence-intervals.md), [랜덤 포레스트와 부스팅](17-random-forests-boosting.md)
+    - **관련 기초 문서**: [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [11. 부트스트랩 신뢰 구간](11-bootstrap-confidence-intervals.md), [17장. 랜덤 포레스트와 부스팅](17-random-forests-boosting.md)
 
 부트스트랩으로 추정한 각 차수 선택 비율($m = 1, \dots, 6$ 에 대해 각각 $.19, .12, .35, .07, .20, .06$)에 이 공식을 적용하면, 이항 표준오차($0.006$)와 달리 외부 변동을 반영한 무한소 잭나이프 표준오차가 $0.13 \sim 0.26$ 수준으로 매우 큽니다.
 
@@ -217,7 +217,7 @@ $$
 
     **직관**: 관측 분포의 언덕에서 오른쪽 꼬리($z \gg 0$)로 갈수록 밀도가 가파르게 내려가므로 기울기 $l'(z)$ 가 음수가 되고, 이 음수 보정치가 큰 관측값 $z$ 를 데이터가 많이 모인 중심 쪽으로 자동으로 당겨 승자의 저주를 교정합니다.
 
-    - **관련 기초 문서**: [경험적 베이즈](06-empirical-bayes.md), [베이즈 추론](03-bayesian-inference.md), [모수적 지수족](05-parametric-exponential-families.md)
+    - **관련 기초 문서**: [6. 경험적 베이즈 (Empirical Bayes)](06-empirical-bayes.md), [3. 베이즈 추론](03-bayesian-inference.md), [5. 모수 모형과 지수족](05-parametric-exponential-families.md)
 
 전립선암 데이터($\sigma^2 = 1$, 4차 로그 다항회귀 적합)에 적용하면 $|z_i| \le 2$ 에서는 $\hat{E}\{\mu \mid z\}$ 가 $0$ 근처에 머뭅니다.
 $z = 3.5$ 에서는 $\hat{E}\{\mu \mid z\} = 1.96$ (국소 위발견율 $\widehat{\text{fdr}}(3.5) = 0.15$)이고, 1위 유전자 $z_{610} = 5.29$ 는 $\hat{\mu}_{610} = 4.03$ 으로 1단위 이상 원점 방향으로 수축됩니다.
@@ -272,7 +272,7 @@ $$
 
     미지의 $\alpha$ 자리에 모수 추정치 $\hat{\alpha}$ 를 꽂고 제곱근을 씌우면 정리 20.4가 됩니다. **직관**: 지수족에서는 관측 데이터 $x$ 가 바뀔 때 사후 기댓값이 민감하게 움직이는 정도($\nabla_x \hat{\theta}$)가 곧 사후 공분산($\operatorname{Cov}_x$)과 정확히 같아, 이미 뽑아 둔 MCMC 표본만으로 빈도주의 분산까지 공짜로 계산할 수 있습니다.
 
-    - **관련 기초 문서**: [모수적 지수족](05-parametric-exponential-families.md), [객관적 베이즈와 MCMC](13-objective-bayes-mcmc.md), [행렬 미적분 개론](../matrix-calculus/index.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [13. 객관적 베이즈 추론과 MCMC](13-objective-bayes-mcmc.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md)
 
 MCMC 표본 $\alpha^{(1)}, \dots, \alpha^{(B)}$ 이 이미 있다면 $\operatorname{Cov}_x$ 는 표본 공분산으로 즉시 얻어지므로 추가 계산 부담이 거의 없습니다.
 

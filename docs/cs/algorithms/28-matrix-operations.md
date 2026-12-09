@@ -93,7 +93,7 @@ $A$ 가 정칙이면 Schur 보수도 정칙입니다.
 
     **직관**: 첫 열을 지우는 소거 한 단계가 Schur 보수 하나입니다. 곱수 $v/a_{11}$ 는 $L$ 에, 남은 행렬은 다음 단계의 입력에 들어갑니다.
 
-    - **관련 기초 문서**: [행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [4. 선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md)
 
 ### 피벗을 고르는 이유
 
@@ -219,7 +219,7 @@ $$
 
     **직관**: 상삼각 블록 행렬의 역행렬을 구하면 위쪽 블록들의 곱이 저절로 계산됩니다. 그래서 역행렬을 빨리 구하는 방법은 곱셈도 빨리 합니다.
 
-    - **관련 기초 문서**: [행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
 
 !!! note "정리 (역행렬은 곱셈보다 어렵지 않다)"
     두 $n \times n$ 행렬을 $M(n)$ 시간에 곱할 수 있으면 정칙 행렬의 역행렬을 $O(M(n))$ 시간에 구할 수 있습니다. 단 $M(n)$ 은 적절한 정칙성 조건을 만족합니다.
@@ -301,7 +301,7 @@ $$
 
     **직관**: 잔차 제곱합은 위로 열린 그릇 모양입니다. 기울기가 0인 점이 하나뿐이고 그 점이 바닥입니다.
 
-    - **관련 기초 문서**: [행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md), [조건수와 수치적 안정성](../../math/numerical-analysis/03-condition-number.md)
+    - **관련 기초 문서**: [4. 행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [4. 선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md), [3. 조건수와 수치적 안정성](../../math/numerical-analysis/03-condition-number.md)
 
 $A$ 의 열이 일차 독립이면 $A^T A$ 는 SPD입니다. 따라서 해가 하나 있고, 피벗팅 없는 LU나 Cholesky로 풀 수 있습니다.
 $c = (A^T A)^{-1} A^T y$ 의 $(A^T A)^{-1} A^T$ 를 $A$ 의 **유사 역행렬(pseudoinverse)** $A^+$ 라고 합니다.

@@ -99,7 +99,7 @@ $$
 
     함수가 최소한 $m$ 만큼 휘어 있기 때문에, 현재 위치의 경사 $\|\nabla f(x)\|_2$ 가 작다면 바닥 $p^\star$ 까지 더 이상 깊게 내려갈 여유가 없다는 뜻입니다.
 
-    - **관련 기초 문서**: [행렬 미적분](../matrix-calculus/index.md), [3. 볼록 함수](03-convex-functions.md), [선형대수학](../linear-algebra/index.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [3. 볼록 함수](03-convex-functions.md), [선형대수](../linear-algebra/index.md)
 
 이 부등식은 실용적인 정지 조건을 줍니다. $\lVert \nabla f(x) \rVert_2 \le \sqrt{2m\epsilon}$ 이면 $f(x) - p^\star \le \epsilon$ 입니다.
 같은 방법으로 $\lVert x - x^\star \rVert_2 \le (2/m) \lVert \nabla f(x) \rVert_2$ 도 얻습니다.
@@ -229,7 +229,7 @@ $$
 
     골짜기가 한쪽으로 길게 찌그러져 $M/m$ 이 커질수록, 한 번에 내디딜 수 있는 안전한 보폭($1/M$)이 좁아져 제자리걸음이 늘어난다는 뜻입니다.
 
-    - **관련 기초 문서**: [신경망 기초 9장. 최적화 알고리즘](../../ai/d2l/09-optimization.md), [수치해석](../numerical-analysis/index.md), [행렬 미적분](../matrix-calculus/index.md)
+    - **관련 기초 문서**: [9. 최적화 알고리즘](../../ai/d2l/09-optimization.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md)
 
 ### backtracking line search일 때
 
@@ -287,7 +287,7 @@ $$
 
     가장 가파른 경사 방향($-\nabla f$)이 타원 중심을 향하지 않고 골짜기 벽을 가로질러 비스듬히 빗나가기 때문에, 매 단계 직각으로 꺾이는 지그재그 행보가 나타납니다.
 
-    - **관련 기초 문서**: [선형대수학](../linear-algebra/index.md), [신경망 기초 9장. 최적화 알고리즘](../../ai/d2l/09-optimization.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [9. 최적화 알고리즘](../../ai/d2l/09-optimization.md)
 
 $m = 1$, $M = \gamma$ 이므로 조건수가 $\gamma$ 입니다. 아래 그림은 $f$ 를 $10^{-8}$ 배로 줄이는 데 필요한 반복 횟수를 측정한 결과입니다.
 $\gamma = 10$ 에서 46회, $\gamma = 100$ 에서 461회, $\gamma = 1000$ 에서 4606회입니다. 조건수가 10배 커질 때 반복 횟수도 정확히 10배가 됩니다.
@@ -396,7 +396,7 @@ $$
 
     뉴턴법은 현재 곡률에 맞춰 좌표를 알아서 펴준 뒤 바닥까지 점프하므로, $\lambda(x)^2 / 2$ 만 보면 지금 멈춰도 될지 바로 알 수 있습니다.
 
-    - **관련 기초 문서**: [행렬 미적분](../matrix-calculus/index.md), [선형대수학](../linear-algebra/index.md), [수치해석](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [선형대수](../linear-algebra/index.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 ### 아핀 불변성
 
@@ -442,7 +442,7 @@ $y$ 공간의 뉴턴 단계는 $x$ 공간의 뉴턴 단계를 그대로 옮긴 �
 
     뉴턴법 내부의 역행렬 $\nabla^2 f^{-1}$ 이 좌표 변환 행렬 $T$ 를 자동으로 상쇄해 주기 때문에, 단위를 미터에서 킬로미터로 바꾸어도 똑같은 점을 찍습니다.
 
-    - **관련 기초 문서**: [선형대수학](../linear-algebra/index.md), [행렬 미적분](../matrix-calculus/index.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md)
 
 ### 알고리즘
 
@@ -520,7 +520,7 @@ $$
 
     멀리 있을 때는 안전한 보폭 축소 덕분에 일정량씩 착실히 내려오고, 목표 근처에 들어서면 오차가 스스로 제곱으로 쪼그라드는 이중 구조 덕분에 전체 반복이 순식간에 끝납니다.
 
-    - **관련 기초 문서**: [수치해석](../numerical-analysis/index.md), [3. 볼록 함수](03-convex-functions.md)
+    - **관련 기초 문서**: [수치해석과 컴퓨터 산술](../numerical-analysis/index.md), [3. 볼록 함수](03-convex-functions.md)
 
 ### 전체 반복 횟수
 

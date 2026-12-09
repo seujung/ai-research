@@ -74,7 +74,7 @@ $$
 
     **직관**: 중간 측정은 교차항을 지우는 연산입니다. 어느 경로를 지났는지 기록이 남으면 서로 다른 경로의 진폭이 더는 만나지 못합니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 <figure markdown>
 ![고전 확률 합산과 양자 진폭 간섭 비교](images/06-prob-vs-quantum.png)
@@ -204,7 +204,7 @@ $$
 
     **직관**: $H^{\otimes n}$ 은 비트마다 크기 $2$ 인 푸리에 변환을 적용하는 연산입니다. 실제로 크기 $2$ 인 이산 푸리에 변환 행렬에 $\frac{1}{\sqrt{2}}$ 을 곱하면 $H$ 가 됩니다.
 
-    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 ### 회로 상태 추적
 
@@ -347,7 +347,7 @@ $$
 
     **직관**: 오류 확률을 $10$ 배 줄일 때마다 반복 횟수는 일정한 개수만 더 늘어납니다. 이 한계는 넉넉하게 잡은 값이어서 실제 오류 확률은 아래 그림처럼 더 빨리 줄어듭니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [표본 분포와 극한](../../math/probability/04-sampling-limits.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md)
 
 <figure markdown>
 ![체르노프 부등식과 반복 다수결에 따른 오류 확률 감쇠](images/06-chernoff-amplification.png)

@@ -79,7 +79,7 @@ $$
     4. 관측이 끝나면 $s$ 는 고정된 숫자이므로 분모 $m(s)$ 는 $\theta$ 와 무관한 상수입니다. 또한 $f_\theta(s)$ 를 $\theta$ 의 함수로 보면 바로 가능도 $L(\theta \mid s)$ 이므로 비례 관계 $\pi(\theta \mid s) \propto \pi(\theta)\, L(\theta \mid s)$ 가 성립합니다. 분자 $\pi(\theta)L(\theta \mid s)$ 를 $\Omega$ 전체에서 적분한 값이 $m(s)$ 이므로, $m(s)$ 로 나누어야 전체 사후 확률이 $\int_\Omega \pi(\theta \mid s)\, d\theta = 1$ 이 됩니다.
     5. **직관 한 줄**: 사후 믿음의 '모양'은 사전 믿음과 데이터가 주는 증거(가능도)를 곱한 분자가 전부 결정하고, 분모 $m(s)$ 는 그 곡선 아래 전체 넓이를 1로 맞추는 크기 조절용 숫자일 뿐입니다.
 
-    - **관련 기초 문서**: [확률 모형](01-probability-models.md), [우도 추론](07-likelihood-inference.md), [통계적 추론 개론](../statistical-inference/index.md)
+    - **관련 기초 문서**: [1. 확률 모형](01-probability-models.md), [7. 우도 추론](07-likelihood-inference.md), [통계적 추론](../statistical-inference/index.md)
 
 이 식은 1장 베이즈 정리의 연속형 버전입니다. 계산에서 중요한 사실은 두 가지입니다.
 
@@ -158,7 +158,7 @@ $$
 
     5. **직관 한 줄**: 사전 믿음과 데이터는 각각 자기 정밀도($1/\tau_0^2$ 와 $n/\sigma_0^2$)만큼의 무게추를 달아 평균을 끌어당기고, 정보를 합친 결과 사후 정밀도는 두 정밀도의 합이 됩니다.
 
-    - **관련 기초 문서**: [확률 변수](02-random-variables.md), [우도 추론](07-likelihood-inference.md), [볼록 최적화 개론](../convex-optimization/index.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](02-random-variables.md), [7. 우도 추론](07-likelihood-inference.md), [볼록 최적화](../convex-optimization/index.md)
 
 이 식은 **정밀도**(precision, 분산의 역수)로 읽으면 쉽습니다.
 
@@ -257,7 +257,7 @@ $$
 
     5. **직관 한 줄**: 사후 평균은 '관측된 성공($n\bar x$) + 가상의 사전 성공($\alpha$)'을 '전체 시행($n$) + 가상의 전체 시행($\alpha+\beta$)'으로 나눈 비율이고, 최빈값은 밀도가 치우치는 효과를 반영해 양쪽 가상 횟수에서 $1$ 씩을 뺀 비율입니다.
 
-    - **관련 기초 문서**: [확률 변수](02-random-variables.md), [기댓값](03-expectation.md), [선형 분류](../../ai/d2l/02-linear-classification.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](02-random-variables.md), [3. 기댓값](03-expectation.md), [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md)
 
 균등 사전 분포에서 최빈값은 $\bar x$ 로 MLE와 같습니다. 평균은 $(n\bar x + 1)/(n + 2)$ 로, 라플라스의 연속 법칙(rule of succession)입니다.
 $n$ 이 크면 두 추정값과 MLE가 모두 가까워집니다.
@@ -367,7 +367,7 @@ $$
 
     5. **직관 한 줄**: 베이즈 인자는 사전 비중 $p$ 와 무관하게 '두 가설 모형이 실제 관측 데이터를 얼마나 잘 예측했는가'를 1대1로 겨룬 점수 비율이며, 사후 오즈는 사전 오즈에 이 증거 비율을 곱해 갱신됩니다.
 
-    - **관련 기초 문서**: [확률 모형](01-probability-models.md), [우도 추론](07-likelihood-inference.md), [통계적 추론](06-statistical-inference.md)
+    - **관련 기초 문서**: [1. 확률 모형](01-probability-models.md), [7. 우도 추론](07-likelihood-inference.md), [6. 통계적 추론](06-statistical-inference.md)
 
 $BF$ 는 데이터가 $H_0$ 의 오즈를 몇 배로 바꿨는지를 나타냅니다. 1보다 크면 데이터가 $H_0$ 를 지지합니다.
 
@@ -457,7 +457,7 @@ $$
 
     5. **직관 한 줄**: 로그 사후 밀도의 꼭대기 근처를 2차 포물선으로 깎아 맞추면, 지수 함수를 되돌렸을 때 곧바로 평균이 최빈값이고 분산이 꼭대기 곡률의 역수인 종 모양 정규 분포가 됩니다.
 
-    - **관련 기초 문서**: [미적분학과 행렬 미분](../matrix-calculus/index.md), [수치 해석 개론](../numerical-analysis/index.md), [우도 추론](07-likelihood-inference.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md), [7. 우도 추론](07-likelihood-inference.md)
 
 $\hat\theta$ 는 사후 최빈값입니다. 이 근사를 **라플라스 근사**(Laplace approximation)라고 부릅니다.
 최빈값 대신 MLE를, 곡률 대신 관측 피셔 정보를 써도 같은 극한이 나옵니다.

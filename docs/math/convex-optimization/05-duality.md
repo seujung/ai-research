@@ -106,7 +106,7 @@ Lagrangian은 제약을 **부드러운 벌점**으로 바꾼 것으로 볼 수 �
 
     한 줄 직관: **가능해에서는 제약 위반 벌점 $\lambda_i f_i(\tilde{x})$ 이 $0$ 이하의 할인으로 바뀌어 $L \le f_0$ 이 되고, $L$ 을 제약 없이 최소화하면 값이 더 내려가므로 $g(\lambda, \nu)$ 는 언제나 $p^\star$ 의 안전한 바닥이 됩니다.**
 
-    - **관련 기초 문서**: [볼록 최적화 문제](04-convex-problems.md), [실해석학 개요](../real-analysis/index.md)
+    - **관련 기초 문서**: [4. 볼록 최적화 문제](04-convex-problems.md), [실해석학 기초](../real-analysis/index.md)
 
 ### 예: 1차원 문제
 
@@ -188,7 +188,7 @@ $g'(\lambda) = 0$ 을 풀면 $\lambda^\star = 2$ 이고 $g(2) = -12 + 1 + 16 = 5
 
     한 줄 직관: **쌍대 함수 $g(\lambda)$ 를 구할 때는 먼저 $x$ 를 변수로 보고 꼭짓점을 찾아 소거한 뒤, 남은 $\lambda$ 만의 오목 함수를 최대화하면 됩니다.**
 
-    - **관련 기초 문서**: [볼록 최적화 문제](04-convex-problems.md), [실해석학 개요](../real-analysis/index.md)
+    - **관련 기초 문서**: [4. 볼록 최적화 문제](04-convex-problems.md), [실해석학 기초](../real-analysis/index.md)
 
 <figure markdown>
 ![Lagrangian과 쌍대 함수](images/05-dual-function.png)
@@ -456,7 +456,7 @@ $$
 
     한 줄 직관: **강쌍대성이 성립해 틈(duality gap)이 $0$ 이라면, 벌점 총합도 $0$ 이어야 하고, 벌점 각 항의 부호가 모두 같으므로 모든 제약에서 $\lambda_i^\star f_i(x^\star)$ 가 낱낱이 $0$ 이 될 수밖에 없습니다.**
 
-    - **관련 기초 문서**: [볼록 최적화 문제](04-convex-problems.md), [선호 학습과 RLHF](../../ai/rl/14-preference-rlhf.md)
+    - **관련 기초 문서**: [4. 볼록 최적화 문제](04-convex-problems.md), [14. 선호 학습과 RLHF](../../ai/rl/14-preference-rlhf.md)
 
 ### 네 가지 조건
 
@@ -559,7 +559,7 @@ $$
 
     한 줄 직관: **$\lambda_i \ge 0$ 과 $\lambda_i x_i = 0$ 은 바닥 높이 $\alpha_i$ 를 공통 수위 $1/\nu^\star$ 와 비교해, 잠기는 채널만 수위까지 채우고 솟은 채널은 $0$ 으로 끄는 스위치 역할을 합니다.**
 
-    - **관련 기초 문서**: [볼록 최적화 문제](04-convex-problems.md), [정보 이론 개요](../information-theory/index.md)
+    - **관련 기초 문서**: [4. 볼록 최적화 문제](04-convex-problems.md), [정보 이론](../information-theory/index.md)
 
 <figure markdown>
 ![water-filling](images/05-water-filling.png)
@@ -667,7 +667,7 @@ $$
 
     한 줄 직관: **제약 상한을 $u_i$ 만큼 풀어 주면($u_i > 0$) 최적 목적값(비용)은 단위당 $\lambda_i^\star$ 의 속도로 줄어들므로, $\lambda_i^\star$ 는 곧 그 제약 $1$ 단위의 한계 가치입니다.**
 
-    - **관련 기초 문서**: [실해석학 개요](../real-analysis/index.md), [내점법](11-interior-point.md)
+    - **관련 기초 문서**: [실해석학 기초](../real-analysis/index.md), [11. 내부점법](11-interior-point.md)
 
 ## 8. 재구성이 쌍대를 바꿉니다
 

@@ -87,7 +87,7 @@ $$
 
     한 줄 직관: **합이 $1$ 이면 두 점의 방향을 따라 움직이고, 양수 조건이 붙으면 사이를 못 벗어나며, 합 $1$ 제한이 풀리면 원점에서 크기를 마음대로 키울 수 있습니다.**
 
-    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [3. 볼록 함수](03-convex-functions.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [3. 볼록 함수](03-convex-functions.md)
 
 <figure markdown>
 ![볼록 집합, 볼록이 아닌 집합, 볼록 껍질](images/02-convex-sets.png)
@@ -174,7 +174,7 @@ $\{x \mid \lVert x - x_c \rVert \le r\}$ 도 볼록입니다.
 
     한 줄 직관: **거리 재는 자가 삼각 부등식과 비례성만 만족하면, 원 모양이든 다이아몬드 모양($\ell_1$)이든 정사각형($\ell_\infty$)이든 노름 공은 모두 볼록합니다.**
 
-    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [실해석학 개관](../real-analysis/index.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [실해석학 기초](../real-analysis/index.md)
 
 타원체(ellipsoid)는 공을 선형 변환으로 늘인 집합입니다. $P$ 는 양의 정부호 대칭 행렬입니다.
 
@@ -255,7 +255,7 @@ $x \ge 0$, $z \ge 0$, $xz \ge y^2$ 입니다.
 
     한 줄 직관: **양의 준정부호 조건은 $2$ 차 함수 $x u_1^2 + 2y u_1 u_2 + z u_2^2$ 가 아래로 볼록하고 최솟값이 $0$ 아래로 내려가지 않도록 판별식($y^2 - xz \le 0$)을 막는 조건입니다.**
 
-    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [3. 볼록 함수](03-convex-functions.md), [4. 볼록 최적화 문제](04-convex-problems.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [3. 볼록 함수](03-convex-functions.md), [4. 볼록 최적화 문제](04-convex-problems.md)
 
 <figure markdown>
 ![2×2 PSD 원뿔의 경계](images/02-psd-cone.png)
@@ -361,7 +361,7 @@ $$
 
     한 줄 직관: **나눗셈은 선분 위의 눈금 간격($\theta \to \mu$)을 비틀기는 하지만, 점들이 선분 바깥으로 빠져나가지 않게 그대로 직선 위에 유지합니다.**
 
-    - **관련 기초 문서**: [확률론 개관](../probability/index.md), [3. 볼록 함수](03-convex-functions.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [3. 볼록 함수](03-convex-functions.md)
 
 ## 4. 일반화 부등식
 
@@ -456,7 +456,7 @@ $d$ 가 가장 가까운 점이라는 가정과 모순입니다. $C$ 쪽도 같�
 
     한 줄 직관: **집합 $D$ 가 분리 평면 너머로 조금이라도 넘어가면, 그쪽으로 살짝 발을 내딛는 순간 $c$ 와의 거리가 더 가까워지므로 $d$ 가 최단 거리 점일 수 없습니다.**
 
-    - **관련 기초 문서**: [5. 쌍대성](05-duality.md), [8. 기하 문제](08-geometric-problems.md), [선형대수 개관](../linear-algebra/index.md)
+    - **관련 기초 문서**: [5. 쌍대성](05-duality.md), [8. 기하 문제](08-geometric-problems.md), [선형대수](../linear-algebra/index.md)
 
 **엄격 분리(strict separation)**, 즉 $a^\top x < b$ 와 $a^\top x > b$ 는 추가 조건이 있어야 성립합니다.
 예를 들어 한 집합이 닫혀 있고 다른 집합이 컴팩트하면 엄격 분리가 가능합니다.
@@ -546,7 +546,7 @@ $X = \sum_i \lambda_i q_i q_i^\top$ ($\lambda_i \ge 0$) 으로 분해되므로 $
 
     한 줄 직관: **모든 양의 준정부호 행렬 $X$ 는 $qq^\top$ 들의 음이 아닌 합으로 쪼개지고, $\operatorname{tr}(qq^\top Y) = q^\top Y q$ 가 되므로 두 행렬 내적이 음이 아니라는 조건이 곧 $Y$ 의 PSD 조건과 같아집니다.**
 
-    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [5. 쌍대성](05-duality.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [5. 쌍대성](05-duality.md)
 
 ### 쌍대 일반화 부등식
 

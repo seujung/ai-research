@@ -237,7 +237,7 @@ $$
 
     **핵심 직관**: 기준점 $t$ 를 어디에 두든 총 제곱 오차는 "데이터 자체가 평균 주위에 퍼진 고유 변동"과 "기준점 $t$ 가 평균에서 빗나간 제곱 거리"의 합으로 분리됩니다.
 
-    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [7. 우도 추론](07-likelihood-inference.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [7. 우도 추론](07-likelihood-inference.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 **예제 10.3.1.** $E(Y)$ 의 가능한 값이 $1/2$ 과 $2/3$ 뿐이라고 합니다. 표본 $(0, 0, 1, 1, 1)$ 의 평균은 $3/5$ 입니다.
 $(3/5 - 2/3)^2 \approx 0.004$ 이고 $(3/5 - 1/2)^2 = 0.01$ 이므로 최소제곱 추정값은 $2/3$ 입니다.
@@ -300,7 +300,7 @@ $$
 
     **핵심 직관**: 최적 직선은 항상 데이터의 무게중심 $(\bar x, \bar y)$ 를 통과하며($b_1 = \bar y - b_2 \bar x$), 기울기 $b_2$ 는 "$x$ 와 $y$ 가 함께 변하는 공분산 방향"을 "$x$ 가 혼자 퍼진 크기"로 나눈 비율입니다.
 
-    - **관련 기초 문서**: [볼록 최적화](../convex-optimization/index.md), [실해석학](../real-analysis/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [볼록 최적화](../convex-optimization/index.md), [실해석학 기초](../real-analysis/index.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 **예제 10.3.3.** 다음 10개 점을 씁니다.
 
@@ -384,7 +384,7 @@ $$
 
     **핵심 직관**: 최소제곱선은 설명된 변동 벡터($\hat y - \bar y$)와 잔차 벡터($y - \hat y$)가 서로 수직이 되도록 데이터를 직각삼각형으로 쪼개기 때문에, 피타고라스 정리처럼 제곱합이 그대로 더해집니다.
 
-    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [선형대수](../linear-algebra/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [선형대수](../linear-algebra/index.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 **예제 10.3.5, 10.3.6.** 예제 10.3.3의 자료에서 총제곱합은 437.01, RSS는 428.55, ESS는 8.46입니다. $R^2 = 0.981$ 입니다.
 교재는 $F = 428.55 / 1.06 = 404.29$ 로 적습니다. 이 값은 반올림한 $s^2$ 로 나눈 값입니다. 정확한 $s^2 = 1.0570$ 으로 나누면 $F = 405.42$ 입니다.
@@ -493,7 +493,7 @@ $\sigma^2$ 의 불편 추정량은 $s^2 = \lVert y - Vb \rVert^2 / (n - k)$ 입�
 
     **핵심 직관**: 단순 회귀에서 $b_2 = S_{xy}/S_{xx}$ 로 나눈 것처럼, 다중 회귀에서도 특징과 반응의 내적($V^\top y$)을 특징끼리의 내적 행렬($V^\top V$)의 역행렬로 나누어 잔차가 특징 공간과 직각이 되게 만듭니다.
 
-    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [행렬 미적분](../matrix-calculus/index.md), [볼록 최적화](../convex-optimization/index.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [볼록 최적화](../convex-optimization/index.md)
 
 ## 11.4 양적 반응과 범주형 예측 변수 (10.4절)
 
@@ -710,7 +710,7 @@ $$
 
     **핵심 직관**: 로짓 변환은 $(0, 1)$ 구간에 갇힌 확률을 실수 전체로 펼쳐 선형식을 쓸 수 있게 해 주며, 로지스틱 회귀의 최대 우도 추정은 곧 교차 엔트로피 손실 최소화와 동일한 문제입니다.
 
-    - **관련 기초 문서**: [7. 우도 추론](07-likelihood-inference.md), [정보 이론](../information-theory/index.md), [선형 분류](../../ai/d2l/02-linear-classification.md)
+    - **관련 기초 문서**: [7. 우도 추론](07-likelihood-inference.md), [정보 이론](../information-theory/index.md), [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md)
 
 최대 우도 추정값은 닫힌 꼴이 없어서 수치 최적화로 구합니다. 표준 오차와 P-값은 [7장](07-likelihood-inference.md)의 대표본 근사를 씁니다.
 $H_0: \beta_i = 0$ 은 예측 변수 $X_i$ 가 반응과 관련이 없다는 가설입니다.

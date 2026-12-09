@@ -197,7 +197,7 @@ $S$ 의 원소가 $u$ 개 남았을 때 탐욕 선택은 $u$ 개 이상을 새�
 
     **직관**: 알고리즘의 비용을 원소에 나누어 적으면 최적해의 집합별로 다시 모을 수 있습니다. 탐욕 선택 덕분에 집합 하나가 모으는 값이 조화수를 넘지 못합니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 예
 
@@ -287,7 +287,7 @@ $$
 
     **직관**: 절 하나가 거짓이 되는 경우는 여덟 가지 가운데 하나뿐입니다. 절마다 따로 센 뒤 더하기만 하면 전체 기댓값이 나옵니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 ### 가중 정점 덮개: 선형 계획 완화
 
@@ -337,7 +337,7 @@ APPROX-MIN-WEIGHT-VC는 완화 문제의 해 $\bar{x}$ 를 구하고, $\bar{x}(v
 
     **직관**: 완화하면 고를 수 있는 해가 늘어나므로 최솟값이 내려갑니다. 그 값이 최적해의 하한이 되고, 반올림은 값을 많아야 두 배로 키웁니다.
 
-    - **관련 기초 문서**: [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [볼록 최적화 문제](../../math/convex-optimization/04-convex-problems.md)
+    - **관련 기초 문서**: [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [4. 볼록 최적화 문제](../../math/convex-optimization/04-convex-problems.md)
 
 ## 5. 부분집합 합
 
@@ -406,7 +406,7 @@ APPROX-SUBSET-SUM은 매 단계 병합 뒤에 $\delta = \epsilon / (2n)$ 으로 
 
     **직관**: 단계마다 허용하는 오차를 $\epsilon/2n$ 으로 작게 잡으면 $n$ 번 곱해도 $1 + \epsilon$ 을 넘지 않습니다. 값들이 일정 비율로 벌어져 있으므로 리스트는 로그 길이에 머뭅니다.
 
-    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 손으로 따라가는 예
 

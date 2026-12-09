@@ -153,7 +153,7 @@ $$
 
     한 줄 직관: **시행을 아주 잘게 쪼개 횟수 $n$ 을 키우고 성공 확률 $\lambda/n$ 을 줄이면, 조합의 복잡한 곱이 깔끔한 지수 함수 $e^{-\lambda}$ 로 바뀝니다.**
 
-    - **관련 기초 문서**: [확률 모형](01-probability-models.md), [기댓값](03-expectation.md), [실해석학 개요](../real-analysis/index.md)
+    - **관련 기초 문서**: [1. 확률 모형](01-probability-models.md), [3. 기댓값](03-expectation.md), [실해석학 기초](../real-analysis/index.md)
 
 **시행 수가 많고 성공 확률이 작으면 성공 횟수가 푸아송 분포를 따릅니다.** 화재 건수, 가이거 계수기의 계수, 웹 페이지 접속 수가 예입니다.
 Binomial$(100, 0.1)$ 과 Poisson$(10)$ 을 직접 비교하면 $P(X = 10)$ 은 각각 $0.1319$ 와 $0.1251$ 입니다. 모든 $x$ 에서 두 확률의 차이는 $0.0068$ 이하입니다.
@@ -235,7 +235,7 @@ $$
 
     한 줄 직관: **단위 시간당 평균 $\lambda$ 번 일어나는 일에서 첫 사건까지 기다리는 시간은, 그 시간 동안 발생 횟수가 $0$ 번일 확률로부터 지수 분포로 자연스럽게 결정됩니다.**
 
-    - **관련 기초 문서**: [확률 과정](05-stochastic-processes.md), [기댓값](03-expectation.md), [미분방정식 개요](../differential-equations/index.md)
+    - **관련 기초 문서**: [5. 확률 과정](05-stochastic-processes.md), [3. 기댓값](03-expectation.md), [미분방정식과 상태 공간 모델](../differential-equations/index.md)
 
 따라서 $T_1 \sim$ Exponential$(\lambda)$ 입니다. 일부 교재와 소프트웨어는 $\lambda$ 대신 평균 $1/\lambda$ 를 모수로 씁니다. 다른 자료를 쓸 때는 정의를 먼저 확인해야 합니다.
 
@@ -351,7 +351,7 @@ $$
 
     한 줄 직관: **값에서 중심 $\mu$ 를 빼고 폭 $\sigma$ 로 나누는 표준화는 적분 변수를 치환해 모든 정규 분포 곡선을 하나의 기준 곡선 $N(0, 1)$ 에 겹쳐 놓는 작업입니다.**
 
-    - **관련 기초 문서**: [표본 극한 정리](04-sampling-limits.md), [층 정규화](../../ai/llm-techniques/03-normalization.md), [확률론 개요](index.md)
+    - **관련 기초 문서**: [4. 표본 분포와 극한](04-sampling-limits.md), [3. 정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md), [확률론](index.md)
 
 $\mu = 1.3$, $\sigma^2 = 4$ 이면 $P(-0.63 \le X \le 2.0) = \Phi(0.35) - \Phi(-0.965) = 0.6368 - 0.1673 = 0.4696$ 입니다.
 
@@ -440,7 +440,7 @@ $$
 
     한 줄 직관: **구간이 $h$ 에 의해 $k$ 배 길게 늘어나면 같은 확률이 더 넓은 폭에 흩어지므로 밀도 높이는 $1/k$ 배로 낮아져야 전체 넓이 $1$ 이 보존됩니다.**
 
-    - **관련 기초 문서**: [실해석학 개요](../real-analysis/index.md), [기댓값](03-expectation.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [실해석학 기초](../real-analysis/index.md), [3. 기댓값](03-expectation.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 분모는 $h$ 가 구간을 늘리거나 줄이는 비율입니다. 늘어난 구간에서는 같은 확률이 넓게 퍼지므로 밀도가 낮아집니다.
 
@@ -691,7 +691,7 @@ $$
 
     한 줄 직관: **원 반지름 제곱이 지수 분포를 따르고 각도가 균등 분포를 따르는 극좌표 점 $(r, \theta)$ 를 직교좌표 $(x, y)$ 로 바꾸면, 넓이 보정 비율이 원의 둘레 $2\pi r$ 과 상쇄되어 두 독립 정규 분포가 됩니다.**
 
-    - **관련 기초 문서**: [행렬 미적분 개요](../matrix-calculus/index.md), [선형대수 개요](../linear-algebra/index.md), [확률 과정](05-stochastic-processes.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [선형대수](../linear-algebra/index.md), [5. 확률 과정](05-stochastic-processes.md)
 
 $X$ 와 $Y$ 는 **독립인 표준 정규 변수**입니다. 균등 난수 두 개로 정규 난수 두 개를 만드는 방법입니다.
 

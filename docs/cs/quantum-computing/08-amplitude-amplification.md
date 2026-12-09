@@ -96,7 +96,7 @@ $$
 
     **직관**: 평균보다 아래에 있는 진폭은 평균 위로 올라가고, 평균 근처의 진폭은 거의 그대로 남습니다. 정답만 음수로 내려가 있으므로 정답만 크게 올라갑니다.
 
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 <figure markdown>
 ![N=8에서 그로버 반복 1회 동안의 진폭 변화](images/08-grover-inversion.png)
@@ -186,7 +186,7 @@ $$
 
     **직관**: 반사 하나는 방향을 뒤집지만 반사 두 개를 이으면 회전이 됩니다. 회전각은 두 반사 축 사이 각도 $\theta$ 의 두 배입니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 <figure markdown>
 ![2차원 평면에서 두 반사가 2theta 회전을 만드는 기하 도해](images/08-grover-2d-rotation.png)
@@ -294,7 +294,7 @@ $$
 
     **직관**: 실수 평면의 회전은 실수 고유벡터가 없습니다. 복소수로 넓히면 고유값이 $e^{\pm 2i\theta}$ 가 되고, 위상 추정으로 각도 $2\theta$ 를 읽을 수 있습니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 따라서 7장의 **고유값 추정(QPE)** 회로에서 유니터리 $U$ 자리에 $Q$ 를 넣고, 둘째 레지스터를 $\lvert \psi \rangle = \mathcal{A}\lvert 0 \dots 0 \rangle$ 로 두며, 첫째 제어 레지스터 크기를 $M = 2^m$ 으로 잡으면, 측정 정수 $y \in \{0, \dots, M-1\}$ 가 $\frac{2\theta}{2\pi} = \frac{\theta}{\pi}$ 또는 $1 - \frac{\theta}{\pi}$ 를 근사합니다. 두 경우 모두 $\sin^2(\pi y / M)$ 값이 같으므로 추정치 $\tilde{p} = \sin^2(\pi y / M)$ 을 출력합니다.
 
@@ -353,7 +353,7 @@ $$
 
     **직관**: 고전 표본 평균의 오차는 $\frac{1}{\sqrt{n}}$ 로 줄어듭니다. 진폭 추정은 위상 추정으로 각도를 직접 읽으므로 오차가 $\frac{1}{M}$ 로 줄어듭니다.
 
-    - **관련 기초 문서**: [표본 분포와 극한](../../math/probability/04-sampling-limits.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 ## 4. 해의 개수를 모를 때의 탐색 (8.4절)
 

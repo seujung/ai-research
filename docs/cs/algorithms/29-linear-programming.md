@@ -145,7 +145,7 @@ $$
 
     **직관**: 꼭짓점을 모두 세지 않아도 됩니다. 제약을 알맞게 섞어 만든 상한이 찾은 값과 같으면 최적입니다. 5절의 쌍대성이 이 생각을 일반화합니다.
 
-    - **관련 기초 문서**: [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [볼록 최적화 문제](../../math/convex-optimization/04-convex-problems.md)
+    - **관련 기초 문서**: [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [4. 볼록 최적화 문제](../../math/convex-optimization/04-convex-problems.md)
 
 ### 최적해는 꼭짓점에 있다
 
@@ -297,7 +297,7 @@ $$
 
     **직관**: 쌍대 변수는 제약을 섞는 비율입니다. 섞은 결과가 목적 함수를 덮으면 그 우변이 상한이 됩니다.
 
-    - **관련 기초 문서**: [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [쌍대성](../../math/convex-optimization/05-duality.md)
+    - **관련 기초 문서**: [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [5. 쌍대성](../../math/convex-optimization/05-duality.md)
 
 **강쌍대성(정리 29.4)**: 두 문제가 모두 실행 가능하고 유계이면 최적값이 같습니다. $c^T x^* = b^T y^*$ 입니다. 교재는 **Farkas 보조정리**로 증명합니다. Farkas 보조정리는 "$Mv \leq g$ 를 만족하는 $v$ 가 있다"와 "$w \geq 0$, $w^T M = 0$, $w^T g < 0$ 인 $w$ 가 있다" 가운데 정확히 하나가 참이라는 정리입니다. 원시 제약에 "목적값 $\geq$ 쌍대 최적값 $\mu$" 를 더한 문제가 실행 불가능하다고 가정합니다. 그러면 Farkas의 둘째 경우가 성립합니다. 그 $w$ 로 $\mu$ 보다 작은 쌍대 실행 가능해를 만들 수 있어 모순입니다.
 
@@ -344,7 +344,7 @@ $$
 
     **직관**: 여유가 있는 제약은 최적해를 묶지 않으므로 값이 0입니다. 값이 붙는 제약은 꽉 찬 제약뿐입니다.
 
-    - **관련 기초 문서**: [쌍대성](../../math/convex-optimization/05-duality.md), [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
+    - **관련 기초 문서**: [5. 쌍대성](../../math/convex-optimization/05-duality.md), [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
 
 <figure markdown>
 ![원시와 쌍대 실행 가능해의 목적값 분포](images/29-weak-duality.png)

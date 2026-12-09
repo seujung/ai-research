@@ -72,7 +72,7 @@ $$
 
     직관적으로, $6033$ 번 동전 던지기에서 단 한 번이라도 거짓 경보가 울리지 않게 하려면 각 검사 기준을 $1/6033$ 로 엄격히 좁혀야 하지만, 그 대가로 진짜 신호까지 거의 다 놓치게 됩니다.
 
-    - **관련 기초 문서**: [02장. 빈도주의 추론](02-frequentist-inference.md), [확률론](../probability/index.md)
+    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론](../probability/index.md)
 
 ---
 
@@ -132,7 +132,7 @@ $$
 
     직관적으로, $k$ 번째 순위까지 기각 영역을 $k$ 배 넓혀 주더라도($\frac{k}{N}q$), 거짓 발견 비율 계산 시 분모 $R = k$ 로 $k$ 만큼 나누어지기 때문에 $k$ 가 약분되어 전체 거짓 비율이 항상 $\pi_0 q$ 이하로 유지됩니다.
 
-    - **관련 기초 문서**: [02장. 빈도주의 추론](02-frequentist-inference.md), [확률론](../probability/index.md)
+    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론](../probability/index.md)
 
 통상 $q = 0.1$을 사용합니다. `prostate` 데이터에 $\alpha = q = 0.1$을 적용하면 홀름 절차는 $7$개($z_{(i)} \ge 4.14$)만 기각하지만, $\mathcal{D}_q$는 상위 $28$개 유전자($z_{(i)} \ge 3.33$)를 기각합니다.
 
@@ -198,7 +198,7 @@ $$
 
     직관적으로, 벤자미니-호흐베르크 절차의 경계식 $p_{(i)} \le \frac{i}{N}q$ 는 사실상 "예상 귀무 개수($N\pi_0 p_{(i)}$)를 현재 발견 개수($i$)로 나눈 거짓 발견 비율 추정치가 $\pi_0 q$ 이하인가?"를 묻는 베이즈 사후 확률 규칙과 완전히 같습니다.
 
-    - **관련 기초 문서**: [06장. 경험적 베이즈](06-empirical-bayes.md), [03장. 베이즈 추론](03-bayesian-inference.md)
+    - **관련 기초 문서**: [6. 경험적 베이즈 (Empirical Bayes)](06-empirical-bayes.md), [3. 베이즈 추론](03-bayesian-inference.md)
 
 ---
 
@@ -261,7 +261,7 @@ $$
 
     직관적으로, 꼬리 전체 평균 $\text{Fdr}(z_0)$ 에는 극단적으로 확실한 사례들까지 섞여 평균을 낮춰 주므로, 딱 문턱 $z_0$ 위에 걸린 사례의 위험도 $\text{fdr}(z_0)$ 는 그보다 대략 두 배 정도 높게 잡아야 균형이 맞습니다.
 
-    - **관련 기초 문서**: [06장. 경험적 베이즈](06-empirical-bayes.md), [13장. 객관적 베이즈 추론과 MCMC](13-objective-bayes-mcmc.md), [21장. 경험적 베이즈 전략](21-empirical-bayes-strategies.md)
+    - **관련 기초 문서**: [6. 경험적 베이즈 (Empirical Bayes)](06-empirical-bayes.md), [13. 객관적 베이즈 추론과 MCMC](13-objective-bayes-mcmc.md), [21. 경험적 베이즈 추정 전략](21-empirical-bayes-strategies.md)
 
 ---
 
@@ -310,7 +310,7 @@ $$
 
     직관적으로, 수천 개의 검정이 서로 얽혀 움직이면 전체 히스토그램이 한쪽으로 쏠리거나 좌우로 출렁이면서 양쪽 꼬리가 두꺼워지므로, 이론적 $\mathcal{N}(0, 1)$ 대신 데이터 중앙에서 잰 실제 폭 $\sigma_0$ 를 기준으로 삼아야 거짓 경보를 피할 수 있습니다.
 
-    - **관련 기초 문서**: [05장. 모수적 지수족](05-parametric-exponential-families.md), [08장. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [확률론](../probability/index.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [8. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [확률론](../probability/index.md)
 
 ---
 

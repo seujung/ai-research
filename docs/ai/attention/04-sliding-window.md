@@ -56,7 +56,7 @@ $$
 
     직관적으로 $-\infty$ 마스크는 "창 밖 토큰의 점수에 지워지지 않는 0점짜리 스위치"를 달아, Softmax 분모와 가중합에서 그 토큰을 수학적으로 완전히 배제하는 장치입니다.
 
-    - **관련 기초 문서**: [1장: 스케일드 닷 프로덕트 어텐션](01-scaled-dot-product.md), [행렬 미적분: 로그 미분과 Softmax](../../math/matrix-calculus/06-log-derivative-softmax.md)
+    - **관련 기초 문서**: [1. 스케일드 내적 어텐션](01-scaled-dot-product.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
 
 <figure markdown>
 ![전역 어텐션과 로컬 어텐션의 마스크](images/attn-gemma-masks.png)
@@ -167,7 +167,7 @@ $$
 
     직관적으로 로컬층을 한 층 쌓을 때마다 자기 자신을 뺀 왼쪽 확장 폭 $(w-1)$ 칸씩 시야가 한 걸음 더 넓어집니다.
 
-    - **관련 기초 문서**: [선형대수 기초](../../math/linear-algebra/index.md), [1장: 스케일드 닷 프로덕트 어텐션](01-scaled-dot-product.md)
+    - **관련 기초 문서**: [선형대수](../../math/linear-algebra/index.md), [1. 스케일드 내적 어텐션](01-scaled-dot-product.md)
 
 <figure markdown>
 ![로컬층을 쌓을 때 넓어지는 수용 영역](images/a04-receptive-field.png)
@@ -281,7 +281,7 @@ $$
 
     직관적으로 긴 문맥에서는 로컬층의 캐시가 작은 상수로 굳어 버리기 때문에, 전체 캐시 크기의 증가 기울기는 오직 전역층의 개수만이 결정합니다.
 
-    - **관련 기초 문서**: [3장: MQA와 GQA](03-mqa-gqa.md), [수치해석: 부동소수점과 정밀도](../../math/numerical-analysis/01-floating-point.md)
+    - **관련 기초 문서**: [3. KV 캐시, MQA, GQA](03-mqa-gqa.md), [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md)
 
 ### Gemma 2: 1 : 1, 창 4,096
 

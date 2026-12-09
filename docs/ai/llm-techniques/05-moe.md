@@ -290,7 +290,7 @@ $d = 2$, 전문가 중간 차원 $d_{ff} = 1$ 로 줄여서 모든 값을 손으
 
     **직관**: 게이트는 고른 전문가 사이의 로짓 차이로만 정해집니다. 떨어진 전문가의 점수가 얼마였는지는 가중합에 영향을 주지 않습니다.
 
-    - **관련 기초 문서**: [로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 <figure markdown>
 ![토큰 4개의 라우팅과 게이트](images/t05-forward-example.png)
@@ -502,7 +502,7 @@ $f_i$ 는 이산 선택이므로 기울기가 없습니다. 기울기는 $P_i$ �
 
     **직관**: 보조 손실은 토큰을 많이 받은 전문가의 확률에 더 큰 벌점을 매깁니다. 벌점의 크기는 받은 비율 $f_i$ 에 비례합니다.
 
-    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [1. 스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 **손계산.** 2절 예제에서 선택 횟수는 전문가 순서대로 $(2, 2, 3, 1)$ 이고, 선택 8건으로 나누면 $f = (0.25,\ 0.25,\ 0.375,\ 0.125)$ 입니다.
 평균 확률은 $P = (0.305,\ 0.286,\ 0.201,\ 0.208)$ 입니다. $4\sum f_i P_i = 0.996$ 입니다.
@@ -575,7 +575,7 @@ $$
 
     **직관**: LSE가 양수이면 기울기 $2\operatorname{LSE}\cdot p_i$ 도 양수입니다. 확률이 큰 로짓일수록 더 세게 내리므로, 로짓 전체가 0 근처로 모입니다.
 
-    - **관련 기초 문서**: [로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
+    - **관련 기초 문서**: [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [2. 반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
 
 **손계산.** 2절 예제의 로그-합-지수는 토큰 순서대로 $(2.440,\ 2.627,\ 2.721,\ 2.072)$ 입니다. 제곱 평균은 6.14이고, 계수 0.001을 곱하면 0.006입니다.
 이 장에서 다루는 모델 가운데 어느 모델이 z-loss를 쓰는지는 공개 설정에서 확인하지 못했습니다.
@@ -811,7 +811,7 @@ $$
 
     **직관**: 배치가 커지면 토큰끼리 같은 전문가를 겹쳐 고릅니다. 따라서 읽는 전문가 수는 $BK$ 보다 느리게 늘고 $E$ 에서 포화합니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 | 배치 $B$ | 256개 중 8개 | 384개 중 8개 | 128개 중 8개 |
 | --- | --- | --- | --- |

@@ -126,7 +126,7 @@ $$
 
     **직관**: 오차의 크기는 격자 간격의 절반으로 묶입니다. 격자 간격은 가장 큰 값 하나가 정하므로, 이상치가 있으면 모든 원소의 오차 상한이 함께 커집니다.
 
-    - **관련 기초 문서**: [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
+    - **관련 기초 문서**: [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [2. 반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
 
 **비대칭 양자화(asymmetric quantization)**는 영점(zero-point) $z$를 더해 분포가 한쪽으로 치우친 구간(예: ReLU 출력 $[0, 6]$)도 낭비 없이 채웁니다.
 
@@ -174,7 +174,7 @@ $$
 
     **직관**: 영점은 정수 격자를 옆으로 밀어 데이터 구간에 맞춥니다. 버리는 수준이 없으므로 같은 비트 수에서 격자 간격이 더 좁습니다.
 
-    - **관련 기초 문서**: [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md)
+    - **관련 기초 문서**: [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md)
 
 ### 수치 예시: 이상치 하나가 4비트 격자를 망가뜨리는 과정
 
@@ -292,7 +292,7 @@ $$
 
     **직관**: 순전파는 반올림한 값을 쓰고, 역전파는 반올림이 없었던 것처럼 기울기를 그대로 통과시킵니다. 범위를 벗어나 잘린 가중치만 기울기를 받지 않습니다.
 
-    - **관련 기초 문서**: [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md), [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
+    - **관련 기초 문서**: [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [7. 자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md), [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
 
 QAT는 한 번의 학습 비용이 듭니다.
 하지만 PTQ로 품질이 크게 떨어지는 3비트 이하 초저비트나 네이티브 저정밀도 모델에서 높은 정확도를 유지합니다.
@@ -406,7 +406,7 @@ $$
 
     **직관**: 입력 채널끼리 상관이 있으면, 한 가중치의 반올림 오차를 상관된 다른 가중치를 조금 움직여 메울 수 있습니다. 역헤시안의 비대각 원소가 그 비율을 알려 줍니다.
 
-    - **관련 기초 문서**: [헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md), [선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md), [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
+    - **관련 기초 문서**: [5. 헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md), [4. 선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md), [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
 
 **AWQ**(Lin et al., 2023)는 일부 핵심 가중치만 출력 품질에 결정적이라는 관찰에서 출발합니다.
 입력 활성값이 큰 채널에 연결된 상위 약 1% 가중치(salient weights)의 양자화 오차를 줄이면 전체 품질을 크게 지킬 수 있습니다.
@@ -487,7 +487,7 @@ $$
 
     **직관**: 곱은 그대로 두고 크기만 한쪽에서 다른 쪽으로 옮깁니다. AWQ의 식 $(X \oslash s)(s \odot W)$ 도 같은 항등식을 씁니다.
 
-    - **관련 기초 문서**: [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
+    - **관련 기초 문서**: [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
 
 ### 배포 형식과 최신 하드웨어 저정밀도 (GGUF, FP8, MXFP4, NVFP4)
 

@@ -164,7 +164,7 @@ $i$ 번째 패스 뒤에는 간선 $i$ 개 이하인 최단 경로를 가진 정
 
     **직관**: 순환을 한 바퀴 돌면 제자리로 옵니다. 그래서 거리 추정값의 변화는 0이어야 하는데, 음수 순환은 한 바퀴에 음수만큼 줄이라고 요구합니다.
 
-    - **관련 기초 문서**: [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 ### 실행 예
 
@@ -330,7 +330,7 @@ $c$ 는 $11 \to 10 \to 9$ 로 두 번 줄었습니다. 마지막 값은 $s \to b
 
     **직관**: 가중치가 0 이상이면 경로를 따라갈수록 거리가 줄지 않습니다. 그래서 가장 가까운 미확정 정점은 더 짧아질 길이 없습니다.
 
-    - **관련 기초 문서**: [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 3번 단계가 음수 간선에서 깨집니다. 음수 간선이 있으면 먼 정점을 거친 뒤 거리가 다시 줄어들 수 있습니다.
 
@@ -404,7 +404,7 @@ $c$ 는 $11 \to 10 \to 9$ 로 두 번 줄었습니다. 마지막 값은 $s \to b
 
     **직관**: 간선 하나는 "도착점의 값이 출발점의 값보다 이만큼까지만 클 수 있다"는 제약입니다. 최단 거리는 이 제약을 모두 지키는 값 중 가장 큰 값입니다.
 
-    - **관련 기초 문서**: [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [쌍대성](../../math/convex-optimization/05-duality.md)
+    - **관련 기초 문서**: [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [5. 쌍대성](../../math/convex-optimization/05-duality.md)
 
 ### 실행 예
 
@@ -480,7 +480,7 @@ Bellman-Ford는 $x = (0, -1, 0, -4)$ 를 돌려줍니다. 대입하면 여섯 �
 
     **직관**: 추정값은 위에서 내려오기만 하고 참값 아래로는 가지 못합니다. 올바른 순서로 간선을 한 번씩 밟으면 참값에 닿고 거기서 멈춥니다. 이 반복은 축약 사상이 아니라서 수렴 근거는 축약 비율이 아닌 경로의 간선 수($|V| - 1$ 이하)입니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
 
 ## 7. 장 끝 문제의 요점
 

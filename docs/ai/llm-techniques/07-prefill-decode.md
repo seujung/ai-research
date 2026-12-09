@@ -164,7 +164,7 @@ $$
 
     **직관**: 산술 강도는 가중치를 한 번 읽어 몇 개 토큰에 쓰는지를 나타냅니다. prefill은 프롬프트 길이만큼, decode는 배치 크기만큼 나눠 씁니다.
 
-    - **관련 기초 문서**: [행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
 
 ### 산술 강도와 균형점
 
@@ -211,7 +211,7 @@ $$
 
     **직관**: decode 한 단계는 연산기가 0.002ms면 끝낼 일을 가중치 읽기 때문에 0.53ms 동안 합니다. 남는 연산 능력을 쓰는 방법이 배치와 추측 디코딩입니다.
 
-    - **관련 기초 문서**: [행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
 
 | 경우 | 산술 강도 | 병목 | 층 하나 시간 (GPU 1장) |
 | --- | --- | --- | --- |

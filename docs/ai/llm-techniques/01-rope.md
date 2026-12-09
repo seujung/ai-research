@@ -102,7 +102,7 @@ $$
 
     **직관**: 쿼리를 $m\theta$, 키를 $n\theta$ 만큼 돌리면 두 벡터의 사잇각은 $(n-m)\theta$ 만큼만 바뀝니다. 절대 각도는 내적에서 서로 지워집니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 ### 손계산 예제
 
@@ -175,7 +175,7 @@ $$
 
     **직관**: 쌍마다 점수는 진폭이 내용($\mathbf{q}$, $\mathbf{k}$)으로 정해지고 위상이 거리($\Delta\theta_i$)로 정해지는 파동입니다. 전체 점수는 주파수가 다른 파동 $d/2$ 개의 합입니다.
 
-    - **관련 기초 문서**: [AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [7. AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 **4차원 예제.** $d = 4$, $b = 100$ 이면 $\theta_0 = 1$, $\theta_1 = 100^{-1/2} = 0.1$ 입니다. $\mathbf{q} = \mathbf{k} = (1, 0, 1, 0)$ 이면 점수는 $\cos(\Delta) + \cos(0.1\Delta)$ 입니다($\Delta = n - m$).
 
@@ -232,7 +232,7 @@ LLaMA 원본 구현은 이 복소수 형태(`torch.polar`)로 RoPE를 계산합�
 
     **직관**: 행렬 곱 대신 복소수 곱 한 번으로 회전합니다. 켤레 곱에서 두 위상이 빼지므로 상대 거리만 남습니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [7. AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md)
 
 ## 4. 장거리 감쇠와 파장
 
@@ -291,7 +291,7 @@ $d = 128$ 에서 차원 쌍별 파장과 거리별 점수입니다. 거리가 �
 
     **직관**: 파장은 $2\pi$ 에서 약 $2\pi b$ 까지 같은 비율로 늘어납니다. 기저 $b$ 는 가장 긴 파장을 정하는 값입니다.
 
-    - **관련 기초 문서**: [AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md)
+    - **관련 기초 문서**: [7. AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [2. 주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md)
 
 | 기저 $b$ ($d = 128$) | 가장 느린 쌍의 파장 | 쓰는 모델 |
 | --- | --- | --- |

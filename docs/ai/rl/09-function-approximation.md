@@ -77,7 +77,7 @@ $$
 
     따라서 자주 방문하는 상태는 $\mu(s)$가 커서 정확히 맞추는 데 집중하고, 거의 안 가는 상태는 조금 틀려도 전체 $\overline{\mathrm{VE}}$에 미치는 영향이 작아집니다.
 
-    - **관련 기초 문서**: [확률 변수](../../math/probability/02-random-variables.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 ### on-policy 분포
 
@@ -136,7 +136,7 @@ $$
     3. 모든 $i=1,\ldots,d$를 한꺼번에 벡터로 묶으면 $\nabla f(\mathbf{w}) = -\big[ v_\pi(S_t) - \hat v(S_t, \mathbf{w}) \big] \nabla \hat v(S_t, \mathbf{w})$가 됩니다.
     4. 경사 하강 갱신 $\mathbf{w}_{t+1} = \mathbf{w}_t - \alpha \nabla f(\mathbf{w}_t)$에 대입하면 마이너스 두 개가 만나 플러스가 되어 최종 식이 나옵니다.
 
-    - **관련 기초 문서**: [비제약 최적화](../../math/convex-optimization/09-unconstrained.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 한 번에 오차를 0으로 만들지 않고 작은 $\alpha$ 만큼만 움직이는 이유가 있습니다. 모든 상태의 오차를 0으로 만드는 $\mathbf{w}$ 는 보통 없습니다. 여러 상태 사이의 균형점을 찾아야 하므로 작은 걸음으로 평균을 냅니다.
 
@@ -194,7 +194,7 @@ $$
 
     3. 반경사 TD(0)는 여기서 뒤의 $-\gamma \nabla \hat v(S_{t+1}, \mathbf{w}_t)$ 항을 의도적으로 버립니다. "움직이는 목표를 쫓아가는 대신, 현재 상태의 추정값만 목표 쪽으로 끌어당긴다"고 생각하면 됩니다. 이 때문에 어떤 단일 목적 함수의 경사 하강은 아니지만, 계산이 단순하고 온라인에서 훨씬 빠르게 수렴합니다.
 
-    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 | 성질 | 경사 MC | 반경사 TD(0) |
 | --- | --- | --- |
@@ -261,7 +261,7 @@ $$
 
     3. 모든 성분 $j=1,\ldots,d$를 다시 벡터로 모으면 $\nabla \hat v(s, \mathbf{w}) = \big(x_1(s), \ldots, x_d(s)\big)^\top = \mathbf{x}(s)$가 됩니다. 즉 선형 함수에서는 그래디언트가 가중치 $\mathbf{w}$에 전혀 의존하지 않고 항상 특징 벡터 자체입니다.
 
-    - **관련 기초 문서**: [벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [직교성](../../math/linear-algebra/03-orthogonality.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [2. 벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 경사가 특징 벡터 자체이므로 갱신이 아주 단순해집니다. 선형의 경우 VE의 국소 최소는 전역 최소 하나뿐입니다. 따라서 경사 MC는 전역 최소로 수렴합니다. 상태 집계는 특징이 원-핫 벡터인 선형 근사입니다.
 
@@ -309,7 +309,7 @@ $$
     2. 양변에 현재 가중치 $\mathbf{w}_t$가 주어졌을 때의 기댓값을 취하면 $\mathbb{E}[\mathbf{w}_{t+1} \mid \mathbf{w}_t] = \mathbf{w}_t + \alpha (\mathbf{b} - A \mathbf{w}_t)$가 됩니다.
     3. 수렴점 $\mathbf{w}_{\mathrm{TD}}$에서는 평균적인 변화량이 $\mathbf{0}$이어야 하므로 $\mathbf{b} - A \mathbf{w}_{\mathrm{TD}} = \mathbf{0}$, 즉 $A \mathbf{w}_{\mathrm{TD}} = \mathbf{b}$를 풀면 $\mathbf{w}_{\mathrm{TD}} = A^{-1}\mathbf{b}$가 됩니다. (on-policy 분포에서는 $A$가 양의 정부호이므로 역행렬 $A^{-1}$이 반드시 존재합니다.)
 
-    - **관련 기초 문서**: [가우스 소거법과 선형 방정식](../../math/linear-algebra/01-gaussian-elimination.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [확률 과정](../../math/probability/05-stochastic-processes.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md)
 
 이 점을 **TD 고정점(TD fixed point)** 이라고 합니다. 특징 행렬 $X$ (행이 $\mathbf{x}(s)^\top$), 대각 행렬 $D = \mathrm{diag}(\mu)$ 로 쓰면 $A = X^\top D (I - \gamma P_\pi) X$, $\mathbf{b} = X^\top D \mathbf{r}_\pi$ 입니다.
 
@@ -372,7 +372,7 @@ $$
 
     3. 따라서 굳이 $t$로 나누지 않고 합만 누적해도 같은 해를 얻습니다. 초반에 $t < d$여서 $\sum \mathbf{x}_k(\cdots)^\top$의 계수(rank)가 부족할 때도 $\varepsilon I$ 덕분에 $\hat A_t$는 가역이며, 단계마다 매번 $O(d^3)$ 역행렬을 새로 구하는 대신 **셔먼-모리슨(Sherman-Morrison) 공식**으로 역행렬을 $O(d^2)$ 만에 직접 갱신할 수 있습니다.
 
-    - **관련 기초 문서**: [가우스 소거법과 선형 방정식](../../math/linear-algebra/01-gaussian-elimination.md), [제임스–스타인 추정과 리지 회귀](../../math/statistical-inference/07-james-stein-ridge.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [7. 제임스–스타인 추정과 리지 회귀](../../math/statistical-inference/07-james-stein-ridge.md)
 
 스텝 크기가 없어서 데이터 효율이 높습니다. 대신 셔먼-모리슨 공식으로 역행렬을 갱신해도 단계마다 $O(d^2)$ 계산과 메모리가 듭니다. 반경사 TD는 $O(d)$ 입니다.
 
@@ -403,7 +403,7 @@ $$
 
     3. 즉 각 기저 함수가 서로 겹치지 않는 독립적인 "주파수 방향"(직교 기저)을 담당하므로, 가중치들이 서로 방해하지 않고 훨씬 빠르고 정확하게 수렴합니다.
 
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [2. 벡터 공간](../../math/linear-algebra/02-vector-spaces.md)
 
 <figure markdown>
 ![기저 함수](images/09-basis-functions.png)
@@ -494,7 +494,7 @@ $$
     2. 만약 $\alpha = (\mathbf{x}_t^\top \mathbf{x}_t)^{-1}$로 잡으면 우변의 $\alpha (\mathbf{x}_t^\top \mathbf{x}_t) = 1$이 되어, **단 1번**의 갱신만으로 $\mathbf{w}_{t+1}^\top \mathbf{x}_t = U_t$가 됩니다(오차가 한 번에 0이 되지만 노이즈에 크게 흔들립니다).
     3. 이를 완화해 매번 오차의 $1/\tau$만큼만 이동하려면 $\alpha = (\tau \mathbb{E}[\mathbf{x}^\top \mathbf{x}])^{-1}$로 둡니다. 타일 부호화에서는 항상 $n$개의 특징만 1이고 나머지는 0이므로 $\mathbf{x}^\top \mathbf{x} = n$이 상수이고, 따라서 $\alpha = \frac{1}{\tau n}$이라는 실용적인 공식이 나옵니다.
 
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 타일 부호화는 $\mathbf{x}^\top \mathbf{x} = n$ 이므로 $\alpha = 1/(\tau n)$ 입니다. 산악 자동차 실험의 $\alpha = 0.5/8$ 은 $\tau = 2$, $n = 8$ 에 해당합니다.
 

@@ -55,7 +55,7 @@ $$
     5. 최댓값에서 기울기(미분)는 $0$ 이 되므로, $\mu$ 로 미분해 $0$ 으로 두면 $\frac{1}{\sigma^2}\sum_{i=1}^n (x_i - \mu) = 0$, 즉 $\sum_{i=1}^n x_i = n\mu$ 가 되어 표본 평균 $\hat{\mu} = \frac{1}{n}\sum_{i=1}^n x_i = \bar{x}$ 가 MLE로 나옵니다.
     6. **직관 한 줄**: 로그 우도 최대화는 "이미 손에 쥔 데이터가 가장 자연스럽게 나올 법한 모수 $\theta$ 를 고르되, 계산하기 편하도록 확률의 곱을 로그의 합으로 펼쳐 최댓값을 찾는 과정"입니다.
 
-    - **관련 기초 문서**: [확률론 기초](../probability/index.md), [볼록 최적화 기초](../convex-optimization/index.md), [3장: 베이즈 추론](03-bayesian-inference.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [볼록 최적화](../convex-optimization/index.md), [3. 베이즈 추론](03-bayesian-inference.md)
 
 모수의 함수 $\tau = T(\theta)$ 에 대한 MLE는 단순 대입 규칙 $\hat{\tau} = T(\hat{\theta})$ 로 얻습니다.
 
@@ -132,7 +132,7 @@ $$
     5. 양변에 기댓값 $E_\theta[\cdot]$ (즉 $f_\theta(x)$ 를 곱해 적분)를 취하면 첫째 항은 $\int_{\mathcal{X}} \ddot{f}_\theta(x)\,dx = \frac{\partial^2}{\partial \theta^2}\int_{\mathcal{X}} f_\theta(x)\,dx = \frac{\partial^2}{\partial \theta^2}(1) = 0$ 이 되어 사라지고, 둘째 항만 남아 $E_\theta[\ddot{l}_x(\theta)] = -E_\theta[\dot{l}_x(\theta)^2] = -I_\theta$ 를 얻습니다.
     6. **직관 한 줄**: 로그 우도 곡선이 참값 부근에서 아래로 가파르게 휘어 있을수록($-\ddot{l}_x$ 가 클수록) 모수가 조금만 어긋나도 우도가 크게 떨어지므로 데이터가 주는 정보량 $I_\theta$ 가 큽니다.
 
-    - **관련 기초 문서**: [확률론 기초](../probability/index.md), [실해석학 기초](../real-analysis/index.md), [정보이론 기초](../information-theory/index.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [실해석학 기초](../real-analysis/index.md), [정보 이론](../information-theory/index.md)
 
 ### 피셔의 기본 정리와 크라메르-라오 하한
 
@@ -179,7 +179,7 @@ $$
 
     6. **직관 한 줄**: 데이터가 $n$ 개 모이면 정보량은 $n I_\theta$ 배로 늘어나고, 반대로 추정값의 불확실성(분산)은 그 역수인 $\frac{1}{n I_\theta}$ 로 줄어듭니다.
 
-    - **관련 기초 문서**: [확률론 기초](../probability/index.md), [2장: 빈도주의 추론](02-frequentist-inference.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [2. 빈도주의 추론](02-frequentist-inference.md)
 
 예를 들어 $x_i \stackrel{\mathrm{iid}}{\sim} N(\theta, \sigma^2)$ ($\sigma^2$ 기지)이면 $I_\theta = 1/\sigma^2$ 이고 $\hat{\theta} = \bar{x} \sim N(\theta, \sigma^2/n)$ 이 됩니다.
 
@@ -222,7 +222,7 @@ $$
 
     6. **직관 한 줄**: 추정량의 분산은 데이터 자체가 지닌 피셔 정보량 $nI_\theta$ 의 역수보다 결코 작아질 수 없으며, 대표본 MLE는 바로 이 이론적 최소 분산에 도달합니다.
 
-    - **관련 기초 문서**: [확률론 기초](../probability/index.md), [선형대수학 기초](../linear-algebra/index.md), [정보이론 기초](../information-theory/index.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [선형대수](../linear-algebra/index.md), [정보 이론](../information-theory/index.md)
 
 MLE는 엄밀히 불편은 아니더라도 편향 제곱이 $O(1/n^2)$, 분산이 $O(1/n)$ 이므로 대표본에서 사실상 최선의 불편 추정량과 같은 최소 분산을 달성합니다.
 
@@ -265,7 +265,7 @@ $$
     4. 따라서 $I(x)$ 가 크다(봉우리가 뾰족하다)는 것은 분산 $1/I(x)$ 가 작아 추정이 정밀함을, $I(x)$ 가 작다(봉우리가 넓적하다)는 것은 분산 $1/I(x)$ 가 커서 불확실성이 큼을 나타냅니다.
     5. **직관 한 줄**: 기댓값 정보량 $nI_{\hat{\theta}}$ 가 "평균적인 표본의 정밀도"라면, 관측 피셔 정보량 $I(x)$ 는 "내가 지금 실제로 손에 쥔 표본의 우도 곡선이 얼마나 뾰족한지"를 직접 재는 정밀도 척도입니다.
 
-    - **관련 기초 문서**: [5장: 모수 모형과 지수족](05-parametric-exponential-families.md), [실해석학 기초](../real-analysis/index.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [실해석학 기초](../real-analysis/index.md)
 
 $I(x)$ 는 표본 배치에 따라 달라지는 근사 보조 통계량 역할을 합니다.
 이를 확인하기 위해 코시(Cauchy) 위치 모형 $f_\theta(x) = \frac{1}{\pi}\frac{1}{1+(x-\theta)^2}$ ($\theta = 0$)에서 크기 $n = 20$ 인 표본 $10{,}000$ 개를 뽑아 $1/I(x)$ 분위수 구간별 $\hat{\theta}$ 의 조건부 분산을 계산했습니다.

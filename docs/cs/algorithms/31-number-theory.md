@@ -79,7 +79,7 @@ $\gcd(30, 21)$ 은 $\gcd(21, 9) \to \gcd(9, 3) \to \gcd(3, 0) = 3$ 으로 끝납
 
     **직관**: 나머지 연산은 두 번에 한 번꼴로 수를 절반 이하로 줄입니다. 피보나치 수는 그 줄어드는 속도가 가장 느린 입력입니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 확장 유클리드 알고리즘
 
@@ -163,7 +163,7 @@ $\varphi(15) = 15 \cdot \frac{2}{3} \cdot \frac{4}{5} = 8$ 이고, 소수 $p$ �
 
     **직관**: 소인수마다 "그 소수의 배수가 아닌 비율"을 곱합니다. 서로 다른 소수의 배수 여부는 서로 영향을 주지 않습니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 ### 부분군과 원소의 위수
 
@@ -381,7 +381,7 @@ $n$ 이 홀수 합성수이면 증인(witness)이 되는 $a$ 는 $(n-1)/2$ 개 �
 
     **직관**: 틀릴 확률은 시도마다 절반씩 줄어듭니다. 드문 성공을 기다리는 횟수는 성공 확률의 역수입니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [확률 변수와 분포](../../math/probability/02-random-variables.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [2. 확률 변수와 분포](../../math/probability/02-random-variables.md)
 
 <figure markdown>
 ![페르마 검사와 밀러-라빈 검사를 통과시키는 밑의 비율](images/31-miller-rabin.png)

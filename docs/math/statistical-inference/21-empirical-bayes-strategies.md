@@ -67,7 +67,7 @@ $$
 
     $t$ 가 커질수록(즉 $g(\theta)$ 에 뾰족한 봉우리나 급격한 단절이 있을수록) $e^{-\sigma^2 t^2 / 2}$ 가 $0$ 으로 급락해 $f(x)$ 에서는 흔적이 거의 지워집니다. 반대로 $f$ 를 추정할 때 섞인 작은 표본 오차 $\delta\phi_f(t)$ 를 거꾸로 되돌리려면 $e^{+\sigma^2 t^2 / 2}$ 을 곱해야 하므로, 높은 진동수 $t$ 에서 오차가 기하급수적으로 폭발합니다. **직관**: 뾰족한 조각상에 두꺼운 블러(흐림) 필터를 씌우면 미세한 굴곡이 뭉개져 없어지는데, 흐릿한 사진만 보고 원래 조각상의 날카로운 모서리를 되살리려 하면 노이즈까지 덩달아 거대하게 증폭됩니다.
 
-    - **관련 기초 문서**: [경험적 베이즈](06-empirical-bayes.md), [확률론 개론](../probability/index.md), [푸리에 해석 개론](../fourier-analysis/index.md)
+    - **관련 기초 문서**: [6. 경험적 베이즈 (Empirical Bayes)](06-empirical-bayes.md), [확률론](../probability/index.md), [푸리에 해석과 회전 기하](../fourier-analysis/index.md)
 
 ## 21.2 $g$-모델링과 추정
 
@@ -113,7 +113,7 @@ $n$-차원 확률 단체 $S_n$ 위의 비모수 비율 $y/N$ 을 $p$-차원 곡�
 
     3. **왜 역행렬 $P^{-1}(y/N)$ 대신 순방향 투영을 쓰는가**: 만약 관측 비율 $y/N$ 에 직접 역행렬 $P^{-1}$ 을 곱해 $g$ 를 복원하려 하면, $P$ 가 평활화 행렬이라 아주 작은 특잇값들을 뒤집는 과정에서 음수 확률이나 심한 지그재그 진동이 터집니다. 대신 $p \approx 5$ 차원 $\alpha$ 를 움직여 $f(\alpha) = P g(\alpha)$ 를 생성하고 다항 로그 가능도(이탈도 거리)를 맞추면, $g(\alpha)$ 는 항상 양수이고 합이 $1$ 인 매끄러운 확률분포로 자동 보장됩니다. **직관**: 흐릿한 결과물에서 역연산으로 억지 복원하는 대신, 깔끔한 저차원 설계도 $\alpha$ 로 먼저 $g(\alpha)$ 를 만든 뒤 행렬 $P$ 로 흐리게 변환했을 때 실제 데이터 $y/N$ 와 가장 잘 겹치는 설계도를 찾는 전략입니다.
 
-    - **관련 기초 문서**: [모수적 지수족](05-parametric-exponential-families.md), [선형대수학 개론](../linear-algebra/index.md), [정보이론 개론](../information-theory/index.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [선형대수](../linear-algebra/index.md), [정보 이론](../information-theory/index.md)
 
 <figure markdown>
 ![21장: 경험적 베이즈 역합성곱과 g-모델링 전략](images/ch21-deconvolution-g-modeling.svg)
@@ -170,7 +170,7 @@ $$
 
     3. **$\hat{\alpha}$ 에서 $\hat{g} = g(\hat{\alpha})$ 로의 델타 방법 전파(정리 21.4)**: $\eta = Q\alpha$ 라 두면 $g_j = e^{\eta_j} / \sum_r e^{\eta_r}$ 입니다. $g_j$ 를 $\eta_k$ 로 미분하면 $j=k$ 일 때 $g_j(1 - g_j)$, $j \neq k$ 일 때 $-g_j g_k$ 가 되므로 행렬로 쓰면 야코비안은 $\frac{\partial g}{\partial \eta} = \operatorname{diag}(g) - g g^\top = D(\alpha)$ 입니다. 연쇄 법칙에 의해 $\frac{\partial g}{\partial \alpha} = \frac{\partial g}{\partial \eta}\frac{\partial \eta}{\partial \alpha} = D(\alpha) Q$ 가 되며, 선형 근사 $\hat{g} - g(\alpha_0) \approx D(\hat{\alpha}) Q (\hat{\alpha} - \alpha_0)$ 에 기댓값과 공분산 법칙($\operatorname{Var}(A X) = A \operatorname{Var}(X) A^\top$)을 적용하면 정리 21.4가 완성됩니다. **직관**: 벌점 곡률 $\ddot{s}$ 가 피셔 정보 $I$ 에 더해져 역행렬 $(I + \ddot{s})^{-1}$ 이 작아지므로 추정량의 분산은 안전하게 줄어드는 대신, 기울기 $\dot{s}$ 에 비례하는 만큼 추정치가 $0$ 쪽으로 당겨지는 편향이 생깁니다.
 
-    - **관련 기초 문서**: [피셔의 최대우도추정](04-fisherian-mle.md), [행렬 미적분 개론](../matrix-calculus/index.md), [제임스–스타인과 능형 회귀](07-james-stein-ridge.md)
+    - **관련 기초 문서**: [4. 피셔 추론과 최대 우도 추정](04-fisherian-mle.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md)
 
 여기서 $D(\hat{\alpha}) = \operatorname{diag}(g(\hat{\alpha})) - g(\hat{\alpha}) g(\hat{\alpha})^\top$ 입니다.
 수술 림프절(nodes) 데이터에서는 이 델타 방법의 표준오차와 편향이 $B = 1000$ 모수 부트스트랩 결과와 잘 일치했습니다.
@@ -254,7 +254,7 @@ $$
 
     3. **왜 분산이 $g$-모델링보다 20배 이상 큰가**: $\delta = 1/3$ 이면 적분 상한이 $1/\delta = 3$ 이 되어 끝단에서 가중치 $e^{t^2/2}$ 가 $e^{3^2/2} = e^{4.5} \approx 90$ 배까지 치솟습니다. 커널 $k_\delta(x)$ 의 진폭 자체가 매우 크고 양·음으로 심하게 진동하므로, $N$ 개 데이터에 $k_\delta(X_j - \theta)$ 를 대입해 평균 내면 분산이 $\frac{1}{N}\operatorname{Var}(k_\delta(X-\theta))$ 로 크게 증폭됩니다. **직관**: 잡음을 억누르려 $\delta$ 를 키우면 $g(\theta)$ 가 지나치게 뭉개져 편향이 커지고, 선명하게 보려 $\delta$ 를 조금만 줄여도 $e^{t^2/2}$ 증폭기 때문에 추정 곡선이 요동치게 됩니다.
 
-    - **관련 기초 문서**: [푸리에 해석 개론](../fourier-analysis/index.md), [확률론 개론](../probability/index.md), [실해석학 개론](../real-analysis/index.md)
+    - **관련 기초 문서**: [푸리에 해석과 회전 기하](../fourier-analysis/index.md), [확률론](../probability/index.md), [실해석학 기초](../real-analysis/index.md)
 
 그러나 $N = 1000$ 인공 예시($\delta = 1/3$, $g$-모델링과 비슷한 편향 수준)에서 비모수 푸리에 $f$-모델링의 표준편차는 모수 $g$-모델링보다 평균 **20배 이상** 컸습니다.
 푸아송 회귀($\text{ns}(\text{df}=5)$)로 $\hat{f}(x)$ 를 먼저 모수적으로 추정한 뒤 푸리에 역변환을 적용해도 표준편차가 크게 줄어들 뿐, 여전히 $g$-모델링의 정확도에는 미치지 못했습니다.

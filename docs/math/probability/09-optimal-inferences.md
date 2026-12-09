@@ -102,7 +102,7 @@ $$
     5. 이차 도함수가 $f''(c) = 2 + \frac{4}{n-1} > 0$ 이므로 아래로 볼록하여 $c^*$ 가 유일한 최솟값입니다. 대입하면 최소 MSE는 $\frac{2\sigma^4}{n+1}$ 이 되어 $s^2$ 의 $\frac{2\sigma^4}{n-1}$ 보다 항상 작습니다.
     6. **직관 한 줄**: $c=1$ 에서 출발해 $c$ 를 조금 줄이면 편향 제곱 $(c-1)^2$ 은 처음에 거의 0에 가깝게 천천히 늘어나지만 분산 항 $c^2$ 은 즉시 줄어들기 때문에, 살짝 작게 축소($\frac{n-1}{n+1}$)하는 편이 총 오차를 낮춥니다.
 
-    - **관련 기초 문서**: [기댓값](03-expectation.md), [표본 분포와 극한 정리](04-sampling-limits.md), [최적화](../../ai/d2l/09-optimization.md)
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [4. 표본 분포와 극한](04-sampling-limits.md), [9. 최적화 알고리즘](../../ai/d2l/09-optimization.md)
 
 $c$ 로 미분해서 0으로 두면 $c^* = (n-1)/(n+1)$ 입니다. $n = 10$, $\sigma^2 = 1$ 에서 세 추정량을 비교합니다.
 
@@ -179,7 +179,7 @@ $$
     5. 양변에 똑같은 $\text{편향}^2$ 을 더하면 곧바로 $\mathrm{MSE}_\theta(T_U) \le \mathrm{MSE}_\theta(T)$ 가 됩니다. $U$ 가 같을 때 $T$ 가 조금이라도 흔들리면($\mathrm{Var}(T \mid U) > 0$) 오차가 엄격히 줄어듭니다.
     6. **직관 한 줄**: 충분 통계량 $U$ 바깥에 남은 잡음 때문에 $T$ 가 쓸데없이 흔들리던 성분을 조건부 평균으로 매끈하게 지워 주면, 치우침(편향)은 그대로 둔 채 분산만 깔끔히 덜어 냅니다.
 
-    - **관련 기초 문서**: [기댓값](03-expectation.md), [우도 추론](07-likelihood-inference.md), [정책 경사법](../../ai/rl/11-policy-gradient.md)
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [7. 우도 추론](07-likelihood-inference.md), [11. 정책 근사](../../ai/rl/11-policy-gradient.md)
 
 증명은 3장의 전체 기댓값 법칙과 정리 8.1.1을 씁니다. 조건부 MSE는 조건부 분산과 조건부 편향의 제곱으로 나뉩니다.
 조건부 분산을 버리면 $T_U$ 의 MSE만 남습니다.
@@ -265,7 +265,7 @@ $$
     5. 이 결과를 1단계 식에 넣으면 크라메르-라오 하한 $\mathrm{Var}_\theta(T) \ge \frac{(\psi'(\theta))^2}{I(\theta)}$ 을 얻습니다. 등호는 코시-슈바르츠 부등식의 등호 조건, 즉 $T - \psi(\theta)$ 가 $S(\theta \mid X)$ 의 상수배일 때만 성립합니다.
     6. **직관 한 줄**: $\theta$ 를 살짝 바꿀 때 추정량의 평균이 $\psi'(\theta)$ 만큼 반응해야 하므로 추정량 $T$ 와 데이터의 기울기 $S$ 사이의 공분산은 정확히 $\psi'(\theta)$ 가 되어야 하고, 이 강제된 연결 강도가 $T$ 의 분산을 $I(\theta)$ 에 반비례하는 바닥 위로 밀어 올립니다.
 
-    - **관련 기초 문서**: [선형대수 개론](../linear-algebra/index.md), [정보 이론 개론](../information-theory/index.md), [우도 추론](07-likelihood-inference.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [정보 이론](../information-theory/index.md), [7. 우도 추론](07-likelihood-inference.md)
 
 등호는 $T(s) - \psi(\theta) = \psi'(\theta) I^{-1}(\theta) S(\theta \mid s)$ 일 때만 성립합니다.
 이 오른쪽이 $\theta$ 에 의존하면 하한에 닿는 추정량은 없습니다.
@@ -384,7 +384,7 @@ $$
     5. 여기서 $c_0 \ge 0$ 이고 $E_{\theta_0}[\varphi_0] = \alpha \ge E_{\theta_0}[\varphi]$ 이므로 빼는 항 $c_0(E_{\theta_0}[\varphi_0] - E_{\theta_0}[\varphi]) \ge 0$ 입니다. 이를 우변으로 넘기면 $E_{\theta_1}[\varphi_0] - E_{\theta_1}[\varphi] \ge 0$, 즉 $E_{\theta_1}[\varphi_0] \ge E_{\theta_1}[\varphi]$ 가 증명됩니다.
     6. **직관 한 줄**: 제한된 제1종 오류 예산($\alpha$) 안에서 대립 가설 점수를 최대화하는 배낭 채우기 문제이므로, '단위 예산($f_{\theta_0}$)당 대립 가설 이득($f_{\theta_1}$)'인 우도비가 높은 데이터부터 차례로 기각역에 담는 전략이 무조건 최적입니다.
 
-    - **관련 기초 문서**: [기댓값](03-expectation.md), [우도 추론](07-likelihood-inference.md), [볼록 최적화 개론](../convex-optimization/index.md)
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [7. 우도 추론](07-likelihood-inference.md), [볼록 최적화](../convex-optimization/index.md)
 
 라오-블랙웰 정리의 검정 버전도 있습니다(정리 8.2.2). 검정 함수를 충분 통계량에 대해 조건부 평균해도 크기와 검정력 함수가 그대로입니다.
 따라서 충분 통계량의 함수인 검정만 찾으면 됩니다.
@@ -510,7 +510,7 @@ $$
     4. $s$ 를 고정하면 $T(s)$ 는 하나의 숫자 $c$ 이고, 사후 분포에서 $\psi(\theta)$ 는 확률 변수입니다. 정리 8.1.1에 따라 $E[(Y - c)^2] = \mathrm{Var}(Y) + (E[Y] - c)^2$ 은 $c = E[Y]$ 일 때 최솟값을 가집니다. 따라서 $T(s) = E[\psi(\theta) \mid s]$ 가 유일한 최적해입니다.
     5. **직관 한 줄**: 전체 평균 오차를 줄이는 문제는 각 관측 데이터 $s$ 를 받은 시점에서 사후 분포의 무게중심을 고르는 문제로 쪼개지며, 거리의 제곱 합을 가장 작게 만드는 점은 언제나 평균(사후 평균)입니다.
 
-    - **관련 기초 문서**: [기댓값](03-expectation.md), [베이즈 추론](08-bayesian-inference.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [8. 베이즈 추론](08-bayesian-inference.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 여기서 $M$ 은 사전 예측 분포이고 $\Pi(\cdot \mid s)$ 는 사후 분포입니다. 바깥 기댓값은 $s$ 에 관해 취합니다.
 따라서 $s$ 마다 안쪽 기댓값을 최소화하면 됩니다. 안쪽은 $\psi(\theta)$ 의 사후 분포에 대한 제곱 오차이므로, 정리 8.1.1에 따라 사후 평균이 답입니다.

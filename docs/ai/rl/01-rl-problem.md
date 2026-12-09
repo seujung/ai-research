@@ -72,7 +72,7 @@ $T$ 는 마지막 시간 단계입니다. 미래 보상을 덜 쳐 주는 할인
 
         3. **직관**: 이득 $G_t$ 는 "지금 한 걸음의 보상 $R_{t+1}$"과 "한 걸음 뒤에서부터의 총합 $G_{t+1}$"을 더한 값입니다.
 
-    - **관련 기초 문서**: [확률변수](../../math/probability/02-random-variables.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 ### 두 가지 특징
 
@@ -165,7 +165,7 @@ $$
 
         3. **직관**: $v_\pi(s)$ 는 "상태 $s$ 에서 정책 $\pi$ 대로 끝까지 행동하는 게임을 수없이 반복했을 때 얻는 이득 $G_t$ 의 평균"입니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [확률 모형](../../math/probability/01-probability-models.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [1. 확률 모형](../../math/probability/01-probability-models.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 보상과 가치는 다를 수 있습니다. 보상이 낮아도 그 뒤에 보상이 높은 상태가 이어지면 가치는 높습니다. 시험 공부는 당장의 보상이 낮지만 가치는 높습니다. 우리는 가치가 가장 높은 상태로 가는 행동을 고릅니다. 보상이 가장 높은 행동을 고르지 않습니다.
 
@@ -244,7 +244,7 @@ $$
 
         4. **직관**: 보상을 "승리하면 $1$, 아니면 $0$"으로 설계하면, 상태 가치 $v_\pi(s)$ 가 곧바로 그 상태에서의 승률과 같아집니다.
 
-    - **관련 기초 문서**: [확률변수](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 따라서 승리 확률 표는 이 보상 정의 아래의 상태 가치 함수입니다.
 
@@ -282,7 +282,7 @@ $\alpha$ 는 작은 양수이고 **스텝 크기(step size)** 라고 부릅니�
 
         5. **직관**: 매 갱신마다 $V(s)$ 와 $V(s')$ 사이의 오차가 $(1 - \alpha)$ 배로 줄어들며, $V(s)$ 가 조금씩 $V(s')$ 를 따라갑니다.
 
-    - **관련 기초 문서**: [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [2. 다중 선택 밴딧](02-bandits.md), [6. 시간차 학습](06-td-learning.md)
+    - **관련 기초 문서**: [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md), [2. 다중 선택 밴딧](02-bandits.md), [6. 시간차 학습](06-td-learning.md)
 
 작은 수치 예를 봅니다. $V(s) = 0.5$, $V(s') = 0.9$, $\alpha = 0.1$ 이면 $V(s)$ 는 $0.5 + 0.1 \times 0.4 = 0.54$ 가 됩니다. 같은 전이를 계속 겪으면 $V(s)$ 는 $0.9$ 로 다가갑니다. 이긴 상태의 값은 1로 고정입니다. 따라서 이긴 게임마다 승리 직전 상태의 값이 오릅니다. 그 값은 다음 게임에서 더 앞 상태로 전해집니다.
 

@@ -88,7 +88,7 @@ $$
 
     **직관**: 상태 벡터 공간에서 직교는 $90^\circ$ 이지만 블로흐 구에서는 $180^\circ$ 입니다. 각도를 절반으로 쓰는 $\theta/2$ 가 이 두 배 차이를 맞춥니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 | 상태 | $(\theta, \varphi)$ | 블로흐 좌표 $(x, y, z)$ | 위치 |
 | --- | --- | --- | --- |
@@ -242,7 +242,7 @@ $$
 
     **직관**: 사영 측정은 상태 벡터를 서로 직교하는 부분 공간 성분으로 나눕니다. 피타고라스 정리에 따라 각 성분 길이의 제곱을 모두 더하면 전체 길이의 제곱 $1$ 이 됩니다.
 
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 물리 관측량은 에르미트 연산자 $M$ 으로 나타납니다. 스펙트럼 분해 $M = \sum_i m_i P_i$ 에서 실수 고유값 $m_i$ 가 측정값이고, $P_i$ 가 그 고유 공간으로의 사영 연산자입니다. 측정 기댓값은 다음과 같습니다.
 
@@ -315,7 +315,7 @@ $$
 
     **직관**: 밀도 연산자는 준비 과정의 세부 사항 가운데 측정 통계에 영향을 주는 부분만 남긴 요약입니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [기댓값](../../math/probability/03-expectation.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [3. 기댓값](../../math/probability/03-expectation.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 ### 혼합 상태와 블로흐 벡터
 
@@ -366,7 +366,7 @@ $$
 
     **직관**: 블로흐 벡터의 길이는 상태가 얼마나 순수한지를 나타냅니다. 길이가 $1$ 이면 고유값이 $1, 0$ 인 순수 상태이고, 길이가 $0$ 이면 고유값이 $\frac{1}{2}, \frac{1}{2}$ 인 완전 혼합 상태입니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
 
 <figure markdown>
 ![블로흐 구 내부의 혼합 상태와 순수도 곡선](images/03-bloch-mixed.png)

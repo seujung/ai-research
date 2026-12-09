@@ -81,7 +81,7 @@ RMSNorm은 평균 계산과 이동 매개변수가 없어 조금 더 쌉니다. 
 
     **직관**: RMS는 평균의 크기와 흩어진 정도를 함께 잰 값입니다. RMSNorm은 평균을 빼는 단계를 생략하고 전체 크기만 1로 맞춥니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
 
 ## 2. 정규화의 위치
 
@@ -160,7 +160,7 @@ Gemma 4 구현도 같은 구조입니다. 어텐션 앞뒤(`input_layernorm`, `p
 
     **직관**: 기울기는 $a_i$ 와 $1 - a_i$ 의 곱 모양입니다. 가중치가 0이나 1에 붙으면 둘 중 하나가 0이 되어 기울기가 사라집니다.
 
-    - **관련 기초 문서**: [로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md)
+    - **관련 기초 문서**: [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [2. 벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md)
 
 점수 $s = \mathbf{q}^\top\mathbf{k}/\sqrt{d_h}$ 는 $\|\mathbf{q}\|\,\|\mathbf{k}\|$ 에 비례합니다. 학습 중 $\mathbf{W}_Q, \mathbf{W}_K$ 의 노름이 커지면 점수가 제한 없이 커질 수 있습니다.
 
@@ -214,7 +214,7 @@ $|s| \ll c$ 이면 $\tanh(x) \approx x$ 이므로 값과 기울기가 거의 그
 
     **직관**: 캡은 0 근처에서 항등 함수이고, 큰 점수에서는 $\pm c$ 로 수렴하는 부드러운 클리핑입니다. 값이 묶이는 구간에서는 기울기도 함께 줄어듭니다.
 
-    - **관련 기초 문서**: [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [연속성과 립시츠 연속, 평활도](../../math/real-analysis/03-continuity-lipschitz.md)
+    - **관련 기초 문서**: [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [3. 연속성과 립시츠 연속, 평활도](../../math/real-analysis/03-continuity-lipschitz.md)
 
 | 원래 점수 $s$ | 10 | 50 | 100 | 200 |
 | --- | --- | --- | --- | --- |
@@ -296,7 +296,7 @@ $\boldsymbol{\gamma}$ 는 학습되므로 모델이 필요한 만큼 상한을 �
 
     **직관**: 정규화한 쿼리와 키는 반지름 $\sqrt{d_h}$ 인 구면 위에 있습니다. 점수는 두 벡터의 방향이 얼마나 같은지만 반영하고, 길이로는 커질 수 없습니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 ### 모델별 사용
 

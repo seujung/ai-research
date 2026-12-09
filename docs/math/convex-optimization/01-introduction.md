@@ -130,7 +130,7 @@ $A$ 의 열이 선형 독립이면 $A^\top A$ 가 가역이고, 해는 $x^\star 
 
     한 줄 직관: **오차 벡터를 $A$ 의 열들로 만든 평면 위에 수직으로 떨어뜨리는 그림자가 곧 최소제곱의 해입니다.**
 
-    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [행렬 미적분 개관](../matrix-calculus/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 ### 작은 예
 
@@ -303,7 +303,7 @@ $$
 
     한 줄 직관: **직선(선형 함수)은 휘어짐이 없어 등호가 성립하고, 포물선(제곱 오차)은 항상 아래로 볼록하게 처져 있어 가중 평균보다 작습니다.**
 
-    - **관련 기초 문서**: [2. 볼록 집합](02-convex-sets.md), [3. 볼록 함수](03-convex-functions.md), [최적화 알고리즘](../../ai/d2l/09-optimization.md)
+    - **관련 기초 문서**: [2. 볼록 집합](02-convex-sets.md), [3. 볼록 함수](03-convex-functions.md), [9. 최적화 알고리즘](../../ai/d2l/09-optimization.md)
 
 ### 왜 잘 풀리는가
 
@@ -379,7 +379,7 @@ $$
 
     한 줄 직관: **멀리 더 낮은 골짜기 $y$ 가 있다면, 그쪽으로 반걸음만 내디딘 가까운 점 $z$ 도 이미 지금 위치 $x$ 보다 내려가 있어야 합니다.**
 
-    - **관련 기초 문서**: [2. 볼록 집합](02-convex-sets.md), [9. 제약 없는 최소화](09-unconstrained.md), [실해석학 개관](../real-analysis/index.md)
+    - **관련 기초 문서**: [2. 볼록 집합](02-convex-sets.md), [9. 제약 없는 최소화](09-unconstrained.md), [실해석학 기초](../real-analysis/index.md)
 
 <figure markdown>
 ![볼록 함수와 볼록이 아닌 함수의 최솟값](images/01-local-global.png)

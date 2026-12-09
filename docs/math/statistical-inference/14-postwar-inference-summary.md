@@ -51,7 +51,7 @@ tags:
 
     직관적으로, 빈도주의는 "알고리즘을 여러 번 돌렸을 때의 평균 성적"을, 베이즈는 "이번 데이터 이후 남은 불확실성의 확률 분포"를, 피셔주의는 "이번 데이터의 우도 봉우리 위치와 뾰족한 정도"를 봅니다.
 
-    - **관련 기초 문서**: [01장. 알고리즘과 추론](01-algorithms-inference.md), [02장. 빈도주의 추론](02-frequentist-inference.md), [03장. 베이즈 추론](03-bayesian-inference.md)
+    - **관련 기초 문서**: [1. 알고리즘과 추론](01-algorithms-inference.md), [2. 빈도주의 추론](02-frequentist-inference.md), [3. 베이즈 추론](03-bayesian-inference.md)
 
 1. **경험적 베이즈 (Empirical Bayes, 6장)**: 로빈스(Robbins)의 초기 정식화는 빈도주의적 비편향 추정에 뿌리를 두지만 구조는 베이즈적입니다. 초기 이론 발전에서 전자 계산의 역할은 미미했습니다.
 2. **제임스–스타인 추정과 리지 회귀 (7장)**: 제임스–스타인 정리는 명백한 빈도주의 결과이며 경험적 베이즈 해석을 곁들입니다. 컴퓨터 없이 도출되었지만, 행렬 역산이 필요한 **리지 회귀**는 계산 부담이 컸으며 빈도주의 정리 대신 베이즈 정당화에 더 의존합니다.
@@ -96,7 +96,7 @@ tags:
 
     직관적으로, 추정에 벌점 $\lambda$ 를 주어 계수를 $0$ 쪽으로 살짝 끌어당기면(수축) 편향은 조금 늘지만 분산이 크게 줄어 전체 예측 오차가 감소하며, 이는 "계수가 너무 크지 않을 것"이라는 정규 사전 분포와 수학적으로 동일합니다.
 
-    - **관련 기초 문서**: [06장. 경험적 베이즈](06-empirical-bayes.md), [07장. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [선형대수학](../linear-algebra/index.md)
+    - **관련 기초 문서**: [6. 경험적 베이즈 (Empirical Bayes)](06-empirical-bayes.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [선형대수](../linear-algebra/index.md)
 
 ??? note "수식 배경과 전개: EM 알고리즘의 기댓값-최대화 부등식과 로그우도 증가 증명"
 
@@ -126,7 +126,7 @@ tags:
 
     직관적으로, 결측치가 채워진 가상의 평균 로그우도(하한)를 현재 점에서 원함수와 딱 맞닿게 들어 올린 뒤(E-단계), 그 쉬운 하한의 꼭대기로 이동하면(M-단계) 원래의 어려운 로그우도도 반드시 같거나 더 높아집니다.
 
-    - **관련 기초 문서**: [09장. 생존 분석과 EM 알고리즘](09-survival-em.md), [04장. 피셔주의와 최대우도추정](04-fisherian-mle.md), [정보이론](../information-theory/index.md)
+    - **관련 기초 문서**: [9. 생존 분석과 EM 알고리즘](09-survival-em.md), [4. 피셔 추론과 최대 우도 추정](04-fisherian-mle.md), [정보 이론](../information-theory/index.md)
 
 <figure markdown>
 ![전후 통계 추론의 세 기둥](images/ch14-inference-triangle.svg)
@@ -172,7 +172,7 @@ tags:
 
     직관적으로, $C_p$ 와 AIC는 "예측 오차가 가장 작은 모형"을 고르기 위해 훈련 오차가 줄어드는 낙관량($2p$)만큼 보정하고, BIC는 "진짜 모형일 사후 확률이 가장 높은 모형"을 고르기 위해 표본 수 $n$ 에 따라 커지는 차원 부피($p\log n$)를 차감합니다.
 
-    - **관련 기초 문서**: [12장. 교차 검증과 Cp](12-cross-validation-cp.md), [13장. 객관적 베이즈 추론과 MCMC](13-objective-bayes-mcmc.md), [02장. 빈도주의 추론](02-frequentist-inference.md)
+    - **관련 기초 문서**: [12. 교차 검증과 Cp 예측 오차 추정](12-cross-validation-cp.md), [13. 객관적 베이즈 추론과 MCMC](13-objective-bayes-mcmc.md), [2. 빈도주의 추론](02-frequentist-inference.md)
 
 ## 이 장의 요약
 

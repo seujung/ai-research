@@ -92,7 +92,7 @@ $$
 
     **직관**: 레일리 몫을 최소화하는 일과 가장 작은 고유값을 찾는 일은 같은 문제입니다. 변분법은 이 최소화를 모든 벡터가 아니라 매개변수 몇 개로 그린 곡선 위에서만 수행합니다. 그래서 답은 항상 위쪽으로 틀립니다.
 
-    - **관련 기초 문서**: [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [고윳값, SVD와 반복 직교화](../../math/numerical-analysis/05-eigen-svd-iterative.md)
+    - **관련 기초 문서**: [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [5. 고윳값, SVD와 반복 직교화](../../math/numerical-analysis/05-eigen-svd-iterative.md)
 
 ### 일상 비유: 골짜기의 가장 낮은 곳
 
@@ -185,7 +185,7 @@ $$
 
     **직관**: 하나는 $b$ 에 비례하고 다른 하나는 반비례하는 두 항의 합은 두 항이 같아지는 곳에서 가장 작습니다. 그래서 최적점에서 운동 에너지와 퍼텐셜 에너지가 똑같이 $\hbar\omega/4$ 입니다.
 
-    - **관련 기초 문서**: [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
+    - **관련 기초 문서**: [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md), [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
 
 정확한 값이 나왔습니다. 가우스 함수 가족 안에 진짜 바닥 상태 $e^{-m\omega x^2/2\hbar}$ 가 들어 있기 때문입니다. 비유로 말하면, 고른 길이 골짜기 바닥을 지난 경우입니다.
 
@@ -541,7 +541,7 @@ $$
 
     **직관**: 시험 함수가 기저 함수의 선형 결합이면 변분법은 작은 행렬의 고유값 문제가 됩니다. 기저 함수를 늘리면 행렬이 커지고 상한은 내려갑니다. 양자 화학 계산이 이 방식으로 이루어집니다.
 
-    - **관련 기초 문서**: [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [6. 양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 양성자 사이의 반발 $\frac{e^2}{4\pi\epsilon_0 R} = -\frac{2E_1}{x}$ 를 더하면 분자의 전체 에너지가 됩니다.
 

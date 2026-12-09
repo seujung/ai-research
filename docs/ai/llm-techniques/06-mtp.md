@@ -61,7 +61,7 @@ $$
 
     **직관**: 손실은 정답 토큰에 준 확률의 음의 로그입니다. 정답에 낮은 확률을 줄수록 손실이 급하게 커집니다.
 
-    - **관련 기초 문서**: [교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [우도 추론](../../math/probability/07-likelihood-inference.md)
+    - **관련 기초 문서**: [3. 교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [7. 우도 추론](../../math/probability/07-likelihood-inference.md)
 
 MTP는 위치 $i$ 에서 $t_{i+1}, \ldots, t_{i+n}$ 을 함께 예측합니다. $k$ 칸 뒤를 예측하는 손실을 $\mathcal{L}^{(k)}$ 라 두면 다음과 같습니다.
 
@@ -238,7 +238,7 @@ $$
 
     **직관**: 수용 단계는 $p$ 와 $q$ 가 겹치는 몫 $\min(p, q)$ 를 채웁니다. 거절 뒤의 재표본은 $q$ 가 모자랐던 몫 $p - q$ 를 정확히 채웁니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [확률 변수와 분포](../../math/probability/02-random-variables.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [2. 확률 변수와 분포](../../math/probability/02-random-variables.md)
 
 <figure markdown>
 ![수용·거절 규칙이 본 모델 분포를 복원하는 과정](images/t06-accept-rule.png)
@@ -315,7 +315,7 @@ $$
 
     **직관**: $j$ 번째 초안이 쓰이려면 앞의 $j$ 개가 모두 맞아야 합니다. 뒤쪽 초안일수록 쓰일 확률이 등비로 줄어들므로 긴 초안의 이득은 포화합니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 초안 토큰 하나의 비용이 본 모델 한 단계의 $c$ 배이면, 한 회의 비용은 $\gamma c + 1$ 입니다. 속도 향상은 두 값의 비입니다.
 

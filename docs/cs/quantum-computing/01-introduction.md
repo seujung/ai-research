@@ -136,7 +136,7 @@ $$
 
     **직관**: 텐서 곱으로 쓸 수 있는 4차원 확률 벡터는 독립인 두 비트를 나타냅니다. 텐서 곱으로 쓸 수 없는 벡터는 두 비트가 상관되어 있다는 뜻입니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [확률 변수와 분포](../../math/probability/02-random-variables.md), [부록: 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [부록. 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md)
 
 2비트 가역 게이트인 **CNOT**(controlled-NOT)은 제어 비트 $c$ 가 $1$ 일 때만 표적 비트 $t$ 를 뒤집어 $(c, t) \mapsto (c, t \oplus c)$ 로 보냅니다. 기저 $\{00, 01, 10, 11\}$ 에서의 행렬은 다음과 같습니다.
 
@@ -298,7 +298,7 @@ $$
 
     **직관**: 고전 전이 행렬 $M$ 은 각 열의 합이 $1$ 이어서 확률의 합을 보존합니다. 유니터리 행렬은 각 열의 길이가 $1$ 이고 열끼리 직교해서 진폭 제곱의 합을 보존합니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [직교성](../../math/linear-algebra/03-orthogonality.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 경로 $0$ 에서 출발한 광자가 첫 번째 빔 분할기를 지나면 상태가 다음과 같이 바뀝니다.
 
@@ -383,7 +383,7 @@ print("2차 후 확률:", np.abs(after_2) ** 2)   # [0. 1.]
 
     **직관**: 고전 확률 모델은 앞의 두 항 $\lvert a \rvert^2 + \lvert b \rvert^2 = \frac{1}{2}$ 만 계산합니다. 양자 모델은 여기에 부호가 있는 간섭 항을 더하므로 확률이 $0$ 이 되기도 하고 $1$ 이 되기도 합니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 ## 6. 이 장의 요약
 

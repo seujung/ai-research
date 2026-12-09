@@ -95,7 +95,7 @@ $$
 
     직관적으로 인덱서는 여러 명의 심사위원(헤드)이 양수 찬성표만 던지게 한 뒤 가중치를 매겨 총점 상위 $k$ 명만 본선(본 어텐션)에 올리는 빠른 예선전입니다.
 
-    - **관련 기초 문서**: [1장: 스케일드 닷 프로덕트 어텐션](01-scaled-dot-product.md), [직교성과 내적](../../math/linear-algebra/03-orthogonality.md), [수치해석: 양자화와 수치 AI](../../math/numerical-analysis/07-quantization-numerical-ai.md)
+    - **관련 기초 문서**: [1. 스케일드 내적 어텐션](01-scaled-dot-product.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
 
 ## 2. 손으로 따라가는 예제
 
@@ -234,7 +234,7 @@ $$
 
     직관적으로 인덱서 학습은 "선생님(본 어텐션)이 어느 단어에 집중하는지 확률표를 보고, 조교(인덱서)가 엉뚱한 힌트로 선생님을 방해하지 않으면서 그 시선을 흉내 내게 훈련하는 과정"입니다.
 
-    - **관련 기초 문서**: [정보이론: 교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [행렬 미적분: 로그 미분과 Softmax](../../math/matrix-calculus/06-log-derivative-softmax.md), [행렬 미적분: 연쇄법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
+    - **관련 기초 문서**: [3. 교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
 
 | 단계 | DeepSeek-V3.2 | GLM-5 |
 | --- | --- | --- |
@@ -323,7 +323,7 @@ DSA는 본 어텐션을 $O(nk)$ 로 줄였지만, 인덱서는 여전히 $O(n^2)
 
     직관적으로 본 어텐션은 $2{,}048$ 개라는 상한선에 묶여 제자리걸음을 하지만, 인덱서는 문맥 전체를 매번 다시 훑기 때문에 문맥이 길어질수록 결국 인덱서가 주인공 비용이 됩니다.
 
-    - **관련 기초 문서**: [5장: MLA](05-mla.md), [4장: 슬라이딩 창](04-sliding-window.md)
+    - **관련 기초 문서**: [5. MLA: 잠재 벡터로 KV 압축하기](05-mla.md), [4. 슬라이딩 창과 로컬·전역 교차](04-sliding-window.md)
 
 <figure markdown>
 ![문맥 길이별 어텐션 계산량 추정](images/attn-glm-flops.png)
@@ -441,7 +441,7 @@ $$
 
     직관적으로 아다마르 곱 $\odot$ 을 쓴 덕분에, $512$ 개 채널 각각이 블록 안에서 어떤 토큰의 숫자를 크게 반영할지 독립적으로 투표해 가중 평균을 낼 수 있습니다.
 
-    - **관련 기초 문서**: [행렬 미적분: 로그 미분과 Softmax](../../math/matrix-calculus/06-log-derivative-softmax.md), [볼록 최적화: 볼록 함수](../../math/convex-optimization/03-convex-functions.md), [선형대수 기초](../../math/linear-algebra/index.md)
+    - **관련 기초 문서**: [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md), [선형대수](../../math/linear-algebra/index.md)
 
 **예제.** 블록 크기 4, 스칼라 KV $\mathbf{C} = (1, 2, 3, 4)$, 가중치 $\mathbf{Z} + \mathbf{B} = (0, 0, 1, 2)$ 로 둡니다.
 
@@ -530,7 +530,7 @@ $$
 
     직관적으로 최근 128토큰이라는 짧은 고해상도 창만 곁에 두고 나머지 긴 과거는 4배·128배로 뭉쳐 저장하기 때문에, 문맥이 100만 토큰까지 길어져도 전체 캐시가 MLA의 10분의 1 수준에서 억제됩니다.
 
-    - **관련 기초 문서**: [4장: 슬라이딩 창](04-sliding-window.md), [5장: MLA](05-mla.md)
+    - **관련 기초 문서**: [4. 슬라이딩 창과 로컬·전역 교차](04-sliding-window.md), [5. MLA: 잠재 벡터로 KV 압축하기](05-mla.md)
 
 <figure markdown>
 ![층 하나가 저장하는 KV 원소 수](images/attn-deepseek-v4-cache.png)

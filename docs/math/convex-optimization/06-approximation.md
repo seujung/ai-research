@@ -92,7 +92,7 @@ $$
 
     한 줄 직관: **잔차 $Ax - b$ 를 $A$ 의 모든 열벡터와 수직이 되게 만들면($A^\top(Ax - b) = 0$) $b$ 에서 $A$ 의 열공간으로 수선의 발을 내린 최단 거리가 됩니다.**
 
-    - **관련 기초 문서**: [행렬 미적분 개요](../matrix-calculus/index.md), [선형대수 개요](../linear-algebra/index.md), [신경망 기초 1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [선형대수](../linear-algebra/index.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 **$\ell_\infty$ 노름** 을 쓰면 가장 큰 잔차를 최소화합니다. 이 문제를 **Chebyshev 근사**
 또는 미니맥스 근사라고 합니다. 보조 변수 $t$ 를 두면 선형 계획(LP)이 됩니다.
@@ -242,7 +242,7 @@ $$
 
     한 줄 직관: **제약 $Ax = b$ 와 수직인 방향(행공간 $A^\top \nu$)으로만 움직여서 원점에서 해 평면까지 최단 수직선으로 도달하는 해가 $A^\top(AA^\top)^{-1}b$ 입니다.**
 
-    - **관련 기초 문서**: [쌍대성](05-duality.md), [선형대수 개요](../linear-algebra/index.md), [행렬 미적분 개요](../matrix-calculus/index.md)
+    - **관련 기초 문서**: [5. 쌍대성](05-duality.md), [선형대수](../linear-algebra/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md)
 
 $\ell_1$ 노름이면 LP가 되고, 해는 대부분의 성분이 0인 **희소(sparse)** 벡터가 되는 경향이 있습니다.
 이유는 1절의 꼭짓점 논리와 같습니다. $\ell_1$ 공은 좌표축 위에 꼭짓점이 있는 다면체입니다.
@@ -330,7 +330,7 @@ $\delta > 0$ 이면 $A^\top A + \delta I$ 는 항상 양의 정부호입니다. 
 
     한 줄 직관: **Ridge 회귀는 목표값 $0$ 을 향한 가상의 데이터 $\sqrt{\delta} I x \approx 0$ 를 추가한 최소 제곱 문제이며, $\delta I$ 가 0인 고윳값을 끌어올려 해를 언제나 유일하게 만듭니다.**
 
-    - **관련 기초 문서**: [선형대수 개요](../linear-algebra/index.md), [볼록 최적화 문제](04-convex-problems.md), [신경망 기초 1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [4. 볼록 최적화 문제](04-convex-problems.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 ### $\ell_1$ 정규화와 희소성
 
@@ -393,7 +393,7 @@ $x = 0$ 에서 $\partial |x| = [-1, 1]$ 이므로 $|b| \le \lambda$ 인 모든 $
 
     한 줄 직관: **$\ell_1$ 벌점 $\lambda |x|$ 는 원점 $x = 0$ 에서 기울기 폭이 $\pm \lambda$ 만큼 버티고 있어서, 끌어당기는 힘 $|b|$ 가 문턱 $\lambda$ 를 넘지 못하면 해가 원점에서 한 발짝도 움직이지 못합니다.**
 
-    - **관련 기초 문서**: [볼록 함수](03-convex-functions.md), [볼록 최적화 문제](04-convex-problems.md)
+    - **관련 기초 문서**: [3. 볼록 함수](03-convex-functions.md), [4. 볼록 최적화 문제](04-convex-problems.md)
 
 ### 신호 복원과 total variation
 
@@ -485,7 +485,7 @@ $$
 
     한 줄 직관: **정규화 항 $\delta \lVert x \rVert_2^2$ 은 단순한 경험적 트릭이 아니라, 입력 행렬 $A$ 에 섞인 평균 $0$ 의 무작위 잡음이 오차를 부풀리는 평균 분산 효과입니다.**
 
-    - **관련 기초 문서**: [확률론 개요](../probability/index.md), [행렬 미적분 개요](../matrix-calculus/index.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md)
 
 ### 최악 경우: 노름 정규화
 
@@ -548,7 +548,7 @@ $$
 
     한 줄 직관: **최악의 행렬 오차 $U^\star$ 는 입력 벡터 $x$ 를 받아 정확히 기존 잔차 $\bar{A}x - b$ 와 같은 방향으로 오차를 덧붙여, 삼각 부등식이 등호가 되게 만듭니다.**
 
-    - **관련 기초 문서**: [선형대수 개요](../linear-algebra/index.md), [볼록 최적화 문제](04-convex-problems.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [4. 볼록 최적화 문제](04-convex-problems.md)
 
 ## 6. 함수 피팅과 보간
 

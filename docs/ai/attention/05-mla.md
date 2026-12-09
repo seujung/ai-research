@@ -80,7 +80,7 @@ $$
 
     직관적으로 MLA는 16,384차원 방에 흩어진 키들을 모두 적는 대신, 그 키들이 놓인 512차원 평면 위의 좌표만 메모장에 적어 두는 압축 기법입니다.
 
-    - **관련 기초 문서**: [선형대수 기초](../../math/linear-algebra/index.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [3장: MQA와 GQA](03-mqa-gqa.md)
+    - **관련 기초 문서**: [선형대수](../../math/linear-algebra/index.md), [2. 벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [3. KV 캐시, MQA, GQA](03-mqa-gqa.md)
 
 <figure markdown>
 ![행렬 단위로 본 MLA의 전체 흐름](images/a05-pipeline.png)
@@ -198,7 +198,7 @@ $$
 
     직관적으로 "과거 토큰 수천 개를 각각 $d_h$ 차원으로 펴서 계산하기" 대신 "현재 쿼리 1개만 $d_c$ 차원으로 접어서 캐시와 바로 내적하기"로 일거리를 $n$ 배에서 1번으로 줄이는 셈법입니다.
 
-    - **관련 기초 문서**: [선형대수 기초](../../math/linear-algebra/index.md), [직교성과 내적](../../math/linear-algebra/03-orthogonality.md), [1장: 스케일드 닷 프로덕트 어텐션](01-scaled-dot-product.md)
+    - **관련 기초 문서**: [선형대수](../../math/linear-algebra/index.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [1. 스케일드 내적 어텐션](01-scaled-dot-product.md)
 
 **예제로 확인.** 2절의 헤드 2를 흡수로 다시 계산합니다.
 
@@ -317,7 +317,7 @@ $$
 
     직관적으로 위치 회전이라는 "흡수 불가능한 기어"를 전체 차원에서 분리해 작은 64차원 별실로 옮겨 놓음으로써, 나머지 512차원 내용 계산의 흡수 최적화를 온전히 지켜 낸 것입니다.
 
-    - **관련 기초 문서**: [푸리에 해석: 복소수와 회전](../../math/fourier-analysis/01-complex-rotation.md), [푸리에 해석: RoPE 주파수와 AI](../../math/fourier-analysis/07-rope-frequency-ai.md), [직교성과 내적](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [7. AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 DeepSeek V3의 공개 설정은 $d_h = 128$ (`qk_nope_head_dim`), $d_h^R = 64$ (`qk_rope_head_dim`)이므로 점수를 $\sqrt{192}$ 로 나눕니다.
 이 방식은 [RoPE 장](../llm-techniques/01-rope.md)의 부분 RoPE와 같은 결과를 냅니다. 헤드 차원의 일부만 위치 정보를 받습니다.
@@ -419,7 +419,7 @@ MLA는 읽는 양을 1/57로 줄이고 계산량은 늘립니다. 따라서 생�
 
     직관적으로 흡수한 MLA는 캐시를 한 번 읽어 와서 128개 헤드가 돌려 쓰며 242배 더 빡빡하게 계산하므로, 이제는 메모리 속도보다 GPU 연산 속도가 전체 생성 속도를 결정합니다.
 
-    - **관련 기초 문서**: [3장: MQA와 GQA](03-mqa-gqa.md), [수치해석: 양자화와 수치 AI](../../math/numerical-analysis/07-quantization-numerical-ai.md)
+    - **관련 기초 문서**: [3. KV 캐시, MQA, GQA](03-mqa-gqa.md), [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
 
 GLM-5가 쓴 **MLA-256**은 이 점을 이용합니다. 헤드 차원을 192에서 256으로 키우고 헤드 수를 1/3 줄였습니다(공개 설정 64개).
 GLM-5 보고서는 이 변경이 학습 계산량과 매개변수 수를 유지하면서 생성 단계의 계산을 줄인다고 설명합니다.

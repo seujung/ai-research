@@ -148,7 +148,7 @@ $$
 
     한 줄 직관: **합의 평균을 구할 때는 변수들끼리 서로 영향을 주더라도 각 항의 평균을 따로 구해 그대로 더하기만 하면 됩니다.**
 
-    - **관련 기초 문서**: [확률 변수와 분포](02-random-variables.md), [표본 극한 정리](04-sampling-limits.md), [유한 MDP](../../ai/rl/03-finite-mdp.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](02-random-variables.md), [4. 표본 분포와 극한](04-sampling-limits.md), [3. 유한 마르코프 결정 과정](../../ai/rl/03-finite-mdp.md)
 
 곱의 성질은 독립이 아니면 성립하지 않을 수 있습니다. 예 3.1.16의 결합 확률 함수는 다음과 같습니다.
 
@@ -268,7 +268,7 @@ $$
 
     한 줄 직관: **편차의 제곱 평균은 원점 기준의 제곱 평균 $E(X^2)$ 에서 평균 자체의 제곱 $(E(X))^2$ 만큼을 보정해 빼 준 값과 같습니다.**
 
-    - **관련 기초 문서**: [확률 변수와 분포](02-random-variables.md), [최적 추론](09-optimal-inferences.md), [층 정규화](../../ai/llm-techniques/03-normalization.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](02-random-variables.md), [9. 최적 추론](09-optimal-inferences.md), [3. 정규화와 로짓 안정화](../../ai/llm-techniques/03-normalization.md)
 
 예 3.3.8의 결합 확률 함수는 $p(3, 4) = 1/2$, $p(3, 6) = 1/3$, $p(5, 6) = 1/6$ 입니다.
 $E(X) = 10/3$, $E(Y) = 5$ 이고, 정의대로 계산하면 다음과 같습니다.
@@ -327,7 +327,7 @@ $$
 
     한 줄 직관: **$(a+b)^2 = a^2 + b^2 + 2ab$ 를 전개할 때 $2ab$ 항이 남듯이, 합의 분산에서도 각 변수의 분산 외에 서로 다른 쌍의 공분산이 2배로 더해집니다.**
 
-    - **관련 기초 문서**: [표본 극한 정리](04-sampling-limits.md), [선형대수 개요](../linear-algebra/index.md), [Adam 옵티마이저](../../ai/llm-techniques/optimizer/01-adam.md)
+    - **관련 기초 문서**: [4. 표본 분포와 극한](04-sampling-limits.md), [선형대수](../linear-algebra/index.md), [4.1 Adam](../../ai/llm-techniques/optimizer/01-adam.md)
 
 변수들이 독립이면 공분산 항이 사라지고 분산이 그대로 더해집니다. 예 3.3.11은 이 결과를 이항 분포에 적용합니다.
 $Y = X_1 + \cdots + X_n$ 이고 각 $X_i$ 의 분산이 $\theta(1 - \theta)$ 이므로 $\mathrm{Var}(Y) = n\theta(1-\theta)$ 입니다.
@@ -562,7 +562,7 @@ $$
 
     한 줄 직관: **전체 분산은 조건부 평균 자체가 $Y$ 에 따라 출렁이는 크기(설명된 분산)와 $Y$ 를 알고 난 뒤에도 남는 잡음 분산의 평균(설명되지 않은 분산)의 합입니다.**
 
-    - **관련 기초 문서**: [통계적 추론](06-statistical-inference.md), [베이즈 추론](08-bayesian-inference.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [6. 통계적 추론](06-statistical-inference.md), [8. 베이즈 추론](08-bayesian-inference.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 예 3.5.9에서 직접 확인합니다. $f_Y(y) = 4y^3$ 이므로 $\mathrm{Var}(2Y/3) = 8/675$ 이고 $E(Y^2/18) = 1/27$ 입니다.
 두 값의 합은 $8/675 + 25/675 = 11/225$ 이고, 결합 밀도로 직접 구한 $\mathrm{Var}(X)$ 와 같습니다.
@@ -732,7 +732,7 @@ $$
 
     한 줄 직관: **로그 함수의 휘어진 모양 때문에 확률비 $q/p$ 의 로그 평균은 언제나 평균 $1$ 의 로그인 $0$ 보다 작거나 같아지며, 부호를 뒤집은 KL 발산은 절대 음수가 될 수 없습니다.**
 
-    - **관련 기초 문서**: [정보 이론 개요](../information-theory/index.md), [볼록 최적화 개요](../convex-optimization/index.md), [RLHF와 선호 학습](../../ai/rl/14-preference-rlhf.md)
+    - **관련 기초 문서**: [정보 이론](../information-theory/index.md), [볼록 최적화](../convex-optimization/index.md), [14. 선호 학습과 RLHF](../../ai/rl/14-preference-rlhf.md)
 
 ## 정리
 

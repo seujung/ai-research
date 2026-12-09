@@ -68,7 +68,7 @@ $$
 
     추정 오차의 제곱 평균은 추정값이 제멋대로 흔들리는 폭(분산)과 과녁 중심에서 한쪽으로 치우친 정도(편향의 제곱)의 합으로 정확히 나뉩니다.
 
-    - **관련 기초 문서**: [확률론 기초](../probability/index.md), [1장 알고리즘과 추론](01-algorithms-inference.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [1. 알고리즘과 추론](01-algorithms-inference.md)
 
 !!! info "원문과 자료"
 
@@ -122,7 +122,7 @@ $\hat{\theta} = \bar{x}^2$ 의 경우 $d\hat{\theta}/d\bar{x} = 2\bar{x}$ 이므
 
     델타 방법은 복잡한 곡선 함수를 작은 오차 구간에서 직선으로 근사해, 함수의 기울기 크기만큼만 표준 오차를 늘리거나 줄여서 근사하는 실용적 기법입니다.
 
-    - **관련 기초 문서**: [실해석학 기초](../real-analysis/index.md), [10장 잭나이프와 부트스트랩](10-jackknife-bootstrap.md)
+    - **관련 기초 문서**: [실해석학 기초](../real-analysis/index.md), [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md)
 
 ### 3. 모수적 분포족과 최대 우도 이론
 
@@ -182,7 +182,7 @@ $$
 
     분자와 분모에 똑같이 들어 있는 미지의 잡음 크기 $\sigma$ 를 서로 약분해 버리면, $\sigma$ 값을 전혀 몰라도 정확한 임계값($\pm 1.99$)을 계산할 수 있습니다.
 
-    - **관련 기초 문서**: [확률론 기초](../probability/index.md), [11장 부트스트랩 신뢰 구간](11-bootstrap-confidence-intervals.md)
+    - **관련 기초 문서**: [확률론](../probability/index.md), [11. 부트스트랩 신뢰 구간](11-bootstrap-confidence-intervals.md)
 
 ## 2.2 빈도주의 최적성
 
@@ -236,7 +236,7 @@ $$
 
     같은 제1종 오류 예산 $\alpha$ 를 허락받았다면, $f_0$ 대비 $f_1$ 의 가능성 비율($f_1/f_0$)이 가장 높은 영역부터 기각역으로 채워야 제2종 오류 $\beta$ 를 최소로 줄일 수 있습니다.
 
-    - **관련 기초 문서**: [4장 피셔 추론과 MLE](04-fisherian-mle.md), [정보이론 기초](../information-theory/index.md)
+    - **관련 기초 문서**: [4. 피셔 추론과 최대 우도 추정](04-fisherian-mle.md), [정보 이론](../information-theory/index.md)
 
 예를 들어 $f_0 \sim N(0, 1)$ 대 $f_1 \sim N(0.5, 1)$ 을 표본 크기 $n = 10$ 으로 검정할 때, 임계값 $c = 0.75$ 를 택하면 제1종 오류 $\alpha = 0.10$, 제2종 오류 $\beta = 0.38$ (검정력 $1 - \beta = 0.62$)을 얻습니다. 이때 $\log L(x) = 5\bar{x} - 1.25 \ge 0.75$ 는 $\bar{x} \ge 0.4$ 와 같습니다.
 다른 모든 검정 규칙의 $(\alpha, \beta)$ 점은 이 우도비 경계 곡선 위쪽에 놓입니다.

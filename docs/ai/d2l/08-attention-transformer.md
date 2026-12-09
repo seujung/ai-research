@@ -147,7 +147,7 @@ $$
 
     **직관**: "가까운 키에 높은 점수"와 "내적이 큰 키에 높은 점수"는 키의 길이가 같을 때 같은 순위를 줍니다. 내적은 행렬 곱 한 번으로 계산되므로 내적을 씁니다.
 
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
 
 ### $\sqrt{d}$ 로 나누는 이유
 
@@ -199,7 +199,7 @@ $\sqrt{d}$ 로 나누면 차원과 관계없이 분산이 1로 유지됩니다.
 
     **직관**: 소프트맥스의 기울기는 가중치가 고르게 퍼져 있을 때 큽니다. 점수의 분산을 1로 묶어 두면 학습 초기에 가중치가 한 키로 쏠리지 않습니다.
 
-    - **관련 기초 문서**: [로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 numpy로 10만 쌍을 뽑아 확인하면 $d = 512$ 에서 나누기 전 분산은 514.2, 나눈 뒤 분산은 1.004입니다.
 
@@ -258,7 +258,7 @@ $$
 
     **직관**: 마스크는 조건문 없이 덧셈과 지수 함수만으로 "이 위치는 없는 셈 친다"를 구현합니다. 부동소수점의 언더플로를 의도적으로 이용한 방법입니다.
 
-    - **관련 기초 문서**: [부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
+    - **관련 기초 문서**: [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [2. 반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
 
 ```python
 import numpy as np
@@ -484,7 +484,7 @@ $$
 
     **직관**: 각 열 쌍은 속도가 다른 시곗바늘입니다. 두 위치의 내적은 바늘 사이의 각도 차이만 보므로 "몇 칸 떨어졌는가"만 남습니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [7. AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md)
 
 첫 성분은 $\sin(i\omega_j)\cos(\delta\omega_j) + \cos(i\omega_j)\sin(\delta\omega_j) = \sin((i+\delta)\omega_j)$ 입니다.
 이 $2 \times 2$ 행렬은 $\delta$ 에만 의존하고 $i$ 에는 의존하지 않습니다.

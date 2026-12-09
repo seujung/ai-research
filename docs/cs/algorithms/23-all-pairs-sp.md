@@ -109,7 +109,7 @@ min-plus 곱은 결합 법칙을 만족합니다. 따라서 $L^{(r)} = W^{\odot 
 
     **직관**: 보통의 행렬 곱은 "$i$ 에서 $k$ 를 거쳐 $j$ 로 가는 방법"을 곱해서 더합니다. min-plus 곱은 같은 경유지를 놓고 길이를 더해서 가장 짧은 것을 고릅니다.
 
-    - **관련 기초 문서**: [행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
 
 $$
 L^{(1)} = W,\quad L^{(2)} = W \odot W,\quad L^{(4)} = L^{(2)} \odot L^{(2)},\ \ldots,\ L^{(2^{\lceil \lg(n-1) \rceil})}
@@ -149,7 +149,7 @@ $r \ge n - 1$ 이면 $L^{(r)} = L^{(n-1)}$ 이므로 목표를 넘어도 됩니�
 
     **직관**: 허용 간선 수를 1, 2, 4, 8로 두 배씩 늘립니다. 답이 더 바뀌지 않는 지점을 지나치더라도 손해가 없습니다.
 
-    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
+    - **관련 기초 문서**: [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
 
 | 방법 | min-plus 곱 횟수 | 실행 시간 |
 | --- | --- | --- |
@@ -244,7 +244,7 @@ def floyd_warshall(W):
 
     **직관**: $k$ 를 거쳐 $k$ 로 가는 길은 $k$ 로 바로 가는 길과 같습니다. 그래서 이번 단계의 기준이 되는 행과 열은 스스로를 고치지 않습니다.
 
-    - **관련 기초 문서**: [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 ### 실행 예
 
@@ -348,7 +348,7 @@ $s$ 로 들어오는 간선이 없으므로 새 정점은 원래 그래프의 �
 
     **직관**: $h$ 는 정점마다 매긴 높이입니다. 내려가는 간선은 그만큼 비싸게, 올라가는 간선은 그만큼 싸게 만듭니다. 출발점과 도착점이 같으면 오르내린 합이 같아서 경로의 순위가 바뀌지 않습니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ```python
 def johnson(vertices, edges):

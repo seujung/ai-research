@@ -66,7 +66,7 @@ tags:
 
     4. **한 줄 직관**: 로짓 변환은 $0$ 과 $1$ 사이에 갇힌 확률을 직선 위 실수로 펴 주며, 그 결과 모형 추정에 필요한 전체 데이터가 단 두 개의 합계 $(S_0, S_1)$ 로 압축됩니다.
 
-    - **관련 기초 문서**: [5장 모수 모형과 지수족](05-parametric-exponential-families.md), [선형 분류](../../ai/d2l/02-linear-classification.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md)
 
 관측 비율 $p_i = y_i / n_i$와 적합 확률 $\hat{\pi}_i$ 사이의 거리는 이항 **이탈도(deviance)**로 잽니다.
 
@@ -100,7 +100,7 @@ $$
 
     5. **한 줄 직관**: 이항 이탈도는 "가장 잘 맞춘 가상의 모형 대비 현재 모형이 얼마나 우도를 손해 보았는가"를 $0$ 이상의 거리($\approx$ 표본 수 $\times$ KL 발산의 $2$ 배)로 나타낸 오차 지표입니다.
 
-    - **관련 기초 문서**: [4장 피셔의 최대우도추정](04-fisherian-mle.md), [정보이론 기초](../information-theory/index.md)
+    - **관련 기초 문서**: [4. 피셔 추론과 최대 우도 추정](04-fisherian-mle.md), [정보 이론](../information-theory/index.md)
 
 ---
 
@@ -156,7 +156,7 @@ $$
 
     5. **한 줄 직관**: GLM의 우도 방정식은 "예측 오차 $\boldsymbol{y} - \boldsymbol{\mu}$ 가 설명변수 $\boldsymbol{X}$ 와 직교한다"는 최소제곱의 기하학을 지수족 전체로 확장하며, 분산 $\boldsymbol{\Sigma}$ 로 가중치를 조절해 반복 계산으로 해를 찾습니다.
 
-    - **관련 기초 문서**: [5장 모수 모형과 지수족](05-parametric-exponential-families.md), [행렬 미적분 기초](../matrix-calculus/index.md), [볼록 최적화 기초](../convex-optimization/index.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [볼록 최적화](../convex-optimization/index.md)
 
 기댓값 $\mu = \dot{\gamma}(\lambda)$로 지수족 밀도를 다시 쓰면 **호프딩 보조정리(Hoeffding's lemma)**가 성립합니다.
 
@@ -194,7 +194,7 @@ $$
 
     5. **한 줄 직관**: 호프딩 보조정리 덕분에 어떤 지수족 GLM을 쓰든 "우도를 최대화하는 문제"가 곧 "이탈도의 합 $\sum D(y_i, \mu_i)$ 를 최소화하는 문제"로 바뀌어 정규분포의 최소제곱과 똑같은 직관으로 다룰 수 있습니다.
 
-    - **관련 기초 문서**: [5장 모수 모형과 지수족](05-parametric-exponential-families.md), [정보이론 기초](../information-theory/index.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [정보 이론](../information-theory/index.md)
 
 따라서 모든 GLM에서 최대우도추정량을 구하는 일은 총 이탈도 $\sum_{i=1}^N D(y_i, \mu_i(\boldsymbol{\alpha}))$를 최소화하는 일과 동치입니다. 통계 모형화는 정확한 계산이 가능한 정규 이론에서 시작해 부분적으로 정확한 지수족(GLM)을 거쳐 점근 이론에 의존하는 일반 모형으로 넓어집니다.
 
@@ -252,7 +252,7 @@ $$
 
     5. **한 줄 직관**: 분할로 줄어드는 오차 크기는 "두 집단의 크기가 비슷할수록($N_{kl}N_{kr}/N_k$ 가 클수록), 그리고 두 집단의 평균 차이가 클수록($(m_{kl} - m_{kr})^2$ 이 클수록)" 커집니다.
 
-    - **관련 기초 문서**: [17장 랜덤 포레스트와 부스팅](17-random-forests-boosting.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [17장. 랜덤 포레스트와 부스팅](17-random-forests-boosting.md), [확률론](../probability/index.md)
 
 스팸 데이터에 7개의 말단 노드를 가진 분류 트리를 적합하면, 정상 메일(`ham`)의 오분류율은 $5.2\%$, 스팸 메일(`spam`)의 오분류율은 $17.4\%$로 나타납니다. 트리는 비모수적이며 규칙을 직관적으로 설명하기 쉽다는 장점이 있습니다. 반면 예측 곡면 $\hat{S}$가 계단형 불연속 함수가 되어 매끄러운 추정에 불리하고, 데이터의 작은 변화에도 트리 구조가 크게 흔들려 분산이 높다는 한계가 있습니다. 이 약점은 17장의 배깅, 랜덤 포레스트, 부스팅으로 해결됩니다.
 

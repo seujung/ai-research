@@ -120,7 +120,7 @@ $$
 
     **직관**: 두 상태의 내적이 클수록 두 벡터가 가까이 놓입니다. 가까운 두 벡터는 어떤 측정으로도 일정 확률 이상으로 구별되지 않습니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 <figure markdown>
 ![두 비직교 순수 상태의 최적 구별 측정 기하 도해](images/09-helstrom-geometry.png)
@@ -206,7 +206,7 @@ $$
 
     **직관**: 쿼리 한 번은 진폭 제곱의 합 $1$ 을 $N$ 개 위치에 나누어 씁니다. 모든 위치를 고르게 살피면 위치 하나에 돌아가는 진폭은 $\frac{1}{\sqrt{N}}$ 뿐이어서, 구별에 필요한 양을 쌓으려면 $\sqrt{N}$ 에 비례하는 횟수가 필요합니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 따라서 어떤 양자 탐색 알고리즘도 $\Omega(\sqrt{N})$ 미만의 쿼리로는 해를 찾을 수 없습니다(**Theorem 9.3.2**). 또한 3-SAT 에도 $S \cup \{\mathbf{0}\}$ 이 포함되므로 블랙박스 3-SAT 은 $\Omega(\sqrt{2^n}) = \Omega(2^{n/2})$ 쿼리가 필요합니다(**Corollary 9.3.5**).
 
@@ -321,7 +321,7 @@ $$
 
     **직관**: 구별하기 어려운 쌍이 많을수록($m, m'$ 이 클수록) 줄여야 할 양이 큽니다. 쿼리 한 번이 건드리는 쌍이 적을수록($b, b'$ 이 작을수록) 한 번에 줄이는 양이 작습니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
 
 ### 손계산 예: 2단 $\mathrm{AND\text{-}OR}$ 트리의 $\Omega(\sqrt{N})$ 하한
 

@@ -83,7 +83,7 @@ $$
 
     **직관**: 각 큐비트는 $\omega$ 의 이진 소수 자리를 한 칸씩 밀어 읽은 값을 위상으로 가집니다. 얽힘이 없으므로 큐비트마다 따로 회로를 짤 수 있습니다.
 
-    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
+    - **관련 기초 문서**: [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
 
 이 곱 분해가 QFT 와 QPE 회로의 출발점입니다.
 
@@ -170,7 +170,7 @@ $$
 
     **직관**: 단위원 위의 점 $M$ 개를 더할 때 모두 같은 방향이면 합이 $M$ 이 됩니다. 조금씩 돌아가면 합이 줄고, 한 바퀴를 고르게 돌면 $0$ 이 됩니다.
 
-    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 $\omega$ 에 가장 가까운 격자점 $\hat{x}/2^n$ 을 잡으면 원주상 거리 $\lvert \omega - \hat{x}/2^n \rvert \le \frac{1}{2^{n+1}}$ 이므로 $\theta = \pi(\omega - \hat{x}/2^n)$ 는 $\lvert \theta \rvert \le \frac{\pi}{2^{n+1}}$ 를 만족합니다.
 $\lvert \phi \rvert \le \pi/2$ 일 때 오목성으로 $\lvert \sin\phi \rvert \ge \frac{2}{\pi}\lvert \phi \rvert$ 이고, 모든 실수에서 $\lvert \sin\theta \rvert \le \lvert \theta \rvert$ 이므로 **Lemma 7.1.3** 이 성립합니다 ($M = 2^n$).
@@ -221,7 +221,7 @@ $$
 
     **직관**: $M$ 이 커질수록 가장 불리한 경우의 확률이 $\frac{4}{\pi^2} \approx 0.4053$ 에 다가갑니다. 큐비트를 늘려도 이 하한은 내려가지 않습니다.
 
-    - **관련 기초 문서**: [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
+    - **관련 기초 문서**: [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md), [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
 
 즉, 가장 가까운 격자점 $\hat{x}$ 하나만 나올 확률이 최소 $4/\pi^2$ ($\approx 40.5\%$)이고, $\omega$ 양옆의 두 점 합계 확률은 최소 $8/\pi^2$ ($\approx 81.1\%$)입니다(**Theorem 7.1.5**).
 정밀도 $r$ 비트 ($\lvert \tilde{\omega} - \omega \rvert \le 2^{-r}$)와 실패 확률 $2^{-m}$ 이하를 동시에 보장하려면 여분 큐비트를 붙여 총 $n = r + m + 1$ 큐비트를 쓰면 됩니다.
@@ -323,7 +323,7 @@ $s=0$ 일 때만 괄호 안 합이 $r$ 이고, $1 \le s < r$ 에서는 단위근
 
     **직관**: 단위원 위에 고르게 놓인 점들은 무게중심이 원점입니다. 이 성질이 이산 푸리에 변환의 직교성이고, 여기서는 고유상태들의 합에서 $\lvert 1 \rangle$ 만 남깁니다.
 
-    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 따라서 둘째 레지스터에 단순한 $\lvert 1 \rangle = \lvert 0\dots 01 \rangle$ 만 넣고 $c\text{-}U_a^x$ ($a^{2^j} \bmod N$ 을 반복 제곱으로 고전 사전 계산해 $O((\log N)^2 \log\log N \log\log\log N)$ 게이트로 구현)와 $\mathrm{QFT}_{2^n}^{-1}$ 을 적용하면, 확률 $1/r$ 로 임의의 $k \in \{0,\dots,r-1\}$ 에 해당하는 $k/r$ 추정치를 얻습니다(**Theorem 7.3.2**: 전체 위수 찾기 성공 확률 $\ge 384/\pi^6 > 0.399$).
 

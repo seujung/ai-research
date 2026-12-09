@@ -260,7 +260,7 @@ $$
 
     **직관**: 계수 비율이 0으로 가므로 이 급수는 모든 $\rho$ 에서 수렴합니다. 문제는 수렴 여부가 아니라 합이 자라는 속도입니다. 다항식으로 끝나는 경우에만 $e^{-\rho}$ 가 이겨서 규격화할 수 있습니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [7. 함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
 
 마지막 조건이 에너지를 양자화합니다. $\rho_0 = 2n$ 을 $\kappa$ 에 대해 풀고 $E = -\hbar^2\kappa^2/2m_e$ 에 넣으면 **보어 공식**(Bohr formula)이 나옵니다.
 
@@ -388,7 +388,7 @@ $$
 
     **직관**: $P(r)$ 은 거리 $r$ 이라는 연속 확률 변수의 확률 밀도입니다. 최빈값 $a$, 평균 $1.5a$, 표준 편차 $0.866a$ 는 모두 이 밀도 하나에서 나온 요약값입니다. 폭이 평균의 절반을 넘으므로 전자의 거리는 넓게 퍼져 있습니다.
 
-    - **관련 기초 문서**: [확률 변수와 분포](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 **$r < a$ 일 확률.** 부분 적분을 두 번 합니다. $u = r^2$, $dv = e^{-2r/a}dr$ 로 두면 $v = -\frac{a}{2}e^{-2r/a}$ 입니다.
 
@@ -614,7 +614,7 @@ $L_x$ 의 고유값은 $1, 0, -1$ 로 $L_z$ 와 같습니다. 어느 축을 재�
 
     **직관**: 세 고유벡터는 서로 수직이고 길이가 1입니다. $L_z$ 의 고유벡터와는 다른 정규 직교 기저입니다. 측정 축을 바꾸는 일은 같은 상태를 다른 기저로 다시 전개하는 일입니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [행렬식](../../math/linear-algebra/04-determinants.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [4. 행렬식](../../math/linear-algebra/04-determinants.md)
 
 ```python
 import numpy as np
@@ -787,7 +787,7 @@ $$
 
     **직관**: 해밀토니안이 대각 행렬이면 연립 미분방정식이 독립된 방정식 여러 개로 풀립니다. 대각이 아니면 먼저 고유벡터 기저로 옮겨 대각으로 만든 뒤 같은 계산을 합니다. 2장의 "정상 상태로 전개하고 위상 인자를 붙인다"는 처방이 이 절차입니다.
 
-    - **관련 기초 문서**: [선형 미분방정식 계와 고유모드](../../math/differential-equations/02-linear-ode-systems.md), [행렬 지수와 상태 천이 행렬](../../math/differential-equations/03-matrix-exponential.md)
+    - **관련 기초 문서**: [2. 선형 미분방정식 계와 고유모드](../../math/differential-equations/02-linear-ode-systems.md), [3. 행렬 지수와 상태 천이 행렬](../../math/differential-equations/03-matrix-exponential.md)
 
 기댓값을 계산합니다. $\langle S_x\rangle = \chi^\dagger \frac{\hbar}{2}\sigma_x\chi$ 입니다. $\sigma_x$ 를 곱하면 두 성분의 순서가 바뀝니다.
 

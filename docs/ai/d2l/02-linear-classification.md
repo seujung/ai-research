@@ -158,7 +158,7 @@ $$
 
     **직관**: 교차 엔트로피 손실은 새로 고안한 벌점이 아닙니다. "정답에 준 확률의 로그"에 음의 부호를 붙인 값입니다.
 
-    - **관련 기초 문서**: [교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [우도 추론](../../math/probability/07-likelihood-inference.md)
+    - **관련 기초 문서**: [3. 교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [7. 우도 추론](../../math/probability/07-likelihood-inference.md)
 
 $l$ 을 교차 엔트로피 손실(cross-entropy loss)이라고 합니다. $\mathbf{y}$ 가 원-핫이면 정답 클래스 $y$ 의 항 하나만 남습니다. 따라서 손실은 $-\log \hat{y}_y$ 입니다.
 
@@ -226,7 +226,7 @@ $$
 
     **직관**: 로그-합-지수는 "부드러운 최댓값"이고 그 기울기는 "부드러운 argmax"인 소프트맥스입니다. 손실은 부드러운 최댓값에서 정답 로짓을 뺀 값입니다.
 
-    - **관련 기초 문서**: [로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
+    - **관련 기초 문서**: [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
 
 그래디언트는 "예측 확률 - 정답"입니다. 선형 회귀에서 제곱 오차의 그래디언트가 "예측 - 관측"이었던 것과 같은 형태입니다. 이 형태는 우연이 아닙니다. 지수족(exponential family) 분포의 음의 로그 가능도는 모두 이런 그래디언트를 줍니다.
 
@@ -309,7 +309,7 @@ $$
 
     **직관**: 틀린 분포 $Q$ 로 부호를 설계하면 평균 길이가 항상 손해입니다. 손해가 0인 경우는 $Q$ 가 실제 분포와 같을 때뿐입니다.
 
-    - **관련 기초 문서**: [교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
+    - **관련 기초 문서**: [3. 교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
 
 KL 발산은 "$Q$ 를 믿은 대가로 더 쓰게 되는 부호 길이"입니다. 학습에서 $P$ 는 데이터 분포로 고정되어 있습니다. 따라서 $H[P]$ 는 상수이고, 교차 엔트로피를 최소화하는 일은 KL 발산을 최소화하는 일과 같습니다.
 
@@ -429,7 +429,7 @@ $$
 
     **직관**: 수학적으로 같은 식이라도 계산 순서에 따라 컴퓨터의 결과가 달라집니다. 큰 수를 먼저 빼 두면 지수 함수가 안전한 범위에서만 계산됩니다.
 
-    - **관련 기초 문서**: [반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md), [부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
+    - **관련 기초 문서**: [2. 반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md), [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
 
 이 식은 지수를 0 이하에서만 계산합니다. 또 작은 확률의 로그를 확률을 거치지 않고 바로 구합니다. 앞의 단정밀도 예시에서 두 번째 클래스의 로그 확률은 $-\infty$ 대신 약 $-125.01$ 로 나옵니다.
 
@@ -519,7 +519,7 @@ $$
 
     **직관**: 표본 수는 정밀도의 제곱에 반비례하고 신뢰 수준의 로그에 비례합니다. 더 정밀하게 재는 일이 더 확실하게 재는 일보다 훨씬 비쌉니다.
 
-    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [표본 분포와 극한](../../math/probability/04-sampling-limits.md)
+    - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md)
 
 **수치 예시.** 오차 폭 $t = 0.01$ 을 목표로 할 때 필요한 표본 수입니다.
 

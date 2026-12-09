@@ -56,7 +56,7 @@ $$
 
     즉, 랜덤 포레스트는 개별 트리를 조금 약하게 만들더라도 트리 사이의 닮은 정도($\rho$)를 떨어뜨려 평균의 최종 분산을 낮추는 전략입니다.
 
-    - **관련 기초 문서**: [10장. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [8장. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [확률론 개관](../probability/index.md)
+    - **관련 기초 문서**: [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [8. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [확률론](../probability/index.md)
 
 ### Out-of-Bag(OOB) 오차와 표준오차
 
@@ -99,7 +99,7 @@ $$
 
     즉, 부트스트랩마다 약 $37\%$의 데이터가 남아 OOB 검증표 역할을 해 주며, 트리 수 $B$가 유한해서 생기는 거품 분산을 빼야 정확한 표준오차가 나옵니다.
 
-    - **관련 기초 문서**: [10장. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [11장. 부트스트랩 신뢰구간](11-bootstrap-confidence-intervals.md), [확률론 개관](../probability/index.md)
+    - **관련 기초 문서**: [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md), [11. 부트스트랩 신뢰 구간](11-bootstrap-confidence-intervals.md), [확률론](../probability/index.md)
 
 ---
 
@@ -157,7 +157,7 @@ $$
 
     즉, 경사 부스팅은 어떤 손실 함수를 쓰든 "현재 손실을 가장 크게 줄이는 방향(음의 경사)"을 얕은 트리로 근사해 한 단계씩 더해 가는 방식입니다.
 
-    - **관련 기초 문서**: [8장. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [선형 분류와 소프트맥스](../../ai/d2l/02-linear-classification.md), [볼록 최적화 개관](../convex-optimization/index.md)
+    - **관련 기초 문서**: [8. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md), [볼록 최적화](../convex-optimization/index.md)
 
 <figure markdown>
 ![17장: 랜덤 포레스트·부스팅과 분류 손실 함수](images/ch17-rf-boosting-loss.svg)
@@ -211,7 +211,7 @@ $$
 
     즉, 에이다부스트와 로지스틱 부스팅은 이상적인 목표 함수는 같지만, 에이다부스트는 틀린 표본에 지수적으로 큰 벌점을 매겨 잡음이 많은 데이터에서 흔들리기 쉽습니다.
 
-    - **관련 기초 문서**: [5장. 모수적 모형과 지수족](05-parametric-exponential-families.md), [확률론 개관](../probability/index.md), [선형 분류와 소프트맥스](../../ai/d2l/02-linear-classification.md)
+    - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [확률론](../probability/index.md), [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md)
 
 ---
 

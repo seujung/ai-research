@@ -72,7 +72,7 @@ TD 목표값에는 두 가지 근사가 들어 있습니다. 기댓값 대신 �
 
     *직관*: 에피소드가 끝날 때까지 기다리지 않고 한 걸음만 내디딘 뒤, "방금 받은 보상 + 다음 칸의 내 현재 예상 점수"를 정답 삼아 지금 칸의 예상 점수를 조금씩 고칩니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [5. 몬테카를로 방법](05-monte-carlo.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [5. 몬테카를로 방법](05-monte-carlo.md)
 
 | 방법 | 목표값 | 샘플링 | 부트스트래핑 |
 | --- | --- | --- | --- |
@@ -137,7 +137,7 @@ $$
 
     *직관*: 끝까지 가 봐야 아는 전체 오차(MC 오차)는 사실 매 걸음마다 느끼는 작은 놀람(TD 오차)들을 할인율로 모아 더한 것과 같습니다.
 
-    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 ### 작은 수치 예시
 
@@ -285,7 +285,7 @@ $$
 
     *직관*: 배치 TD는 데이터에서 겉으로 드러난 평균만 외우는 대신, 데이터로부터 상태들이 서로 어떻게 연결되는지(마르코프 지도)를 암묵적으로 복원해 그 지도의 정확한 해를 구합니다.
 
-    - **관련 기초 문서**: [가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [가능도 추론](../../math/probability/07-likelihood-inference.md), [4. 동적 계획법](04-dynamic-programming.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [7. 우도 추론](../../math/probability/07-likelihood-inference.md), [4. 동적 계획법](04-dynamic-programming.md)
 
 ### 랜덤 워크에서 배치 비교
 
@@ -469,7 +469,7 @@ Sarsa의 목표값 $R_{t+1} + \gamma Q(S_{t+1}, A_{t+1})$ 에는 $A_{t+1}$ 을 �
 
     *직관*: 주사위를 던져 뽑은 행동 하나의 점수로 갱신하는 대신, 주사위의 각 눈이 나올 확률대로 모든 점수를 평균내어 갱신하므로 흔들림(분산)이 줄어듭니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [확률 변수](../../math/probability/02-random-variables.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [2. 확률 변수와 분포](../../math/probability/02-random-variables.md)
 
 ### 수치 예시
 
@@ -561,7 +561,7 @@ $$
 
     *직관*: 시험 문제를 낸 사람($Q_1$)과 채점하는 사람($Q_2$)을 분리하면, 운 좋게 찍어서 높게 나온 점수가 그대로 최고 점수로 둔갑하는 과대평가를 막을 수 있습니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [볼록 함수](../../math/convex-optimization/03-convex-functions.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md)
 
 위 그림에서 이중 Q-learning의 left 비율은 처음 50% 근처에서 바로 내려갑니다. 마지막 50 에피소드의 평균은 7.0%로 최적 5%에 가깝습니다. 최대화 편향의 영향을 거의 받지 않습니다.
 

@@ -223,7 +223,7 @@ $\boldsymbol{\gamma}$ (축척)와 $\boldsymbol{\beta}$ (이동)는 학습하는 
 
     **직관**: 앞 층의 가중치가 커지든 작아지든 다음 층이 받는 값의 평균과 분산은 $\beta$ 와 $\gamma^2$ 으로 정해집니다. 층마다 입력의 크기가 일정하므로 큰 학습률을 써도 값이 폭주하지 않습니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md)
 
 적용 단위는 층 종류에 따라 다릅니다.
 
@@ -284,7 +284,7 @@ $$
 
     **직관**: 이동 평균은 최근 약 $1/m = 10$ 개 배치의 평균과 비슷합니다. 갱신 횟수가 적으면 초깃값의 비중이 커서 추론 통계가 부정확합니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
 
 ```python
 import numpy as np
@@ -389,7 +389,7 @@ $$
 
     **직관**: 잔차 블록은 "현재 값에 작은 변화량을 더하는" 갱신입니다. $\mathbf{x}_{l+1} = \mathbf{x}_l + g(\mathbf{x}_l)$ 는 미분방정식 $d\mathbf{x}/dt = g(\mathbf{x})$ 를 간격 1의 전진 오일러 방법으로 푸는 식과 같은 꼴입니다.
 
-    - **관련 기초 문서**: [벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md), [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [연속 시스템의 이산화: ZOH와 쌍선형 변환](../../math/differential-equations/04-discretization-zoh.md)
+    - **관련 기초 문서**: [2. 벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [4. 연속 시스템의 이산화: ZOH와 쌍선형 변환](../../math/differential-equations/04-discretization-zoh.md)
 
 ```mermaid
 flowchart TB
@@ -506,7 +506,7 @@ $$
 
     **직관**: ResNet은 보정을 더해 한 벡터로 합칩니다. DenseNet은 차수가 다른 항을 따로 보관하듯 모든 중간 결과를 나란히 남깁니다.
 
-    - **관련 기초 문서**: [헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [5. 헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 밀집 블록과 전이층
 

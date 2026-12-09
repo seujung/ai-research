@@ -125,7 +125,7 @@ $$
 
     6. **직관 한 줄**: 데이터 각 점과 $\mu$ 사이의 거리 제곱합은 '데이터 내부의 흩어짐($(n-1)s^2$)'과 '표본 평균과 $\mu$ 사이의 거리($n(\bar x - \mu)^2$)'로 깔끔히 갈라지므로, $\mu$ 를 고를 때는 평균 $\bar x$ 만 보면 됩니다.
 
-    - **관련 기초 문서**: [확률 변수](02-random-variables.md), [기댓값](03-expectation.md), [통계적 추론](06-statistical-inference.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](02-random-variables.md), [3. 기댓값](03-expectation.md), [6. 통계적 추론](06-statistical-inference.md)
 
 ### 예: 다항 모형 (예 6.1.5)
 
@@ -272,7 +272,7 @@ $$
     4. 양변에 $2v^2 > 0$ 을 곱하면 $-nv + (n-1)s^2 = 0$ 이 되어 MLE 해 $\hat\sigma^2 = \frac{n-1}{n}s^2 = \frac{1}{n}\sum_{i=1}^n (x_i - \bar x)^2$ 을 얻습니다. 이 점에서 $v$ 에 대한 이차 도함수는 $\frac{n}{2v^2} - \frac{(n-1)s^2}{v^3} = -\frac{n}{2\hat\sigma^4} < 0$ 이므로 극대(최댓값)입니다.
     5. **직관 한 줄**: 평균을 모를 때는 먼저 표본 평균 $\bar x$ 로 중심을 잡은 뒤, 그 중심에서의 제곱 오차 평균을 그대로($n$ 으로 나누어) 쓰면 주어진 표본을 가장 잘 설명하는 분산 추정값이 됩니다.
 
-    - **관련 기초 문서**: [미적분학과 행렬 미분](../matrix-calculus/index.md), [기댓값](03-expectation.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [3. 기댓값](03-expectation.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 $\hat\sigma^2$ 은 $n$ 으로 나누므로 $n-1$ 로 나누는 $s^2$ 과 다릅니다. 이 차이는 7.3절의 편향에서 다시 나옵니다.
 
@@ -344,7 +344,7 @@ $$
 
     5. **직관 한 줄**: 과녁($\psi(\theta)$)에서 빗나간 평균 제곱 거리는 '탄착군이 넓게 퍼진 정도(분산)'와 '탄착군의 중심이 과녁에서 어긋난 거리 제곱(편향$^2$)'을 더한 값과 정확히 같습니다.
 
-    - **관련 기초 문서**: [기댓값](03-expectation.md), [최적 추론](09-optimal-inferences.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [9. 최적 추론](09-optimal-inferences.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 둘째 항의 괄호 안을 **편향**(bias)이라고 부릅니다. 모든 $\theta$ 에서 편향이 0인 추정량을 **불편 추정량**(unbiased estimator)이라고 부릅니다.
 불편 추정량이면 $\mathrm{MSE}$ 가 분산과 같습니다. 분산의 추정값에 제곱근을 씌운 값을 **표준 오차**(standard error)라고 부릅니다.
@@ -417,7 +417,7 @@ $$
 
     5. **직관 한 줄**: 참값 $\mu$ 가 랜덤한 표본 평균 $\bar X$ 로부터 좌우 $k$ 표준 오차 안에 들어갈 확률이 $\gamma$ 이므로, 거꾸로 관측된 $\bar x$ 를 중심으로 좌우 $k$ 표준 오차만큼 펼치면 신뢰 수준 $\gamma$ 구간이 됩니다.
 
-    - **관련 기초 문서**: [확률 변수](02-random-variables.md), [표본 분포와 극한 정리](04-sampling-limits.md), [통계적 추론 개론](../statistical-inference/index.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](02-random-variables.md), [4. 표본 분포와 극한](04-sampling-limits.md), [통계적 추론](../statistical-inference/index.md)
 
 $\gamma = 0.95$ 이면 $z_{0.975} = 1.96$ 입니다. 구간의 반 길이를 **오차 한계**(margin of error)라고 부릅니다.
 표준 오차가 오차 한계를 정합니다. 예를 들어 $\bar x \pm 3\sigma_0/\sqrt n$ 은 참값을 확률 $0.9973$ 로 포함합니다.
@@ -772,7 +772,7 @@ $$
 
     6. **직관 한 줄**: 확률의 총합은 $\theta$ 가 변해도 늘 $1$ 이어야 하므로 평균 기울기(점수)는 $0$ 이 되고, 참값 주변에서 로그 우도가 날카롭게 꺾일수록(음의 곡률이 클수록) 데이터마다 점수가 크게 요동쳐 $\theta$ 에 대한 정보량 $I(\theta)$ 가 커집니다.
 
-    - **관련 기초 문서**: [정보 이론 개론](../information-theory/index.md), [실해석학 개론](../real-analysis/index.md), [정책 경사법](../../ai/rl/11-policy-gradient.md)
+    - **관련 기초 문서**: [정보 이론](../information-theory/index.md), [실해석학 기초](../real-analysis/index.md), [11. 정책 근사](../../ai/rl/11-policy-gradient.md)
 
 $I(\theta)$ 를 모형의 **피셔 정보**(Fisher information)라고 부릅니다. 첫째 식은 $\int f_\theta(x)\, dx = 1$ 을 $\theta$ 로 미분해서 얻습니다.
 

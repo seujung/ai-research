@@ -61,7 +61,7 @@ SGD가 발산하지 않으려면 $\eta < 2/25 = 0.08$ 이어야 합니다. 이 �
 
     **직관**: 학습률의 상한은 곡률이 가장 큰 방향이 정합니다. 그 상한에서는 곡률이 작은 방향이 느리게 줄어듭니다. 두 곡률의 비 25가 이 문제의 조건수입니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md), [제약 없는 최소화](../../../math/convex-optimization/09-unconstrained.md), [조건수와 수치적 안정성](../../../math/numerical-analysis/03-condition-number.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md), [9. 제약 없는 최소화](../../../math/convex-optimization/09-unconstrained.md), [3. 조건수와 수치적 안정성](../../../math/numerical-analysis/03-condition-number.md)
 
 ### 모멘텀: 방향의 평균
 
@@ -188,7 +188,7 @@ $$
 
     **직관**: 이동 평균은 가중치의 합이 1인 가중 평균이어야 합니다. 초반에는 기울기가 몇 개뿐이라 합이 $1 - \beta_1^t$ 에 그칩니다. 편향 보정은 모자란 만큼 나눠서 합을 1로 되돌립니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md), [기댓값](../../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md), [3. 기댓값](../../../math/probability/03-expectation.md)
 
 **보정이 없으면 생기는 일.** 기울기가 계속 1이라고 가정합니다. 보정 없이 $m_t/\sqrt{v_t} = (1 - \beta_1^t)/\sqrt{1 - \beta_2^t}$ 입니다.
 
@@ -305,7 +305,7 @@ $\beta_2 = 0.95$ 이면 5%가 들어가므로 $\hat v$ 가 즉시 커지고, 급
 
     **직관**: 분자 $\hat m$ 은 새 기울기의 10%를 바로 받습니다. 분모 $\sqrt{\hat v}$ 가 그만큼 빨리 커지는지는 $1 - \beta_2$ 가 정합니다. $\beta_2 = 0.999$ 는 분모가 늦게 따라와 갱신이 커집니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md), [기댓값](../../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md), [3. 기댓값](../../../math/probability/03-expectation.md)
 
 <figure markdown>
 ![기울기 급변에 대한 β2별 갱신 크기](../images/t04a-beta2-spike.png)

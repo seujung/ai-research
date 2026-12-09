@@ -70,7 +70,7 @@ tags:
 
     **직관**: 구별할 수 있는 메시지가 네 개이면 $\log_2 4 = 2$ 비트를 전달합니다. 2큐비트 공간의 차원이 $4$ 이므로 직교 상태는 네 개까지 들어갑니다.
 
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
 
 <figure markdown>
 ![초고밀도 코딩 양자 회로](images/05-superdense-circuit.png)
@@ -138,7 +138,7 @@ $$
 
     **직관**: 벨 기저와 계산 기저는 같은 4차원 공간의 두 직교 정규 기저입니다. 한 기저로 쓴 상태는 내적만으로 다른 기저의 계수로 옮겨집니다.
 
-    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [부록: 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md)
+    - **관련 기초 문서**: [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [부록. 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md)
 
 네 항에 차례로 대입하면 분모 $\sqrt{2} \cdot \sqrt{2} = 2$ 가 됩니다.
 
@@ -229,7 +229,7 @@ $$
 
     **직관**: 확률 $\frac{1}{2}, \frac{1}{2}$ 인 분포는 1비트 변수에서 엔트로피가 가장 큰 분포입니다. 밥의 큐비트만으로는 앨리스가 무엇을 보냈는지 전혀 알 수 없습니다.
 
-    - **관련 기초 문서**: [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 ## 3. 게이트 텔레포테이션: 오프라인 CNOT 구현 (5.3절)
 

@@ -47,7 +47,7 @@ $$
     4. 이 식을 원래의 피타고라스 식 $\|x\|^2 + \|y\|^2$ 과 같다고 놓으면 양변의 $\|x\|^2 + \|y\|^2$ 가 지워져 $-2(x^\top y) = 0$, 즉 $x^\top y = 0$ 만 남습니다.
     5. **직관 한 줄**: $n$ 차원 공간에서는 각도기를 댈 수 없지만, 두 변의 제곱합이 빗변 제곱과 같아지는 조건을 풀면 어떤 차원에서든 내적 $x^\top y = 0$ 이 곧 수직을 뜻하게 됩니다.
 
-    - **관련 기초 문서**: [2장: 벡터 공간](02-vector-spaces.md), [부록: 선형대수 기초 정리](09-appendix.md), [Scaled Dot-Product Attention](../../ai/attention/01-scaled-dot-product.md)
+    - **관련 기초 문서**: [2. 벡터 공간](02-vector-spaces.md), [부록. 공간의 연산과 행렬 분해](09-appendix.md), [1. 스케일드 내적 어텐션](../../ai/attention/01-scaled-dot-product.md)
 
 책은 이것을 정리 3A로 씁니다. $x^\top y > 0$ 이면 두 벡터의 각은 90°보다 작고, $x^\top y < 0$ 이면 90°보다 큽니다.
 자기 자신과 직교하는 벡터는 영벡터뿐입니다. 영벡터는 모든 벡터와 직교합니다.
@@ -214,7 +214,7 @@ $$
     4. 양변에 음이 아닌 제곱근을 취하면 $\sqrt{(a^\top b)^2} = \lvert a^\top b \rvert \le \|a\| \, \|b\|$ 를 얻습니다. ($a = 0$ 일 때는 양변이 모두 $0$ 이므로 역시 성립합니다.)
     5. **직관 한 줄**: 그림자 $p$ 를 만들고 남은 수직 높이의 제곱이 음수가 될 수 없다는 사실이 곧 두 벡터 내적의 크기가 길이 곱을 넘지 못한다는 뜻입니다.
 
-    - **관련 기초 문서**: [부록: 선형대수 기초 정리](09-appendix.md), [확률론 개론](../probability/index.md), [Scaled Dot-Product Attention](../../ai/attention/01-scaled-dot-product.md)
+    - **관련 기초 문서**: [부록. 공간의 연산과 행렬 분해](09-appendix.md), [확률론](../probability/index.md), [1. 스케일드 내적 어텐션](../../ai/attention/01-scaled-dot-product.md)
 
 이 부등식은 $\lvert\cos\theta\rvert \le 1$ 과 같은 내용입니다. 등호는 $b$ 가 $a$ 의 배수일 때만 성립합니다. 이때 $b = p$ 이고 직선까지의 거리는 0입니다.
 위 예시에서 부등식은 $6 \le \sqrt{3}\sqrt{14}$, 즉 $\sqrt{36} \le \sqrt{42}$ 입니다.
@@ -309,7 +309,7 @@ $$
     4. 최솟값 $\hat{x}$ 에서는 기울기 벡터가 $0$ 이어야 하므로 $2 A^\top A \hat{x} - 2 A^\top b = 0$, 즉 정규 방정식 $A^\top A \hat{x} = A^\top b$ 를 얻습니다. $A$ 의 열이 독립이어서 $A^\top A$ 가 가역이면 양변에 $(A^\top A)^{-1}$ 을 곱해 $\hat{x} = (A^\top A)^{-1} A^\top b$ 가 됩니다.
     5. **직관 한 줄**: 그릇 모양의 오차 제곱합 그래프에서 바닥(기울기 $0$)을 찾아 내려가는 미적분의 답과, 목표점 $b$ 에서 열 공간에 수선의 발을 내리는 기하학의 답이 정확히 일치합니다.
 
-    - **관련 기초 문서**: [2장: 벡터 공간과 한쪽 역](02-vector-spaces.md), [행렬 미적분 개론](../matrix-calculus/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [2. 벡터 공간](02-vector-spaces.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 **예시(교재 p.182).** 직관으로 답을 알 수 있는 경우입니다.
 
@@ -583,7 +583,7 @@ $R$ 이 삼각이므로 후진 대입으로 풉니다. 실제 비용은 $Q$ 와 
     5. $R$ 이 가역인 상삼각 행렬이므로 $R^\top$ 도 가역입니다. 양변 왼쪽에 $(R^\top)^{-1}$ 을 곱해 소거하면 $R\hat{x} = Q^\top b$ 만 남아 후진 대입으로 곧바로 풀립니다.
     6. **직관 한 줄**: 원래 열들을 서로 수직인 뼈대($Q$)와 그 뼈대를 몇 배씩 조합했는지를 적은 삼각형 설명서($R$)로 나누어 보관하면, 번거로운 $(A^\top A)^{-1}$ 계산을 피할 수 있습니다.
 
-    - **관련 기초 문서**: [1장: 행렬 곱과 LU 분해](01-gaussian-elimination.md), [7장: 수치 선형대수와 계산](07-computations.md), [선형대수 목차](index.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](01-gaussian-elimination.md), [7. 행렬 계산](07-computations.md), [선형대수](index.md)
 
 ### 함수 공간과 푸리에 급수
 
@@ -685,7 +685,7 @@ $$
     5. 결국 $F_n \overline{F_n} = nI$ 이므로 양변을 $n$ 으로 나누면 $F_n \left(\frac{1}{n}\overline{F_n}\right) = I$, 즉 $F_n^{-1} = \frac{1}{n}\overline{F_n}$ 이 증명됩니다.
     6. **직관 한 줄**: 서로 다른 주파수의 파동들을 원 한 바퀴에 걸쳐 곱해서 더하면 대칭 덕분에 정확히 상쇄되어 $0$ 이 되므로, 푸리에 행렬의 역변환은 부호만 뒤집고 $n$ 으로 나누는 것으로 끝납니다.
 
-    - **관련 기초 문서**: [푸리에 해석 개론](../fourier-analysis/index.md), [5장: 고윳값과 고유벡터](05-eigenvalues.md), [RoPE 회전 위치 임베딩](../../ai/llm-techniques/01-rope.md)
+    - **관련 기초 문서**: [푸리에 해석과 회전 기하](../fourier-analysis/index.md), [5. 고유값과 고유벡터](05-eigenvalues.md), [1. RoPE: 회전 위치 인코딩](../../ai/llm-techniques/01-rope.md)
 
 비대각 성분이 0인 이유는 $W = w^j w^{-k}$ ($j \ne k$)도 1이 아닌 단위근이기 때문입니다. 위의 단위근 합 공식에 따라 $1 + W + \cdots + W^{n-1} = 0$ 입니다.
 

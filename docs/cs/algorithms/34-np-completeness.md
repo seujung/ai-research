@@ -91,7 +91,7 @@ NPC 문제 하나라도 다항 시간에 풀리면 NP 전체가 P가 됩니다. 
 
     **직관**: 이진 표기는 큰 수를 짧게 적습니다. 그래서 수의 크기에 비례하는 시간은 적힌 길이에 대해서는 지수 시간입니다.
 
-    - **관련 기초 문서**: [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md)
+    - **관련 기초 문서**: [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md)
 
 ### 형식 언어로 다시 쓰기
 

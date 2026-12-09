@@ -93,7 +93,7 @@ $$
 
     **직관**: 창을 미는 일은 수의 맨 앞 자리를 떼고 맨 뒤에 자리를 붙이는 일입니다. 연산 수가 $m$ 과 무관하므로 창 하나를 상수 시간에 처리합니다.
 
-    - **관련 기초 문서**: [부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md)
+    - **관련 기초 문서**: [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md)
 
 ### 가짜 일치
 
@@ -163,7 +163,7 @@ $v = O(1)$ 이고 $q \geq m$ 이면 $O(n)$ 입니다. Rabin-Karp는 여러 패�
 
     **직관**: 법 $q$ 가 클수록 우연히 해시가 겹칠 확률이 낮습니다. $q$ 를 패턴 길이 이상으로 잡으면 확인 비용이 텍스트 길이에 묻힙니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md)
 
 ## 4. 유한 오토마톤으로 매칭하기
 

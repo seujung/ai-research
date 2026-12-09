@@ -166,7 +166,7 @@ FORD-FULKERSON-METHOD(G, s, t)
 
     **직관**: $S$ 안에서 주고받는 흐름은 $S$ 전체로 보면 드나들지 않습니다. $S$ 를 빠져나가는 순량은 출발점이 내보낸 양과 같습니다.
 
-    - **관련 기초 문서**: [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
+    - **관련 기초 문서**: [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
 
 **따름 정리.** 모든 흐름 $f$ 와 모든 컷 $(S, T)$ 에 대해 $|f| \le c(S, T)$ 입니다.
 $|f| = f(S, T) \le \sum_{u \in S, v \in T} f(u, v) \le c(S, T)$ 이기 때문입니다.
@@ -229,7 +229,7 @@ $|f| = f(S, T) \le \sum_{u \in S, v \in T} f(u, v) \le c(S, T)$ 이기 때문입
 
     **직관**: 흐름은 어떤 컷이든 건너야 하므로 가장 좁은 컷보다 많이 보낼 수 없습니다. 최대 흐름 문제와 최소 컷 문제는 선형 계획의 원 문제와 쌍대 문제이고, 두 최적값이 같습니다.
 
-    - **관련 기초 문서**: [쌍대성](../../math/convex-optimization/05-duality.md), [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
+    - **관련 기초 문서**: [5. 쌍대성](../../math/convex-optimization/05-duality.md), [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
 
 ### 기본 Ford-Fulkerson의 실행 시간
 
@@ -369,7 +369,7 @@ BFS 한 번이 $O(E)$ 이므로 전체 실행 시간은 $O(VE^2)$ 입니다.
 
     **직관**: 같은 간선이 다시 병목이 되려면 그 사이에 출발점에서 더 멀어져야 합니다. 거리는 정점 수를 넘지 못하므로 병목이 되는 횟수에 한도가 있습니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [1. 실수의 완비성과 상한·하한](../../math/real-analysis/01-real-numbers-sup-inf.md)
 
 ### 최소 컷
 

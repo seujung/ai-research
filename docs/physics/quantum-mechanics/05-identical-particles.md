@@ -143,7 +143,7 @@ $$
 
     **직관**: 결합 밀도가 곱 꼴이면 두 위치는 독립인 확률 변수입니다. 대칭화한 결합 밀도는 교차항 때문에 곱 꼴이 아닙니다. 그래서 힘이 없어도 두 위치 사이에 상관이 생깁니다.
 
-    - **관련 기초 문서**: [확률 변수와 분포](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 #### 수치 예: 무한 우물 속 두 입자
 
@@ -638,7 +638,7 @@ $$
 
     **직관**: 제약이 있는 최대화는 제약마다 승수 하나를 붙여 제약 없는 문제로 바꿉니다. 승수의 값은 마지막에 $\sum N_n = N$, $\sum N_n E_n = E$ 를 만족하도록 정합니다. 그 값이 온도와 화학 퍼텐셜입니다.
 
-    - **관련 기초 문서**: [쌍대성](../../math/convex-optimization/05-duality.md), [볼록 함수](../../math/convex-optimization/03-convex-functions.md)
+    - **관련 기초 문서**: [5. 쌍대성](../../math/convex-optimization/05-duality.md), [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md)
 
 로그를 묶습니다.
 
@@ -765,7 +765,7 @@ $\rho(\omega)$ 가 최대인 곳은 $\hbar\omega_{\max} = 2.821\,k_BT$ 입니다
 
     **직관**: $e^{-x}$ 항이 없으면 답은 $x = 3$ 입니다. 보손 분포의 분모에 있는 $-1$ 이 봉우리를 조금 낮은 진동수로 옮깁니다. 기울기가 1보다 작은 사상을 반복하면 한 점으로 모인다는 사실이 수렴을 보장합니다.
 
-    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [비선형 방정식과 뉴턴법](../../math/numerical-analysis/06-nonlinear-roots-newton.md)
+    - **관련 기초 문서**: [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [6. 비선형 방정식과 뉴턴법](../../math/numerical-analysis/06-nonlinear-roots-newton.md)
 
 | 광원 | 온도 | $\lambda_{\max}$ | 영역 |
 | --- | --- | --- | --- |

@@ -123,7 +123,7 @@ $x$ 를 오른쪽으로 한 칸 밀면 출력은 $(0, 0, -1, 0, 1, 0)$ 입니다
 
     **직관**: 같은 검출기를 모든 위치에 대면 패턴이 옮겨 간 만큼 반응도 옮겨 갑니다. 신호 처리에서는 이런 연산을 선형 시불변 시스템이라고 부르고, 편향을 뺀 선형 부분은 항상 합성곱으로 쓸 수 있습니다.
 
-    - **관련 기초 문서**: [합성곱 정리와 필터링](../../math/fourier-analysis/04-convolution-theorem.md)
+    - **관련 기초 문서**: [4. 합성곱 정리와 필터링](../../math/fourier-analysis/04-convolution-theorem.md)
 
 ## 2. 교차 상관 연산
 
@@ -178,7 +178,7 @@ $$
 
     **직관**: 뒤집느냐 마느냐는 커널에 번호를 붙이는 방향의 차이입니다. 학습이 커널 값을 정하므로 어느 쪽으로 번호를 붙여도 같은 함수를 배웁니다.
 
-    - **관련 기초 문서**: [합성곱 정리와 필터링](../../math/fourier-analysis/04-convolution-theorem.md), [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
+    - **관련 기초 문서**: [4. 합성곱 정리와 필터링](../../math/fourier-analysis/04-convolution-theorem.md), [6. 이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
 
 ### 손으로 계산하는 예
 
@@ -276,7 +276,7 @@ $$
 
     **직관**: 가중치를 공유하면 기울기도 공유한 자리만큼 모입니다. 출력 42개가 커널 원소 2개를 함께 고치므로 적은 데이터로도 커널이 빨리 정해집니다.
 
-    - **관련 기초 문서**: [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md)
+    - **관련 기초 문서**: [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [7. 자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md)
 
 ```python
 E = np.ones((6, 8))                          # 입력 이미지
@@ -359,7 +359,7 @@ $$
 
     **직관**: 합성곱을 쌓으면 커널끼리 합성곱됩니다. 수용 영역은 넓어지고, 가운데 픽셀은 더 많은 경로로 출력에 닿아 가중치가 커집니다.
 
-    - **관련 기초 문서**: [합성곱 정리와 필터링](../../math/fourier-analysis/04-convolution-theorem.md)
+    - **관련 기초 문서**: [4. 합성곱 정리와 필터링](../../math/fourier-analysis/04-convolution-theorem.md)
 
 3×3 합성곱 한 층의 수용 영역은 3×3이고 두 층은 5×5입니다.
 

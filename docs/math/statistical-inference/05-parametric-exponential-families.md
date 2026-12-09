@@ -71,7 +71,7 @@ $$
     4. 행렬 $T$ 가 공간의 부피를 $|T|$ 배로 늘리므로 변수 변환 야코비안(면적·부피 보정 계수)은 $\frac{1}{|T|}$ 입니다. 행렬식 성질 $|\Sigma| = |TT'| = |T|\cdot|T'| = |T|^2$ 에서 $|T| = |\Sigma|^{1/2}$ 이므로 앞 계수는 $\frac{(2\pi)^{-p/2}}{|\Sigma|^{1/2}}$ 가 됩니다.
     5. **직관 한 줄**: 다변량 정규 분포는 서로 독립인 $p$ 개의 표준 정규 구(sphere)를 행렬 $T$ 로 늘리고 기울여 만든 타원체이며, 지수 안의 $(\mathbf{x}-\boldsymbol{\mu})'\Sigma^{-1}(\mathbf{x}-\boldsymbol{\mu})$ 는 퍼짐 정도를 고려한 거리(마할라노비스 거리 제곱)입니다.
 
-    - **관련 기초 문서**: [선형대수학 기초](../linear-algebra/index.md), [확률론 기초](../probability/index.md), [행렬 미적분 기초](../matrix-calculus/index.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [확률론](../probability/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md)
 
 등고선 $(\mathbf{x} - \boldsymbol{\mu})'\Sigma^{-1}(\mathbf{x} - \boldsymbol{\mu}) = \text{상수}$ 는 $\mathbb{R}^p$ 에서 동심 타원체를 이룹니다.
 
@@ -125,7 +125,7 @@ $$
     5. $p$ 차원에서는 분산의 역수(정밀도) $1/A$ 와 $1/\sigma^2$ 자리에 각각 역행렬 $A^{-1}$ 과 $\Sigma^{-1}$ 이 그대로 들어가 사후 공분산 $(A^{-1} + \Sigma^{-1})^{-1}$ 을 만듭니다.
     6. **직관 한 줄**: 사후 정밀도(분산의 역수)는 사전 정밀도와 데이터 정밀도의 합이며, 사후 평균은 사전 평균 $M$ 과 관측값 $x$ 를 각 정밀도 비율대로 가중 평균한 값입니다.
 
-    - **관련 기초 문서**: [3장: 베이즈 추론](03-bayesian-inference.md), [7장: 제임스-스타인 추정과 리지 회귀](07-james-stein-ridge.md), [확률론 기초](../probability/index.md)
+    - **관련 기초 문서**: [3. 베이즈 추론](03-bayesian-inference.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [확률론](../probability/index.md)
 
 사후 기댓값 $\hat{\theta}_{\mathrm{Bayes}}$ 는 불편 추정량 $\hat{\theta} = x$ 를 사전 평균 $M$ 쪽으로 당기는 **축소 추정량**(shrinkage estimator)입니다.
 예를 들어 $A = \sigma^2$ 이면 $\hat{\theta}_{\mathrm{Bayes}} = M + \frac{1}{2}(x - M)$ 로 절반만큼 축소되고 사후 분산도 $\sigma^2/2$ 로 절반이 됩니다.
@@ -176,7 +176,7 @@ $$
     5. 따라서 분모(또는 괄호 안의 유효 정보량)는 $\mathcal{I}_{11}$ 보다 작거나 같아지고, 역수를 취하면 분산은 반대로 $\mathcal{I}_{11}^{-1}$ 보다 크거나 같아집니다.
     6. **직관 한 줄**: $\theta_1$ 과 다른 모수 $\theta_{(2)}$ 의 추정 오차가 서로 얽혀($\mathcal{I}_{1(2)} \neq \mathbf{0}$) 있으면, 모르는 $\theta_{(2)}$ 를 같이 추정하느라 $\theta_1$ 에 대한 정보량 일부를 빼앗겨 분산이 커집니다.
 
-    - **관련 기초 문서**: [선형대수학 기초](../linear-algebra/index.md), [4장: 피셔 추론과 최대 우도 추정](04-fisherian-mle.md), [행렬 미적분 기초](../matrix-calculus/index.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [4. 피셔 추론과 최대 우도 추정](04-fisherian-mle.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md)
 
 빼는 항이 음이 아니므로, 성가신 모수 $\theta_{(2)}$ 를 함께 추정해야 할 때 $\hat{\theta}_1$ 의 분산은 이를 미리 알았을 때의 분산 $\mathcal{I}_{11}^{-1}$ 보다 항상 크거나 같습니다($\mathcal{I}_{1(2)} = \mathbf{0}$ 인 경우 제외).
 즉 MLE와 불편 추정량은 다른 모수의 존재 때문에 **"성가신 모수 세금"**(nuisance tax)을 치릅니다.
@@ -245,7 +245,7 @@ $$
     4. 따라서 $f_\lambda(x) = e^{\alpha x - \psi(\alpha)} f_{\lambda_0}(x)$ 가 되며, 충분 통계량은 $y = x$, 누적 생성 함수는 $\psi(\alpha) = \lambda_0(e^\alpha - 1)$ 로 정확히 맞아떨어집니다.
     5. **직관 한 줄**: 지수족은 기준 분포에 지수 기울기 $e^{\alpha' y}$ 를 곱해 분포 모양을 조절하고, $\psi(\alpha)$ 로 전체 면적을 $1$ 로 맞추어 만든 통일된 분포 설계도입니다.
 
-    - **관련 기초 문서**: [8장: GLM과 회귀 트리](08-glm-regression-trees.md), [정보이론 기초](../information-theory/index.md)
+    - **관련 기초 문서**: [8. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [정보 이론](../information-theory/index.md)
 
 피트먼-다르무아-쿠프만스(Pitman–Darmois–Koopmans) 정리에 따르면, i.i.d. 표본 크기 $n$ 이 아무리 커져도 모든 추론 정보를 고정된 $p$ 차원 충분 통계량 $\bar{y} = \frac{1}{n}\sum_{i=1}^n y_i$ 로 압축할 수 있는 분포족은 오직 지수족뿐입니다.
 
@@ -284,7 +284,7 @@ $$
     5. 또한 로그 우도 $l_x(\alpha) = \alpha' y - \psi(\alpha) + \log f_0(x)$ 를 $\alpha$ 로 미분해 $0$ 으로 두면 $y - \dot{\psi}(\alpha) = 0$, 즉 $E_{\hat{\alpha}}\{y\} = y$ 가 되어 MLE가 곧 **표본 적률과 모형 기댓값을 일치시키는 점**이 됩니다.
     6. **직관 한 줄**: $\psi(\alpha)$ 는 지수족의 모든 통계적 모멘트 정보를 압축해 담은 함수여서, 한 번 미분하면 평균이 나오고 두 번 미분하면 분산(공분산)이 나옵니다.
 
-    - **관련 기초 문서**: [행렬 미적분 기초](../matrix-calculus/index.md), [볼록 최적화 기초](../convex-optimization/index.md), [8장: GLM과 회귀 트리](08-glm-regression-trees.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [볼록 최적화](../convex-optimization/index.md), [8. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md)
 
 여기서 $\beta = E_\alpha\{y\}$ 는 **기댓값 모수**(expectation parameter)입니다.
 지수족의 로그 우도 기울기 $\nabla_\alpha (\alpha' y - \psi(\alpha)) = y - E_\alpha\{y\}$ 를 $0$ 으로 놓으면, 기댓값 모수의 MLE는 단순히 $\hat{\beta} = y$ (반복 표본에서는 $\bar{y}$)가 됩니다.

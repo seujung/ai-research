@@ -99,7 +99,7 @@ $$
 
     **직관**: 층마다 노드 수가 $t$ 배로 늘어나므로 키 $n$ 개를 담는 데 필요한 층 수는 $\log_t n$ 정도입니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 레드-블랙 트리의 높이 상한은 $2 \lg(n + 1)$ 입니다(13장). 두 상한 모두 $O(\lg n)$ 이지만, B-트리는 로그의 밑이 $t$ 이므로 약 $\lg t$ 배 낮습니다.
 
@@ -167,7 +167,7 @@ B-TREE-SEARCH(x, k)
 
     **직관**: 로그의 밑을 바꾸면 상수 $\lg t$ 만큼만 달라집니다. B-트리는 그 상수를 디스크 접근 횟수에서 줄입니다.
 
-    - **관련 기초 문서**: [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
+    - **관련 기초 문서**: [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
 
 ### B-TREE-CREATE
 

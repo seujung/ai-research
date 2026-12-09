@@ -71,7 +71,7 @@ $x_c + r(x_0 - x_c)/\|x_0 - x_c\|_2$ 로 닫힌 형태입니다.
 
     가장 가까운 점 $x^\star$ 에서 집합 $C$ 안쪽으로는 더 가까워질 수 있는 예각 방향이 전혀 남아 있지 않기 때문에, 그 점을 지나는 수직 평면이 자동으로 $x_0$ 과 $C$ 를 갈라놓습니다.
 
-    - **관련 기초 문서**: [2. 볼록 집합](02-convex-sets.md), [선형대수학](../linear-algebra/index.md)
+    - **관련 기초 문서**: [2. 볼록 집합](02-convex-sets.md), [선형대수](../linear-algebra/index.md)
 
 ### 두 집합 사이의 거리
 
@@ -154,7 +154,7 @@ $$
 
     무한히 많은 타원체 위의 점들을 일일이 검사할 필요 없이, 벽면 법선 방향으로 가장 멀리 튀어나온 단 한 점만 확인하면 볼록 제약식으로 바뀝니다.
 
-    - **관련 기초 문서**: [선형대수학](../linear-algebra/index.md), [2. 볼록 집합](02-convex-sets.md), [4. 볼록 최적화 문제](04-convex-problems.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [2. 볼록 집합](02-convex-sets.md), [4. 볼록 최적화 문제](04-convex-problems.md)
 
 ### 근사의 효율
 
@@ -219,7 +219,7 @@ Chebyshev 중심은 경계에서 가장 먼 점입니다. 그러나 좌표를 �
 
     즉 Chebyshev 중심을 찾는 LP는 다면체의 모든 벽면까지 떨어져 있는 수직 거리 중 가장 짧은 거리를 최대화하는 문제와 같습니다.
 
-    - **관련 기초 문서**: [선형대수학](../linear-algebra/index.md), [4. 볼록 최적화 문제](04-convex-problems.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [4. 볼록 최적화 문제](04-convex-problems.md)
 
 ### analytic center
 
@@ -271,7 +271,7 @@ $$
 
     analytic center에서의 곡률 행렬 $H$ 로 재단한 타원체는 반지름을 $1$ 로 잡으면 다면체 안에 들어가고 $\sqrt{m(m-1)}$ 배 키우면 다면체를 완전히 감쌉니다.
 
-    - **관련 기초 문서**: [행렬 미적분](../matrix-calculus/index.md), [11. 내부점 방법](11-interior-point.md), [선형대수학](../linear-algebra/index.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [11. 내부점법](11-interior-point.md), [선형대수](../linear-algebra/index.md)
 
 ### 작은 예: 삼각형의 중심
 
@@ -340,7 +340,7 @@ QP입니다. 이것이 hard margin **support vector machine(SVM)** 입니다. �
 
     결정 경계의 기울기 크기 $\|a\|_2$ 를 작게 눌러 줄수록, 두 클래스를 가르는 도로의 폭 $2/\|a\|_2$ 은 그에 반비례해 넓어집니다.
 
-    - **관련 기초 문서**: [선형대수학](../linear-algebra/index.md), [5. 쌍대성](05-duality.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [5. 쌍대성](05-duality.md)
 
 ### 분리 불가능한 경우: support vector 분류기
 
@@ -386,7 +386,7 @@ $\gamma$ 는 마진의 역수 $\|a\|_2$ 와 분류 오류의 합 사이의 trade
 
     경첩(hinge)처럼 마진 안쪽($a^\top x_i + b \ge 1$)에 잘 들어온 점에는 벌점이 $0$ 이고, 경계를 침범한 점에만 침범한 거리만큼 선형으로 벌점을 매기는 구조입니다.
 
-    - **관련 기초 문서**: [4. 볼록 최적화 문제](04-convex-problems.md), [신경망 기초 2. 선형 분류](../../ai/d2l/02-linear-classification.md)
+    - **관련 기초 문서**: [4. 볼록 최적화 문제](04-convex-problems.md), [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md)
 
 <figure markdown>
 ![최대 마진 분리와 support vector 분류기](images/08-svm.png)

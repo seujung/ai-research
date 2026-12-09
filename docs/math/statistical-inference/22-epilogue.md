@@ -48,7 +48,7 @@ tags:
       5. 이 값 $\widehat{\mathrm{Err}}_{\mathrm{CV}}$은 새로운 미래 데이터 $(X, Y)$에 대한 실제 기대 예측 오차 $\mathbb{E}[L(Y, \hat{f}(X))]$를 모형 가정 없이 직접 근사합니다.
       6. **직관**: 모수적 통계는 "데이터가 어떤 주사위에서 나왔는지"를 수식으로 맞히는 게임이고, 공통 과제 프레임워크와 교차검증은 "실전 시험지를 쪼개 모의고사를 치러 누가 가장 적게 틀리는지" 겨루는 방식입니다.
 
-    - **관련 기초 문서**: [01. 알고리즘과 추론](01-algorithms-inference.md), [12. 교차검증과 Cp](12-cross-validation-cp.md), [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md)
+    - **관련 기초 문서**: [1. 알고리즘과 추론](01-algorithms-inference.md), [12. 교차 검증과 Cp 예측 오차 추정](12-cross-validation-cp.md), [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md)
 
 !!! info "원문과 자료"
 
@@ -103,7 +103,7 @@ tags:
 
       8. **직관**: 정규분포 데이터에서는 MAD가 RMS보다 약 $12.4\%$의 정보를 버리는 셈이어서, 같은 정밀도를 얻으려면 표본을 약 $14\%$ 더 모아야 합니다.
 
-    - **관련 기초 문서**: [04. 피셔의 최대우도 추정](04-fisherian-mle.md), [02. 빈도주의 추론](02-frequentist-inference.md), [기초 확률론](../probability/index.md)
+    - **관련 기초 문서**: [4. 피셔 추론과 최대 우도 추정](04-fisherian-mle.md), [2. 빈도주의 추론](02-frequentist-inference.md), [확률론](../probability/index.md)
 
 에프론과 헤이스티는 오늘날의 예측 알고리즘이 바로 피셔 이전의 추정 문제와 같은 상태라고 봅니다.
 딥러닝, 랜덤 포레스트, 부스팅이 테스트 문제에서 좋은 성적을 내고 있지만, 이들이 어떤 이론적 하한에 얼마나 가까운지, 혹은 더 나은 방법이 존재하는지는 아직 모릅니다.
@@ -140,7 +140,7 @@ tags:
       5. 우변의 $\log \frac{p(x)}{1 - p(x)}$는 바로 로지스틱 회귀가 추정하는 **로그 오즈(log-odds, 로짓)** 입니다.
       6. **직관**: 알고리즘만 보고 출발한 에이다부스트도 결국 확률 모형인 로지스틱 회귀가 맞히려는 로그 오즈의 절반을 추정하고 있었으며, 이것이 "매달린 알고리즘"을 통계 추론과 잇는 전형적 사례입니다.
 
-    - **관련 기초 문서**: [17. 랜덤 포레스트와 부스팅](17-random-forests-boosting.md), [08. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [05. 모수적 지수족 모형](05-parametric-exponential-families.md)
+    - **관련 기초 문서**: [17장. 랜덤 포레스트와 부스팅](17-random-forests-boosting.md), [8. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [5. 모수 모형과 지수족](05-parametric-exponential-families.md)
 
 ## 2. 응용–수학–계산 삼각형 위의 궤적
 
@@ -207,7 +207,7 @@ tags:
       6. **1절 에딩턴–피셔 사례와의 연결**: 정규분포 $\mathcal{N}(\mu, \sigma^2)$에서 $\theta = \sigma$($\mu$ 고정)의 1개 표본 피셔 정보량은 $I_1(\sigma) = \frac{2}{\sigma^2}$이므로 하한은 $\frac{\sigma^2}{2n}$입니다. 앞서 구한 $\mathrm{Var}(\hat{\sigma}_{\mathrm{RMS}}) \approx \frac{\sigma^2}{2n}$이 바로 이 하한과 일치합니다.
       7. **직관**: 데이터가 품은 정보량 $n I_1(\theta)$가 한계를 정해 주므로, 이 하한에 도달하는 추정량이 고전 추론이 말하는 '최적 추정량'이며, 현대 ML 알고리즘에는 아직 이런 보편적 하한 이론이 비어 있습니다.
 
-    - **관련 기초 문서**: [04. 피셔의 최대우도 추정](04-fisherian-mle.md), [14. 전후 추론 요약](14-postwar-inference-summary.md), [정보이론 기초](../information-theory/index.md)
+    - **관련 기초 문서**: [4. 피셔 추론과 최대 우도 추정](04-fisherian-mle.md), [14. 전후 통계 추론과 방법론의 지도](14-postwar-inference-summary.md), [정보 이론](../information-theory/index.md)
 
 ## 3. 전망: 응집력과 확장력의 재결합
 
@@ -245,7 +245,7 @@ tags:
 
       5. **직관**: 단순한 모형은 평균이 진짜 값에서 벗어나는 '편향'이 크고, 복잡한 모형은 데이터마다 요동치는 '분산'이 크므로, 릿지·라쏘·배깅·부스팅 같은 현대 방법론은 모두 편향과 분산의 균형을 조절해 예측 오차를 줄이는 기술입니다.
 
-    - **관련 기초 문서**: [16. 희소 모형과 라쏘](16-sparse-modeling-lasso.md), [07. 제임스-스타인 추정과 릿지 회귀](07-james-stein-ridge.md), [18. 신경망과 딥러닝](18-neural-networks-deep-learning.md)
+    - **관련 기초 문서**: [16장. 희소 모형과 라쏘](16-sparse-modeling-lasso.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [18장. 신경망과 딥러닝](18-neural-networks-deep-learning.md)
 
 ## 이 장의 요약
 

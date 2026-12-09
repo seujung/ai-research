@@ -190,7 +190,7 @@ $$
 
     **직관**: 르장드르 다항식은 구 위에서 서로 수직인 기저 함수입니다. 수직인 성분의 길이 제곱은 그대로 더해집니다. 그래서 각운동량이 다른 부분파는 전체 단면적에서 서로 간섭하지 않습니다. 각 분포 $|f(\theta)|^2$ 에서는 간섭합니다.
 
-    - **관련 기초 문서**: [주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [2. 주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 입사 평면파도 같은 언어로 적어야 경계 조건을 맞출 수 있습니다. **레일리 공식**(Rayleigh's formula)이 그 전개입니다.
 
@@ -408,7 +408,7 @@ $$
 
     **직관**: 산란각이 클수록 $\kappa$ 가 크고, 큰 $\kappa$ 는 퍼텐셜의 짧은 파장 성분을 봅니다. 넓고 매끄러운 퍼텐셜은 푸리에 변환이 좁으므로 산란이 앞쪽으로 몰립니다.
 
-    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md)
+    - **관련 기초 문서**: [3. 푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md)
 
 ### 수치 예: 부드러운 공과 정확한 답의 비교
 
@@ -521,7 +521,7 @@ $$
 
     **직관**: 지수로 감쇠하는 함수의 푸리에 변환은 $1/(\mu^2 + \kappa^2)$ 꼴입니다. 퍼텐셜의 범위 $1/\mu$ 가 길수록 진폭은 작은 $\kappa$, 곧 작은 각도에 몰립니다. 범위가 무한한 쿨롱 퍼텐셜에서는 전방 산란이 발산합니다.
 
-    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [3. 푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 $\mu \to 0$ 으로 보내면 쿨롱 퍼텐셜입니다. $\beta = q_1 q_2 / 4\pi\epsilon_0$ 이고 $\kappa^2 = 4k^2\sin^2(\theta/2) = (8mE/\hbar^2)\sin^2(\theta/2)$ 이므로
 
@@ -611,7 +611,7 @@ Figure 6의 강한 퍼텐셜에서 1차 항이 틀린 이유는 입자가 공 �
 
     **직관**: $K$ 를 한 번 적용할 때마다 파동의 크기가 일정한 비율로 줄어들면 급수가 수렴합니다. 퍼텐셜이 약하거나 에너지가 높을 때 그렇습니다. 강한 퍼텐셜에서 1차 보른 근사가 틀리는 것은 $q$ 가 1보다 큰 기하급수를 첫 항에서 끊은 것과 같습니다.
 
-    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
+    - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [5. 축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
 
 ## 4. 정리
 

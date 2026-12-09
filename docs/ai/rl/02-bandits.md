@@ -57,7 +57,7 @@ $q_*(a)$ 를 알면 문제는 쉽습니다. 가치가 가장 큰 행동만 고�
 
         3. **직관**: $q_*(a)$ 는 레버 $a$ 를 무한히 많이 당겼을 때 보상이 수렴하는 진짜 평균이며, 에이전트는 이 숨겨진 평균을 표본 추정값 $Q_t(a)$ 로 맞히려고 합니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [확률변수](../../math/probability/02-random-variables.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [2. 확률 변수와 분포](../../math/probability/02-random-variables.md)
 
 ### 탐욕적 행동, 탐험, 활용
 
@@ -100,7 +100,7 @@ $\mathbf{1}_{\text{조건}}$ 은 조건이 참이면 1, 거짓이면 0입니다.
         3. 따라서 $Q_4(1) = \frac{6}{2} = 3$ 이 됩니다. 분모는 행동 $1$ 을 선택한 횟수 $N_t(1)$ 과 정확히 같습니다.
         4. **직관**: 지시 함수 $\mathbf{1}_{A_i = a}$ 는 다른 행동의 보상을 $0$ 으로 가려 주는 필터 역할을 하며, **큰 수의 법칙** 에 의해 선택 횟수가 늘수록 이 표본 평균은 참값 $q_*(a)$ 로 수렴합니다.
 
-    - **관련 기초 문서**: [표본과 극한](../../math/probability/04-sampling-limits.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 ### 탐욕적 선택과 ε-탐욕
 
@@ -144,7 +144,7 @@ $$
 
         4. **직관**: $\varepsilon$-탐욕 정책은 탐험으로 빠진 확률 $\varepsilon$ 중에서도 $1/k$ 만큼은 다시 최선의 행동으로 돌아오므로, 실제 최선 행동 선택 확률은 $1-\varepsilon$ 보다 조금 더 큽니다.
 
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 ### 10중 테스트베드
 
@@ -263,7 +263,7 @@ $$
 
         4. **직관**: 표본 평균의 증분 식은 이전 보상들을 모두 기억할 필요 없이, "기존 평균 $Q_n$ 을 새 보상 $R_n$ 쪽으로 $\frac{1}{n}$ 만큼만 당겨 오는" 계산으로 정확한 평균을 유지합니다.
 
-    - **관련 기초 문서**: [표본과 극한](../../math/probability/04-sampling-limits.md), [1. 강화 학습 문제](01-rl-problem.md)
+    - **관련 기초 문서**: [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md), [1. 강화 학습 문제](01-rl-problem.md)
 
 ### 일반형
 
@@ -345,7 +345,7 @@ $R_i$ 의 가중치 $\alpha(1 - \alpha)^{n-i}$ 는 오래된 보상일수록 지
         4. 여기에 초기값 $Q_1$ 의 가중치 $(1 - \alpha)^n$ 을 더하면 $(1 - \alpha)^n + \big[1 - (1 - \alpha)^n\big] = 1$ 이 됩니다.
         5. **직관**: 상수 $\alpha$ 갱신은 오래된 기억을 $(1 - \alpha)$ 배씩 지수적으로 잊고 최근 보상에 큰 비중을 두는 가중 평균이므로, 환경이 변할 때 빠르게 적응합니다.
 
-    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 <figure markdown>
 ![비정상 문제](images/02-nonstationary.png)
@@ -449,7 +449,7 @@ $N_t(a)$ 는 시간 $t$ 이전에 행동 $a$ 를 고른 횟수입니다. $c > 0$
 
         4. **직관**: $Q_t(a)$ 만 비교하면 덜 해 본 행동의 진짜 가능성을 놓칠 수 있으므로, 불확실성의 폭 $c\sqrt{\frac{\ln t}{N_t(a)}}$ 를 더해 "가능성 있는 최댓값(낙관적 상한)"이 가장 큰 행동을 고릅니다.
 
-    - **관련 기초 문서**: [표본과 극한](../../math/probability/04-sampling-limits.md), [기댓값](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 ### 직관
 
@@ -586,7 +586,7 @@ $a = A_t$ 이면 $1 - \pi_t(A_t)$, 아니면 $-\pi_t(a)$ 이므로 앞의 두 �
         4. **4단계(약분)**: 2단계 식의 $\frac{\partial \pi_t(A_t)/\partial H_t(a)}{\pi_t(A_t)}$ 에 3단계 결과를 대입하면 $\pi_t(A_t)$ 가 약분되어 $\mathbf{1}_{a=A_t} - \pi_t(a)$ 만 남습니다.
         5. **직관**: 평균 보상 $\bar{R}_t$ 보다 높은 보상을 주면 선택된 행동($\mathbf{1}_{a=A_t}=1$)의 선호도를 올리고 나머지 행동($\mathbf{1}_{a=A_t}=0$)의 선호도를 내리는 갱신이 평균적으로 기대 보상의 오르막길(그래디언트)과 정확히 일치합니다.
 
-    - **관련 기초 문서**: [비제약 최적화](../../math/convex-optimization/09-unconstrained.md), [피셔 최대가능도 추정](../../math/statistical-inference/04-fisherian-mle.md), [11. 정책 근사](11-policy-gradient.md)
+    - **관련 기초 문서**: [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [4. 피셔 추론과 최대 우도 추정](../../math/statistical-inference/04-fisherian-mle.md), [11. 정책 근사](11-policy-gradient.md)
 
 ### 기준선의 효과
 

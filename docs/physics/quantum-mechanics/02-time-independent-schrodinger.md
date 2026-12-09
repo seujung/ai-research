@@ -82,7 +82,7 @@ $$
 
     **직관**: 변수 분리는 편미분방정식 하나를 상미분방정식 둘로 바꿉니다. 시간 쪽은 어느 퍼텐셜에서나 같은 지수 함수이고, 문제마다 달라지는 부분은 공간 쪽 고유값 문제입니다.
 
-    - **관련 기초 문서**: [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [1. 1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 두 번째 식이 **시간에 무관한 슈뢰딩거 방정식**(time-independent Schrödinger equation)입니다.
 연산자 $\hat H = -\frac{\hbar^2}{2m} \partial_x^2 + V$ 를 **해밀토니안**(Hamiltonian)이라고 부르면 $\hat H \psi = E \psi$ 로 짧게 씁니다.
@@ -182,7 +182,7 @@ $n = 0$ 은 $\psi = 0$ 이므로 버립니다. 음수 $n$ 은 부호만 다른 �
 
     **직관**: 2계 방정식의 일반해에는 상수가 $A$, $B$ 둘뿐입니다. 그런데 조건은 경계 조건 둘과 규격화 하나로 셋입니다. 남는 조건 하나가 $k$ 를 제한하고, 그 결과가 양자화입니다.
 
-    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [1. 복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 <figure markdown>
 ![무한 우물의 처음 세 정상 상태와 확률 밀도](images/02-well-states.png)
@@ -251,7 +251,7 @@ $$
 
     **직관**: 서로 다른 사인 함수는 곱해서 적분하면 양과 음이 정확히 상쇄됩니다. 이 성질 때문에 계수 하나를 구할 때 다른 계수를 몰라도 됩니다.
 
-    - **관련 기초 문서**: [주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+    - **관련 기초 문서**: [2. 주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md)
 
 ### 수치 예 1: 폭 1 nm 우물 속 전자
 
@@ -636,7 +636,7 @@ $\phi(k)$ 는 초기 상태의 푸리에 변환입니다. 이렇게 만든 국�
 
     **직관**: 푸리에 변환은 연속 기저에서 쓰는 푸리에의 묘수입니다. $|\phi(k)|^2\,dk$ 는 파수가 $k$ 근처일 확률이고, 자유 입자에서는 이 분포가 시간에 따라 변하지 않습니다. 묶음이 퍼지는 원인은 성분마다 다른 위상입니다.
 
-    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md)
+    - **관련 기초 문서**: [3. 푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [2. 주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md)
 
 ### 위상 속도와 군속도
 

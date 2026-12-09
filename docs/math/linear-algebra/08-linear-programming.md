@@ -212,7 +212,7 @@ $$
 
     **직관**: 비기저 변수 $x_N$ 을 $1$ 단위 늘릴 때 직접 드는 비용 $c_N$ 에서, 그 대신 기저 변수 $x_B$ 를 줄여 아끼는 절약분 $c_B^\top B^{-1} N$ 을 뺀 순비용이 음수여야만 다른 꼭짓점으로 옮길 가치가 있습니다.
 
-    - **관련 기초 문서**: [1장 가우스 소거](01-gaussian-elimination.md), [볼록 최적화](../convex-optimization/index.md)
+    - **관련 기초 문서**: [1. 행렬과 가우스 소거법](01-gaussian-elimination.md), [볼록 최적화](../convex-optimization/index.md)
 
 $r$ 의 성분이 **축소 비용**(reduced cost)입니다. 자유 변수를 직접 쓰는 비용에서, 그 변수 덕분에 줄어드는 기저 변수 비용을 뺀 값입니다. $r$ 을 계산하는 일을 "가격 매기기"(pricing out)라고 부릅니다.
 
@@ -364,7 +364,7 @@ $x = (3, 0)$ 은 실현 가능하고 비용은 3입니다. $y = (\tfrac{1}{2}, 0
 
     **직관**: 원문제의 비용과 쌍대 문제의 수입 사이에 틈이 전혀 남지 않으려면, 남아도는 자원($Ax^* > b$)의 가격은 공짜($y^*=0$)여야 하고 수지타산이 안 맞는 활동($y^{*\top}A < c$)은 전혀 쓰지 않아야($x^*=0$) 합니다.
 
-    - **관련 기초 문서**: [볼록 최적화](../convex-optimization/index.md), [3장 직교성](03-orthogonality.md)
+    - **관련 기초 문서**: [볼록 최적화](../convex-optimization/index.md), [3. 직교성](03-orthogonality.md)
 
 위 예에서 이 조건을 확인합니다.
 
@@ -449,7 +449,7 @@ $$
 
     **직관**: 뾰족한 직각 모서리 조건($x_i s_i = 0$)을 매끄러운 쌍곡선($x_i s_i = \theta$)으로 둥글게 편 뒤, 접선 방향(1차 근사)을 따라 미끄러져 최적 모서리로 곧장 내려갑니다.
 
-    - **관련 기초 문서**: [행렬 미적분](../matrix-calculus/index.md), [볼록 최적화](../convex-optimization/index.md), [수치해석](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [볼록 최적화](../convex-optimization/index.md), [수치해석과 컴퓨터 산술](../numerical-analysis/index.md)
 
 $\theta \to 0$ 이면 해는 $x^*$, $y^*$ 로 갑니다. 쌍대 간격 $s^\top x$ 는 대개 뉴턴 단계 20–80번 안에 $10^{-8}$ 아래로 내려갑니다.
 

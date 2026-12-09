@@ -93,7 +93,7 @@ $$
 
     KKT 상보 여유성(complementary slackness) 조건에 따라 모든 $i$ 에서 $\hat{\lambda}_i [y_i(\hat{\beta}_0 + x_i^\top \hat{\beta}) - 1] = 0$ 이 성립해야 합니다. 마진 바깥쪽의 안전한 점은 $y_i(\hat{\beta}_0 + x_i^\top \hat{\beta}) > 1$ 이므로 괄호 안이 $0$ 이 아니어서 반드시 $\hat{\lambda}_i = 0$ 이 됩니다. 결국 $\hat{\lambda}_i > 0$ 인 마진 경계 위의 점들($S$)만 살아남아 $\hat{\alpha}_i = y_i \hat{\lambda}_i$ 로 합에 참여합니다. **직관**: 경계선을 지탱하는 것은 멀리 떨어진 안전한 점들이 아니라 경계에 딱 붙어 버티고 있는 소수의 서포트 벡터들뿐입니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../linear-algebra/index.md), [볼록 최적화 개론](../convex-optimization/index.md), [선형 분류](../../ai/d2l/02-linear-classification.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [볼록 최적화](../convex-optimization/index.md), [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md)
 
 ### 백혈병 유전자 발현 예시
 
@@ -152,7 +152,7 @@ $y_i f(x_i) \ge 1$ 이면 손실이 $0$ 이고, 마진 $1$ 미만이면 선형�
 
     이 관계에서 예산 $B$ 가 크면(위반을 많이 허용하면) 제약 승수 $C$ 는 작아지고, $\lambda = \frac{1}{2C}$ 는 커집니다. **직관**: 마진 위반 예산을 넉넉히 주는 것($B$ 증가)은 곧 데이터 적합보다 가중치 크기를 줄여 완만한 경계선을 고르는 것($\lambda$ 증가)과 같습니다.
 
-    - **관련 기초 문서**: [볼록 최적화 개론](../convex-optimization/index.md), [제임스–스타인과 능형 회귀](07-james-stein-ridge.md), [희소 모형과 라소](16-sparse-modeling-lasso.md)
+    - **관련 기초 문서**: [볼록 최적화](../convex-optimization/index.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md), [16장. 희소 모형과 라쏘](16-sparse-modeling-lasso.md)
 
 이 식은 능형 벌점 로지스틱 회귀(ridged logistic regression)와 구조가 같습니다.
 
@@ -226,7 +226,7 @@ $$
 
     이는 $6$ 차원 특징 벡터 $h_2(x) = [1,\, \sqrt{2}x_1,\, \sqrt{2}x_2,\, x_1^2,\, \sqrt{2}x_1 x_2,\, x_2^2]^\top$ 와 $h_2(z)$ 의 내적 $\langle h_2(x), h_2(z) \rangle$ 과 정확히 같습니다. 마찬가지로 RBF 커널도 $\|x-z\|_2^2 = \|x\|_2^2 + \|z\|_2^2 - 2\langle x, z\rangle$ 를 대입해 $e^{2\gamma \langle x, z\rangle} = \sum_{k=0}^\infty \frac{(2\gamma \langle x, z\rangle)^k}{k!}$ 로 테일러 전개하면 모든 차수의 다항식 특징이 무한히 더해진 내적이 됩니다. **직관**: 고차원 좌표를 직접 펼쳐서 곱한 뒤 더하는 대신, 원래 공간에서 내적이나 거리만 한 번 계산해 제곱·지수화하면 똑같은 내적 값을 순식간에 얻습니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../linear-algebra/index.md), [행렬 미적분 개론](../matrix-calculus/index.md), [제임스–스타인과 능형 회귀](07-james-stein-ridge.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [7. 제임스–스타인 추정과 리지 회귀](07-james-stein-ridge.md)
 
 커널을 도입한 판별 함수와 최적화 기준은 다음과 같습니다.
 
@@ -301,7 +301,7 @@ $$
 
     **직관**: 훈련 데이터를 설명하는 데 아무 도움도 되지 않는 직교 방향 성분($f_\perp$)에 굳이 벌점 비용을 낼 이유가 없으므로, 최적의 함수는 항상 훈련 점들이 놓인 방향들의 조합만으로 만들어집니다.
 
-    - **관련 기초 문서**: [실해석학 개론](../real-analysis/index.md), [선형대수학 개론](../linear-algebra/index.md), [선형 어텐션](../../ai/attention/07-linear-attention.md)
+    - **관련 기초 문서**: [실해석학 기초](../real-analysis/index.md), [선형대수](../linear-algebra/index.md), [7. 선형 어텐션과 Gated DeltaNet](../../ai/attention/07-linear-attention.md)
 
 ## 19.6 예시: 단백질 분류를 위한 문자열 커널
 
@@ -374,7 +374,7 @@ $$
 
     따라서 1차 테일러 전개를 적용하면 $\mathbb{E}[\hat{f}_{\text{LR}}(x_0)] \approx f(x_0) \cdot 1 + \nabla f(x_0)^\top \cdot 0 = f(x_0)$ 가 되어 1차 편향이 정확히 사라집니다. **직관**: 경계에서 한쪽 방향 이웃만 보이더라도 그 점들의 기울기까지 함께 추정해 직선으로 외삽하므로 수평 평균처럼 높낮이가 깎이거나 들리지 않습니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../linear-algebra/index.md), [일반화 선형모형과 회귀나무](08-glm-regression-trees.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [8. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 ## 이 장의 요약
 

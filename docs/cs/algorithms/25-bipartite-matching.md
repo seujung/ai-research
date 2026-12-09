@@ -174,7 +174,7 @@ $\sqrt{V}$ 단계가 지나면 $q \ge \sqrt{V}$ 입니다. 이때 남은 개선�
 
     **직관**: 앞쪽 단계는 경로를 길게 만들고, 경로가 길어지면 남은 일이 적어집니다. 두 효과가 $\sqrt{|V|}$ 에서 균형을 이룹니다.
 
-    - **관련 기초 문서**: [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
+    - **관련 기초 문서**: [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md)
 
 !!! note "정리 (Hopcroft-Karp)"
     Hopcroft-Karp 알고리즘은 이분 그래프에서 최대 매칭을 $O(\sqrt{V}\,E)$ 시간에 찾습니다.
@@ -366,7 +366,7 @@ $M^*$ 의 간선은 모두 등호를 만족하므로 $w(M^*) = \sum_v v.h$ 입�
 
     **직관**: 레이블 합은 위에서 누르는 값이고 매칭 가중치는 아래에서 올라오는 값입니다. 두 값이 만나면 둘 다 최적입니다.
 
-    - **관련 기초 문서**: [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [쌍대성](../../math/convex-optimization/05-duality.md)
+    - **관련 기초 문서**: [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [5. 쌍대성](../../math/convex-optimization/05-duality.md)
 
 ### 알고리즘
 
@@ -423,7 +423,7 @@ $\delta$ 갱신의 효과는 다음과 같습니다.
 
     **직관**: 갱신은 상한(레이블 합)을 낮추면서 새 간선을 $G_h$ 에 들여옵니다. 상한이 매칭 가중치까지 내려오면 알고리즘이 끝납니다.
 
-    - **관련 기초 문서**: [선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [쌍대성](../../math/convex-optimization/05-duality.md)
+    - **관련 기초 문서**: [8. 선형 계획과 게임 이론](../../math/linear-algebra/08-linear-programming.md), [5. 쌍대성](../../math/convex-optimization/05-duality.md)
 
 ### 실행 예
 

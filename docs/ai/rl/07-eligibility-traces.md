@@ -52,7 +52,7 @@ $$
     2. 아직 겪지 않은 뒷부분 $G_{t+n}$의 기댓값을 현재 추정값 $V(S_{t+n})$으로 바꿔 넣으면 $G_{t:t+n}$이 됩니다.
     3. $n=1$이면 실제 보상 $R_{t+1}$ 하나만 쓰고 $\gamma V(S_{t+1})$을 더하므로 TD(0)의 목표가 됩니다. 반대로 에피소드가 시각 $T$에 끝나 $t+n \ge T$이면, $T$ 이후에는 보상도 상태도 없으므로 $V(S_{t+n})$ 항이 사라져 몬테카를로 이득 $G_t$와 정확히 같아집니다.
 
-    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [6. 시간차 학습](06-td-learning.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [6. 시간차 학습](06-td-learning.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 $t+n$ 을 이 이득의 **지평(horizon)** 이라고 부릅니다. 지평이 에피소드 끝을 넘으면($t + n \ge T$) 뒤의 항이 없으므로 $G_{t:t+n} = G_t$ 입니다. 따라서 $n = 1$ 이면 TD(0), $n = \infty$ 이면 몬테카를로입니다.
 
@@ -184,7 +184,7 @@ $$
 
     4. 이 부등식은 출발 상태 $s$가 무엇이든 성립하므로, 좌변의 최댓값을 취해도 $\gamma^n \max_{s'} |v(s') - v_\pi(s')|$ 이하입니다. 즉 $\gamma < 1$이면 $n$이 커질수록 목표의 최악 오차가 지수적으로 줄어듭니다.
 
-    - **관련 기초 문서**: [4. 동적 계획법](04-dynamic-programming.md), [기댓값과 분산](../../math/probability/03-expectation.md), [확률 과정](../../math/probability/05-stochastic-processes.md)
+    - **관련 기초 문서**: [4. 동적 계획법](04-dynamic-programming.md), [3. 기댓값](../../math/probability/03-expectation.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md)
 
 19상태 랜덤 워크에 $\gamma = 0.9$ 를 주고 $v = 0$ 에서 계산해 봅니다. 처음 최대 오차는 0.696입니다.
 
@@ -247,7 +247,7 @@ $$
     2. 여기서 $k$가 $t$가 아니라 $t+1$부터 시작하는 이유는 $Q(S_t, A_t)$를 갱신할 때 이미 $S_t$와 $A_t$가 주어졌기 때문입니다. $A_t$를 고른 확률은 조건으로 고정되어 보정할 필요가 없습니다.
     3. 이 비를 곱해 주면 $\mathbb{E}_b[\rho_{t+1:t+n} G_{t:t+n} \mid S_t, A_t] = \mathbb{E}_\pi[G_{t:t+n} \mid S_t, A_t]$가 되어 편향 없이 목표 정책의 가치를 배울 수 있습니다. 다만 여러 단계의 비를 곱하므로 값이 0이 되거나 매우 커져 분산이 크게 뜁니다.
 
-    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [확률 모형](../../math/probability/01-probability-models.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [1. 확률 모형](../../math/probability/01-probability-models.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 $A_t$ 는 이미 정해진 행동이므로 비는 $t+1$ 부터 곱합니다. 예를 들어 $\pi$ 가 탐욕이고 $b$ 가 두 행동을 0.5씩 고르면, 각 비는 탐욕 행동일 때 2, 아닐 때 0입니다. $n = 3$ 이고 세 행동이 모두 탐욕이면 $\rho = 8$ 입니다. 하나라도 탐욕이 아니면 갱신이 0이 됩니다. 이 극단적인 값이 off-policy n단계 방법의 분산이 큰 이유입니다.
 
@@ -320,7 +320,7 @@ $$
     \end{aligned}
     $$
 
-    - **관련 기초 문서**: [확률 변수](../../math/probability/02-random-variables.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 다음 상태에서 "추정값을 믿을 확률" $1-\lambda$ 와 "한 단계 더 볼 확률" $\lambda$ 를 섞는다고 읽을 수 있습니다.
 
@@ -380,7 +380,7 @@ $$
 
     3. 즉 시각 $t$에 생긴 오차 $\delta_t$는 $t-k$단계 전에 방문한 상태 $S_k$에게 $(\gamma\lambda)^{t-k}$만큼 줄어든 비율로 배분됩니다. $\lambda=0$이면 $k=t$일 때만 $0^0=1$로 살아남아 $E_t(s)=\mathbf{1}[s=S_t]$가 되므로 TD(0)와 같아집니다.
 
-    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [확률 과정](../../math/probability/05-stochastic-processes.md)
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md)
 
 ```python
 def td_lambda_episode(V, env_step, s, lam, alpha, gamma=1.0, kind="acc"):
@@ -469,7 +469,7 @@ $$
     3. **이중 합의 순서 교환**: 인덱스 조건 $0 \le t \le k \le T-1$은 "$t$를 먼저 $0\sim T-1$로 돌리고 $k$를 $t\sim T-1$로 돌리는 것"과 "$k$를 먼저 $0\sim T-1$로 돌리고 $t$를 $0\sim k$로 돌리는 것"이 완전히 같습니다.
     4. 따라서 바깥 합을 $k$로 바꾸고 $\delta_k$를 밖으로 빼면, 안쪽 합 $\sum_{t=0}^{k} (\gamma\lambda)^{k-t}\mathbf{1}[S_t=s]$가 바로 앞에서 유도한 누적 흔적 $E_k(s)$가 됩니다. 즉 미래를 보고 계산한 총 변화량과 과거 흔적으로 매 단계 나눈 총 변화량이 정확히 일치합니다.
 
-    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 밑줄 친 부분이 바로 누적 흔적입니다. 따라서 off-line λ-이득 알고리즘과 누적 흔적을 쓰는 off-line TD(λ)는 에피소드가 끝날 때 같은 값을 줍니다. 19상태 랜덤 워크의 실제 에피소드 10개로 두 구현을 돌려 보았습니다. $\lambda = 0.4, 0.8, 0.95$ 에서 최대 차이는 부동소수점 수준인 0이었습니다.
 
@@ -630,7 +630,7 @@ $$
 
     4. 이를 끝까지 펼치고 5절과 똑같이 합의 순서를 바꾸면, 각 $\delta_k$에 곱해지는 계수가 $E_k(s) = \rho_k (\gamma\lambda E_{k-1}(s) + \mathbf{1}[s=S_k])$를 만족함을 알 수 있습니다.
 
-    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 on-policy이면 $\rho_t = 1$ 이므로 보통의 누적 흔적입니다. 목표 정책이 고를 리 없는 행동이면 $\rho_t = 0$ 이고 흔적이 모두 잘립니다. Watkins의 Q(λ)는 이 규칙에서 $\pi$ 가 탐욕인 특수한 경우와 비슷합니다. 반대로 $\pi$ 가 $b$ 보다 더 자주 고르는 행동이면 $\rho_t > 1$ 이고 흔적이 커집니다. 비의 곱은 분산을 키우므로, 함수 근사와 함께 쓰면 안정성 문제가 생깁니다. 이 문제는 [10장](10-off-policy-approximation.md)에서 다룹니다.
 

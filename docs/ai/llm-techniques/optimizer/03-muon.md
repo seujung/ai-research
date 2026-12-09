@@ -89,7 +89,7 @@ Muon은 "스펙트럴 노름 아래에서의 최급강하"에 모멘텀을 더�
 
     **직관**: 스펙트럴 노름 제약은 "어느 방향으로도 $\eta$ 넘게 늘리지 않는다"는 뜻입니다. 이 예산을 모든 특잇 방향에 끝까지 쓰는 갱신이 $-\eta\,\mathbf{U}\mathbf{V}^\top$ 입니다.
 
-    - **관련 기초 문서**: [조건수와 수치적 안정성](../../../math/numerical-analysis/03-condition-number.md), [양의 정부호 행렬](../../../math/linear-algebra/06-positive-definite.md), [제약 없는 최소화](../../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [3. 조건수와 수치적 안정성](../../../math/numerical-analysis/03-condition-number.md), [6. 양의 정부호 행렬](../../../math/linear-algebra/06-positive-definite.md), [9. 제약 없는 최소화](../../../math/convex-optimization/09-unconstrained.md)
 
 ### 손계산
 
@@ -138,7 +138,7 @@ $$
 
     **직관**: $\mathbf{M}$ 은 "방향마다 늘리기($\mathbf{H}$)"와 "회전($\mathbf{O}$)"의 곱입니다. 직교화는 늘리기를 버리고 회전만 남깁니다.
 
-    - **관련 기초 문서**: [양의 정부호 행렬](../../../math/linear-algebra/06-positive-definite.md), [고유값과 고유벡터](../../../math/linear-algebra/05-eigenvalues.md), [고윳값, SVD와 반복 직교화](../../../math/numerical-analysis/05-eigen-svd-iterative.md)
+    - **관련 기초 문서**: [6. 양의 정부호 행렬](../../../math/linear-algebra/06-positive-definite.md), [5. 고유값과 고유벡터](../../../math/linear-algebra/05-eigenvalues.md), [5. 고윳값, SVD와 반복 직교화](../../../math/numerical-analysis/05-eigen-svd-iterative.md)
 
 ### 큰 행렬에서 보기
 
@@ -239,7 +239,7 @@ Muon 기본 구현은 튜닝 계수로 5회 반복합니다. 정확히 1이 아�
 
     **직관**: 반복은 방향($\mathbf{U}$, $\mathbf{V}$)을 건드리지 않고 크기($\sigma$)만 바꿉니다. 계수 $a$ 는 작은 특잇값을 키우는 속도를, $\sigma = 1$ 근처의 모양은 마지막 정확도를 정합니다.
 
-    - **관련 기초 문서**: [고윳값, SVD와 반복 직교화](../../../math/numerical-analysis/05-eigen-svd-iterative.md), [비선형 방정식과 뉴턴법](../../../math/numerical-analysis/06-nonlinear-roots-newton.md), [축약 사상과 바나흐 고정점 정리](../../../math/real-analysis/05-contraction-banach.md)
+    - **관련 기초 문서**: [5. 고윳값, SVD와 반복 직교화](../../../math/numerical-analysis/05-eigen-svd-iterative.md), [6. 비선형 방정식과 뉴턴법](../../../math/numerical-analysis/06-nonlinear-roots-newton.md), [5. 축약 사상과 바나흐 고정점 정리](../../../math/real-analysis/05-contraction-banach.md)
 
 **손계산.** 2절의 $\mathbf{M}$ 을 $\|\mathbf{M}\|_F = \sqrt{6} = 2.449$ 로 나누면 특잇값이 $(0.934,\ 0.357)$ 입니다.
 
@@ -316,7 +316,7 @@ Muon is Scalable 논문은 갱신에 $0.2\sqrt{\max(A, B)}$ 를 곱해 RMS를 0.
 
     **직관**: 직교 행렬은 전체 "에너지"가 $\min(A, B)$ 로 고정되어 있습니다. 행렬이 클수록 이 에너지가 더 많은 원소에 나뉘어 원소 하나의 크기가 작아집니다.
 
-    - **관련 기초 문서**: [양의 정부호 행렬](../../../math/linear-algebra/06-positive-definite.md), [조건수와 수치적 안정성](../../../math/numerical-analysis/03-condition-number.md)
+    - **관련 기초 문서**: [6. 양의 정부호 행렬](../../../math/linear-algebra/06-positive-definite.md), [3. 조건수와 수치적 안정성](../../../math/numerical-analysis/03-condition-number.md)
 
 $$
 \mathbf{W}_t = \mathbf{W}_{t-1} - \eta_t\left(0.2\sqrt{\max(A, B)}\cdot\mathbf{O}_t + \lambda\mathbf{W}_{t-1}\right)
