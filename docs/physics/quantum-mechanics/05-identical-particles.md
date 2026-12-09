@@ -447,10 +447,10 @@ $$
 A\sin ka + B\cos ka = e^{-iKa}B
 $$
 
-$x = a$ 에서 $\psi'$ 는 $\frac{2m\alpha}{\hbar^2}\psi(a)$ 만큼 점프합니다. $x = a$ 직전 값과 직후 값을 각각 미분해 씁니다.
+$x = a$ 에서 $\psi'$ 는 $\frac{2m\alpha}{\hbar^2}\psi(a)$ 만큼 점프합니다. $x = a$ 직후의 미분값에서 직전의 미분값을 뺍니다.
 
 $$
-k\left[A\cos ka - B\sin ka\right] - e^{-iKa}kA = \frac{2m\alpha}{\hbar^2}\left(A\sin ka + B\cos ka\right)
+e^{-iKa}kA - k\left[A\cos ka - B\sin ka\right] = \frac{2m\alpha}{\hbar^2}\left(A\sin ka + B\cos ka\right)
 $$
 
 두 식을 $A$, $B$ 에 대한 연립 방정식으로 정리합니다. $\beta = m\alpha a/\hbar^2$, $z = ka$ 로 두면 계수가 깔끔해집니다.

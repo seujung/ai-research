@@ -296,7 +296,7 @@ p_k = \frac{1}{c}(cp)^{2^k}
 $$
 
 크기가 $S$ 인 회로를 전체 오류 $\varepsilon$ 이하로 실행하려면 각 게이트 오류율을 $p_k \le \varepsilon / S$ 로 만들면 됩니다.
-$p < 1/c$ 이면 $2^k \ge \frac{\log(cS/\varepsilon)}{\log(1/(cp))}$ 만 만족하면 되며, $k$ 단계 연접으로 게이트 수가 $d^k$ 배(상수 $d$) 늘어납니다.
+$p < 1/c$ 이면 $2^k \ge \frac{\log(S/(c\varepsilon))}{\log(1/(cp))}$ 만 만족하면 되며, $k$ 단계 연접으로 게이트 수가 $d^k$ 배(상수 $d$) 늘어납니다.
 
 $$
 d^k = \left(2^k\right)^{\log_2 d} = O\left(\log^m \frac{S}{\varepsilon}\right) \qquad (m = \log_2 d)
@@ -334,7 +334,7 @@ $$
     (cp)^{2^k} \le \frac{c\varepsilon}{S} \implies 2^k \ge \frac{\log\left(S/(c\varepsilon)\right)}{\log\left(1/(cp)\right)}
     $$
 
-    5. $c \ge 1$ 이면 $\frac{S}{c\varepsilon} \le \frac{cS}{\varepsilon}$ 입니다. 따라서 본문의 조건 $2^k \ge \frac{\log(cS/\varepsilon)}{\log(1/(cp))}$ 을 만족하면 4번 조건도 만족합니다.
+    5. 4번의 결과가 본문의 조건입니다. 분자와 분모는 원문 식 (10.6.2)와 같습니다.
 
     6. 게이트 수의 증가를 $2^k$ 으로 씁니다. $d = 2^{\log_2 d}$ 이므로 다음과 같습니다.
 

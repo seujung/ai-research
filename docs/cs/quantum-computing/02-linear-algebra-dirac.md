@@ -41,7 +41,7 @@ $$
 \lvert 11 \rangle = \begin{pmatrix} 0 \\ 0 \\ 0 \\ 1 \end{pmatrix}
 $$
 
-예를 들어 벡터 $\lvert \psi \rangle = \frac{2}{3}\lvert 01 \rangle + \frac{i}{\sqrt{3}}\lvert 11 \rangle$ 는 열 벡터로 $(0, 2/3, 0, i/\sqrt{3})^T$ 입니다. 0인 성분이 많을수록 디랙 표기가 훨씬 짧습니다.
+예를 들어 벡터 $\lvert \psi \rangle = \sqrt{\frac{2}{3}}\lvert 01 \rangle + \frac{i}{\sqrt{3}}\lvert 11 \rangle$ 는 열 벡터로 $(0, \sqrt{2/3}, 0, i/\sqrt{3})^T$ 입니다. 0인 성분이 많을수록 디랙 표기가 훨씬 짧습니다.
 
 ### 쌍대 벡터(bra)와 내적
 
@@ -81,16 +81,16 @@ $$
     \langle \psi \mid \psi \rangle = \sum_i \psi_i^* \psi_i = \sum_i \lvert \psi_i \rvert^2
     $$
 
-    3. 앞의 예 $\lvert \psi \rangle = \frac{2}{3}\lvert 01 \rangle + \frac{i}{\sqrt{3}}\lvert 11 \rangle$ 에 적용합니다. $\left\lvert \frac{i}{\sqrt{3}} \right\rvert^2 = \frac{1}{3}$ 입니다.
+    3. 앞의 예 $\lvert \psi \rangle = \sqrt{\frac{2}{3}}\lvert 01 \rangle + \frac{i}{\sqrt{3}}\lvert 11 \rangle$ 에 적용합니다. $\left\lvert \frac{i}{\sqrt{3}} \right\rvert^2 = \frac{1}{3}$ 입니다. 이 벡터는 단위 벡터입니다.
 
     $$
-    \langle \psi \mid \psi \rangle = \frac{4}{9} + \frac{1}{3} = \frac{7}{9}, \qquad \lVert \lvert \psi \rangle \rVert = \frac{\sqrt{7}}{3} \approx 0.882
+    \langle \psi \mid \psi \rangle = \frac{2}{3} + \frac{1}{3} = 1, \qquad \lVert \lvert \psi \rangle \rVert = 1
     $$
 
-    4. 이 벡터의 노름은 $1$ 이 아닙니다. 노름으로 나누면 방향이 같은 단위 벡터를 얻습니다.
+    4. 노름이 $1$ 이 아닌 벡터는 노름으로 나누면 방향이 같은 단위 벡터가 됩니다. 예를 들어 $\lvert 0 \rangle + \lvert 1 \rangle$ 의 노름은 $\sqrt{1 + 1} = \sqrt{2}$ 입니다.
 
     $$
-    \frac{3}{\sqrt{7}}\lvert \psi \rangle = \frac{2}{\sqrt{7}}\lvert 01 \rangle + \frac{i\sqrt{3}}{\sqrt{7}}\lvert 11 \rangle, \qquad \frac{4}{7} + \frac{3}{7} = 1
+    \frac{1}{\sqrt{2}}\left(\lvert 0 \rangle + \lvert 1 \rangle\right), \qquad \frac{1}{2} + \frac{1}{2} = 1
     $$
 
     **직관**: 켤레 없이 성분을 그대로 제곱하면 $i^2 = -1$ 때문에 길이의 제곱이 음수가 될 수 있습니다. 켤레를 취하는 규칙이 복소 벡터에 길이를 부여합니다.
@@ -99,13 +99,13 @@ $$
 
 ### 손계산 예: 디랙 표기와 행렬 표기의 내적
 
-$\lvert \psi \rangle = \frac{2}{3}\lvert 01 \rangle + \frac{i}{\sqrt{3}}\lvert 11 \rangle$ 와 $\lvert \phi \rangle = \frac{1}{\sqrt{2}}\lvert 10 \rangle + \frac{1}{\sqrt{2}}\lvert 11 \rangle$ 의 내적 $\langle \psi \mid \phi \rangle$ 를 두 방식으로 계산합니다.
+$\lvert \psi \rangle = \sqrt{\frac{2}{3}}\lvert 01 \rangle + \frac{i}{\sqrt{3}}\lvert 11 \rangle$ 와 $\lvert \phi \rangle = \frac{1}{\sqrt{2}}\lvert 10 \rangle + \frac{1}{\sqrt{2}}\lvert 11 \rangle$ 의 내적 $\langle \psi \mid \phi \rangle$ 를 두 방식으로 계산합니다.
 
 먼저 행렬 표기입니다. $\langle \psi \rvert$ 를 구할 때 $\frac{i}{\sqrt{3}}$ 의 켤레가 $-\frac{i}{\sqrt{3}}$ 이 됩니다.
 
 $$
 \langle \psi \mid \phi \rangle
-= \begin{pmatrix} 0 & \frac{2}{3} & 0 & -\frac{i}{\sqrt{3}} \end{pmatrix}
+= \begin{pmatrix} 0 & \sqrt{\frac{2}{3}} & 0 & -\frac{i}{\sqrt{3}} \end{pmatrix}
 \begin{pmatrix} 0 \\ 0 \\ \frac{1}{\sqrt{2}} \\ \frac{1}{\sqrt{2}} \end{pmatrix}
 = 0 + 0 + 0 + \left(-\frac{i}{\sqrt{3}}\right)\frac{1}{\sqrt{2}}
 = -\frac{i}{\sqrt{6}}
@@ -116,10 +116,10 @@ $$
 $$
 \begin{aligned}
 \langle \psi \mid \phi \rangle
-&= \left(\frac{2}{3}\langle 01 \rvert - \frac{i}{\sqrt{3}}\langle 11 \rvert\right)
+&= \left(\sqrt{\frac{2}{3}}\langle 01 \rvert - \frac{i}{\sqrt{3}}\langle 11 \rvert\right)
 \left(\frac{1}{\sqrt{2}}\lvert 10 \rangle + \frac{1}{\sqrt{2}}\lvert 11 \rangle\right) \\
-&= \frac{2}{3\sqrt{2}}\underbrace{\langle 01 \mid 10 \rangle}_{0}
-+ \frac{2}{3\sqrt{2}}\underbrace{\langle 01 \mid 11 \rangle}_{0}
+&= \frac{1}{\sqrt{3}}\underbrace{\langle 01 \mid 10 \rangle}_{0}
++ \frac{1}{\sqrt{3}}\underbrace{\langle 01 \mid 11 \rangle}_{0}
 - \frac{i}{\sqrt{6}}\underbrace{\langle 11 \mid 10 \rangle}_{0}
 - \frac{i}{\sqrt{6}}\underbrace{\langle 11 \mid 11 \rangle}_{1}
 = -\frac{i}{\sqrt{6}}
