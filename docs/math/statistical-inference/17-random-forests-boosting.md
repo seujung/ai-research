@@ -135,7 +135,7 @@ $$
 
 ??? note "수식 배경과 전개: 함수 공간 경사 하강법과 유사 잔차(Pseudo-residual)"
 
-    **기호와 배경**: $L(y_i, \lambda_i)$는 정답 $y_i$와 현재 모형의 예측 점수 $\lambda_i = \hat{G}_{b-1}(x_i)$ 사이의 오차를 재는 임의의 미분 가능한 손실 함수입니다. $\frac{\partial L}{\partial \lambda_i}$는 예측 점수를 아주 조금 올렸을 때 손실이 얼마나 변하는지 나타내는 편미분 기울기입니다. 여기에 마이너스($-$)를 붙인 $r_i = -\frac{\partial L}{\partial \lambda_i}$는 손실을 가장 빠르게 줄이는 방향이라는 뜻에서 **유사 잔차(pseudo-residual)**라고 부릅니다.
+    **기호와 배경**: $L(y_i, \lambda_i)$는 정답 $y_i$와 현재 모형의 예측 점수 $\lambda_i = \hat{G}_{b-1}(x_i)$ 사이의 오차를 재는 임의의 미분 가능한 손실 함수입니다. $\frac{\partial L}{\partial \lambda_i}$는 예측 점수를 아주 조금 올렸을 때 손실이 얼마나 변하는지 나타내는 편미분 기울기입니다. 여기에 마이너스($-$)를 붙인 $r_i = -\frac{\partial L}{\partial \lambda_i}$는 손실을 가장 빠르게 줄이는 방향이라는 뜻에서 <strong>유사 잔차(pseudo-residual)</strong>라고 부릅니다.
 
     **단계별 전개**:
 

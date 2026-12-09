@@ -41,7 +41,7 @@ $$
 E\{\theta \mid x\} = \frac{\int_0^\infty \theta p_\theta(x) g(\theta)\,d\theta}{\int_0^\infty p_\theta(x) g(\theta)\,d\theta} = \frac{(x+1)\int_0^\infty p_\theta(x+1)g(\theta)\,d\theta}{\int_0^\infty p_\theta(x)g(\theta)\,d\theta}
 $$
 
-분모는 관측값 $x$의 주변 밀도 $f(x) = \int_0^\infty p_\theta(x)g(\theta)\,d\theta$입니다. 따라서 $g(\theta)$를 몰라도 주변 밀도 $f(x)$만으로 사후기댓값을 표현할 수 있으며, 이를 **로빈스 공식(Robbins' formula)**이라 부릅니다.
+분모는 관측값 $x$의 주변 밀도 $f(x) = \int_0^\infty p_\theta(x)g(\theta)\,d\theta$입니다. 따라서 $g(\theta)$를 몰라도 주변 밀도 $f(x)$만으로 사후기댓값을 표현할 수 있으며, 이를 <strong>로빈스 공식(Robbins' formula)</strong>이라 부릅니다.
 
 $$
 E\{\theta \mid x\} = (x + 1)\frac{f(x + 1)}{f(x)}
@@ -233,7 +233,7 @@ $$
 
 ## 6.4 간접 증거 1 (Indirect Evidence 1)
 
-빈도주의 추론은 해당 사례 자체의 관측치만 쓰는 **직접 증거(direct evidence)**를 원칙으로 합니다. 반면 베이즈 추론은 사전지식이라는 **간접 증거(indirect evidence)**를 결합합니다. 경험적 베이즈는 수많은 유사 사례 데이터에서 사전분포나 주변분포를 학습하여 간접 증거를 데이터에 기반해 구성합니다.
+빈도주의 추론은 해당 사례 자체의 관측치만 쓰는 <strong>직접 증거(direct evidence)</strong>를 원칙으로 합니다. 반면 베이즈 추론은 사전지식이라는 <strong>간접 증거(indirect evidence)</strong>를 결합합니다. 경험적 베이즈는 수많은 유사 사례 데이터에서 사전분포나 주변분포를 학습하여 간접 증거를 데이터에 기반해 구성합니다.
 
 림프절 연구에서 $n_k = 6$개 중 $x_k = 3$개가 양성인 환자를 예로 듭니다. 직접 증거인 표본 비율은 $\hat{\theta} = 3 / 6 = 0.50$입니다. 그러나 844명의 경험적 사전분포 $\hat{g}(\theta)$가 $0$ 근처에 몰려 있으므로 경험적 베이즈 사후평균은 $\hat{\theta}^{\text{EB}} = 0.446$으로 전체 평균 쪽으로 수축합니다. 다른 환자들의 데이터가 이 환자의 추정에 간접 증거로 작용한 결과입니다.
 

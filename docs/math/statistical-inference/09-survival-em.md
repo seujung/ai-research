@@ -16,7 +16,7 @@ tags:
     - 교재: Bradley Efron & Trevor Hastie, *Computer Age Statistical Inference: Algorithms, Evidence, and Data Science*, Cambridge University Press (2016), Chapter 9 (p. 131–154)
     - 핵심 주제: 위험률(hazard rate), 카플란–마이어(Kaplan–Meier) 추정량, 로그순위 검정(log-rank test), 콕스 비례위험 모형(Cox model), EM 알고리즘
 
-의학 임상시험이나 보험 수리 데이터에서는 연구 종료나 중도 이탈 때문에 사건 발생 시점을 끝까지 보지 못하는 **중도절단(censoring)**이 빈번합니다. 생존 분석은 이 불완전한 시간 데이터를 편향 없이 다루는 방법론입니다. 9장 후반부에서는 생존 분석을 포함한 결측 데이터 문제 전반을 해결하는 일반 알고리즘인 EM 알고리즘을 다룹니다.
+의학 임상시험이나 보험 수리 데이터에서는 연구 종료나 중도 이탈 때문에 사건 발생 시점을 끝까지 보지 못하는 <strong>중도절단(censoring)</strong>이 빈번합니다. 생존 분석은 이 불완전한 시간 데이터를 편향 없이 다루는 방법론입니다. 9장 후반부에서는 생존 분석을 포함한 결측 데이터 문제 전반을 해결하는 일반 알고리즘인 EM 알고리즘을 다룹니다.
 
 <figure markdown>
 ![9장: 카플란–마이어 생존 곡선과 EM 알고리즘](images/ch09-km-and-em.svg)
@@ -31,7 +31,7 @@ tags:
 
 ## 9.1 생명표와 위험률 (Life Tables and Hazard Rates)
 
-2010년 미국 남성 생명표에서 나이 $i$에 해당하는 가입자 $n_i$명 중 사망자 수 $y_i$의 비율 $\hat{h}_i = y_i / n_i$를 조건부 사망 확률인 **위험률(hazard rate)**이라 합니다. $30$세 남성이 $j$세를 넘겨 생존할 확률은 각 나이 구간의 조건부 생존 확률을 곱해 얻습니다($\hat{S}_{30, 59} = 0.893$, $\hat{S}_{30, 80} = 0.506$).
+2010년 미국 남성 생명표에서 나이 $i$에 해당하는 가입자 $n_i$명 중 사망자 수 $y_i$의 비율 $\hat{h}_i = y_i / n_i$를 조건부 사망 확률인 <strong>위험률(hazard rate)</strong>이라 합니다. $30$세 남성이 $j$세를 넘겨 생존할 확률은 각 나이 구간의 조건부 생존 확률을 곱해 얻습니다($\hat{S}_{30, 59} = 0.893$, $\hat{S}_{30, 80} = 0.506$).
 
 $$
 \hat{S}_{30, j} = \prod_{k=30}^j \left(1 - \hat{h}_k\right)
@@ -129,7 +129,7 @@ $$
 
 ## 9.3 로그순위 검정 (The Log-Rank Test)
 
-두 생존 곡선의 차이를 검정하는 **로그순위 검정(log-rank test)**은 매 기간 $i$마다 위험 집합 $(n_{Ai}, n_{Bi})$과 사망자 수 $n_{di}$, 생존자 수 $n_{si}$를 고정한 $2 \times 2$ 분할표에 맨텔–핸젤(Mantel–Haenszel) 검정을 적용합니다. 초기하분포 아래에서 `Arm A` 사망자 수 $y_i$의 조건부 기댓값과 분산은 다음과 같습니다.
+두 생존 곡선의 차이를 검정하는 <strong>로그순위 검정(log-rank test)</strong>은 매 기간 $i$마다 위험 집합 $(n_{Ai}, n_{Bi})$과 사망자 수 $n_{di}$, 생존자 수 $n_{si}$를 고정한 $2 \times 2$ 분할표에 맨텔–핸젤(Mantel–Haenszel) 검정을 적용합니다. 초기하분포 아래에서 `Arm A` 사망자 수 $y_i$의 조건부 기댓값과 분산은 다음과 같습니다.
 
 $$
 E_i = \frac{n_{Ai} n_{di}}{n_i}, \qquad V_i = \frac{n_{Ai} n_{Bi} n_{di} n_{si}}{n_i^2(n_i - 1)}
@@ -183,7 +183,7 @@ $$
 h_i(t) = h_0(t)\,e^{\boldsymbol{c}_i'\boldsymbol{\beta}} \quad \Longleftrightarrow \quad S_i(t) = S_0(t)^{\theta_i} \quad (\theta_i = e^{\boldsymbol{c}_i'\boldsymbol{\beta}})
 $$
 
-$J$개의 사망 시점 $T_{(1)} < \dots < T_{(J)}$에서 사망 당시 생존해 있던 위험 집합 $\mathcal{R}_j = \{i : t_i \ge T_{(j)}\}$을 이용해 기저 위험률 $h_0(t)$가 소거된 **부분우도(partial likelihood)**를 구성합니다.
+$J$개의 사망 시점 $T_{(1)} < \dots < T_{(J)}$에서 사망 당시 생존해 있던 위험 집합 $\mathcal{R}_j = \{i : t_i \ge T_{(j)}\}$을 이용해 기저 위험률 $h_0(t)$가 소거된 <strong>부분우도(partial likelihood)</strong>를 구성합니다.
 
 $$
 L(\boldsymbol{\beta}) = \prod_{j=1}^J \frac{e^{\boldsymbol{c}_{i_j}'\boldsymbol{\beta}}}{\sum_{k \in \mathcal{R}_j} e^{\boldsymbol{c}_k'\boldsymbol{\beta}}}

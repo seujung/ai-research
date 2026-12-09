@@ -204,7 +204,7 @@ $$
 
 ## 15.4 국소 거짓 발견율(Local FDR)
 
-꼬리 영역 $z_i \ge z_0$ 전체의 평균 오류율인 $\text{Fdr}(z_0)$는 $z_0$ 근처 경계 사례의 오류율을 과소평가할 수 있습니다. 특정 지점 $z_0$에서의 사후 귀무 확률을 **국소 거짓 발견율(local false-discovery rate)**로 정의합니다.
+꼬리 영역 $z_i \ge z_0$ 전체의 평균 오류율인 $\text{Fdr}(z_0)$는 $z_0$ 근처 경계 사례의 오류율을 과소평가할 수 있습니다. 특정 지점 $z_0$에서의 사후 귀무 확률을 <strong>국소 거짓 발견율(local false-discovery rate)</strong>로 정의합니다.
 
 $$
 \text{fdr}(z_0) = \Pr\{\text{사례 } i\text{가 귀무} \mid z_i = z_0\} = \frac{\pi_0 f_0(z_0)}{f(z_0)}

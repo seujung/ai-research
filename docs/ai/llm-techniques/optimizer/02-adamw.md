@@ -25,7 +25,7 @@ $$
 \mathbf{w}_t = \mathbf{w}_{t-1} - \eta\,(\mathbf{g}_t + \lambda\mathbf{w}_{t-1}) = (1 - \eta\lambda)\,\mathbf{w}_{t-1} - \eta\,\mathbf{g}_t
 $$
 
-매 스텝 가중치를 $(1 - \eta\lambda)$ 배로 줄이는 것이 **가중치 감쇠(weight decay)**입니다. SGD에서는 두 식이 정확히 같습니다.
+매 스텝 가중치를 $(1 - \eta\lambda)$ 배로 줄이는 것이 <strong>가중치 감쇠(weight decay)</strong>입니다. SGD에서는 두 식이 정확히 같습니다.
 
 ### Adam에서는 다릅니다
 
@@ -247,7 +247,7 @@ DeepSeek V2·V3와 V4는 2,000스텝, Kimi K2는 500스텝을 썼습니다.
 
     - **관련 기초 문서**: [2. 수열의 극한과 급수 수렴](../../../math/real-analysis/02-sequences-series.md)
 
-**WSD(warmup-stable-decay)**는 워밍업, 상수 유지, 감쇠의 세 구간으로 나눕니다. Kimi K2 보고서가 이 이름을 씁니다.
+<strong>WSD(warmup-stable-decay)</strong>는 워밍업, 상수 유지, 감쇠의 세 구간으로 나눕니다. Kimi K2 보고서가 이 이름을 씁니다.
 DeepSeek-V3와 V4는 이름을 붙이지 않았지만 같은 모양입니다. V3는 전체 14.8T 토큰 중 10T 토큰 동안 최고 학습률 $2.2 \times 10^{-4}$ 를 유지합니다.
 상수 구간이 길면 중간 체크포인트에서 감쇠만 따로 돌릴 수 있습니다. 그러면 짧은 학습의 결과를 미리 봅니다. 데이터를 더 넣고 싶을 때 상수 구간을 늘리기도 쉽습니다.
 

@@ -33,7 +33,7 @@ $$
 | $\mathbf{K}$ (키) | $n \times d_k$ | "나는 어떤 정보를 가졌는가" |
 | $\mathbf{V}$ (값) | $n \times d_v$ | 실제로 전달하는 내용 |
 
-**스케일드 내적 어텐션(scaled dot-product attention)**은 다음 식입니다.
+<strong>스케일드 내적 어텐션(scaled dot-product attention)</strong>은 다음 식입니다.
 
 $$
 \operatorname{Attention}(\mathbf{Q}, \mathbf{K}, \mathbf{V})
@@ -207,7 +207,7 @@ $$
 ## 4. 인과 마스크
 
 언어 모델은 다음 토큰을 예측합니다. 따라서 토큰 $i$ 는 $j > i$ 인 토큰을 보면 안 됩니다.
-**인과 마스크(causal mask)**는 대각선 위쪽을 $-\infty$ 로 채웁니다. $\exp(-\infty) = 0$ 이므로 가려진 위치의 가중치는 정확히 0입니다.
+<strong>인과 마스크(causal mask)</strong>는 대각선 위쪽을 $-\infty$ 로 채웁니다. $\exp(-\infty) = 0$ 이므로 가려진 위치의 가중치는 정확히 0입니다.
 
 $$
 \mathbf{M} = \begin{pmatrix} 0 & -\infty & -\infty \\ 0 & 0 & -\infty \\ 0 & 0 & 0 \end{pmatrix}

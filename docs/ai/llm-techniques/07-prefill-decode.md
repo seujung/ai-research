@@ -290,14 +290,14 @@ prefill은 쿼리가 많아서 이 이득이 큽니다. decode는 쿼리가 하�
 ### 연속 배치
 
 요청 단위로 배치를 묶으면, 배치 안의 모든 요청이 끝나야 다음 요청을 받습니다. 짧은 답을 받은 요청도 긴 답이 끝날 때까지 자리를 차지합니다.
-Orca는 **반복(iteration) 단위 스케줄링**을 제안했습니다. 모델을 한 단계 돌릴 때마다 끝난 요청을 빼고 새 요청을 넣습니다. 이 방식을 흔히 **연속 배치(continuous batching)**라고 부릅니다.
+Orca는 **반복(iteration) 단위 스케줄링**을 제안했습니다. 모델을 한 단계 돌릴 때마다 끝난 요청을 빼고 새 요청을 넣습니다. 이 방식을 흔히 <strong>연속 배치(continuous batching)</strong>라고 부릅니다.
 Orca 논문은 GPT-3 175B에서 같은 지연 수준으로 FasterTransformer보다 처리량이 36.9배 높다고 보고했습니다.
 
 ### 청크 prefill
 
 연속 배치에서 긴 프롬프트가 들어오면 문제가 생깁니다. 그 prefill이 한 반복 전체를 차지하는 동안 진행 중인 요청들의 decode가 멈춥니다. 사용자 입장에서는 답이 나오다가 갑자기 끊깁니다.
 
-**청크 prefill(chunked prefill)**은 긴 prefill을 비슷한 크기의 조각으로 나눕니다. 반복마다 prefill 조각 하나와 진행 중인 decode들을 한 배치로 묶습니다.
+<strong>청크 prefill(chunked prefill)</strong>은 긴 prefill을 비슷한 크기의 조각으로 나눕니다. 반복마다 prefill 조각 하나와 진행 중인 decode들을 한 배치로 묶습니다.
 Sarathi-Serve는 이 방법과 decode를 멈추지 않는 스케줄링(stall-free scheduling)을 함께 제안했습니다. vLLM 대비 지연 제약 아래 처리 용량이 Mistral-7B(A100 1장)에서 2.6배, Yi-34B(A100 2장)에서 최대 3.7배 높았다고 보고했습니다.
 
 <figure markdown>
@@ -330,7 +330,7 @@ KV 캐시는 요청마다 길이가 다르고 생성하면서 계속 늘어납�
 </figcaption>
 </figure>
 
-같은 물리 블록을 여러 요청이 가리키면 **접두사 캐싱(prefix caching)**이 됩니다. 시스템 프롬프트나 대화 앞부분처럼 반복되는 접두사의 KV를 다시 계산하지 않으므로, 그만큼 prefill이 줄어 TTFT가 짧아집니다.
+같은 물리 블록을 여러 요청이 가리키면 <strong>접두사 캐싱(prefix caching)</strong>이 됩니다. 시스템 프롬프트나 대화 앞부분처럼 반복되는 접두사의 KV를 다시 계산하지 않으므로, 그만큼 prefill이 줄어 TTFT가 짧아집니다.
 vLLM 논문은 이 방식으로 KV 캐시 낭비를 거의 없애고, 요청 안과 요청 사이에서 KV 캐시를 공유할 수 있다고 설명합니다. 같은 지연 수준에서 FasterTransformer, Orca 같은 시스템보다 처리량이 2~4배 높다고 보고했습니다.
 
 ## 5. Prefill·Decode 분리 배포
@@ -338,7 +338,7 @@ vLLM 논문은 이 방식으로 KV 캐시 낭비를 거의 없애고, 요청 안
 ### 작동 원리
 
 연속 배치와 청크 prefill은 두 단계를 같은 GPU에서 섞습니다. 그러면 두 단계가 서로 간섭하고, 병렬화 방식도 하나로 묶입니다.
-**분리 배포(disaggregation)**는 prefill과 decode를 서로 다른 GPU 묶음에서 실행합니다.
+<strong>분리 배포(disaggregation)</strong>는 prefill과 decode를 서로 다른 GPU 묶음에서 실행합니다.
 
 ```mermaid
 flowchart LR

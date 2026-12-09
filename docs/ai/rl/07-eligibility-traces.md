@@ -233,7 +233,7 @@ $$
 
     - $\prod_{k=t}^{\min(h, T-1)}$: 합 기호 $\sum$의 곱셈 버전으로, $k=t$부터 $\min(h, T-1)$까지 각 항을 모두 곱하라는 뜻입니다.
     - $\pi(A_k \mid S_k)$와 $b(A_k \mid S_k)$: 각각 목표 정책 $\pi$와 실제 데이터를 모은 행동 정책 $b$가 상태 $S_k$에서 행동 $A_k$를 고를 확률입니다.
-    - $\rho_{t+1:t+n}$: $t+1$부터 $t+n$까지의 행동 선택 확률 비를 모두 곱한 **중요도 샘플링 비(importance sampling ratio)**입니다.
+    - $\rho_{t+1:t+n}$: $t+1$부터 $t+n$까지의 행동 선택 확률 비를 모두 곱한 <strong>중요도 샘플링 비(importance sampling ratio)</strong>입니다.
 
     **단계별 전개**
 
@@ -356,8 +356,8 @@ $$
 ??? note "수식 배경과 전개: 적격 흔적 $E_t(s)$와 지시 함수 $\mathbf{1}[s = S_t]$"
     **기호와 배경**
 
-    - $E_t(s)$: 시각 $t$에서 상태 $s$가 얼마나 "최근에, 자주" 방문되었는지를 기록한 **적격 흔적(eligibility trace)**입니다.
-    - $\mathbf{1}[s = S_t]$: **지시 함수(indicator function)**로, 대괄호 안의 조건 $s = S_t$가 참이면 $1$, 거짓이면 $0$을 돌려줍니다.
+    - $E_t(s)$: 시각 $t$에서 상태 $s$가 얼마나 "최근에, 자주" 방문되었는지를 기록한 <strong>적격 흔적(eligibility trace)</strong>입니다.
+    - $\mathbf{1}[s = S_t]$: <strong>지시 함수(indicator function)</strong>로, 대괄호 안의 조건 $s = S_t$가 참이면 $1$, 거짓이면 $0$을 돌려줍니다.
     - $\delta_t = R_{t+1} + \gamma V(S_{t+1}) - V(S_t)$: 시각 $t$에서 관측한 1단계 TD 오차입니다.
 
     **단계별 전개**
@@ -492,7 +492,7 @@ $$
 
     1. **왜 보정이 필요한가**: off-line 유도에서는 $V$가 고정되어 있었지만, on-line에서는 매 단계 $V$가 바뀝니다. 예를 들어 시각 $t$에 $V(S_t)$가 이미 바뀌어 있으면, $\delta_t$ 안에 들어 있는 $-V(S_t)$가 이전 값 $V_{\text{old}}$와 달라져 앞선 단계들의 $\lambda$-이득 목표와 어긋납니다.
     2. $\delta_t = R_{t+1} + \gamma V(S_{t+1}) - V(S_t)$에 $V(S_t) - V_{\text{old}}$를 더하면 $R_{t+1} + \gamma V(S_{t+1}) - V_{\text{old}}$가 되어, 직전 값 기준의 오차로 되돌릴 수 있습니다.
-    3. 반면 현재 상태 $s = S_t$ 자체는 이미 $V(S_t)$까지 갱신된 상태이므로, 중복 반영을 막기 위해 마지막 항 $-\alpha \mathbf{1}[s = S_t][V(S_t) - V_{\text{old}}]$를 빼 줍니다. 이 두 보정이 더치 흔적의 $(1-\alpha)$ 감쇠와 맞물려, 매 단계가 끝날 때마다 그 시점까지 관측한 **절단 $\lambda$-이득(truncated $\lambda$-return)**의 정확한 online 갱신과 일치하게 됩니다.
+    3. 반면 현재 상태 $s = S_t$ 자체는 이미 $V(S_t)$까지 갱신된 상태이므로, 중복 반영을 막기 위해 마지막 항 $-\alpha \mathbf{1}[s = S_t][V(S_t) - V_{\text{old}}]$를 빼 줍니다. 이 두 보정이 더치 흔적의 $(1-\alpha)$ 감쇠와 맞물려, 매 단계가 끝날 때마다 그 시점까지 관측한 <strong>절단 $\lambda$-이득(truncated $\lambda$-return)</strong>의 정확한 online 갱신과 일치하게 됩니다.
 
     - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [9. 함수 근사](09-function-approximation.md)
 

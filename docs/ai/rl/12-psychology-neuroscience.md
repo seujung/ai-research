@@ -97,8 +97,8 @@ $$
     - $\mathbf{x}(S_t)$: 시행 $t$ 에 어떤 자극(CS)이 제시되었는지를 $1$ 과 $0$ 으로 표시한 **특징 벡터**입니다.
     - $\mathbf{w}_t$: 각 자극 성분이 US를 얼마나 강하게 예측하는지를 나타내는 **연합 강도(가중치) 벡터**입니다.
     - $\hat v(S_t, \mathbf{w}_t) = \mathbf{w}_t^\top \mathbf{x}(S_t)$: 제시된 자극들의 연합 강도를 모두 더한 **총 예측값**입니다.
-    - $R_t$: 실제 나타난 무조건 자극(US)의 크기입니다. $\delta_t = R_t - \hat v(S_t, \mathbf{w}_t)$ 는 **예측 오차('놀람')**입니다.
-    - $\alpha \in (0, 1)$: 한 시행에서 오차의 몇 %만큼 가중치를 고칠지 정하는 **학습률(스텝 크기)**입니다.
+    - $R_t$: 실제 나타난 무조건 자극(US)의 크기입니다. $\delta_t = R_t - \hat v(S_t, \mathbf{w}_t)$ 는 <strong>예측 오차('놀람')</strong>입니다.
+    - $\alpha \in (0, 1)$: 한 시행에서 오차의 몇 %만큼 가중치를 고칠지 정하는 <strong>학습률(스텝 크기)</strong>입니다.
 
     **단계별 전개**
 
@@ -319,8 +319,8 @@ Daw, Niv, Dayan(2005)은 계산적 설명을 제안했습니다. 뇌는 두 과�
     **기호와 배경**
 
     - $q_{\mathrm{MB}}(s, a), q_{\mathrm{MF}}(s, a)$: 각각 **모델 기반(goal-directed)** 시스템과 **모델 프리(habit)** 시스템이 추정한 행동 가치입니다.
-    - $\sigma_{\mathrm{MB}}^2(s, a), \sigma_{\mathrm{MF}}^2(s, a)$: 두 시스템이 자신의 가치 추정에 대해 느끼는 **불확실성(추정 분산)**입니다. 분산이 작을수록 확신도(정밀도 $\tau = 1/\sigma^2$)가 높습니다.
-    - $w_{\mathrm{MB}} \in [0, 1]$: 최종 행동 선택 시 모델 기반 시스템의 의견을 얼마나 반영할지 정하는 **중재 가중치(arbitration weight)**입니다.
+    - $\sigma_{\mathrm{MB}}^2(s, a), \sigma_{\mathrm{MF}}^2(s, a)$: 두 시스템이 자신의 가치 추정에 대해 느끼는 <strong>불확실성(추정 분산)</strong>입니다. 분산이 작을수록 확신도(정밀도 $\tau = 1/\sigma^2$)가 높습니다.
+    - $w_{\mathrm{MB}} \in [0, 1]$: 최종 행동 선택 시 모델 기반 시스템의 의견을 얼마나 반영할지 정하는 <strong>중재 가중치(arbitration weight)</strong>입니다.
 
     **단계별 전개**
 
@@ -545,7 +545,7 @@ $\delta_t \ge D > 0$ 이 항상 성립하므로 오차가 음수가 될 수 없�
     \hat v_{n+1}(S_{\mathrm{소비}}) = \hat v_n(S_{\mathrm{소비}}) + \alpha \delta_t = \hat v_n(S_{\mathrm{소비}}) + \alpha D \quad \Longrightarrow \quad \hat v_n(S_{\mathrm{소비}}) \approx \hat v_0 + n \alpha D \to \infty
     $$
 
-    4. **할인율 $\gamma$ 와 충동성**: 표준 RL의 지수 할인 $V = \gamma^k R$ 은 지연 시간 $k$ 에 따라 선호 순서가 뒤집히지 않지만, 행동경제학의 **쌍곡선 할인(hyperbolic discounting)** $V = \frac{R}{1 + \kappa k}$ ($\kappa > 0$)은 눈앞의 작은 보상(약물)이 먼 미래의 큰 보상(건강)을 역전하는 **선호 역전(preference reversal)**을 설명할 때 함께 쓰입니다.
+    4. **할인율 $\gamma$ 와 충동성**: 표준 RL의 지수 할인 $V = \gamma^k R$ 은 지연 시간 $k$ 에 따라 선호 순서가 뒤집히지 않지만, 행동경제학의 **쌍곡선 할인(hyperbolic discounting)** $V = \frac{R}{1 + \kappa k}$ ($\kappa > 0$)은 눈앞의 작은 보상(약물)이 먼 미래의 큰 보상(건강)을 역전하는 <strong>선호 역전(preference reversal)</strong>을 설명할 때 함께 쓰입니다.
     - **핵심 직관**: 정상 보상은 가치가 커지면 오차 $\delta_t$ 가 $0$ 으로 꺼져 브레이크가 걸리지만, 약물은 $\delta_t \ge D > 0$ 으로 브레이크를 고장 내어 가치가 끝없이 치솟게 만듭니다.
 
     - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [2. 수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)

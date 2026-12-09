@@ -48,11 +48,11 @@ $\rho_t$ 가 곱해지는 이유는 [5장](05-monte-carlo.md)과 같습니다. $
 ??? note "수식 배경과 전개: 반경사 off-policy TD(0)와 중요도 샘플링 비"
     **기호와 배경**
 
-    - $\pi(A_t \mid S_t)$: 학습하고 싶은 **목표 정책(target policy)**이 상태 $S_t$ 에서 행동 $A_t$ 를 고를 확률입니다.
-    - $b(A_t \mid S_t)$: 실제로 데이터를 모으는 **행동 정책(behavior policy)**이 상태 $S_t$ 에서 행동 $A_t$ 를 고를 확률입니다.
-    - $\rho_t \doteq \frac{\pi(A_t \mid S_t)}{b(A_t \mid S_t)}$: 두 확률의 비인 **중요도 샘플링 비(importance sampling ratio)**입니다. 기호 $\doteq$ 는 '정의한다'는 뜻입니다.
+    - $\pi(A_t \mid S_t)$: 학습하고 싶은 <strong>목표 정책(target policy)</strong>이 상태 $S_t$ 에서 행동 $A_t$ 를 고를 확률입니다.
+    - $b(A_t \mid S_t)$: 실제로 데이터를 모으는 <strong>행동 정책(behavior policy)</strong>이 상태 $S_t$ 에서 행동 $A_t$ 를 고를 확률입니다.
+    - $\rho_t \doteq \frac{\pi(A_t \mid S_t)}{b(A_t \mid S_t)}$: 두 확률의 비인 <strong>중요도 샘플링 비(importance sampling ratio)</strong>입니다. 기호 $\doteq$ 는 '정의한다'는 뜻입니다.
     - $\delta_t$: 현재 가치 추정 $\hat v$ 로 계산한 1단계 TD 오차입니다. $\gamma \in [0, 1]$ 은 미래 보상을 현재 가치로 줄여 주는 **할인율**입니다.
-    - $\nabla \hat v(S_t, \mathbf{w}_t)$: 가중치 벡터 $\mathbf{w}_t$ 에 대한 근사 가치 함수의 **기울기(그래디언트)** 벡터입니다. $\alpha > 0$ 은 한 번에 이동하는 크기인 **스텝 크기(학습률)**입니다.
+    - $\nabla \hat v(S_t, \mathbf{w}_t)$: 가중치 벡터 $\mathbf{w}_t$ 에 대한 근사 가치 함수의 **기울기(그래디언트)** 벡터입니다. $\alpha > 0$ 은 한 번에 이동하는 크기인 <strong>스텝 크기(학습률)</strong>입니다.
     - $\mathbb{E}_b[\cdot \mid S_t]$: 상태 $S_t$ 가 주어졌을 때 행동 $A_t$ 를 행동 정책 $b$ 로 뽑아 평균(기댓값)을 낸다는 뜻입니다.
 
     **단계별 전개**
@@ -170,7 +170,7 @@ DP 쪽은 무작위성이 전혀 없습니다. 그래도 1,000 스윕 뒤 $w_1 \
 
     - **치명적 삼중주(deadly triad)**: ① 함수 근사, ② 부트스트래핑, ③ off-policy 학습 세 가지가 동시에 모일 때 가중치가 발산할 수 있는 현상입니다.
     - $d(s)$: 갱신 시 각 상태 $s$ 가 선택되는 확률(분포)입니다. Baird 반례의 DP 버전에서는 7개 상태를 균등하게 $d(s) = 1/7$ 로 씁니다.
-    - $\mathbf{x}(s)$: 상태 $s$ 를 나타내는 특징 열벡터이며, $(\cdot)^\top$ 는 행과 열을 바꾼 **전치(transpose)**를 뜻합니다.
+    - $\mathbf{x}(s)$: 상태 $s$ 를 나타내는 특징 열벡터이며, $(\cdot)^\top$ 는 행과 열을 바꾼 <strong>전치(transpose)</strong>를 뜻합니다.
     - $M$: 기대 갱신 행렬로, 벡터 $\mathbf{w}$ 에 곱해져 다음 변화량 $\alpha M \mathbf{w}$ 를 만듭니다.
 
     **단계별 전개**
@@ -408,7 +408,7 @@ $$
 
     - $\overline{\mathrm{TDE}}(\mathbf{w})$: 기대하기 전의 단일 전이 TD 오차 제곱 $\mathbb{E}_b[\rho_t \delta_t^2]$ 의 평균입니다.
     - $\overline{\mathrm{BE}}(\mathbf{w})$: 상태 $S_t$ 에서 먼저 기댓값을 취한 뒤 제곱한 $\mathbb{E}_b[\rho_t \delta_t \mid S_t]^2$ 의 평균입니다.
-    - $\nabla (\mathbb{E}[X]^2) = 2\,\mathbb{E}[X]\,\nabla \mathbb{E}[X]$: 합성 함수 미분의 **연쇄 법칙(chain rule)**입니다.
+    - $\nabla (\mathbb{E}[X]^2) = 2\,\mathbb{E}[X]\,\nabla \mathbb{E}[X]$: 합성 함수 미분의 <strong>연쇄 법칙(chain rule)</strong>입니다.
 
     **단계별 전개**
 
@@ -419,8 +419,8 @@ $$
     \tfrac{1}{2} \nabla \left( \mathbb{E}_b[\rho_t \delta_t]^2 \right) = \mathbb{E}_b[\rho_t \delta_t] \cdot \nabla \mathbb{E}_b[\rho_t \delta_t]
     $$
 
-    3. 만약 같은 전이 샘플 $S_{t+1}$ 하나만 뽑아 두 괄호에 동시에 넣으면, $\mathbb{E}[XY] = \mathbb{E}[X]\mathbb{E}[Y] + \operatorname{Cov}(X, Y)$ 때문에 공분산 항 $\operatorname{Cov}$ 만큼 **편향(bias)**이 생깁니다. (실제로는 TDE의 경사로 되돌아갑니다.)
-    4. 편향 없이 곱의 기댓값을 추정하려면 서로 독립인 두 다음 상태 $S_{t+1}^{(1)}, S_{t+1}^{(2)}$ 를 뽑아 앞 괄호에는 $S_{t+1}^{(1)}$, 뒤 괄호에는 $S_{t+1}^{(2)}$ 를 넣는 **이중 샘플링(double sampling)**이 필요합니다.
+    3. 만약 같은 전이 샘플 $S_{t+1}$ 하나만 뽑아 두 괄호에 동시에 넣으면, $\mathbb{E}[XY] = \mathbb{E}[X]\mathbb{E}[Y] + \operatorname{Cov}(X, Y)$ 때문에 공분산 항 $\operatorname{Cov}$ 만큼 <strong>편향(bias)</strong>이 생깁니다. (실제로는 TDE의 경사로 되돌아갑니다.)
+    4. 편향 없이 곱의 기댓값을 추정하려면 서로 독립인 두 다음 상태 $S_{t+1}^{(1)}, S_{t+1}^{(2)}$ 를 뽑아 앞 괄호에는 $S_{t+1}^{(1)}$, 뒤 괄호에는 $S_{t+1}^{(2)}$ 를 넣는 <strong>이중 샘플링(double sampling)</strong>이 필요합니다.
     - **핵심 직관**: 기댓값의 곱을 한 번의 경험으로 추정하면 두 항이 같은 무작위성을 공유해 가짜 상관관계(분산)가 섞이므로, 서로 독립인 두 번째 다음 상태가 반드시 필요합니다.
 
     - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md)

@@ -33,13 +33,13 @@ $$
 \mathbf{S}_t = \mathbf{S}_{t-1} + \mathbf{v}_t\mathbf{k}_t^\top,\qquad \mathbf{o}_t = \mathbf{S}_t\,\mathbf{q}_t
 $$
 
-$\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 는 크기가 고정된 **상태(state)**입니다. 이것이 **선형 어텐션(linear attention)**입니다.
+$\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 는 크기가 고정된 <strong>상태(state)</strong>입니다. 이것이 <strong>선형 어텐션(linear attention)</strong>입니다.
 
 ??? note "수식 배경과 전개: 소프트맥스 제거와 행렬 곱셈 순서 바꾸기"
     - **기호와 배경**:
     - $\mathbf{q}_t, \mathbf{k}_j \in \mathbb{R}^{d_k}$: 시점 $t$의 쿼리 벡터와 과거 시점 $j$의 키 벡터입니다($\mathbb{R}^{d_k}$는 실수 $d_k$개를 세로로 세운 열벡터의 공간을 뜻합니다).
     - $\mathbf{v}_j \in \mathbb{R}^{d_v}$: 시점 $j$의 값 벡터입니다.
-    - $\top$(전치, transpose): 세로 열벡터를 가로 행벡터로 눕히는 연산입니다. 따라서 $\mathbf{k}_j^\top \mathbf{q}_t$는 같은 자리 원소끼리 곱해 모두 더한 **스칼라(숫자 하나)**인 내적이고, $\mathbf{v}_j \mathbf{k}_j^\top$는 $(d_v \times 1)$ 열벡터와 $(1 \times d_k)$ 행벡터를 곱해 만든 $d_v \times d_k$ **행렬(외적)**입니다.
+    - $\top$(전치, transpose): 세로 열벡터를 가로 행벡터로 눕히는 연산입니다. 따라서 $\mathbf{k}_j^\top \mathbf{q}_t$는 같은 자리 원소끼리 곱해 모두 더한 <strong>스칼라(숫자 하나)</strong>인 내적이고, $\mathbf{v}_j \mathbf{k}_j^\top$는 $(d_v \times 1)$ 열벡터와 $(1 \times d_k)$ 행벡터를 곱해 만든 $d_v \times d_k$ <strong>행렬(외적)</strong>입니다.
     - $\sum_{j \le t}$: $j = 1$부터 현재 시점 $t$까지 모든 과거 항을 빠짐없이 더한다는 합 기호입니다.
     - $\mathbf{S}_t$: 시점 $t$까지 누적된 고정 크기 $d_v \times d_k$ 상태 행렬입니다.
     - 왜 식을 바꿀까요? 소프트맥스 안의 $\exp(\mathbf{q}_t^\top \mathbf{k}_j / \sqrt{d})$는 쿼리 $\mathbf{q}_t$와 키 $\mathbf{k}_j$를 지수 함수 안에 묶어 두어 새 쿼리가 올 때마다 모든 과거 키를 다시 훑어야 합니다. 지수 함수와 분모를 빼면 행렬 곱셈의 결합법칙을 이용해 $\mathbf{q}_t$를 합 바깥으로 꺼낼 수 있습니다.
@@ -124,7 +124,7 @@ $$
 ??? note "수식 배경과 전개: 커널 특징 사상과 분모 정규화"
     - **기호와 배경**:
     - $\operatorname{sim}(\mathbf{q}, \mathbf{k})$: 두 벡터 $\mathbf{q}, \mathbf{k}$가 얼마나 비슷한지 재는 유사도(similarity) 함수입니다.
-    - $\phi$: 입력 벡터를 다른 차원의 특징 벡터로 옮기는 **특징 사상(feature map)**입니다. 예를 들어 $\phi(x) = \operatorname{elu}(x) + 1$은 모든 성분이 양수($> 0$)가 되도록 각 원소에 함수를 적용합니다.
+    - $\phi$: 입력 벡터를 다른 차원의 특징 벡터로 옮기는 <strong>특징 사상(feature map)</strong>입니다. 예를 들어 $\phi(x) = \operatorname{elu}(x) + 1$은 모든 성분이 양수($> 0$)가 되도록 각 원소에 함수를 적용합니다.
     - $\mathbf{z}_t = \sum_{j \le t} \phi(\mathbf{k}_j)$: 시점 $t$까지 변환된 모든 키 벡터를 더해 놓은 **분모 정규화용 요약 벡터**입니다.
     - 왜 분모도 함께 묶어야 할까요? 가중 평균을 내려면 모든 가중치의 합으로 나누어야 합니다. 분자만 순환식으로 바꾸고 분모를 매번 $j = 1, \dots, t$까지 다시 더하면 여전히 $O(n)$ 시간이 걸리므로, 분모 역시 결합법칙으로 벡터 $\mathbf{z}_t$ 하나에 압축합니다.
 
@@ -152,7 +152,7 @@ Katharopoulos et al.(2020)은 $\phi(x) = \operatorname{elu}(x) + 1$ 을 써서 �
 
 ## 2. 문제: 덮어쓰지 못하는 기억
 
-상태 $\mathbf{S} = \sum_j \mathbf{v}_j\mathbf{k}_j^\top$ 는 키-값 쌍을 저장하는 **연상 기억(associative memory)**으로 볼 수 있습니다.
+상태 $\mathbf{S} = \sum_j \mathbf{v}_j\mathbf{k}_j^\top$ 는 키-값 쌍을 저장하는 <strong>연상 기억(associative memory)</strong>으로 볼 수 있습니다.
 키가 서로 직교하고 길이가 1이면, $\mathbf{S}\mathbf{k}_i = \mathbf{v}_i$ 로 정확히 꺼낼 수 있습니다.
 문제는 더하기만 한다는 점입니다. 같은 키로 새 값을 저장해도 옛 값이 지워지지 않습니다.
 
@@ -192,8 +192,8 @@ $$
 
 ??? note "수식 배경과 전개: 델타 규칙의 변형과 행렬 경사 하강 유도"
     - **기호와 배경**:
-    - $\mathbf{I}$: 대각선 성분만 1이고 나머지는 모두 0인 **단위 행렬(identity matrix)**입니다. 어떤 행렬에 $\mathbf{I}$를 곱해도 원래 행렬이 나옵니다($\mathbf{S}_{t-1}\mathbf{I} = \mathbf{S}_{t-1}$).
-    - $\beta_t \in (0, 1)$: 0과 1 사이의 스칼라로, 오차를 얼마나 강하게 반영해 덮어쓸지 정하는 **쓰기 강도(학습률)**입니다.
+    - $\mathbf{I}$: 대각선 성분만 1이고 나머지는 모두 0인 <strong>단위 행렬(identity matrix)</strong>입니다. 어떤 행렬에 $\mathbf{I}$를 곱해도 원래 행렬이 나옵니다($\mathbf{S}_{t-1}\mathbf{I} = \mathbf{S}_{t-1}$).
+    - $\beta_t \in (0, 1)$: 0과 1 사이의 스칼라로, 오차를 얼마나 강하게 반영해 덮어쓸지 정하는 <strong>쓰기 강도(학습률)</strong>입니다.
     - $\|\mathbf{a}\|^2$: 벡터 $\mathbf{a}$의 길이(L2 노름)의 제곱으로, 각 성분을 제곱해 모두 더한 값 $\sum_m a_m^2 = \mathbf{a}^\top \mathbf{a}$입니다.
     - $\mathcal{L}_t(\mathbf{S})$: 현재 상태 $\mathbf{S}$가 키 $\mathbf{k}_t$를 받았을 때 내놓는 예측 $\mathbf{S}\mathbf{k}_t$와 목표 값 $\mathbf{v}_t$ 사이의 제곱 오차(손실 함수)입니다. 앞에 $\frac{1}{2}$을 두는 이유는 미분할 때 지수 2가 내려와 약분되게 하기 위함입니다.
     - $\nabla_{\mathbf{S}}\mathcal{L}_t$: 행렬 $\mathbf{S}$의 각 성분이 조금 변할 때 손실 $\mathcal{L}_t$가 얼마나 변하는지 모아 놓은 **기울기(gradient) 행렬**입니다.
@@ -311,7 +311,7 @@ Hugging Face Transformers의 `modeling_qwen3_next.py` 에서 Gated DeltaNet층�
 
     3. 따라서 $\mathbf{k}$ 방향의 고윳값은 $1 - \beta$입니다. $\beta \in (0, 1)$이므로 $|1 - \beta| < 1$이 되어 현재 키 방향의 옛 기억만 축소됩니다.
 
-    4. 둘째, 키와 **수직(직교)**인 임의의 벡터 $\mathbf{u}$($\mathbf{k}^\top\mathbf{u} = 0$)를 곱해 봅니다.
+    4. 둘째, 키와 <strong>수직(직교)</strong>인 임의의 벡터 $\mathbf{u}$($\mathbf{k}^\top\mathbf{u} = 0$)를 곱해 봅니다.
 
     $$
     \big(\mathbf{I} - \beta\mathbf{k}\mathbf{k}^\top\big)\mathbf{u} = \mathbf{u} - \beta\mathbf{k}(\mathbf{k}^\top\mathbf{u}) = \mathbf{u} - \mathbf{0} = 1 \cdot \mathbf{u}
@@ -341,7 +341,7 @@ print(S @ e[0])   # tensor([ 3., -1.,  0.])
 ### KDA: 채널별 망각 게이트
 
 Gated DeltaNet의 $\alpha_t$ 는 헤드마다 스칼라 하나라서, 상태의 모든 키 채널을 같은 비율로 지웁니다.
-Moonshot AI의 **KDA(Kimi Delta Attention)**는 이 스칼라를 채널별 벡터로 바꿉니다: $\mathbf{S}_t = \mathbf{S}_{t-1}\operatorname{Diag}(\boldsymbol{\alpha}_t)(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top) + \beta_t\mathbf{v}_t\mathbf{k}_t^\top$.
+Moonshot AI의 <strong>KDA(Kimi Delta Attention)</strong>는 이 스칼라를 채널별 벡터로 바꿉니다: $\mathbf{S}_t = \mathbf{S}_{t-1}\operatorname{Diag}(\boldsymbol{\alpha}_t)(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top) + \beta_t\mathbf{v}_t\mathbf{k}_t^\top$.
 채널마다 반감기가 달라지므로, 자주 바뀌는 정보는 빨리 지우고 오래 남길 정보는 유지할 수 있습니다.
 Kimi Linear와 Kimi K3는 KDA를 MLA와 3 : 1로 섞습니다. 갱신식, 손계산, 구현, 청크 계산, 캐시 계산은 [9장 KDA](09-kda.md)에서 다룹니다.
 

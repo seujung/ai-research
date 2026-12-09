@@ -49,7 +49,7 @@ $$
     **기호와 배경**
 
     - $\theta \in \mathbb{R}^{d'}$: 정책을 결정하는 $d'$ 차원 실수 파라미터 벡터입니다.
-    - $h(s, a, \theta) \in \mathbb{R}$: 상태 $s$ 에서 행동 $a$ 를 얼마나 좋아하는지를 나타내는 실수 값 **선호도(preference)**입니다. 음수든 아주 큰 양수든 제한이 없습니다.
+    - $h(s, a, \theta) \in \mathbb{R}$: 상태 $s$ 에서 행동 $a$ 를 얼마나 좋아하는지를 나타내는 실수 값 <strong>선호도(preference)</strong>입니다. 음수든 아주 큰 양수든 제한이 없습니다.
     - $\mathbf{x}(s, a)$: 상태-행동 쌍을 나타내는 특징 벡터이며, $\theta^\top \mathbf{x}(s, a) = \sum_{i=1}^{d'} \theta_i x_i(s, a)$ 는 두 벡터의 **내적**입니다.
     - $e^{h}$: 자연상수 $e \approx 2.718$ 을 밑으로 하는 지수 함수입니다. 어떤 실수를 넣어도 항상 양수($> 0$)가 됩니다.
 
@@ -250,7 +250,7 @@ $$
 
     - $\ln x$: 자연로그 $\log_e x$ 입니다. 미분 공식 $\nabla \ln f(\theta) = \frac{\nabla f(\theta)}{f(\theta)}$ 를 **로그-미분 트릭(log-derivative trick)** 또는 스코어 함수(score function)라고 합니다.
     - $G_t$: 시점 $t$ 이후 실제로 얻은 총 보상(이득)이며, 조건부 기댓값이 $\mathbb{E}_\pi[G_t \mid S_t, A_t] = q_\pi(S_t, A_t)$ 입니다.
-    - $\nabla \ln \pi(A_t \mid S_t, \theta)$: 현재 고른 행동의 로그 확률을 가장 빠르게 높이는 방향인 **적격 벡터(eligibility vector)**입니다.
+    - $\nabla \ln \pi(A_t \mid S_t, \theta)$: 현재 고른 행동의 로그 확률을 가장 빠르게 높이는 방향인 <strong>적격 벡터(eligibility vector)</strong>입니다.
 
     **단계별 전개**
 
@@ -443,7 +443,7 @@ TD 오차는 어드밴티지의 불편 추정입니다. 따라서 $\delta_t$ 가
 ??? note "수식 배경과 전개: 액터-크리틱 TD 오차 $\delta_t$가 어드밴티지 추정인 이유"
     **기호와 배경**
 
-    - $A_\pi(s, a) \doteq q_\pi(s, a) - v_\pi(s)$: 상태 $s$ 에서 평균적인 선택($v_\pi(s)$) 대비 행동 $a$ 를 골랐을 때 얼마나 더 이득인지 나타내는 **어드밴티지(advantage)**입니다.
+    - $A_\pi(s, a) \doteq q_\pi(s, a) - v_\pi(s)$: 상태 $s$ 에서 평균적인 선택($v_\pi(s)$) 대비 행동 $a$ 를 골랐을 때 얼마나 더 이득인지 나타내는 <strong>어드밴티지(advantage)</strong>입니다.
     - $\delta_t = R_{t+1} + \gamma \hat v(S_{t+1}, \mathbf{w}) - \hat v(S_t, \mathbf{w})$: 크리틱이 계산하는 1단계 TD 오차입니다.
     - $\mathbb{E}_\pi[\cdot \mid S_t = s, A_t = a]$: 현재 상태 $s$ 와 행동 $a$ 가 주어졌을 때, 다음 보상 $R_{t+1}$ 과 다음 상태 $S_{t+1}$ 에 대해 평균을 낸 조건부 기댓값입니다.
 
@@ -526,7 +526,7 @@ $$
 
     - $\mu_\pi(s)$: 끝없는(연속형) 과제에서 정책 $\pi$ 를 오래 따랐을 때 상태 $s$ 에 머무르는 **정상 분포(stationary distribution)** 비율입니다.
     - $v_\pi^\gamma(s)$: 할인율 $\gamma \in [0, 1)$ 을 적용한 상태 가치 함수입니다.
-    - $r(\pi)$: 정책 $\pi$ 를 따를 때 한 단계당 받는 장기 **평균 보상(average reward)**입니다.
+    - $r(\pi)$: 정책 $\pi$ 를 따를 때 한 단계당 받는 장기 <strong>평균 보상(average reward)</strong>입니다.
 
     **단계별 전개**
 
@@ -733,7 +733,7 @@ $$
 ??? note "수식 배경과 전개: TRPO의 KL 제약·자연 그래디언트와 PPO 클립 목적 함수"
     **기호와 배경**
 
-    - $\mathbb{D}_{\mathrm{KL}}(\pi_{\theta_{\text{old}}} \parallel \pi_\theta)$: 옛 정책과 새 정책 두 확률 분포가 얼마나 다른지 재는 **KL 발산(Kullback-Leibler divergence)**입니다. 두 분포가 같으면 $0$ 입니다.
+    - $\mathbb{D}_{\mathrm{KL}}(\pi_{\theta_{\text{old}}} \parallel \pi_\theta)$: 옛 정책과 새 정책 두 확률 분포가 얼마나 다른지 재는 <strong>KL 발산(Kullback-Leibler divergence)</strong>입니다. 두 분포가 같으면 $0$ 입니다.
     - $r_t(\theta) = \frac{\pi_\theta(A_t \mid S_t)}{\pi_{\theta_{\text{old}}}(A_t \mid S_t)}$: 옛 정책 대비 새 정책의 확률 비율(**중요도 비율**)입니다. $\theta = \theta_{\text{old}}$ 이면 $r_t(\theta) = 1$ 입니다.
     - $\hat A_t$: 크리틱이나 GAE로 추정한 어드밴티지입니다. $\epsilon$ (예: $0.2$)은 비율이 $1$ 에서 너무 멀어지지 않게 막는 **클립(clip) 범위**입니다.
 
@@ -746,7 +746,7 @@ $$
     \max_\theta\; \mathbb{E}_t\big[ r_t(\theta)\,\hat A_t \big] \quad \text{subject to} \quad \mathbb{E}_t\big[ \mathbb{D}_{\mathrm{KL}}(\pi_{\theta_{\text{old}}}(\cdot \mid S_t) \parallel \pi_\theta(\cdot \mid S_t)) \big] \le \delta
     $$
 
-    3. KL 발산을 $\theta_{\text{old}}$ 주위에서 2차 테일러 근사하면 $\mathbb{D}_{\mathrm{KL}} \approx \frac{1}{2}(\theta - \theta_{\text{old}})^\top F (\theta - \theta_{\text{old}})$ 가 됩니다. 여기서 $F$ 는 **피셔 정보 행렬(Fisher information matrix)**입니다. 이 제약을 라그랑주 승수법으로 풀면 갱신 방향은 $F^{-1} \nabla J(\theta)$ (**자연 그래디언트**)가 되지만, 역행렬 $F^{-1}$ 계산이 무겁습니다.
+    3. KL 발산을 $\theta_{\text{old}}$ 주위에서 2차 테일러 근사하면 $\mathbb{D}_{\mathrm{KL}} \approx \frac{1}{2}(\theta - \theta_{\text{old}})^\top F (\theta - \theta_{\text{old}})$ 가 됩니다. 여기서 $F$ 는 <strong>피셔 정보 행렬(Fisher information matrix)</strong>입니다. 이 제약을 라그랑주 승수법으로 풀면 갱신 방향은 $F^{-1} \nabla J(\theta)$ (**자연 그래디언트**)가 되지만, 역행렬 $F^{-1}$ 계산이 무겁습니다.
     4. **PPO** 는 무거운 2차 행렬 $F^{-1}$ 대신, 확률 비율 $r_t(\theta)$ 를 $[1-\epsilon, 1+\epsilon]$ 구간으로 잘라내는 **클립 목적 함수**로 같은 효과를 1차 미분(SGD/Adam)만으로 얻습니다.
 
     $$

@@ -397,7 +397,7 @@ $A v_i = \sigma_i u_i$ 를 행렬로 모으면 $AV = U\Sigma$ 이고, 따라서 
 
     **기호와 배경**
 
-    - $\sigma_i$ (소문자 시그마): 행렬 $A$ 의 $i$ 번째 **특이값(singular value)**으로, $A^\top A$ 의 음이 아닌 고유값 $\lambda_i \ge 0$ 에 제곱근을 씌운 값($\sigma_i = \sqrt{\lambda_i}$)입니다.
+    - $\sigma_i$ (소문자 시그마): 행렬 $A$ 의 $i$ 번째 <strong>특이값(singular value)</strong>으로, $A^\top A$ 의 음이 아닌 고유값 $\lambda_i \ge 0$ 에 제곱근을 씌운 값($\sigma_i = \sqrt{\lambda_i}$)입니다.
     - $\Sigma$ (대문자 시그마): $m \times n$ 직사각 행렬의 왼쪽 위 대각선에 $\sigma_1 \ge \cdots \ge \sigma_r > 0$ 을 배치하고 나머지를 모두 $0$ 으로 채운 행렬입니다.
     - $\delta_{ij}$ (**크로네커 델타, Kronecker delta**): 두 첨자 $i$ 와 $j$ 가 같으면($i = j$) $1$, 다르면($i \neq j$) $0$ 을 뜻하는 약속 기호입니다. 정규 직교 벡터끼리의 내적 $v_i^\top v_j = \delta_{ij}$ 를 한 줄로 쓸 때 사용합니다.
     - $U, V$: 각각 $m \times m$, $n \times n$ 크기의 직교 행렬($U^\top U = I$, $V^\top V = I$)입니다.

@@ -234,7 +234,7 @@ print(gqa(Q, K, V).shape)                                # torch.Size([1, 8, 5, 
 
 디코드 단계에서 KV 헤드 하나를 HBM에서 읽는 데이터는 $2 n d_h b$ 바이트입니다.
 이 KV 헤드를 쓰는 쿼리 헤드가 $r$ 개이면, 읽은 데이터로 계산하는 FLOPs는 약 $4 r n d_h$ 입니다(점수 $2nd_h$, 가중합 $2nd_h$).
-바이트당 연산량, 즉 **산술 강도(arithmetic intensity)**는 다음과 같습니다.
+바이트당 연산량, 즉 <strong>산술 강도(arithmetic intensity)</strong>는 다음과 같습니다.
 
 $$
 \text{산술 강도} \approx \frac{4 r n d_h}{2 n d_h b} = \frac{2r}{b}
@@ -319,7 +319,7 @@ $$
 
 ## 6. 층 간 KV 공유
 
-GQA는 한 층 안에서 헤드끼리 KV를 공유합니다. **층 간 KV 공유(cross-layer KV sharing)**는 층끼리 KV를 공유합니다.
+GQA는 한 층 안에서 헤드끼리 KV를 공유합니다. <strong>층 간 KV 공유(cross-layer KV sharing)</strong>는 층끼리 KV를 공유합니다.
 뒤쪽 층은 키·값 사상 없이, 앞쪽 층이 만든 키와 값을 그대로 씁니다. 쿼리는 층마다 새로 계산합니다.
 
 Gemma 4의 기기용 모델 E2B와 E4B가 이 방법을 씁니다.

@@ -40,7 +40,7 @@ LLM처럼 자연어를 읽지만 글을 쓰지 않습니다.
 > 비정형 상태(state)를 넣으면 타입이 정해진 확률적 판단이 나오는 함수 호출
 > — TypeSafe의 [출시 글](https://typesafe.ai/blog/introducing-system-one-models-and-jev) 요약
 
-TypeSafe는 Jev를 **"똑똑한 if 문(smart if-statements)"**이라고도 설명합니다.
+TypeSafe는 Jev를 <strong>"똑똑한 if 문(smart if-statements)"</strong>이라고도 설명합니다.
 프로그램 안에서 사람의 판단이 필요했던 분기 하나를 모델 호출 하나로 바꾼다는 뜻입니다.
 
 ```mermaid

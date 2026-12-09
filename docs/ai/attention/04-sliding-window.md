@@ -15,7 +15,7 @@ tags:
 
 ## 1. 슬라이딩 창 마스크
 
-**슬라이딩 창 어텐션(sliding window attention, SWA)**은 쿼리 $i$ 가 자기 자신을 포함한 최근 $w$ 개 토큰만 보게 하는 마스크입니다.
+<strong>슬라이딩 창 어텐션(sliding window attention, SWA)</strong>은 쿼리 $i$ 가 자기 자신을 포함한 최근 $w$ 개 토큰만 보게 하는 마스크입니다.
 
 $$
 M_{ij} = \begin{cases} 0 & i - w < j \le i \\ -\infty & \text{그 밖} \end{cases}
@@ -200,7 +200,7 @@ for L in range(1, 4):
 
 ## 3. 링 버퍼 KV 캐시
 
-로컬층은 최근 $w$ 개 토큰의 키·값만 필요합니다. 따라서 캐시를 크기 $w$ 의 **링 버퍼(ring buffer)**로 만듭니다.
+로컬층은 최근 $w$ 개 토큰의 키·값만 필요합니다. 따라서 캐시를 크기 $w$ 의 <strong>링 버퍼(ring buffer)</strong>로 만듭니다.
 
 1. 슬롯 $w$ 개짜리 배열을 미리 잡습니다.
 2. 토큰 $t$ 의 키·값은 슬롯 $t \bmod w$ 에 씁니다. 그 슬롯에 있던 토큰 $t - w$ 의 키·값은 덮어써집니다.

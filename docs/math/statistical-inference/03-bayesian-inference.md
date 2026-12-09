@@ -36,7 +36,7 @@ $$
 \frac{g(\theta_1 \mid x)}{g(\theta_2 \mid x)} = \frac{g(\theta_1)}{g(\theta_2)} \cdot \frac{f_{\theta_1}(x)}{f_{\theta_2}(x)}
 $$
 
-즉 **"사후 오즈비는 사전 오즈비와 우도비의 곱"**입니다.
+즉 <strong>"사후 오즈비는 사전 오즈비와 우도비의 곱"</strong>입니다.
 
 ??? note "수식 배경과 전개: 조건부 확률에서 베이즈 정리와 오즈비 공식 유도"
 

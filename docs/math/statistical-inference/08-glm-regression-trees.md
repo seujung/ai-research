@@ -68,7 +68,7 @@ tags:
 
     - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [2. 선형 분류와 소프트맥스 회귀](../../ai/d2l/02-linear-classification.md)
 
-관측 비율 $p_i = y_i / n_i$와 적합 확률 $\hat{\pi}_i$ 사이의 거리는 이항 **이탈도(deviance)**로 잽니다.
+관측 비율 $p_i = y_i / n_i$와 적합 확률 $\hat{\pi}_i$ 사이의 거리는 이항 <strong>이탈도(deviance)</strong>로 잽니다.
 
 $$
 D(p_i, \hat{\pi}_i) = 2n_i\left[p_i \log\left(\frac{p_i}{\hat{\pi}_i}\right) + (1 - p_i)\log\left(\frac{1 - p_i}{1 - \hat{\pi}_i}\right)\right]
@@ -106,7 +106,7 @@ $$
 
 ## 8.2 일반화 선형 모형 (Generalized Linear Models)
 
-넬더와 웨더번(Nelder & Wedderburn 1972)이 정립한 **일반화 선형 모형(GLM)**은 정규, 푸아송, 이항, 감마 분포를 하나의 단일 모수 지수족으로 통합합니다.
+넬더와 웨더번(Nelder & Wedderburn 1972)이 정립한 <strong>일반화 선형 모형(GLM)</strong>은 정규, 푸아송, 이항, 감마 분포를 하나의 단일 모수 지수족으로 통합합니다.
 
 $$
 f_\lambda(y) = e^{\lambda y - \gamma(\lambda)} f_0(y)
@@ -152,13 +152,13 @@ $$
     H(\boldsymbol{\alpha}) = \frac{\partial^2 \ell}{\partial \boldsymbol{\alpha}\,\partial \boldsymbol{\alpha}'} = -\sum_{i=1}^N \sigma_i^2 \boldsymbol{x}_i \boldsymbol{x}_i' = -\boldsymbol{X}'\boldsymbol{\Sigma}(\boldsymbol{\alpha})\boldsymbol{X}
     $$
 
-    분산 $\sigma_i^2 \ge 0$ 이므로 $H(\boldsymbol{\alpha})$ 는 항상 음의 준정부호(로그우도가 오목함수)이며, $\sigma_i^2 > 0$ 이고 $\boldsymbol{X}$ 의 열들이 선형 독립이면 음의 정부호가 되어 최댓값이 존재할 때 유일합니다. 뉴턴–랩슨 갱신식 $\boldsymbol{\alpha}^{\text{new}} = \boldsymbol{\alpha} - H^{-1}\nabla\ell = \boldsymbol{\alpha} + (\boldsymbol{X}'\boldsymbol{\Sigma}\boldsymbol{X})^{-1}\boldsymbol{X}'(\boldsymbol{y} - \boldsymbol{\mu})$ 는 가중치 $\boldsymbol{\Sigma}$ 를 바꿔 가며 푸는 **반복 가중 최소제곱(IRLS)**이며, 역정보행렬 $\mathcal{I}^{-1} = (\boldsymbol{X}'\boldsymbol{\Sigma}\boldsymbol{X})^{-1}$ 이 $\hat{\boldsymbol{\alpha}}$ 의 점근 공분산이 됩니다.
+    분산 $\sigma_i^2 \ge 0$ 이므로 $H(\boldsymbol{\alpha})$ 는 항상 음의 준정부호(로그우도가 오목함수)이며, $\sigma_i^2 > 0$ 이고 $\boldsymbol{X}$ 의 열들이 선형 독립이면 음의 정부호가 되어 최댓값이 존재할 때 유일합니다. 뉴턴–랩슨 갱신식 $\boldsymbol{\alpha}^{\text{new}} = \boldsymbol{\alpha} - H^{-1}\nabla\ell = \boldsymbol{\alpha} + (\boldsymbol{X}'\boldsymbol{\Sigma}\boldsymbol{X})^{-1}\boldsymbol{X}'(\boldsymbol{y} - \boldsymbol{\mu})$ 는 가중치 $\boldsymbol{\Sigma}$ 를 바꿔 가며 푸는 <strong>반복 가중 최소제곱(IRLS)</strong>이며, 역정보행렬 $\mathcal{I}^{-1} = (\boldsymbol{X}'\boldsymbol{\Sigma}\boldsymbol{X})^{-1}$ 이 $\hat{\boldsymbol{\alpha}}$ 의 점근 공분산이 됩니다.
 
     5. **한 줄 직관**: GLM의 우도 방정식은 "예측 오차 $\boldsymbol{y} - \boldsymbol{\mu}$ 가 설명변수 $\boldsymbol{X}$ 와 직교한다"는 최소제곱의 기하학을 지수족 전체로 확장하며, 분산 $\boldsymbol{\Sigma}$ 로 가중치를 조절해 반복 계산으로 해를 찾습니다.
 
     - **관련 기초 문서**: [5. 모수 모형과 지수족](05-parametric-exponential-families.md), [다변수 미적분과 행렬 미분](../matrix-calculus/index.md), [볼록 최적화](../convex-optimization/index.md)
 
-기댓값 $\mu = \dot{\gamma}(\lambda)$로 지수족 밀도를 다시 쓰면 **호프딩 보조정리(Hoeffding's lemma)**가 성립합니다.
+기댓값 $\mu = \dot{\gamma}(\lambda)$로 지수족 밀도를 다시 쓰면 <strong>호프딩 보조정리(Hoeffding's lemma)</strong>가 성립합니다.
 
 $$
 f_\mu(y) = f_y(y)\,e^{-D(y, \mu)/2}
@@ -210,7 +210,7 @@ $$
 
 ## 8.4 회귀 트리 (Regression Trees)
 
-회귀 규칙 $r_{\boldsymbol{d}}(x)$는 크게 예측(prediction), 기댓값 곡면 $S = \{E(y \mid x)\}$ 추정(estimation), 그리고 설명(explanation)의 세 가지 목적으로 쓰입니다. 브레이먼 등(Breiman et al. 1984)의 **회귀 트리(CART)**는 변수의 구간을 반복적으로 이진 분할(recursive partitioning)합니다.
+회귀 규칙 $r_{\boldsymbol{d}}(x)$는 크게 예측(prediction), 기댓값 곡면 $S = \{E(y \mid x)\}$ 추정(estimation), 그리고 설명(explanation)의 세 가지 목적으로 쓰입니다. 브레이먼 등(Breiman et al. 1984)의 <strong>회귀 트리(CART)</strong>는 변수의 구간을 반복적으로 이진 분할(recursive partitioning)합니다.
 
 노드 $k$의 관측치 $N_k$개를 특정 변수 임계값으로 왼쪽($N_{kl}$, 평균 $m_{kl}$)과 오른쪽($N_{kr}$, 평균 $m_{kr}$)으로 나눌 때, 두 하위 노드의 잔차 제곱합 합계 $s_{k,\text{left}}^2 + s_{k,\text{right}}^2$를 최소화하는 분할을 택합니다. 이는 다음 분산 감소량을 최대화하는 것과 같습니다.
 

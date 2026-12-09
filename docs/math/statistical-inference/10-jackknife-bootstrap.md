@@ -91,7 +91,7 @@ $$
 
 ## 10.2 비모수 부트스트랩 (The Nonparametric Bootstrap)
 
-1979년 에프론(Bradley Efron)이 제안한 **비모수 부트스트랩**은 미지의 모집단 분포 $F$를 각 관측치에 $1/n$의 확률 질량을 부여한 **경험분포 $\hat{F}$**로 대체하는 플러그인(plug-in) 원리를 따릅니다. $\hat{F}$에서 크기 $n$의 부트스트랩 표본 $\boldsymbol{x}^{*b} = (x_1^{*b}, \dots, x_n^{*b})$를 복원추출로 $B$번 생성한 뒤, 각 표본의 통계량 $\hat{\theta}^{*b} = s(\boldsymbol{x}^{*b})$를 계산하여 표준오차를 얻습니다.
+1979년 에프론(Bradley Efron)이 제안한 **비모수 부트스트랩**은 미지의 모집단 분포 $F$를 각 관측치에 $1/n$의 확률 질량을 부여한 <strong>경험분포 $\hat{F}$</strong>로 대체하는 플러그인(plug-in) 원리를 따릅니다. $\hat{F}$에서 크기 $n$의 부트스트랩 표본 $\boldsymbol{x}^{*b} = (x_1^{*b}, \dots, x_n^{*b})$를 복원추출로 $B$번 생성한 뒤, 각 표본의 통계량 $\hat{\theta}^{*b} = s(\boldsymbol{x}^{*b})$를 계산하여 표준오차를 얻습니다.
 
 $$
 \widehat{\mathrm{se}}_{\mathrm{boot}} = \left[\frac{1}{B - 1}\sum_{b=1}^B \left(\hat{\theta}^{*b} - \hat{\theta}^{*\cdot}\right)^2\right]^{1/2}, \qquad \hat{\theta}^{*\cdot} = \frac{1}{B}\sum_{b=1}^B \hat{\theta}^{*b}
@@ -259,7 +259,7 @@ $$
 
 ## 10.5 영향 함수와 로버스트 추정 (Influence Functions and Robust Estimation)
 
-통계량 $T(F)$에 점 $x$의 질량을 아주 조금($\epsilon$) 섞었을 때의 민감도를 **영향 함수(influence function)**라 합니다.
+통계량 $T(F)$에 점 $x$의 질량을 아주 조금($\epsilon$) 섞었을 때의 민감도를 <strong>영향 함수(influence function)</strong>라 합니다.
 
 $$
 \mathrm{IF}(x) = \lim_{\epsilon \to 0} \frac{T((1 - \epsilon)F + \epsilon \delta_x) - T(F)}{\epsilon}
@@ -329,4 +329,4 @@ $$
 | **모수적 부트스트랩** | 적합 모형 $f_{\hat{\mu}}$에서 표본을 생성해 분산 정규화 | `gfr` $\mathrm{df}=4$: 모수 $1.79$ vs 비모수 $4.35$ |
 | **영향 함수** | 이상치 민감도 측정 및 로버스트 절사평균 평가 | `ALL` $\alpha=0.2$ 절사평균 $\mathrm{sd}=0.035$ (최소) |
 
-10장에서는 재표집으로 표준오차를 구하는 방법을 살펴보았습니다. 11장에서는 부트스트랩 분포를 한 걸음 더 밀고 나가 정확한 비모수 **신뢰구간(BCa 등)**을 구성하는 기법을 다룹니다.
+10장에서는 재표집으로 표준오차를 구하는 방법을 살펴보았습니다. 11장에서는 부트스트랩 분포를 한 걸음 더 밀고 나가 정확한 비모수 <strong>신뢰구간(BCa 등)</strong>을 구성하는 기법을 다룹니다.

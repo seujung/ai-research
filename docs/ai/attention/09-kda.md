@@ -10,7 +10,7 @@ tags:
 # 9. KDA: Kimi Delta Attention
 
 [7장](07-linear-attention.md)의 Gated DeltaNet은 망각 게이트 $\alpha_t$ 하나로 상태 전체를 같은 비율로 지웁니다.
-**KDA(Kimi Delta Attention)**는 이 스칼라를 키 채널마다 다른 값으로 바꿉니다. 자주 바뀌는 정보는 빨리 지우고, 오래 남길 정보는 거의 지우지 않을 수 있습니다.
+<strong>KDA(Kimi Delta Attention)</strong>는 이 스칼라를 키 채널마다 다른 값으로 바꿉니다. 자주 바뀌는 정보는 빨리 지우고, 오래 남길 정보는 거의 지우지 않을 수 있습니다.
 Moonshot AI는 KDA를 MLA와 3 : 1로 섞은 Kimi Linear(48B, 활성 3B)를 2025. 10. 공개했고, 같은 구조를 Kimi K3(2.8T)까지 키웠습니다.
 이 장은 KDA의 갱신식, 구현 세부, 청크 병렬 계산, Kimi Linear의 구성과 보고된 결과를 다룹니다.
 
@@ -135,7 +135,7 @@ KDA는 채널마다 반감기를 따로 정합니다. 반감기는 $\ln 0.5 / \l
 ??? note "수식 배경과 전개: 감쇠율 $\alpha$ 로부터 채널 반감기 구하기"
     - **기호와 배경**:
     - $\alpha \in (0, 1)$: 한 토큰이 지날 때마다 특정 채널의 기억 크기에 곱해지는 유지 비율입니다.
-    - $T$: 처음 저장한 기억의 크기가 절반($0.5$, 곧 $50\%$)으로 줄어드는 데 걸리는 토큰 수, 즉 **반감기(half-life)**입니다.
+    - $T$: 처음 저장한 기억의 크기가 절반($0.5$, 곧 $50\%$)으로 줄어드는 데 걸리는 토큰 수, 즉 <strong>반감기(half-life)</strong>입니다.
     - $\ln$: 밑이 자연상수 $e \approx 2.718$인 자연로그입니다. 로그 법칙 $\ln(\alpha^T) = T\ln\alpha$를 쓰면 거듭제곱의 지수 $T$를 앞으로 끌어내릴 수 있습니다.
     - 왜 반감기를 계산할까요? $\alpha = 0.98$과 $\alpha = 0.995$는 숫자만 보면 차이가 작아 보여도, 여러 토큰이 거듭 곱해지는 순환 구조에서는 기억 수명이 몇 배씩 달라지기 때문입니다.
 
@@ -278,7 +278,7 @@ $\mathbf{M}_t$ 는 대각 행렬에서 랭크 1 행렬을 뺀 **DPLR(Diagonal-Pl
     - **기호와 배경**:
     - $\odot$(아다마르 곱): 같은 차원의 두 벡터 $\boldsymbol{\alpha}_t$와 $\mathbf{k}_t$에서 $j$번째 원소끼리 곱해 새 벡터 $(\alpha_{t,1}k_{t,1}, \dots, \alpha_{t,d_k}k_{t,d_k})^\top$을 만드는 연산입니다.
     - DPLR(Diagonal-Plus-Low-Rank): "대각 행렬($\operatorname{Diag}(\boldsymbol{\alpha}_t)$) + 랭크가 낮은 행렬($-\mathbf{a}_t\mathbf{b}_t^\top$)" 꼴로 분해되는 행렬을 뜻합니다.
-    - $\mathbf{M}_t$: 직전 상태 $\mathbf{S}_{t-1}^\top$을 다음 시점으로 넘길 때 왼쪽에서 곱해지는 선형 **상태 전이 행렬(transition matrix)**입니다.
+    - $\mathbf{M}_t$: 직전 상태 $\mathbf{S}_{t-1}^\top$을 다음 시점으로 넘길 때 왼쪽에서 곱해지는 선형 <strong>상태 전이 행렬(transition matrix)</strong>입니다.
     - 왜 DPLR 꼴로 정리할까요? $\mathbf{S}_t^\top = \mathbf{M}_t\mathbf{S}_{t-1}^\top + \mathbf{B}_t$ 형태의 일차 선형 점화식으로 묶어 두어야, 일반 DPLR 청크 알고리즘과 구조를 비교하고 KDA만의 단순화 조건을 쓸 수 있기 때문입니다.
 
     - **단계별 전개**:

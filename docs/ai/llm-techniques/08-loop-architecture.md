@@ -10,8 +10,8 @@ tags:
 # 8. 루프 아키텍처
 
 일반 트랜스포머는 층마다 고유 가중치를 두고 토큰을 한 번만 통과시킵니다.
-**루프 아키텍처(Loop Architecture)**는 공유 층 블록을 여러 번 반복 실행해 매개변수를 늘리지 않고 연산 깊이를 키웁니다.
-이 구조는 문맥에 추론 토큰을 길게 출력하는 대신 은닉 상태 안에서 계산을 반복하므로 **잠재 공간 추론(latent reasoning)**이라고도 부릅니다.
+<strong>루프 아키텍처(Loop Architecture)</strong>는 공유 층 블록을 여러 번 반복 실행해 매개변수를 늘리지 않고 연산 깊이를 키웁니다.
+이 구조는 문맥에 추론 토큰을 길게 출력하는 대신 은닉 상태 안에서 계산을 반복하므로 <strong>잠재 공간 추론(latent reasoning)</strong>이라고도 부릅니다.
 이 장은 가중치 공유 방식, 반복 실행 안정화, KV 캐시와 희소 인덱스 재사용을 수식으로 설명합니다.
 이어서 학습 및 깊이 조절 전략과 대표 모델을 수치 예시로 비교합니다.
 
@@ -58,7 +58,7 @@ tags:
 
 현대 루프 언어 모델은 전체 층을 똑같이 반복하지 않습니다.
 대부분 세 구간으로 나뉩니다.
-입력 임베딩을 잠재 공간으로 옮기는 **Prelude($\mathcal{P}$)**, 가중치를 공유해 $K$회 반복하는 **Loop Block($\mathcal{R}$)**, 다음 토큰 분포를 만드는 **Coda($\mathcal{C}$)**입니다.
+입력 임베딩을 잠재 공간으로 옮기는 **Prelude($\mathcal{P}$)**, 가중치를 공유해 $K$회 반복하는 **Loop Block($\mathcal{R}$)**, 다음 토큰 분포를 만드는 <strong>Coda($\mathcal{C}$)</strong>입니다.
 
 $$
 \mathbf{h}^{(0)} = \mathcal{P}(\mathbf{x}),\qquad
@@ -207,7 +207,7 @@ Z.ai의 GLM-5.4 분석에 따르면 학습된 게이트는 회차별 역할 분�
 
     - **관련 기초 문서**: [6. AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [4. 노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [4. 연속 시스템의 이산화: ZOH와 쌍선형 변환](../../math/differential-equations/04-discretization-zoh.md)
 
-다른 안정화 기법으로 **층별 LoRA 완화(Layer-wise LoRA)**도 있습니다.
+다른 안정화 기법으로 <strong>층별 LoRA 완화(Layer-wise LoRA)</strong>도 있습니다.
 Relaxed Recursive Transformers는 공유 가중치 $\mathbf{W}_{\text{shared}}$ 에 반복별 저랭크 행렬 $\Delta\mathbf{W}^{(r)} = \mathbf{A}^{(r)}\mathbf{B}^{(r)}$ 를 더해, 적은 추가 매개변수로 반복 회차마다 미세한 역할 분화를 허용합니다.
 
 ### 손계산 수치 예시

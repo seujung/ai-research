@@ -10,7 +10,7 @@ tags:
 
 [3장](03-mqa-gqa.md)의 GQA는 KV 헤드 수를 줄여서 KV 캐시를 줄였습니다. 대신 여러 쿼리 헤드가 같은 키를 봐야 했습니다.
 [4장](04-sliding-window.md)의 슬라이딩 창은 저장하는 토큰 수를 줄였습니다. 대신 먼 토큰을 직접 보지 못했습니다.
-이 장의 **MLA(multi-head latent attention)**는 세 번째 방법입니다. 토큰마다 작은 잠재 벡터 하나만 저장하고, 헤드별 키와 값은 그 벡터에서 복원합니다.
+이 장의 <strong>MLA(multi-head latent attention)</strong>는 세 번째 방법입니다. 토큰마다 작은 잠재 벡터 하나만 저장하고, 헤드별 키와 값은 그 벡터에서 복원합니다.
 DeepSeek-V2에서 처음 나왔고, DeepSeek-V3, V3.2와 GLM-5가 씁니다.
 
 이 장의 질문은 셋입니다.
@@ -148,7 +148,7 @@ $$
 $$
 
 쿼리를 잠재 공간으로 한 번 옮기면($\tilde{\mathbf{q}}$), 모든 이전 토큰의 잠재 벡터 $\mathbf{c}_j^{KV}$ 와 바로 내적할 수 있습니다.
-쿼리도 $\mathbf{q}_{t,i}^C = \mathbf{W}_i^{UQ}\mathbf{c}_t^Q$ 이므로, $\mathbf{W}_i^{UK\top}\mathbf{W}_i^{UQ}$ 를 미리 곱해 하나의 행렬로 둘 수도 있습니다. 이것을 **흡수(absorption)**라고 합니다.
+쿼리도 $\mathbf{q}_{t,i}^C = \mathbf{W}_i^{UQ}\mathbf{c}_t^Q$ 이므로, $\mathbf{W}_i^{UK\top}\mathbf{W}_i^{UQ}$ 를 미리 곱해 하나의 행렬로 둘 수도 있습니다. 이것을 <strong>흡수(absorption)</strong>라고 합니다.
 
 값 쪽도 같습니다. 헤드 출력은 $\sum_j a_{tj}\mathbf{W}_i^{UV}\mathbf{c}_j^{KV} = \mathbf{W}_i^{UV}\sum_j a_{tj}\mathbf{c}_j^{KV}$ 입니다.
 잠재 벡터를 먼저 가중합하고, $\mathbf{W}_i^{UV}$ 는 출력 사상 $\mathbf{W}^O$ 와 합쳐 둡니다.

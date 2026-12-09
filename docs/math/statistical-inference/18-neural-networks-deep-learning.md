@@ -10,7 +10,7 @@ tags:
 
 # 18장. 신경망과 딥러닝
 
-1980년대 중반 보편 근사기(universal approximator)로 등장한 신경망은 1990년대 중반 부스팅과 서포트 벡터 머신(SVM)에 밀려 주춤했습니다. 그러나 2010년 이후 대규모 연산 자원, 드롭아웃 같은 새 정규화 기법, 합성곱 구조가 결합되면서 **딥러닝(deep learning)**으로 부활했습니다. 이 장은 순방향 신경망과 역전파 알고리즘, 비지도 오토인코더, 그리고 이미지 인식용 합성곱 신경망(CNN)의 작동 원리와 정규화 해석을 다룹니다.
+1980년대 중반 보편 근사기(universal approximator)로 등장한 신경망은 1990년대 중반 부스팅과 서포트 벡터 머신(SVM)에 밀려 주춤했습니다. 그러나 2010년 이후 대규모 연산 자원, 드롭아웃 같은 새 정규화 기법, 합성곱 구조가 결합되면서 <strong>딥러닝(deep learning)</strong>으로 부활했습니다. 이 장은 순방향 신경망과 역전파 알고리즘, 비지도 오토인코더, 그리고 이미지 인식용 합성곱 신경망(CNN)의 작동 원리와 정규화 해석을 다룹니다.
 
 !!! info "원문과 자료"
     - 교재: Bradley Efron & Trevor Hastie, *Computer Age Statistical Inference*, Chapter 18: Neural Networks and Deep Learning (pp. 351–374)
@@ -69,7 +69,7 @@ $$
 
 가중치 감쇠(weight decay)는 리지 벌점과 같은 $J(\mathcal{W}) = \frac{1}{2} \sum_{k, j, \ell} (w_{\ell j}^{(k)})^2$입니다.
 
-이 목적함수의 기울기는 **역전파(backpropagation)**로 효율적으로 계산합니다. 순전파로 각 층의 $z^{(k)}, a^{(k)}$를 저장한 뒤, 출력층부터 거꾸로 오차 신호 $\delta^{(k)}$를 전파합니다(제곱오차 손실 기준).
+이 목적함수의 기울기는 <strong>역전파(backpropagation)</strong>로 효율적으로 계산합니다. 순전파로 각 층의 $z^{(k)}, a^{(k)}$를 저장한 뒤, 출력층부터 거꾸로 오차 신호 $\delta^{(k)}$를 전파합니다(제곱오차 손실 기준).
 
 $$
 \delta^{(K)} = -\left(y - a^{(K)}\right) \circ \dot{g}^{(K)}\left(z^{(K)}\right), \qquad \delta^{(k)} = \left(W^{(k)'} \delta^{(k+1)}\right) \circ \dot{g}^{(k)}\left(z^{(k)}\right)
@@ -162,7 +162,7 @@ $$
 
 ## 18.4 딥러닝과 합성곱 신경망(CNN)
 
-`CIFAR-100`은 $32 \times 32 \times 3$(RGB) 컬러 이미지 $60,000$장(훈련 $50,000$, 검증 $10,000$)을 $100$개 세부 클래스($20$개 상위 범주 $\times$ $5$개)로 분류하는 문제입니다. 무작위 추측의 오차율은 $99\%$입니다. 이미지처럼 격자 구조와 평행 이동 불변성이 있는 데이터에서는 **합성곱 신경망(Convolutional Neural Network, CNN)**이 완전연결망보다 훨씬 적은 모수로 높은 성능을 냅니다.
+`CIFAR-100`은 $32 \times 32 \times 3$(RGB) 컬러 이미지 $60,000$장(훈련 $50,000$, 검증 $10,000$)을 $100$개 세부 클래스($20$개 상위 범주 $\times$ $5$개)로 분류하는 문제입니다. 무작위 추측의 오차율은 $99\%$입니다. 이미지처럼 격자 구조와 평행 이동 불변성이 있는 데이터에서는 <strong>합성곱 신경망(Convolutional Neural Network, CNN)</strong>이 완전연결망보다 훨씬 적은 모수로 높은 성능을 냅니다.
 
 <figure markdown>
 ![18장: 순방향 신경망, 역전파, 그리고 합성곱 신경망(CNN)](images/ch18-nn-cnn-autoencoder.svg)

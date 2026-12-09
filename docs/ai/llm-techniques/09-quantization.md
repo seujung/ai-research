@@ -12,7 +12,7 @@ tags:
 # 9. 양자화
 
 대형 언어 모델(LLM)의 가중치와 활성값은 기본적으로 16비트 부동소수점(FP16 또는 BF16)으로 저장됩니다.
-**양자화(Quantization)**는 이 수를 8비트나 4비트처럼 더 적은 비트의 정수 또는 저정밀도 부동소수점으로 표현해 모델 크기와 메모리 전송량을 줄이는 기법입니다.
+<strong>양자화(Quantization)</strong>는 이 수를 8비트나 4비트처럼 더 적은 비트의 정수 또는 저정밀도 부동소수점으로 표현해 모델 크기와 메모리 전송량을 줄이는 기법입니다.
 품질 손실을 작게 유지하면서 더 작은 GPU에 모델을 올립니다.
 동시에 토큰 생성 속도도 높입니다.
 이 장은 양자화의 원리와 이상치 문제, PTQ·QAT·QLoRA의 차이를 설명합니다.
@@ -84,7 +84,7 @@ BF16은 FP32와 같은 8비트 지수를 유지해 표현 범위(dynamic range)�
 ### 대칭 양자화와 비대칭 양자화
 
 균일 양자화(uniform quantization)는 연속적인 부동소수점 구간을 일정 간격의 정수 격자에 사상합니다.
-**대칭 양자화(symmetric quantization)**는 0을 격자 중심에 두고 블록마다 스케일 $s$ 하나만 둡니다.
+<strong>대칭 양자화(symmetric quantization)</strong>는 0을 격자 중심에 두고 블록마다 스케일 $s$ 하나만 둡니다.
 $b$비트 부호 있는 정수 범위 $[-2^{b-1}+1,\, 2^{b-1}-1]$를 쓰면 양자화와 역양자화(dequantization)는 다음과 같습니다.
 
 $$
@@ -128,7 +128,7 @@ $$
 
     - **관련 기초 문서**: [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [2. 반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
 
-**비대칭 양자화(asymmetric quantization)**는 영점(zero-point) $z$를 더해 분포가 한쪽으로 치우친 구간(예: ReLU 출력 $[0, 6]$)도 낭비 없이 채웁니다.
+<strong>비대칭 양자화(asymmetric quantization)</strong>는 영점(zero-point) $z$를 더해 분포가 한쪽으로 치우친 구간(예: ReLU 출력 $[0, 6]$)도 낭비 없이 채웁니다.
 
 $$
 s = \frac{x_{\max} - x_{\min}}{2^{b} - 1}, \qquad
@@ -222,7 +222,7 @@ LLM.int8(), SmoothQuant, AWQ 같은 주요 기법은 대부분 이 활성값 이
 ## 3. PTQ, QAT, QLoRA
 
 양자화 모델을 얻는 경로는 두 가지입니다.
-학습이 끝난 뒤 변환하는 **사후 양자화(PTQ)**와 학습 과정에 오차를 반영하는 **양자화 인식 학습(QAT)**입니다.
+학습이 끝난 뒤 변환하는 <strong>사후 양자화(PTQ)</strong>와 학습 과정에 오차를 반영하는 <strong>양자화 인식 학습(QAT)</strong>입니다.
 
 <figure markdown>
 ![PTQ와 QAT의 양자화 절차 비교](images/t09-ptq-vs-qat.svg)
@@ -243,9 +243,9 @@ PTQ는 이미 학습된 모델의 가중치만 변환하므로 재학습이 필�
 
 ### 양자화 인식 학습 (QAT: Quantization-Aware Training)
 
-QAT는 학습 또는 미세조정 중 순전파에서 가중치와 활성값을 둥글게 반올림했다가 다시 푸는 **가짜 양자화(fake quantization)**를 적용합니다.
+QAT는 학습 또는 미세조정 중 순전파에서 가중치와 활성값을 둥글게 반올림했다가 다시 푸는 <strong>가짜 양자화(fake quantization)</strong>를 적용합니다.
 반올림 함수 $\text{round}(\cdot)$는 계단 함수이므로 거의 모든 지점에서 미분값이 0이어서 역전파 기울기가 끊어집니다.
-이를 우회하기 위해 역전파에서는 기울기를 항등 함수처럼 통과시키는 **직통 추정기(STE: Straight-Through Estimator)**를 씁니다.
+이를 우회하기 위해 역전파에서는 기울기를 항등 함수처럼 통과시키는 <strong>직통 추정기(STE: Straight-Through Estimator)</strong>를 씁니다.
 
 $$
 \hat{w} = s \cdot \text{clamp}\!\left(\text{round}\!\left(\frac{w}{s}\right),\, -q_{\max},\, q_{\max}\right)
@@ -306,7 +306,7 @@ QAT는 한 번의 학습 비용이 듭니다.
 
 ### QLoRA: 양자화된 기반 모델 위의 파인튜닝
 
-**QLoRA**(Dettmers et al., 2023)는 기반 모델 가중치를 4비트 **NF4(NormalFloat 4)**로 동결하고, 그 위에 16비트(BF16) LoRA 어댑터만 붙여 학습합니다.
+**QLoRA**(Dettmers et al., 2023)는 기반 모델 가중치를 4비트 <strong>NF4(NormalFloat 4)</strong>로 동결하고, 그 위에 16비트(BF16) LoRA 어댑터만 붙여 학습합니다.
 순전파 때 4비트 가중치를 즉석에서 BF16으로 역양자화해 LoRA 출력과 더합니다.
 
 $$
@@ -316,7 +316,7 @@ $$
 NF4는 사전학습된 신경망 가중치가 0 중심 정규분포 $\mathcal{N}(0, \sigma^2)$를 따른다는 점에 착안한 비균일 4비트 자료형입니다.
 균일 격자 대신 표준정규분포의 분위수 함수 $Q_X$를 씁니다.
 16개 구간이 같은 확률 질량을 갖도록 격자점을 배치합니다.
-또한 QLoRA는 블록 크기 64의 FP32 스케일 상수($c_1$, 원소당 0.5비트 오버헤드)를 다시 8비트로 양자화하는 **이중 양자화(Double Quantization)**를 도입했습니다.
+또한 QLoRA는 블록 크기 64의 FP32 스케일 상수($c_1$, 원소당 0.5비트 오버헤드)를 다시 8비트로 양자화하는 <strong>이중 양자화(Double Quantization)</strong>를 도입했습니다.
 256블록마다 32비트 2차 스케일을 두어 스케일 오버헤드를 원소당 $8/64 + 32/(64 \times 256) \approx 0.127$비트로 줄였습니다.
 이 조합으로 65B 모델의 파인튜닝을 단일 48 GB GPU에서 수행할 수 있게 되었습니다.
 

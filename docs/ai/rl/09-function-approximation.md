@@ -126,7 +126,7 @@ $$
     **단계별 전개**
 
     1. 샘플 하나의 손실을 $f(\mathbf{w}) = \frac{1}{2}\big[ v_\pi(S_t) - \hat v(S_t, \mathbf{w}) \big]^2$로 둡니다. 앞에 $\frac{1}{2}$을 곱한 것은 미분할 때 튀어나오는 계수 $2$를 약분해 식을 깔끔하게 만들기 위함입니다.
-    2. $i$번째 가중치 $w_i$에 대해 **연쇄 법칙(chain rule)**으로 편미분합니다. 겉함수 $(\cdot)^2$을 미분하고, 속함수 $v_\pi(S_t) - \hat v(S_t, \mathbf{w})$를 $w_i$로 미분해 곱합니다(이때 $v_\pi(S_t)$는 $\mathbf{w}$와 무관한 상수이므로 미분하면 0입니다).
+    2. $i$번째 가중치 $w_i$에 대해 <strong>연쇄 법칙(chain rule)</strong>으로 편미분합니다. 겉함수 $(\cdot)^2$을 미분하고, 속함수 $v_\pi(S_t) - \hat v(S_t, \mathbf{w})$를 $w_i$로 미분해 곱합니다(이때 $v_\pi(S_t)$는 $\mathbf{w}$와 무관한 상수이므로 미분하면 0입니다).
 
     $$
     \frac{\partial f}{\partial w_i} = \frac{1}{2} \cdot 2 \big[ v_\pi(S_t) - \hat v(S_t, \mathbf{w}) \big] \cdot \left( -\frac{\partial \hat v(S_t, \mathbf{w})}{\partial w_i} \right)
@@ -246,9 +246,9 @@ $$
 ??? note "수식 배경과 전개: 선형 근사의 내적과 그래디언트"
     **기호와 배경**
 
-    - $\mathbf{x}(s) = (x_1(s), \ldots, x_d(s))^\top \in \mathbb{R}^d$: 상태 $s$를 $d$개의 숫자로 요약해 표현한 **특징 벡터(feature vector)**입니다.
+    - $\mathbf{x}(s) = (x_1(s), \ldots, x_d(s))^\top \in \mathbb{R}^d$: 상태 $s$를 $d$개의 숫자로 요약해 표현한 <strong>특징 벡터(feature vector)</strong>입니다.
     - $\top$ (전치, transpose): 세로로 세워진 열벡터를 가로로 눕힌 행벡터로 바꾸는 기호입니다.
-    - $\mathbf{w}^\top \mathbf{x}(s)$: 두 벡터의 대응하는 성분끼리 곱해 모두 더한 **내적(inner product)**입니다.
+    - $\mathbf{w}^\top \mathbf{x}(s)$: 두 벡터의 대응하는 성분끼리 곱해 모두 더한 <strong>내적(inner product)</strong>입니다.
 
     **단계별 전개**
 
@@ -292,7 +292,7 @@ $$
     **기호와 배경**
 
     - $\mathbf{x}_t \doteq \mathbf{x}(S_t)$: 시각 $t$ 상태의 특징 벡터(크기 $d \times 1$ 열벡터)입니다.
-    - $\mathbf{x}_t (\mathbf{x}_t - \gamma \mathbf{x}_{t+1})^\top$: 열벡터($d \times 1$)와 행벡터($1 \times d$)의 곱인 **외적(outer product)**으로, 크기가 $d \times d$인 행렬을 만듭니다.
+    - $\mathbf{x}_t (\mathbf{x}_t - \gamma \mathbf{x}_{t+1})^\top$: 열벡터($d \times 1$)와 행벡터($1 \times d$)의 곱인 <strong>외적(outer product)</strong>으로, 크기가 $d \times d$인 행렬을 만듭니다.
     - $A^{-1}$: 행렬 $A$의 **역행렬**로, $A^{-1}A = I$(단위행렬)를 만족합니다.
     - 양의 정부호(positive definite): $0$이 아닌 모든 벡터 $\mathbf{y}$에 대해 $\mathbf{y}^\top A \mathbf{y} > 0$인 성질로, 이 성질이 있으면 오차가 0으로 줄어듭니다.
 

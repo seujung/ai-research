@@ -20,9 +20,9 @@ tags:
 
 ## 16.1 전진 단계적 회귀와 스팸 데이터
 
-가장 직접적인 희소 모형은 크기 $k$인 모든 부분집합 중 잔차제곱합(RSS)을 최소화하는 **최적 부분집합 선택(best-subset selection)**입니다. 하지만 후보 부분집합 수가 $2^p$개이므로 $p > 40$이면 계산이 NP-완전 문제로 치닫습니다.
+가장 직접적인 희소 모형은 크기 $k$인 모든 부분집합 중 잔차제곱합(RSS)을 최소화하는 <strong>최적 부분집합 선택(best-subset selection)</strong>입니다. 하지만 후보 부분집합 수가 $2^p$개이므로 $p > 40$이면 계산이 NP-완전 문제로 치닫습니다.
 
-실용적 대안인 **전진 단계적 회귀(forward stepwise regression)**는 공집합에서 출발해 매 단계 잔차 상관이 가장 큰 변수 하나를 탐욕적으로 추가하여 중첩된 활성 집합 열 $\emptyset \subset \mathcal{A}_1 \subset \mathcal{A}_2 \subset \dots$을 만듭니다. 모형 크기는 $K$-겹 교차검증(통상 $K = 10$)으로 고릅니다. 선형 회귀($n > p$)에서는 QR 분해 갱신으로 전체 경로를 OLS $1$회 비용 수준으로 계산합니다. 로지스틱 회귀에서는 반복 재가중 최소제곱(IRLS) 이차 근사 기반 스코어 검정을 써서 단계당 $O((p - r)rn)$ 비용으로 처리합니다.
+실용적 대안인 <strong>전진 단계적 회귀(forward stepwise regression)</strong>는 공집합에서 출발해 매 단계 잔차 상관이 가장 큰 변수 하나를 탐욕적으로 추가하여 중첩된 활성 집합 열 $\emptyset \subset \mathcal{A}_1 \subset \mathcal{A}_2 \subset \dots$을 만듭니다. 모형 크기는 $K$-겹 교차검증(통상 $K = 10$)으로 고릅니다. 선형 회귀($n > p$)에서는 QR 분해 갱신으로 전체 경로를 OLS $1$회 비용 수준으로 계산합니다. 로지스틱 회귀에서는 반복 재가중 최소제곱(IRLS) 이차 근사 기반 스코어 검정을 써서 단계당 $O((p - r)rn)$ 비용으로 처리합니다.
 
 스팸 분류 데이터(`spam`, $p = 57$개 예측 변수, 훈련 $3065$건, 검증 $1536$건, 반응 $+1/-1$)에 전진 단계적 회귀를 적용하면 검증 오차가 약 $25$단계 부근에서 평탄해지며, 로지스틱 회귀가 선형 회귀보다 낮은 오차율을 기록합니다.
 
@@ -191,7 +191,7 @@ $$
 \min_{\beta_0, \beta} \left\{ -\frac{1}{n} \sum_{i=1}^n \left[y_i \log \mu_i + (1 - y_i)\log(1 - \mu_i)\right] + \lambda \|\beta\|_1 \right\}
 $$
 
-이를 빠르고 안정적으로 푸는 표준 알고리즘이 경로 기반 **좌표 하강법(path-wise coordinate descent, `glmnet`)**입니다.
+이를 빠르고 안정적으로 푸는 표준 알고리즘이 경로 기반 <strong>좌표 하강법(path-wise coordinate descent, `glmnet`)</strong>입니다.
 
 1. $\lambda_{\max}$부터 $\epsilon \lambda_{\max}$($\epsilon = 0.001$)까지 로그 스케일 격자 $100$개를 만듭니다.
 2. 이전 $\lambda_k$의 해를 다음 $\lambda_{k+1}$의 초기값(warm start)으로 넘깁니다.
@@ -202,7 +202,7 @@ $$
 \tilde{\beta}_j = \sum_{i=1}^n w_i x_{ij} r_i, \qquad \hat{\beta}_j = \text{sign}(\tilde{\beta}_j)(|\tilde{\beta}_j| - \lambda)_+
 $$
 
-상관관계가 높은 변수 집단에서 라쏘는 하나만 임의로 고르는 경향이 있습니다. **일래스틱 넷(elastic net)**은 $\ell_1$과 $\ell_2$ 벌점을 결합해 상관 변수들을 함께 선택하거나 탈락시킵니다.
+상관관계가 높은 변수 집단에서 라쏘는 하나만 임의로 고르는 경향이 있습니다. <strong>일래스틱 넷(elastic net)</strong>은 $\ell_1$과 $\ell_2$ 벌점을 결합해 상관 변수들을 함께 선택하거나 탈락시킵니다.
 
 $$
 P_\alpha(\beta) = \frac{1}{2}(1 - \alpha)\|\beta\|_2^2 + \alpha \|\beta\|_1, \qquad \hat{\beta}_j = \frac{\text{sign}(\tilde{\beta}_j)(|\tilde{\beta}_j| - \alpha\lambda)_+}{1 + (1 - \alpha)\lambda}

@@ -9,7 +9,7 @@ tags:
 # 1. RoPE: 회전 위치 인코딩
 
 어텐션 식에는 위치가 없습니다. 토큰 순서를 섞어도 출력은 같은 순서로 섞일 뿐입니다.
-따라서 위치 정보를 따로 넣어야 합니다. 최근 LLM은 거의 모두 **RoPE(rotary position embedding)**를 씁니다.
+따라서 위치 정보를 따로 넣어야 합니다. 최근 LLM은 거의 모두 <strong>RoPE(rotary position embedding)</strong>를 씁니다.
 RoPE는 쿼리와 키를 위치에 비례하는 각도로 회전합니다. 그러면 두 벡터의 내적이 상대 거리에만 의존합니다.
 이 장은 2차원 회전에서 이 성질을 유도합니다. 그다음 고차원 주파수 배치, 장거리 감쇠, 모델별 변형(부분 RoPE, 분리 RoPE, M-RoPE), 구현 방식을 정리합니다.
 
@@ -134,7 +134,7 @@ $$
 \theta_i = b^{-2i/d},\qquad i = 0, 1, \ldots, d/2 - 1
 $$
 
-$b$ 는 **기저 주파수(base)**입니다. 원 논문은 $b = 10{,}000$ 을 썼습니다. 전체 변환은 블록 대각 행렬입니다.
+$b$ 는 <strong>기저 주파수(base)</strong>입니다. 원 논문은 $b = 10{,}000$ 을 썼습니다. 전체 변환은 블록 대각 행렬입니다.
 
 $$
 \mathbf{R}_m = \operatorname{diag}\big(\mathbf{R}_m^{(\theta_0)},\ \mathbf{R}_m^{(\theta_1)},\ \ldots,\ \mathbf{R}_m^{(\theta_{d/2-1})}\big)
@@ -325,7 +325,7 @@ $b = 10^4$ 이면 128K 문맥에서 모든 쌍이 한 바퀴 이상 돕니다. �
 </figcaption>
 </figure>
 
-Gemma 4의 **p-RoPE(proportional RoPE)**는 회전할 차원 쌍을 25%로 줄인 전역층용 RoPE입니다.
+Gemma 4의 <strong>p-RoPE(proportional RoPE)</strong>는 회전할 차원 쌍을 25%로 줄인 전역층용 RoPE입니다.
 전역층은 문맥 전체를 보는 층이므로, 위치보다 내용으로 먼 토큰을 찾는 능력이 중요합니다. 로컬층은 일반 RoPE($b = 10^4$, 전체 차원)를 그대로 씁니다.
 
 ### 분리 RoPE (MLA)
@@ -344,7 +344,7 @@ DeepSeek V4는 마지막 64차원에만 RoPE를 적용합니다. 키가 곧 값�
 ### M-RoPE: 이미지와 영상의 위치
 
 이미지 패치는 위치가 1차원이 아니라 (시간, 높이, 너비) 3차원입니다.
-**M-RoPE(multimodal RoPE)**는 회전 차원 쌍을 세 구간으로 나누고, 구간마다 다른 좌표로 회전합니다(Qwen2-VL에서 도입).
+<strong>M-RoPE(multimodal RoPE)</strong>는 회전 차원 쌍을 세 구간으로 나누고, 구간마다 다른 좌표로 회전합니다(Qwen2-VL에서 도입).
 Qwen3.5의 설정은 `mrope_section: [11, 11, 10]` 입니다. 회전 차원 64(헤드 차원 256의 25%)를 32쌍으로 보고, 시간 11쌍, 높이 11쌍, 너비 10쌍에 나눕니다. `mrope_interleaved: true` 는 세 좌표의 쌍을 번갈아 배치한다는 뜻입니다.
 텍스트 토큰은 세 좌표가 모두 같은 위치 번호를 가집니다. 따라서 텍스트만 보면 일반 RoPE와 같습니다.
 
