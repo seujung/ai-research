@@ -73,7 +73,7 @@ $$
     \mathrm{III}_p(t) = \frac{1}{p} \sum_{k=-\infty}^{\infty} e^{2\pi i \frac{k}{p} t}
     $$
 
-    이제 양변에 푸리에 변환 $\mathcal{F}$ 를 취합니다. [3장](03-fourier-transform.md)에서 확인했듯이 단일 주파수 복소지수 $e^{2\pi i a t}$ 의 푸리에 변환은 $\delta(s - a)$ 이므로, $a = \frac{k}{p}$ 를 대입하여 항별로 변환하면 다음 결과를 얻습니다.
+    이제 양변에 푸리에 변환 $\mathcal{F}$ 를 취합니다. [3장](03-fourier-transform.md)의 주파수 변조 성질과 $\mathcal{F}(1) = \delta$ 로부터 단일 주파수 복소지수 $e^{2\pi i a t}$ 의 푸리에 변환은 $\delta(s - a)$ 이므로, $a = \frac{k}{p}$ 를 대입하여 항별로 변환하면 다음 결과를 얻습니다.
 
     $$
     \widehat{\mathrm{III}_p}(s) = \frac{1}{p} \sum_{k=-\infty}^{\infty} \mathcal{F}\!\left(e^{2\pi i \frac{k}{p} t}\right)(s) = \frac{1}{p} \sum_{k=-\infty}^{\infty} \delta\left(s - \frac{k}{p}\right) = \frac{1}{p}\,\mathrm{III}_{1/p}(s)

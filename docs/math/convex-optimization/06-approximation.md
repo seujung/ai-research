@@ -481,7 +481,7 @@ $$
     \mathbf{E}\lVert (\bar{A} + U)x - b \rVert_2^2 = \lVert \bar{A}x - b \rVert_2^2 + 0 + x^\top P x = \lVert \bar{A}x - b \rVert_2^2 + x^\top P x
     $$
 
-    만약 $U$ 의 각 열이 서로 상관없고 분산이 $\delta$ 로 같아서 $P = \delta I$ 가 되면, 마지막 항은 $x^\top (\delta I) x = \delta \lVert x \rVert_2^2$ 이 되어 Tikhonov 정규화와 토씨 하나 틀리지 않고 같아집니다.
+    만약 $U$ 의 각 열이 서로 상관없고 열마다 원소 제곱의 기댓값 합이 $\delta$ 로 같아서 $P = \delta I$ 가 되면, 마지막 항은 $x^\top (\delta I) x = \delta \lVert x \rVert_2^2$ 이 되어 Tikhonov 정규화와 토씨 하나 틀리지 않고 같아집니다.
 
     한 줄 직관: **정규화 항 $\delta \lVert x \rVert_2^2$ 은 단순한 경험적 트릭이 아니라, 입력 행렬 $A$ 에 섞인 평균 $0$ 의 무작위 잡음이 오차를 부풀리는 평균 분산 효과입니다.**
 

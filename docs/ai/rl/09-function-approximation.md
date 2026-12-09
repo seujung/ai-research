@@ -372,7 +372,7 @@ $$
 
     3. 따라서 굳이 $t$로 나누지 않고 합만 누적해도 같은 해를 얻습니다. 초반에 $t < d$여서 $\sum \mathbf{x}_k(\cdots)^\top$의 계수(rank)가 부족할 때도 $\varepsilon I$ 덕분에 $\hat A_t$는 가역이며, 단계마다 매번 $O(d^3)$ 역행렬을 새로 구하는 대신 **셔먼-모리슨(Sherman-Morrison) 공식**으로 역행렬을 $O(d^2)$ 만에 직접 갱신할 수 있습니다.
 
-    - **관련 기초 문서**: [가우스 소거법과 선형 방정식](../../math/linear-algebra/01-gaussian-elimination.md), [피셔 최대우도 추정](../../math/statistical-inference/04-fisherian-mle.md)
+    - **관련 기초 문서**: [가우스 소거법과 선형 방정식](../../math/linear-algebra/01-gaussian-elimination.md), [제임스–스타인 추정과 리지 회귀](../../math/statistical-inference/07-james-stein-ridge.md)
 
 스텝 크기가 없어서 데이터 효율이 높습니다. 대신 셔먼-모리슨 공식으로 역행렬을 갱신해도 단계마다 $O(d^2)$ 계산과 메모리가 듭니다. 반경사 TD는 $O(d)$ 입니다.
 

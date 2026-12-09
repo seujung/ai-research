@@ -80,7 +80,7 @@ $$
 
     직관적으로 MLA는 16,384차원 방에 흩어진 키들을 모두 적는 대신, 그 키들이 놓인 512차원 평면 위의 좌표만 메모장에 적어 두는 압축 기법입니다.
 
-    - **관련 기초 문서**: [선형대수 기초](../../math/linear-algebra/index.md), [고윳값과 SVD](../../math/linear-algebra/05-eigenvalues.md), [3장: MQA와 GQA](03-mqa-gqa.md)
+    - **관련 기초 문서**: [선형대수 기초](../../math/linear-algebra/index.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [3장: MQA와 GQA](03-mqa-gqa.md)
 
 <figure markdown>
 ![행렬 단위로 본 MLA의 전체 흐름](images/a05-pipeline.png)
@@ -303,7 +303,7 @@ $$
     = \mathbf{q}_{t,i}^{C\top}\,\mathbf{R}_{j-t}\,\mathbf{W}_i^{UK}\,\mathbf{c}_j^{KV}
     $$
 
-    여기서 $\mathbf{R}_{j-t}$ 는 과거 토큰 $j$ 마다 값이 바뀝니다. 회전과 행렬 곱은 일반적으로 교환 법칙($\mathbf{R}_{j-t}\mathbf{W}_i^{UK} \neq \mathbf{W}_i^{UK}\mathbf{R}_{j-t}$)이 성립하지 않으므로, $\mathbf{W}_i^{UK}$ 를 왼쪽으로 넘겨 쿼리에 미리 흡수할 수 없습니다.
+    여기서 $\mathbf{R}_{j-t}$ 는 과거 토큰 $j$ 마다 값이 바뀝니다. $\mathbf{W}_i^{UK}$ 를 쿼리 쪽으로 넘기면 $\big(\mathbf{W}_i^{UK\top}\mathbf{R}_{j-t}^\top\mathbf{q}_{t,i}^C\big)^\top\mathbf{c}_j^{KV}$ 가 되어 잠재 공간 쿼리가 $j$ 마다 달라지므로, 쿼리 하나에 미리 흡수해 둘 수 없습니다($\mathbf{R}_{j-t}$ 는 $d_h \times d_h$, $\mathbf{W}_i^{UK}$ 는 $d_h \times d_c$ 라서 두 행렬의 순서를 바꾼 곱은 정의되지도 않습니다).
 
     2단계로 분리 RoPE에서는 내용 벡터와 위치 벡터를 세로로 이어 붙여 $\mathbf{q}_{t,i} = [\mathbf{q}_{t,i}^C;\, \mathbf{q}_{t,i}^R]$, $\mathbf{k}_{j,i} = [\mathbf{k}_{j,i}^C;\, \mathbf{k}_{j}^R]$ 로 만듭니다. 두 이어 붙인 벡터의 내적은 앞부분끼리의 내적과 뒷부분끼리의 내적을 더한 것과 정확히 같습니다.
 
@@ -420,6 +420,7 @@ MLA는 읽는 양을 1/57로 줄이고 계산량은 늘립니다. 따라서 생�
     직관적으로 흡수한 MLA는 캐시를 한 번 읽어 와서 128개 헤드가 돌려 쓰며 242배 더 빡빡하게 계산하므로, 이제는 메모리 속도보다 GPU 연산 속도가 전체 생성 속도를 결정합니다.
 
     - **관련 기초 문서**: [3장: MQA와 GQA](03-mqa-gqa.md), [수치해석: 양자화와 수치 AI](../../math/numerical-analysis/07-quantization-numerical-ai.md)
+
 GLM-5가 쓴 **MLA-256**은 이 점을 이용합니다. 헤드 차원을 192에서 256으로 키우고 헤드 수를 1/3 줄였습니다(공개 설정 64개).
 GLM-5 보고서는 이 변경이 학습 계산량과 매개변수 수를 유지하면서 생성 단계의 계산을 줄인다고 설명합니다.
 같은 보고서의 실험에서 MLA-256 + Muon Split은 MMLU 62.0, GSM8K 47.5, HumanEval 36.6으로 GQA-8(61.2, 47.6, 38.5)과 비슷했습니다.

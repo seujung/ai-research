@@ -252,7 +252,7 @@ $$
 ## AI·딥러닝과의 연결
 
 - **다층 퍼셉트론(MLP)과 선형 분류**: 신경망의 한 층 $\mathbf{h} = \sigma(\mathbf{W}\mathbf{x} + \mathbf{b})$ 는 아핀 변환과 요소별 비선형 사상의 합성이며, 각 층의 야코비안 구조가 오차 신호의 크기를 결정한다([다층 퍼셉트론](../../ai/d2l/03-mlp.md), [선형 분류](../../ai/d2l/02-linear-classification.md)).
-- **순환 신경망(RNN)과 기울기 소실/폭발**: RNN은 은닉 상태 $\mathbf{h}_t = \tanh(\mathbf{W}_{hh}\mathbf{h}_{t-1} + \mathbf{W}_{xh}\mathbf{x}_t)$ 를 시간 축으로 반복 적용한다. 시간 $T$ 에서 시간 $1$ 로 역전파할 때는 각 시점의 야코비안 행렬 $\frac{\partial \mathbf{h}_t}{\partial \mathbf{h}_{t-1}} = \operatorname{diag}(1 - \mathbf{h}_t^2)\mathbf{W}_{hh}$ 가 연달아 곱해지며, 이 야코비안의 특잇값(singular value)이 $1$ 보다 작으면 기울기가 소실되고 $1$ 보다 크면 기울기가 폭발한다([순환 신경망](../../ai/d2l/06-rnn.md)).
+- **순환 신경망(RNN)과 기울기 소실/폭발**: RNN은 은닉 상태 $\mathbf{h}_t = \tanh(\mathbf{W}_{hh}\mathbf{h}_{t-1} + \mathbf{W}_{xh}\mathbf{x}_t)$ 를 시간 축으로 반복 적용한다. 시간 $T$ 에서 시간 $1$ 로 역전파할 때는 각 시점의 야코비안 행렬 $\frac{\partial \mathbf{h}_t}{\partial \mathbf{h}_{t-1}} = \operatorname{diag}(1 - \mathbf{h}_t^2)\mathbf{W}_{hh}$ 가 연달아 곱해지며, 이 야코비안의 특잇값(singular value)이 모두 $1$ 보다 작으면 기울기가 소실되고, $1$ 보다 큰 특잇값이 있으면 기울기가 폭발할 수 있다([순환 신경망](../../ai/d2l/06-rnn.md)).
 - **정규화 기법과 야코비안 안정화**: LayerNorm이나 RMSNorm 같은 정규화 층은 입력 벡터의 평균·분산에 의존하므로 비대각 성분이 포함된 야코비안을 가지며, 순전파와 역전파에서 활성화 스케일과 야코비안 특잇값을 안정화한다([LLM 정규화 기법](../../ai/llm-techniques/03-normalization.md)).
 - **생성 모델과 야코비안 행렬식**: 정규화 흐름(Normalizing Flows)처럼 가역 신경망 $\mathbf{z} = \mathbf{f}(\mathbf{x})$ 로 확률 밀도를 변환할 때는 변수 변환 공식 $p_X(\mathbf{x}) = p_Z(\mathbf{f}(\mathbf{x})) \left|\det \mathbf{J}_{\mathbf{f}}(\mathbf{x})\right|$ 을 통해 야코비안 행렬식이 로그 우도(log-likelihood)에 직접 등장한다([확률론](../probability/index.md)).
 

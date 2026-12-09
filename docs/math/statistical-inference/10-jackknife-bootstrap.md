@@ -79,7 +79,7 @@ $$
     \widehat{\mathrm{se}}_{\mathrm{jack}}^2 = \frac{n - 1}{n}\sum_{i=1}^n \left(-\frac{x_i - \bar{x}}{n - 1}\right)^2 = \frac{n - 1}{n(n - 1)^2}\sum_{i=1}^n (x_i - \bar{x})^2 = \frac{1}{n}\left[\frac{1}{n - 1}\sum_{i=1}^n (x_i - \bar{x})^2\right] = \frac{s^2}{n}
     $$
 
-    여기서 $s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2$ 은 고전적 표본분산입니다. 마지막으로 제곱근을 씌우면 $\widehat{\mathrm{se}}_{\mathrm{jack}} = s/\sqrt{n}$ 이 되어 교과서의 표본평균 표준오차와 정확히 일치합니다. 만약 흔한 표본분산처럼 $\frac{1}{n-1}$ 을 곱했다면 값이 $1/(n-1)$ 배로 너무 작아졌을 것입니다.
+    여기서 $s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar{x})^2$ 은 고전적 표본분산입니다. 마지막으로 제곱근을 씌우면 $\widehat{\mathrm{se}}_{\mathrm{jack}} = s/\sqrt{n}$ 이 되어 교과서의 표본평균 표준오차와 정확히 일치합니다. 만약 흔한 표본분산처럼 $\frac{1}{n-1}$ 을 곱했다면 분산 추정값이 $n/(n-1)^2$ 배(약 $1/n$ 배)로 너무 작아졌을 것입니다.
 
     한 줄 직관: **데이터를 $1$ 개씩 빼면 추정량은 원래 변동의 $1/(n-1)$ 만큼만 움직이므로, 제곱합에 $(n-1)/n$ 을 곱해야 원래 표준오차 크기로 복원됩니다.**
 
@@ -134,7 +134,7 @@ $$
 
     한 줄 직관: **부트스트랩은 '경험분포 $\hat{F}$ 에서 나올 수 있는 모든 재표집의 분산'을 $B$ 번의 난수 모의실험으로 근사하는 방법입니다.**
 
-    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론 기초](../probability/index.md), [수치해석 기초](../numerical-analysis/index.md)
+    - **관련 기초 문서**: [2. 빈도주의 추론](02-frequentist-inference.md), [확률론 기초](../probability/index.md)
 
 표준오차 계산에는 보통 $B = 200$회면 충분하고, 신뢰구간이나 분포 꼬리 추정에는 $B = 1{,}000 \sim 2{,}000$회를 씁니다.
 

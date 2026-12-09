@@ -79,7 +79,7 @@ $$
 
     한 줄 직관: 로그를 씌워 곱셈을 덧셈으로 바꾸면, 긴 문장 전체의 확률 미분도 토큰별 미분을 그냥 더하는 간단한 계산으로 바뀝니다.
 
-    - **관련 기초 문서**: [../../math/probability/01-probability-models.md](../../math/probability/01-probability-models.md), [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md), [14. 선호 학습과 RLHF](14-preference-rlhf.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [3. 기댓값](../../math/probability/03-expectation.md), [14. 선호 학습과 RLHF](14-preference-rlhf.md)
 
 ### 보상 모델이 필요 없는 이유
 
@@ -145,7 +145,7 @@ $$
 
     한 줄 직관: 모든 응답의 확률 합은 항상 1이므로 한쪽 확률을 올리면 다른 쪽은 내려가야 하고, 이 성질 덕분에 어떤 상수 $b(x)$ 를 빼도 평균 학습 방향은 변하지 않으면서 흔들림(분산)만 줄어듭니다.
 
-    - **관련 기초 문서**: [11. 정책 근사](11-policy-gradient.md), [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [11. 정책 근사](11-policy-gradient.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 PPO는 이 값을 가치 망(크리틱)으로 배웁니다. LLM에서는 가치 망도 정책과 비슷한 크기의 모델입니다. 메모리와 계산이 두 배 가까이 듭니다. 게다가 보상이 마지막에 한 번만 나오면 중간 토큰의 가치를 배우기도 어렵습니다. 따라서 가치 망 없이 $p(x)$ 를 추정하는 방법이 필요합니다.
 
@@ -209,7 +209,7 @@ $$
 
     한 줄 직관: 자기 자신을 포함해 평균을 내면 자기 점수가 기준선을 살짝 끌어당기는 만큼 크기만 $(G-1)/G$ 배로 줄어들 뿐, 학습 방향은 RLOO와 100% 똑같습니다.
 
-    - **관련 기초 문서**: [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md), [../../math/probability/04-sampling-limits.md](../../math/probability/04-sampling-limits.md), [11. 정책 근사](11-policy-gradient.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md), [11. 정책 근사](11-policy-gradient.md)
 
 <figure class="arch-diagram" markdown>
 ![RLOO와 그룹 평균 기준선 비교](images/15-rloo-baseline.svg)
@@ -305,7 +305,7 @@ $$
 
     한 줄 직관: 확률 비 $w$ 로 옛날 데이터를 재활용하되, 한 번에 $\pm\varepsilon$ 이상 너무 많이 변하려 하면 $\min$ 과 $\operatorname{clip}$ 이 브레이크를 걸어 줍니다.
 
-    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [11. 정책 근사](11-policy-gradient.md), [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [11. 정책 근사](11-policy-gradient.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 DeepSeekMath의 RL 설정은 질문당 출력 64개, $\beta = 0.04$, 정책 학습률 $10^{-6}$, 최대 길이 1024입니다. DeepSeek-R1 논문은 같은 목적을 응답 단위 비 $\pi_\theta(o_i \mid q)/\pi_{\theta_{old}}(o_i \mid q)$ 로 적고 $1/|o_i|$ 를 쓰지 않았습니다. 구현이 토큰 수준인지는 논문에 적혀 있지 않습니다.
 
@@ -370,7 +370,7 @@ $k_1$ 도 비편향입니다. $k_3$ 은 $k_1$ 에 기댓값이 0인 $r - 1$ 을 
 
     한 줄 직관: $k_3$ 는 평균과 부호 조건을 다 맞춘 훌륭한 KL 추정량이지만, 샘플이 $\pi_\theta$ 에서 뽑힌다는 사실까지 미분에 반영되지 않아 자동 미분 시 반대쪽 KL을 줄이는 방향이 나옵니다.
 
-    - **관련 기초 문서**: [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md), [../../math/convex-optimization/03-convex-functions.md](../../math/convex-optimization/03-convex-functions.md), [14. 선호 학습과 RLHF](14-preference-rlhf.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md), [14. 선호 학습과 RLHF](14-preference-rlhf.md)
 
 정규 분포로 확인합니다. $\pi_\theta = \mathcal{N}(0, 1)$ 에서 샘플을 뽑고 $\pi_{ref} = \mathcal{N}(\mu, 1)$ 로 둡니다. 참 KL은 $\mu^2/2$ 입니다. 샘플 2,000,000개로 계산했습니다.
 
@@ -463,7 +463,7 @@ $G = 8$ 이면 정답률 10%인 문제의 그룹 43%가 버려집니다. 학습�
 
     한 줄 직관: 너무 쉽거나 너무 어려운 문제는 그룹 내 표준편차가 작아지므로, 그 작은 값으로 나누면 오히려 중간 난이도 문제보다 더 큰 가중치를 받게 됩니다.
 
-    - **관련 기초 문서**: [../../math/probability/02-random-variables.md](../../math/probability/02-random-variables.md), [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md)
 
 ### 길이 정규화의 응답 수준 편향
 
@@ -514,7 +514,7 @@ $n$ 은 기하 분포이고 $\mathbb{E}[n] = 1/\sigma$ 이므로 $\mathbb{E}[1 -
 
     한 줄 직관: 응답 길이 $|y_i|$ 로 나누면 짧은 응답의 토큰 한 개가 긴 응답의 토큰보다 더 큰 벌점·상점을 받기 때문에, 모델이 틀릴 때는 말을 길게 늘여 벌점을 희석하려 합니다.
 
-    - **관련 기초 문서**: [../../math/probability/02-random-variables.md](../../math/probability/02-random-variables.md), [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md), [11. 정책 근사](11-policy-gradient.md)
+    - **관련 기초 문서**: [2. 확률 변수와 분포](../../math/probability/02-random-variables.md), [3. 기댓값](../../math/probability/03-expectation.md), [11. 정책 근사](11-policy-gradient.md)
 
 **실험.** 답은 4개이고 0번이 정답입니다. 답 로짓은 $(-0.5, 0, 0, 0)$ 이라 처음 정답률은 0.168입니다. 멈춤 로짓은 정답 갈래와 오답 갈래에 하나씩 두고 모두 $-3$ 에서 시작합니다. 처음 기대 길이는 22.1토큰입니다. 최대 길이는 200토큰입니다. $G = 8$, 스텝 크기 0.5로 300번 갱신하고 30번 반복해 평균했습니다. 세 정규화를 비교합니다. GRPO는 $1/|y_i|$ 로, DAPO는 그룹의 전체 토큰 수 $\sum_j |y_j|$ 로, Dr. GRPO는 상수 20으로 나눕니다. Dr. GRPO는 표준편차로도 나누지 않습니다.
 
@@ -654,7 +654,7 @@ GSPO의 식은 $\nabla s_i = s_i \nabla \log s_i = s_i \cdot \frac{1}{|y_i|}\sum
 
     한 줄 직관: 토큰별 확률 비를 기하 평균으로 묶어 문장 전체에 단 하나의 안정된 가중치 $s_i$ 를 부여하면, 긴 문장에서도 토큰마다 그래디언트가 들쭉날쭉 흔들리지 않습니다.
 
-    - **관련 기초 문서**: [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md), [../../math/probability/04-sampling-limits.md](../../math/probability/04-sampling-limits.md), [5. 몬테카를로 방법](05-monte-carlo.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md), [5. 몬테카를로 방법](05-monte-carlo.md)
 
 <figure class="arch-diagram" markdown>
 ![GRPO의 토큰 수준 비와 GSPO의 시퀀스 수준 비 비교](images/15-gspo-sequence-ratio.svg)
@@ -699,7 +699,7 @@ $$
 
     한 줄 직관: 값으로는 $s_i$ 를 쓰되 미분 길목만 딱 $t$ 번째 토큰 쪽으로 열어 두는 "원하는 항만 미분하기" 스위치입니다.
 
-    - **관련 기초 문서**: [11. 정책 근사](11-policy-gradient.md), [../../math/convex-optimization/09-unconstrained.md](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [11. 정책 근사](11-policy-gradient.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 ### MoE 학습 안정성
 

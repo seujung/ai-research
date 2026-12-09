@@ -399,6 +399,7 @@ $$
     **직관**: RMSNorm은 평균을 빼지 않고 벡터의 크기(제곱평균제곱근)만 $1$ 로 맞추어, 같은 행렬 $\mathbf{P}$ 에서 나온 키와 값이 수치적으로 안정된 크기에서 각기 다른 후처리를 받도록 합니다.
 
     - **관련 기초 문서**: [노름과 거리 공간](../../math/real-analysis/04-norms-metric-spaces.md), [RoPE와 주파수 해석](../../math/fourier-analysis/07-rope-frequency-ai.md)
+
 RoPE는 [LLM 핵심 기법 1장](../llm-techniques/01-rope.md), RMSNorm은 [3장](../llm-techniques/03-normalization.md)에서 다룹니다.
 
 | 항목 | 효과 |

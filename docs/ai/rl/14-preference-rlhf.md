@@ -112,7 +112,7 @@ $$
 
     한 줄 직관: 두 응답의 절대 점수가 얼마인지는 중요하지 않고, "얼마나 더 나은가(점수 차)"만이 승률을 결정합니다.
 
-    - **관련 기초 문서**: [../../math/probability/01-probability-models.md](../../math/probability/01-probability-models.md), [../../math/statistical-inference/08-glm-regression-trees.md](../../math/statistical-inference/08-glm-regression-trees.md)
+    - **관련 기초 문서**: [1. 확률 모형](../../math/probability/01-probability-models.md), [8. 일반화 선형 모형과 회귀 트리](../../math/statistical-inference/08-glm-regression-trees.md)
 
 $\sigma(z) = 1/(1+e^{-z})$ 입니다. 보상 차이가 1이면 선호 확률은 $\sigma(1) = 0.731$ 이고, 차이가 0이면 0.5입니다. 이 모형은 차이만 봅니다. 모든 응답의 보상에 같은 상수를 더해도 선호 확률은 같습니다. 따라서 보상은 프롬프트마다 상수 하나만큼 정해지지 않습니다. InstructGPT는 RL 전에 시연 응답의 평균 점수가 0이 되도록 편향을 맞춥니다.
 
@@ -157,7 +157,7 @@ $$
 
     한 줄 직관: 보상 모델이 승자와 패자의 순서를 헷갈릴수록($\sigma(-\Delta)$ 가 클수록) 승자 점수는 더 세게 올리고 패자 점수는 더 세게 깎습니다.
 
-    - **관련 기초 문서**: [../../math/probability/07-likelihood-inference.md](../../math/probability/07-likelihood-inference.md), [../../math/statistical-inference/04-fisherian-mle.md](../../math/statistical-inference/04-fisherian-mle.md)
+    - **관련 기초 문서**: [7. 우도 추론](../../math/probability/07-likelihood-inference.md), [4. 피셔 추론과 최대 우도 추정](../../math/statistical-inference/04-fisherian-mle.md)
 
 모델이 순서를 틀리게 매길수록($\Delta < 0$) 가중치 $\sigma(-\Delta)$ 가 1에 가깝습니다. 이미 확실히 맞힌 쌍은 거의 갱신하지 않습니다. 이 가중치 구조는 5절의 DPO 그래디언트에 그대로 다시 나옵니다. 실제 보상 모델은 SFT 모델의 마지막 층 위에 스칼라 출력 층을 얹습니다. Stiennon et al. (2020)과 InstructGPT가 이 방식을 씁니다. InstructGPT는 프롬프트마다 응답 $K = 4 \sim 9$ 개의 순위를 받습니다. 여기서 쌍 $\binom{K}{2}$ 개를 만들고, 한 프롬프트의 쌍을 한 배치 원소로 묶습니다. 쌍을 따로 섞으면 한 에폭 만에 과적합했다고 보고합니다. 보상 모델 크기는 6B입니다.
 
@@ -214,7 +214,7 @@ $$
 
     한 줄 직관: SFT 모델이라는 안전한 닻($\pi_{\text{ref}}$)에 고무줄($\beta\,\mathbb{D}_{\text{KL}}$)을 매달아 두고, 보상($r$)이 높은 쪽으로만 조심스럽게 헤엄쳐 가는 목적 함수입니다.
 
-    - **관련 기초 문서**: [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md), [../../math/convex-optimization/03-convex-functions.md](../../math/convex-optimization/03-convex-functions.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md)
 
 $\beta > 0$ 는 정규화의 세기입니다. Stiennon et al.은 이 KL 항의 역할을 둘로 설명합니다. 하나는 엔트로피 보너스처럼 탐험을 돕고 한 모드로 무너지지 않게 막는 역할입니다. 다른 하나는 보상 모델이 본 적 없는 출력으로 가지 않게 하는 역할입니다.
 
@@ -283,7 +283,7 @@ $$
 
     한 줄 직관: 확률 합이 1이라는 제약 아래 미분해 $0$ 을 풀면, 원래 확률 $\pi_{\text{ref}}$ 에 보상의 지수 가중치 $\exp(r/\beta)$ 를 곱한 볼츠만(소프트맥스) 분포가 유일한 최적해로 튀어나옵니다.
 
-    - **관련 기초 문서**: [../../math/convex-optimization/05-duality.md](../../math/convex-optimization/05-duality.md), [../../math/convex-optimization/10-equality-constrained.md](../../math/convex-optimization/10-equality-constrained.md)
+    - **관련 기초 문서**: [5. 쌍대성](../../math/convex-optimization/05-duality.md), [10. 등식 제약 최소화](../../math/convex-optimization/10-equality-constrained.md)
 
 해석은 단순합니다. 참조 정책을 보상의 지수로 다시 가중합니다. $\beta \to \infty$ 이면 $\pi^* \to \pi_{\text{ref}}$ 입니다. $\beta \to 0$ 이면 $\pi_{\text{ref}}$ 의 지지 집합 안에서 보상이 가장 큰 응답으로 모입니다. 같은 꼴이 [2장](02-bandits.md)의 소프트맥스 행동 선택과 최대 엔트로피 강화 학습(SAC, [11장](11-policy-gradient.md) 9절)에도 나옵니다. 차이는 균등 분포 대신 $\pi_{\text{ref}}$ 를 사전 분포로 쓴다는 점입니다.
 
@@ -362,7 +362,7 @@ $$
 
     한 줄 직관: 마지막에만 점수를 주면 중간 토큰들이 방향을 잃기 쉬우므로, 전체 KL 벌점을 토큰마다 쪼개어 매 단계 즉각적인 피드백을 줍니다.
 
-    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [11. 정책 근사](11-policy-gradient.md), [../../math/probability/01-probability-models.md](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [11. 정책 근사](11-policy-gradient.md), [1. 확률 모형](../../math/probability/01-probability-models.md)
 
 할인 없는($\gamma = 1$) 이득 $\sum_t r_t$ 는 정확히 $R(x, y)$ 입니다. 그 기댓값은 3절의 목적 함수입니다. KL 항이 토큰마다 들어가므로 가치 함수는 마지막 보상만 기다리지 않습니다. 참조 정책에서 멀어지는 토큰은 즉시 음의 보상을 받습니다. InstructGPT는 이것을 "토큰마다 SFT 모델로부터의 KL 패널티"라고 부르고 $\beta = 0.02$ 를 씁니다. Stiennon et al.의 주 실험은 $\beta = 0.05$ 입니다.
 
@@ -472,7 +472,7 @@ $$
 
     한 줄 직관: 계산 불가능한 정규화 상수 $Z(x)$ 가 프롬프트 $x$ 에만 의존하기 때문에, 두 응답의 보상 차이를 구하는 순간 마법처럼 지워집니다.
 
-    - **관련 기초 문서**: [../../math/probability/07-likelihood-inference.md](../../math/probability/07-likelihood-inference.md), [../../math/statistical-inference/04-fisherian-mle.md](../../math/statistical-inference/04-fisherian-mle.md)
+    - **관련 기초 문서**: [7. 우도 추론](../../math/probability/07-likelihood-inference.md), [4. 피셔 추론과 최대 우도 추정](../../math/statistical-inference/04-fisherian-mle.md)
 
 정리하면 DPO는 KL 정규화 해를 뒤집어 보상을 정책으로 쓰고, 그 보상을 보상 모델의 NLL 손실에 넣은 방법입니다. 일종의 **변수 변환(change of variables)** 입니다. 정책이 곧 보상 모델이고, 그 보상의 최적 정책이 곧 자기 자신입니다. 강화 학습 단계와 정책 샘플링이 모두 없어집니다. 필요한 것은 $\pi_\theta$ 와 $\pi_{\text{ref}}$ 로 $y_w$, $y_l$ 의 로그 확률을 계산하는 순전파뿐입니다.
 
@@ -503,7 +503,7 @@ $$
 
     한 줄 직관: 이 가중치 $\sigma(\hat r_l - \hat r_w)$ 덕분에 DPO는 이미 맞힌 쉬운 쌍은 건너뛰고, 현재 모델이 순서를 거꾸로 알고 있는 쌍에 집중해 확률을 수정합니다.
 
-    - **관련 기초 문서**: [11. 정책 근사](11-policy-gradient.md), [../../math/convex-optimization/09-unconstrained.md](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [11. 정책 근사](11-policy-gradient.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 [11장](11-policy-gradient.md)의 REINFORCE와 비교하면 구조가 보입니다. $\nabla \log \pi$ 는 적격 벡터이고, 앞의 가중치가 이득 역할을 합니다. $y_w$ 에는 양의 이득, $y_l$ 에는 음의 이득을 주는 셈입니다. 다만 샘플이 현재 정책에서 나오지 않습니다. 고정된 데이터에서 나오므로 DPO는 오프라인 방법입니다. 가중치는 암묵적 보상이 쌍의 순서를 얼마나 틀렸는지에 비례합니다. Rafailov et al.은 이 가중치를 뺀 단순 버전이 모델을 망가뜨린다고 보고합니다.
 
@@ -677,7 +677,7 @@ $$
 
     한 줄 직관: 프록시 보상을 따라 초기 모델에서 조금($d \le d^*$) 움직일 때는 진짜 품질도 함께 오르지만, 한계선 $d^*$ 를 넘어가면 보상 모델의 허점을 파고들며 진짜 품질이 무너집니다.
 
-    - **관련 기초 문서**: [../../math/convex-optimization/09-unconstrained.md](../../math/convex-optimization/09-unconstrained.md), [../../math/probability/04-sampling-limits.md](../../math/probability/04-sampling-limits.md)
+    - **관련 기초 문서**: [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [4. 표본 분포와 극한](../../math/probability/04-sampling-limits.md)
 
 best-of-$n$ 은 $n$ 개를 샘플링해 프록시 점수가 가장 높은 것을 고르는 방법입니다. 그 KL은 해석적으로 $\log n - (n-1)/n$ 입니다. 두 식 모두 처음에는 $d$ 에 비례해 오르다가 최댓값을 지나 떨어집니다. 보상 모델이 클수록, 데이터가 많을수록 계수는 부드럽게 좋아집니다.
 

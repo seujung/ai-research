@@ -137,7 +137,7 @@ $$
 스코어 함수 $\dot{\ell}_y(\alpha) = Q^\top W_+(\alpha)$ 와 피셔 정보 행렬 $I(\hat{\alpha})$ 를 이용하면, **보조정리 21.3** 과 **정리 21.4** 에서 벌점 MLE $\hat{g} = g(\hat{\alpha})$ 의 편향과 공분산 행렬을 델타 방법으로 계산할 수 있습니다.
 
 $$
-\operatorname{Bias}(\hat{\alpha}) = (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1} \dot{s}(\hat{\alpha}), \qquad \operatorname{Var}(\hat{\alpha}) = (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1} I(\hat{\alpha}) (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1}
+\operatorname{Bias}(\hat{\alpha}) = -(I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1} \dot{s}(\hat{\alpha}), \qquad \operatorname{Var}(\hat{\alpha}) = (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1} I(\hat{\alpha}) (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1}
 $$
 
 $$
@@ -162,10 +162,10 @@ $$
     \hat{\alpha} - \alpha_0 \approx (I + \ddot{s})^{-1} \left(\dot{\ell}_y(\alpha_0) - \dot{s}(\alpha_0)\right)
     $$
 
-    2. **$\hat{\alpha}$ 의 편향과 분산(보조정리 21.3)**: 참값 $\alpha_0$ 에서 스코어 함수의 기댓값은 $\mathbb{E}[\dot{\ell}_y(\alpha_0)] = 0$ 이고 공분산은 $\operatorname{Var}(\dot{\ell}_y(\alpha_0)) = I(\alpha_0)$ 입니다. 위 근사식에 기댓값(부호 규약에 따라 수축 편향의 크기/방향)과 분산을 각각 취하고, 미지의 $\alpha_0$ 자리에 $\hat{\alpha}$ 를 대입하면 다음을 얻습니다.
+    2. **$\hat{\alpha}$ 의 편향과 분산(보조정리 21.3)**: 참값 $\alpha_0$ 에서 스코어 함수의 기댓값은 $\mathbb{E}[\dot{\ell}_y(\alpha_0)] = 0$ 이고 공분산은 $\operatorname{Var}(\dot{\ell}_y(\alpha_0)) = I(\alpha_0)$ 입니다. 위 근사식에 기댓값과 분산을 각각 취하고, 미지의 $\alpha_0$ 자리에 $\hat{\alpha}$ 를 대입하면 다음을 얻습니다($\mathbb{E}[\dot{\ell}_y] = 0$ 이므로 편향에는 $-\dot{s}$ 항만 남아 음의 부호가 붙습니다).
 
     $$
-    \operatorname{Bias}(\hat{\alpha}) \approx (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1} \dot{s}(\hat{\alpha}), \qquad \operatorname{Var}(\hat{\alpha}) \approx (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1} I(\hat{\alpha}) (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1}
+    \operatorname{Bias}(\hat{\alpha}) \approx -(I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1} \dot{s}(\hat{\alpha}), \qquad \operatorname{Var}(\hat{\alpha}) \approx (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1} I(\hat{\alpha}) (I(\hat{\alpha}) + \ddot{s}(\hat{\alpha}))^{-1}
     $$
 
     3. **$\hat{\alpha}$ 에서 $\hat{g} = g(\hat{\alpha})$ 로의 델타 방법 전파(정리 21.4)**: $\eta = Q\alpha$ 라 두면 $g_j = e^{\eta_j} / \sum_r e^{\eta_r}$ 입니다. $g_j$ 를 $\eta_k$ 로 미분하면 $j=k$ 일 때 $g_j(1 - g_j)$, $j \neq k$ 일 때 $-g_j g_k$ 가 되므로 행렬로 쓰면 야코비안은 $\frac{\partial g}{\partial \eta} = \operatorname{diag}(g) - g g^\top = D(\alpha)$ 입니다. 연쇄 법칙에 의해 $\frac{\partial g}{\partial \alpha} = \frac{\partial g}{\partial \eta}\frac{\partial \eta}{\partial \alpha} = D(\alpha) Q$ 가 되며, 선형 근사 $\hat{g} - g(\alpha_0) \approx D(\hat{\alpha}) Q (\hat{\alpha} - \alpha_0)$ 에 기댓값과 공분산 법칙($\operatorname{Var}(A X) = A \operatorname{Var}(X) A^\top$)을 적용하면 정리 21.4가 완성됩니다. **직관**: 벌점 곡률 $\ddot{s}$ 가 피셔 정보 $I$ 에 더해져 역행렬 $(I + \ddot{s})^{-1}$ 이 작아지므로 추정량의 분산은 안전하게 줄어드는 대신, 기울기 $\dot{s}$ 에 비례하는 만큼 추정치가 $0$ 쪽으로 당겨지는 편향이 생깁니다.

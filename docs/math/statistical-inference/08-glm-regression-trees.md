@@ -152,7 +152,7 @@ $$
     H(\boldsymbol{\alpha}) = \frac{\partial^2 \ell}{\partial \boldsymbol{\alpha}\,\partial \boldsymbol{\alpha}'} = -\sum_{i=1}^N \sigma_i^2 \boldsymbol{x}_i \boldsymbol{x}_i' = -\boldsymbol{X}'\boldsymbol{\Sigma}(\boldsymbol{\alpha})\boldsymbol{X}
     $$
 
-    분산 $\sigma_i^2 \ge 0$ 이므로 $H(\boldsymbol{\alpha})$ 는 항상 음의 준정부호(로그우도가 오목함수)여서 유일한 전역 최댓값을 보장합니다. 뉴턴–랩슨 갱신식 $\boldsymbol{\alpha}^{\text{new}} = \boldsymbol{\alpha} - H^{-1}\nabla\ell = \boldsymbol{\alpha} + (\boldsymbol{X}'\boldsymbol{\Sigma}\boldsymbol{X})^{-1}\boldsymbol{X}'(\boldsymbol{y} - \boldsymbol{\mu})$ 는 가중치 $\boldsymbol{\Sigma}$ 를 바꿔 가며 푸는 **반복 가중 최소제곱(IRLS)**이며, 역정보행렬 $\mathcal{I}^{-1} = (\boldsymbol{X}'\boldsymbol{\Sigma}\boldsymbol{X})^{-1}$ 이 $\hat{\boldsymbol{\alpha}}$ 의 점근 공분산이 됩니다.
+    분산 $\sigma_i^2 \ge 0$ 이므로 $H(\boldsymbol{\alpha})$ 는 항상 음의 준정부호(로그우도가 오목함수)이며, $\sigma_i^2 > 0$ 이고 $\boldsymbol{X}$ 의 열들이 선형 독립이면 음의 정부호가 되어 최댓값이 존재할 때 유일합니다. 뉴턴–랩슨 갱신식 $\boldsymbol{\alpha}^{\text{new}} = \boldsymbol{\alpha} - H^{-1}\nabla\ell = \boldsymbol{\alpha} + (\boldsymbol{X}'\boldsymbol{\Sigma}\boldsymbol{X})^{-1}\boldsymbol{X}'(\boldsymbol{y} - \boldsymbol{\mu})$ 는 가중치 $\boldsymbol{\Sigma}$ 를 바꿔 가며 푸는 **반복 가중 최소제곱(IRLS)**이며, 역정보행렬 $\mathcal{I}^{-1} = (\boldsymbol{X}'\boldsymbol{\Sigma}\boldsymbol{X})^{-1}$ 이 $\hat{\boldsymbol{\alpha}}$ 의 점근 공분산이 됩니다.
 
     5. **한 줄 직관**: GLM의 우도 방정식은 "예측 오차 $\boldsymbol{y} - \boldsymbol{\mu}$ 가 설명변수 $\boldsymbol{X}$ 와 직교한다"는 최소제곱의 기하학을 지수족 전체로 확장하며, 분산 $\boldsymbol{\Sigma}$ 로 가중치를 조절해 반복 계산으로 해를 찾습니다.
 

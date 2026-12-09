@@ -168,7 +168,7 @@ $\gamma = 0$ 이면 에이전트는 바로 다음 보상 $R_{t+1}$ 만 봅니다
         3. $0 \le \gamma < 1$ 이므로 $1 - \gamma > 0$ 으로 나눌 수 있어 $S = \frac{1}{1 - \gamma}$ 이 됩니다. 따라서 $|G_t| \le \frac{R_{\max}}{1 - \gamma}$ 로 항상 유한합니다.
         4. **직관**: 보상이 무한히 계속 들어오더라도 매 단계 $\gamma < 1$ 을 곱해 크기를 줄여 주면, 전체 합은 $\frac{R_{\max}}{1 - \gamma}$ 를 결코 넘지 못하고 안전한 유한값으로 수렴합니다.
 
-    - **관련 기초 문서**: [표본과 극한](../../math/probability/04-sampling-limits.md)
+    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 재귀식
 

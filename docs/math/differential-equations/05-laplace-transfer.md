@@ -90,7 +90,7 @@ $$
     \mathcal{L}\{e^{i\omega t}\}(s) = \frac{1}{s - i\omega} = \frac{s + i\omega}{(s - i\omega)(s + i\omega)} = \frac{s}{s^2 + \omega^2} + i\frac{\omega}{s^2 + \omega^2}
     $$
 
-    좌변이 $\mathcal{L}\{\cos(\omega t)\} + i\mathcal{L}\{\sin(\omega t)\}$ 이므로, 실수부와 허수부를 각각 비교하면 $\mathcal{L}\{\cos(\omega t)\} = \frac{s}{s^2 + \omega^2}$, $\mathcal{L}\{\sin(\omega t)\} = \frac{\omega}{s^2 + \omega^2}$ 를 얻습니다.
+    좌변이 $\mathcal{L}\{\cos(\omega t)\} + i\mathcal{L}\{\sin(\omega t)\}$ 이므로, $s$ 가 양의 실수일 때 실수부와 허수부를 각각 비교하면 $\mathcal{L}\{\cos(\omega t)\} = \frac{s}{s^2 + \omega^2}$, $\mathcal{L}\{\sin(\omega t)\} = \frac{\omega}{s^2 + \omega^2}$ 를 얻습니다. ($s$ 가 복소수일 때도 $a = -i\omega$ 인 식과 더하고 빼면 같은 두 공식이 나옵니다.)
 
     **3단계: 거듭제곱 $\mathcal{L}\{t^n\}(s) = \frac{n!}{s^{n+1}}$ (부분적분과 수학적 귀납법)**
 

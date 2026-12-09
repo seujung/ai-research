@@ -268,7 +268,7 @@ $$
 | **안장점 (Saddle point)** | $\Delta < 0$ | $\lambda_1 < 0 < \lambda_2$ (실수, 반대 부호) | $\mathbf{v}_1$ 직선 위 궤적만 원점으로 수렴하고(안정 다양체), 나머지 모든 궤적은 쌍곡선 모양으로 $\mathbf{v}_2$ 를 따라 발산 (불안정) |
 | **안정 나선점 (Stable spiral)** | $\Delta > 0,\; \tau < 0,\; \tau^2 - 4\Delta < 0$ | $\alpha \pm i\beta$ ($\alpha < 0,\, \beta \neq 0$) | 원점 주위를 회전하면서 지수적으로 감쇠해 안으로 말려 들어감 (점근 안정) |
 | **불안정 나선점 (Unstable spiral)** | $\Delta > 0,\; \tau > 0,\; \tau^2 - 4\Delta < 0$ | $\alpha \pm i\beta$ ($\alpha > 0,\, \beta \neq 0$) | 원점 주위를 회전하면서 지수적으로 바깥으로 퍼져 나감 (불안정) |
-| **중심점 (Center)** | $\Delta > 0,\; \tau = 0$ | $\pm i\beta$ ($\alpha = 0,\, \beta \neq 0$) | 감쇠 없이 원점 주위를 타원형 폐곡선으로 영원히 주기 공전 (리우빌/중립 안정, 비점근 안정) |
+| **중심점 (Center)** | $\Delta > 0,\; \tau = 0$ | $\pm i\beta$ ($\alpha = 0,\, \beta \neq 0$) | 감쇠 없이 원점 주위를 타원형 폐곡선으로 영원히 주기 공전 (리아푸노프 안정이지만 점근 안정은 아닌 중립 안정) |
 | **퇴화·성상 결절점 (Degenerate / Star node)** | $\Delta > 0,\; \tau^2 - 4\Delta = 0$ | $\lambda_1 = \lambda_2 \neq 0$ (중근) | 고유벡터가 $2$ 개면 방사형 직선(성상점), $1$ 개면 $e^{\lambda t}(t\mathbf{v}+\mathbf{w})$ 의 S자형 굽은 궤적으로 $\tau$ 부호에 따라 수렴·발산 |
 
 안정성 판단의 핵심 기준을 요약하면 **모든 고윳값의 실수부가 엄격히 음수($\operatorname{Re}(\lambda_i) < 0$)일 때만 계가 점근적으로 안정(asymptotically stable)** 하여 임의의 초기 상태가 결국 원점으로 돌아옵니다. 2차원에서는 이 조건이 $\tau < 0$ 이고 $\Delta > 0$ 인 제2사분면 전체에 해당합니다. 이러한 선형 안정성과 비선형 평형점의 국소 선형화(하트만-그로브만 정리)는 [6장 비선형 계와 리아푸노프 안정성](06-nonlinear-stability.md)에서 본격적으로 다룹니다.

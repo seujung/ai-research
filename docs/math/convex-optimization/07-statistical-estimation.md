@@ -84,7 +84,7 @@ $\phi(z) = -\log p(z)$ 로 둔 것과 같습니다. **페널티 함수는 잡음
     l(x) = \log \left( \prod_{i=1}^m p(y_i - a_i^\top x) \right) = \sum_{i=1}^m \log p(y_i - a_i^\top x)
     $$
 
-    2. 로그 우도 $l(x)$ 를 최대화하는 것은 음의 로그 우도 $-l(x)$ 를 최소화하는 것과 같습니다. 잔차 벡터의 각 성분을 $z_i = y_i - a_i^\top x$ (즉 $Ax - y$ 의 $-i$ 번째 성분)로 두고 세 분포를 차례로 대입합니다.
+    2. 로그 우도 $l(x)$ 를 최대화하는 것은 음의 로그 우도 $-l(x)$ 를 최소화하는 것과 같습니다. 잔차 벡터의 각 성분을 $z_i = y_i - a_i^\top x$ (즉 $Ax - y$ 의 $i$ 번째 성분의 부호를 바꾼 값)로 두고 세 분포를 차례로 대입합니다.
 
     3. **Gaussian 잡음** $\mathcal{N}(0, \sigma^2)$ ($\sigma$ 는 표준편차, $\sigma^2$ 은 분산, $e^{\cdot}$ 는 자연지수함수): $p(z) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{z^2}{2\sigma^2}\right)$ 에 음의 로그를 취하면 $-\log p(z) = \frac{1}{2}\log(2\pi\sigma^2) + \frac{z^2}{2\sigma^2}$ 가 됩니다. 앞의 상수항은 $x$ 와 무관하므로 버리고 $i=1,\dots,m$ 에 대해 합하면 유클리드 노름의 제곱 $\|Ax - y\|_2^2 = \sum_{i=1}^m (a_i^\top x - y_i)^2$ 이 나타납니다.
 

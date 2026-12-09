@@ -336,7 +336,7 @@ $$
     \mathrm{MSE}_\theta(T) = E_\theta\big[(T - m)^2\big] + 2\big(m - \psi(\theta)\big) E_\theta[T - m] + \big(m - \psi(\theta)\big)^2
     $$
 
-    4. 가운데 항에서 $E_\theta[T - m] = E_\theta[T] - m = m - m = 0$ 이므로 가운데 항이 통째로 사라집니다. 첫째 항은 분산의 정의 $\mathrm{Var}_\theta(T)$ 이고, 셋째 항은 편향 $(E_\theta(T) - \psi(\theta))^2$ 입니다.
+    4. 가운데 항에서 $E_\theta[T - m] = E_\theta[T] - m = m - m = 0$ 이므로 가운데 항이 통째로 사라집니다. 첫째 항은 분산의 정의 $\mathrm{Var}_\theta(T)$ 이고, 셋째 항은 편향의 제곱 $(E_\theta(T) - \psi(\theta))^2$ 입니다.
 
     $$
     \mathrm{MSE}_\theta(T) = \mathrm{Var}_\theta(T) + \big(E_\theta(T) - \psi(\theta)\big)^2
@@ -420,7 +420,7 @@ $$
     - **관련 기초 문서**: [확률 변수](02-random-variables.md), [표본 분포와 극한 정리](04-sampling-limits.md), [통계적 추론 개론](../statistical-inference/index.md)
 
 $\gamma = 0.95$ 이면 $z_{0.975} = 1.96$ 입니다. 구간의 반 길이를 **오차 한계**(margin of error)라고 부릅니다.
-표준 오차가 오차 한계를 정합니다. 예를 들어 $\bar x \pm 3\sigma_0/\sqrt n$ 은 참값을 확률 $0.9974$ 로 포함합니다.
+표준 오차가 오차 한계를 정합니다. 예를 들어 $\bar x \pm 3\sigma_0/\sqrt n$ 은 참값을 확률 $0.9973$ 로 포함합니다.
 
 <figure markdown>
 ![신뢰 구간의 포함 확률](images/07-ci-coverage.png)
@@ -452,7 +452,7 @@ T = \frac{\bar X - \mu}{S/\sqrt{n}} \sim t(n-1)
 $$
 
 따라서 $\bar x \pm t_{(1+\gamma)/2}(n-1)\, s/\sqrt n$ 이 정확한 $\gamma$-신뢰 구간입니다. 이 구간을 **t-신뢰 구간**이라고 부릅니다.
-$\sigma$ 를 모르는 불확실성 때문에 z-구간보다 깁니다. 예를 들어 $n = 5$ 이면 $\bar x \pm 3s/\sqrt n$ 의 신뢰 수준은 $0.960$ 입니다. $\bar x \pm 3\sigma/\sqrt n$ 의 신뢰 수준은 $0.9974$ 입니다.[^t5]
+$\sigma$ 를 모르는 불확실성 때문에 z-구간보다 깁니다. 예를 들어 $n = 5$ 이면 $\bar x \pm 3s/\sqrt n$ 의 신뢰 수준은 $0.960$ 입니다. $\bar x \pm 3\sigma/\sqrt n$ 의 신뢰 수준은 $0.9973$ 입니다.[^t5]
 
 [^t5]: 교재는 이 값을 0.97로 적었습니다. $2G(3;\,4) - 1 = 0.9601$ 입니다.
 

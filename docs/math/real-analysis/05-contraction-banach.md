@@ -146,7 +146,7 @@ $1 - \gamma > 0$ 이고 $d(x^*, y^*) \ge 0$ 이므로 반드시 $d(x^*, y^*) = 0
     각 항에 $d(x_j, x_{j+1}) \le \gamma^j d(x_1, x_0)$ 을 대입하고 $\gamma^k$ 를 묶어 냅니다.
 
     $$
-    \sum_{j=k}^{m-1} \gamma^j = \gamma^k \sum_{t=0}^{m-k-1} \gamma^t = \gamma^k \frac{1 - \gamma^{m-k}}{1 - \gamma} < \frac{\gamma^k}{1 - \gamma}
+    \sum_{j=k}^{m-1} \gamma^j = \gamma^k \sum_{t=0}^{m-k-1} \gamma^t = \gamma^k \frac{1 - \gamma^{m-k}}{1 - \gamma} \le \frac{\gamma^k}{1 - \gamma}
     $$
 
     (여기서 $0 \le \gamma < 1$ 이므로 $1 - \gamma^{m-k} \le 1$ 이고 $1 - \gamma > 0$ 입니다.)

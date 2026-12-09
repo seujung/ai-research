@@ -162,7 +162,7 @@ KDA는 채널마다 반감기를 따로 정합니다. 반감기는 $\ln 0.5 / \l
 
     5. 본문 수치를 대입해 보면 $\alpha = 0.5$일 때 $\frac{\ln 0.5}{\ln 0.5} = 1$토큰, $\alpha = 0.995$일 때 $\ln(0.995) \approx -0.00501$이므로 $T \approx \frac{-0.6931}{-0.00501} \approx 138.3$토큰이 됩니다.
     - **직관**: $\alpha$가 $1$에 아주 조금만 가까워져도 $\ln\alpha$의 절댓값이 크게 작아지므로, 채널별로 $\alpha$를 달리 두면 $1$토큰짜리 단기 기억과 수백 토큰짜리 장기 기억을 한 상태 안에 함께 둘 수 있습니다.
-    - **관련 기초 문서**: [7. 상태 공간 모델(SSM)과 Mamba의 수학](../../math/differential-equations/07-ssm-mamba-ai.md), [3. 행렬 지수와 상태 천이 행렬](../../math/differential-equations/03-matrix-exponential.md), [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
+    - **관련 기초 문서**: [7. 상태 공간 모델(SSM)과 Mamba의 수학](../../math/differential-equations/07-ssm-mamba-ai.md), [3. 행렬 지수와 상태 천이 행렬](../../math/differential-equations/03-matrix-exponential.md)
 
 <figure markdown>
 ![스칼라 감쇠와 채널별 감쇠의 수명](images/a07-kda-channel-decay.png)
@@ -203,7 +203,7 @@ KDA는 채널마다 반감기를 따로 정합니다. 반감기는 $\ln 0.5 / \l
     - 왜 바로 시그모이드 대신 $-e^{A_h}\operatorname{softplus}(\cdot)$를 거쳐 $e^{g_{t,j}}$를 쓸까요? 청크 병렬 계산에서 누적 곱 $\prod \alpha_{i,j}$를 로그 공간의 덧셈 $\exp\left(\sum g_{i,j}\right)$으로 바꾸면 언더플로우를 피할 수 있고, $e^{A_h}$ 배율로 헤드마다 서로 다른 망각 속도 범위를 쉽게 잡을 수 있기 때문입니다.
 
     - **단계별 전개**:
-    1. 먼저 저랭크 사상 $\mathbf{u}_t = \mathbf{W}_f^{\uparrow}(\mathbf{W}_f^{\downarrow}\mathbf{x}_t)$의 매개변수 절감 효과를 봅니다. 은닉 차원을 $D$, 헤드 수를 $H$, 헤드 차원을 $d_h$라 할 때 직접 사상 행렬 $\mathbf{W} \in \mathbb{R}^{(H d_h)\times D}$는 $H d_h D$개의 매개변수가 들지만, 중간 병목 차원 $d_h$를 거치면 $(d_h D + H d_h^2)$개만 필요합니다($D \gg d_h$일 때 약 $H$배 줄어듭니다).
+    1. 먼저 저랭크 사상 $\mathbf{u}_t = \mathbf{W}_f^{\uparrow}(\mathbf{W}_f^{\downarrow}\mathbf{x}_t)$의 매개변수 절감 효과를 봅니다. 은닉 차원을 $D$, 헤드 수를 $H$, 헤드 차원을 $d_h$라 할 때 직접 사상 행렬 $\mathbf{W} \in \mathbb{R}^{(H d_h)\times D}$는 $H d_h D$개의 매개변수가 들지만, 중간 병목 차원 $d_h$를 거치면 $(d_h D + H d_h^2)$개만 필요합니다(줄어드는 배율은 $\frac{H D}{D + H d_h}$이고, $D \gg H d_h$일 때 약 $H$배입니다).
 
     2. 이제 감쇠율 $\alpha_{t,j}$가 반드시 $(0, 1)$ 구간 안에 들어가는 이유를 부호로 확인합니다. 임의의 실수 $x = u_{t,j} + b_j$에 대해 $e^x > 0$이므로 $1 + e^x > 1$이고, 따라서 $\operatorname{softplus}(x) = \ln(1 + e^x) > 0$입니다.
 

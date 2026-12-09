@@ -319,7 +319,7 @@ $$
 
     3. 반면 사상($\mathbf{X}\mathbf{W}_Q$ 등)은 $(n \times d_{\text{model}}) \times (d_{\text{model}} \times d_k)$ 곱이므로 $2 n d_{\text{model}} d_k$ 로 $n$ 에 1차 비례($O(n)$)하고, $\mathbf{Q}, \mathbf{K}, \mathbf{V}, \mathbf{O}$ 네 행렬을 합치면 $4 \times 2 n d_{\text{model}} d_k = 8 n d_{\text{model}} d_k$ 입니다.
 
-    4. 메모리에서는 $n \times n$ 점수 행렬 원소 하나를 FP16(2바이트)으로 저장하므로, $n = 131{,}072 = 2^{17}$ 일 때 바이트 수는 다음과 같이 기하급수적으로 커집니다($1\ \text{GiB} = 2^{30}\ \text{B}$).
+    4. 메모리에서는 $n \times n$ 점수 행렬 원소 하나를 FP16(2바이트)으로 저장하므로, $n = 131{,}072 = 2^{17}$ 일 때 바이트 수는 다음과 같습니다($1\ \text{GiB} = 2^{30}\ \text{B}$).
 
     $$
     (2^{17})^2 \times 2\ \text{B} = 2^{34} \times 2^1\ \text{B} = 2^{35}\ \text{B} = 2^5 \times 2^{30}\ \text{B} = 32\ \text{GiB}

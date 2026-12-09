@@ -158,7 +158,7 @@ $$
 
     한 줄 직관: 결정 사이 시간이 길수록($t_2 - t_1$ 이 클수록) 다음 상태 가치에 곱해지는 할인율 $e^{-\beta(t_2-t_1)}$ 이 작아져 불확실한 먼 미래를 덜 반영합니다.
 
-    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [6. 시간차 학습](06-td-learning.md), [../../math/probability/05-stochastic-processes.md](../../math/probability/05-stochastic-processes.md)
+    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [6. 시간차 학습](06-td-learning.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md)
 
 $e^{-\beta(t_2-t_1)}$ 은 사건 사이 시간에 따라 바뀌는 할인율입니다. 행동 가치는 입력 47개, 은닉 20개, 출력 2개(서기, 지나가기)의 신경망으로 근사했습니다. 입력에는 홀 버튼마다 눌린 시간, 결정할 엘리베이터의 위치와 방향, 다른 엘리베이터의 "발자국"이 들어갔습니다. RL1은 엘리베이터마다 망을 따로 두었고, RL2는 망 하나를 공유했습니다. 학습에는 시뮬레이션 약 60,000시간이 들었습니다. 저녁 퇴근 시간대(하행 피크)에서 두 방식 모두 산업용 휴리스틱과 연구용 최적화 방법보다 좋은 성능을 냈습니다.
 
@@ -218,7 +218,7 @@ $$
 
     한 줄 직관: 점수를 따는 것 자체가 목표가 아니라 "이 베팅이 최종 우승 확률을 얼마나 올리는가"의 평균과 흔들림을 함께 저울질합니다.
 
-    - **관련 기초 문서**: [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
+    - **관련 기초 문서**: [3. 기댓값](../../math/probability/03-expectation.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 이 식은 "행동 가치는 그 행동 뒤 사후 상태 가치의 기댓값"이라는 관계 그대로입니다. $\hat v$ 는 TD-Gammon과 같은 비선형 TD($\lambda$)와 신경망으로 학습했습니다. 다만 자기 대국 대신 수백만 번의 시뮬레이션 게임에서 학습했습니다. 상대는 약 300,000개 문제의 기록에서 만든 인간 참가자 모형(평균, 챔피언, 그랜드 챔피언)이었습니다. Watson은 사람과 너무 달라서 자기 대국으로는 인간 상대의 상태 분포를 탐색할 수 없습니다. 게다가 Jeopardy!는 상대의 확신도를 모르는 불완전 정보 게임입니다.
 
@@ -289,7 +289,7 @@ Q-학습을 고른 이유는 모델 프리이면서 off-policy이기 때문입�
 
     한 줄 직관: 시험 채점 기준($\mathbf{w}^-$)을 며칠에 한 번만 바꾸고 고정해 두어야 학생($\mathbf{w}_t$)이 안정적으로 답을 맞혀 갑니다.
 
-    - **관련 기초 문서**: [9. 함수 근사](09-function-approximation.md), [10. 근사를 쓰는 off-policy 학습](10-off-policy-approximation.md), [../../math/convex-optimization/09-unconstrained.md](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [9. 함수 근사](09-function-approximation.md), [10. 근사를 쓰는 off-policy 학습](10-off-policy-approximation.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 ### 작은 재현: CartPole 구성 요소 제거 실험
 
@@ -374,7 +374,7 @@ AlphaGo Zero(Silver 등, 2017)는 인간 데이터와 손으로 만든 특징을
 
     한 줄 직관: 가치 머리는 최종 승패($z$)를 맞히도록, 정책 머리는 한 단계 앞선 MCTS의 방문 비율($\boldsymbol\pi$)을 모방하도록 함께 훈련합니다.
 
-    - **관련 기초 문서**: [8. 계획과 학습](08-planning-learning.md), [../../math/linear-algebra/03-orthogonality.md](../../math/linear-algebra/03-orthogonality.md), [../../math/convex-optimization/09-unconstrained.md](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [8. 계획과 학습](08-planning-learning.md), [3. 직교성](../../math/linear-algebra/03-orthogonality.md), [9. 제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 490만 판의 자기 대국(약 3일) 뒤 Elo는 4,308이었습니다. 판 후이를 이긴 AlphaGo는 3,144, 이세돌을 이긴 버전은 3,739였습니다. 이세돌을 이긴 버전과의 100판에서 100승했습니다. 더 큰 망으로 40일 학습한 버전은 Elo 5,185에 이르렀습니다. 인간 데이터를 쓰는 AlphaGo Master(4,858)를 89승 11패로 이겼습니다. 같은 구조를 인간 기보로 지도 학습한 망은 처음에는 더 강했지만, 하루 학습한 AlphaGo Zero에 뒤처졌습니다.
 
@@ -533,7 +533,7 @@ $$
 
     한 줄 직관: 옵션이 걸리는 다양한 시간과 할인을 전이 모델 $p(s'\mid s,\omega)$ 에 미리 녹여 넣으면, 여러 단계짜리 행동도 1단계 행동처럼 깔끔하게 벨만 방정식으로 풀 수 있습니다.
 
-    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [4. 동적 프로그래밍](04-dynamic-programming.md), [../../math/probability/05-stochastic-processes.md](../../math/probability/05-stochastic-processes.md)
+    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [4. 동적 프로그래밍](04-dynamic-programming.md), [5. 확률 과정](../../math/probability/05-stochastic-processes.md)
 
 $\Omega(s)$ 가 기본 행동만 담으면 [4장](04-dynamic-programming.md)의 가치 반복입니다. 옵션을 더하면 한 번의 백업이 여러 단계를 건너뜁니다.
 

@@ -187,7 +187,7 @@ $$
     반면 인접항 차이가 $|x_{n+1} - x_n| \le C r^n$ ($0 \le r < 1$)처럼 **등비수열 비율**로 줄어들면, 임의의 $m > n \ge N$ 에 대해 삼각부등식을 반복 적용하여 거리를 상한할 수 있습니다.
 
     $$
-    |x_m - x_n| \le \sum_{k=n}^{m-1} |x_{k+1} - x_k| \le C \sum_{k=n}^{m-1} r^k < C \frac{r^n}{1 - r} \le C \frac{r^N}{1 - r}
+    |x_m - x_n| \le \sum_{k=n}^{m-1} |x_{k+1} - x_k| \le C \sum_{k=n}^{m-1} r^k \le C \frac{r^n}{1 - r} \le C \frac{r^N}{1 - r}
     $$
 
     $r \in [0, 1)$ 이므로 $N$ 을 크게 잡으면 $C \frac{r^N}{1-r} < \varepsilon$ 이 되어 반드시 코시 수열(즉 수렴 수열)이 됩니다. 이 부등식이 바로 [5장 축약 사상과 바나흐 고정점 정리](05-contraction-banach.md)의 핵심 증명 엔진입니다.
@@ -275,7 +275,7 @@ $$
     가 성립합니다. 이 부등식을 $N$ 번 항부터 $k$ 번 반복 적용하면 다음을 얻습니다.
 
     $$
-    |a_{N+k}| < r^k |a_N| \qquad (\forall k \ge 0)
+    |a_{N+k}| \le r^k |a_N| \qquad (\forall k \ge 0)
     $$
 
     이제 꼬리 급수 $\sum_{k=0}^{\infty} |a_{N+k}|$ 는 수렴하는 등비급수 $|a_N| \sum_{k=0}^{\infty} r^k = \frac{|a_N|}{1 - r}$ 보다 작으므로 비교 판정법에 의해 절대 수렴합니다. 즉, 비판정법은 **충분히 큰 $n$ 이후부터 급수를 공비 $r < 1$ 인 등비급수로 가두는 정리**입니다.

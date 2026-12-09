@@ -190,7 +190,7 @@ $$
 \frac{\partial L}{\partial \mathbf{W}_{hh}} = \sum_{t=1}^{T} \sum_{k=1}^{t} \left(\frac{\partial L_t}{\partial \mathbf{h}_t} \prod_{j=k+1}^{t} \frac{\partial \mathbf{h}_j}{\partial \mathbf{h}_{j-1}}\right) \frac{\partial^+ \mathbf{h}_k}{\partial \mathbf{W}_{hh}}
 $$
 
-여기서 $\frac{\partial^+ \mathbf{h}_k}{\partial \mathbf{W}_{hh}}$ 는 시점 $k$ 에서 직접 들어가는 미분이며, 한 스텝 전이 야코비안은 $\frac{\partial \mathbf{h}_j}{\partial \mathbf{h}_{j-1}} = \operatorname{diag}(\phi'(\mathbf{a}_j)) \mathbf{W}_{hh}$ 입니다. $t - k$ 가 길어지면 이 행렬 곱은 사실상 $\mathbf{W}_{hh}$ 의 $(t - k)$ 제곱처럼 작동합니다. 따라서 $\mathbf{W}_{hh}$ 의 최대 특잇값이 $1$ 보다 작고 $\lvert \phi' \rvert \le 1$ (예: $\tanh$)이면 기울기가 지수적으로 $0$ 에 수렴하는 **기울기 소실(vanishing gradient)**이, $1$ 보다 크면 기하급수적으로 커지는 **기울기 폭발(exploding gradient)**이 발생합니다.
+여기서 $\frac{\partial^+ \mathbf{h}_k}{\partial \mathbf{W}_{hh}}$ 는 시점 $k$ 에서 직접 들어가는 미분이며, 한 스텝 전이 야코비안은 $\frac{\partial \mathbf{h}_j}{\partial \mathbf{h}_{j-1}} = \operatorname{diag}(\phi'(\mathbf{a}_j)) \mathbf{W}_{hh}$ 입니다. $t - k$ 가 길어지면 이 행렬 곱은 사실상 $\mathbf{W}_{hh}$ 의 $(t - k)$ 제곱처럼 작동합니다. 따라서 $\mathbf{W}_{hh}$ 의 최대 특잇값이 $1$ 보다 작고 $\lvert \phi' \rvert \le 1$ (예: $\tanh$)이면 기울기가 지수적으로 $0$ 에 수렴하는 **기울기 소실(vanishing gradient)**이 발생합니다. 최대 특잇값이 $1$ 보다 크면 기하급수적으로 커지는 **기울기 폭발(exploding gradient)**이 발생할 수 있습니다.
 
 ??? note "수식 배경과 전개: RNN 시간 역전파(BPTT)와 야코비안 곱의 소실·폭주"
     시점 $t$ 의 손실 $L_t$ 만 떼어 놓고, 시간 $k < t$ 에서의 은닉 상태 $\mathbf{h}_k$ 에 대한 수반 기울기 $\bar{\mathbf{h}}_k^{(t)} = \left(\frac{\partial L_t}{\partial \mathbf{h}_k}\right)^\top$ 를 유도해 봅시다(여기서 기울기는 열벡터로 취급합니다).
@@ -204,7 +204,7 @@ $$
     여기서 $\operatorname{diag}(\phi'(\mathbf{a}_j))$ 는 원소별 활성화 $\phi$ 의 대각 야코비안입니다. 이제 $t$ 에서 $k$ 까지 연쇄 법칙을 거꾸로 적용하면 전이 야코비안의 전치 곱이 나타납니다.
 
     $$
-    \bar{\mathbf{h}}_k^{(t)} = J_{k+1}^\top J_{k+2}^\top \cdots J_t^\top \left(\nabla_{\mathbf{h}_t} L_t\right) = \left(\prod_{j=t}^{k+1} \mathbf{W}_{hh}^\top \operatorname{diag}(\phi'(\mathbf{a}_j))\right) \nabla_{\mathbf{h}_t} L_t
+    \bar{\mathbf{h}}_k^{(t)} = J_{k+1}^\top J_{k+2}^\top \cdots J_t^\top \left(\nabla_{\mathbf{h}_t} L_t\right) = \left(\prod_{j=k+1}^{t} \mathbf{W}_{hh}^\top \operatorname{diag}(\phi'(\mathbf{a}_j))\right) \nabla_{\mathbf{h}_t} L_t
     $$
 
     행렬 노름의 부분곱셈 성질 $\|AB\|_2 \le \|A\|_2 \|B\|_2$ 을 적용하고, $\lvert \phi'(a) \rvert \le \gamma$ ($\tanh$ 는 $\gamma = 1$, 시그모이드는 $\gamma = 0.25$)라고 두면 노름 상한을 얻습니다.
@@ -214,7 +214,7 @@ $$
     $$
 
     - $\gamma \|\mathbf{W}_{hh}\|_2 < 1$ 이면 $t - k$ 가 커질수록 지수적으로 $0$ 으로 감쇠해 장기 의존성을 학습할 수 없습니다(기울기 소실).
-    - 반대로 $\mathbf{W}_{hh}$ 의 고유값 중 일부가 $1/\gamma$ 보다 크면 그 고유벡터 방향 성분이 지수적으로 발산합니다(기울기 폭발).
+    - 반대로 기울기가 지수적으로 커지려면 $\gamma \|\mathbf{W}_{hh}\|_2 > 1$ 이어야 합니다(기울기 폭발의 필요조건이며 충분조건은 아닙니다). 이 조건에서 활성화가 포화하지 않아 $\phi'$ 가 $\gamma$ 근처에 머물면 야코비안 곱이 지수적으로 커질 수 있습니다.
 
     실무에서는 기울기 폭발을 **그래디언트 클리핑(gradient clipping)**으로 제어하고, 기울기 소실은 LSTM/GRU의 덧셈 기반 셀 상태 경로($\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \dots$, $\frac{\partial \mathbf{c}_t}{\partial \mathbf{c}_{t-1}} = \operatorname{diag}(\mathbf{f}_t)$)나 트랜스포머의 어텐션·잔차 연결처럼 시간 간 지름길을 만들어 해결합니다.
 
@@ -286,7 +286,7 @@ $$
     \operatorname{tr}(\bar{\mathbf{S}}^\top d\mathbf{S}) = \frac{1}{\sqrt{d_k}}\operatorname{tr}\!\left(\bar{\mathbf{S}}^\top (d\mathbf{Q})\mathbf{K}^\top\right) + \frac{1}{\sqrt{d_k}}\operatorname{tr}\!\left(\bar{\mathbf{S}}^\top \mathbf{Q}(d\mathbf{K})^\top\right)
     $$
 
-    첫째 항은 순환 이동으로 $\operatorname{tr}((\frac{1}{\sqrt{d_k}}\bar{\mathbf{S}}\mathbf{K})^\top d\mathbf{Q})$ 가 되고, 둘째 항은 전치 불변성 $\operatorname{tr}(A^\top) = \operatorname{tr}(A)$ 를 써서 $\operatorname{tr}(d\mathbf{K} \mathbf{Q}^\top \bar{\mathbf{S}}) = \operatorname{tr}((\frac{1}{\sqrt{d_k}}\bar{\mathbf{S}}^\top \mathbf{Q})^\top d\mathbf{K})$ 로 변형합니다. 결과적으로 다음을 얻습니다.
+    첫째 항은 순환 이동으로 $\operatorname{tr}((\frac{1}{\sqrt{d_k}}\bar{\mathbf{S}}\mathbf{K})^\top d\mathbf{Q})$ 가 되고, 둘째 항은 전치 불변성 $\operatorname{tr}(A^\top) = \operatorname{tr}(A)$ 를 써서 $\frac{1}{\sqrt{d_k}}\operatorname{tr}(d\mathbf{K}\, \mathbf{Q}^\top \bar{\mathbf{S}}) = \operatorname{tr}((\frac{1}{\sqrt{d_k}}\bar{\mathbf{S}}^\top \mathbf{Q})^\top d\mathbf{K})$ 로 변형합니다. 결과적으로 다음을 얻습니다.
 
     $$
     \bar{\mathbf{Q}} = \frac{1}{\sqrt{d_k}} \bar{\mathbf{S}}\mathbf{K}, \qquad \bar{\mathbf{K}} = \frac{1}{\sqrt{d_k}} \bar{\mathbf{S}}^\top \mathbf{Q}

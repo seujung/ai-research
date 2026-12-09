@@ -184,7 +184,7 @@ $z'_h = 0$ 이면 분모에 1을 더하는 것과 같습니다. 이 형태는 "s
 
     5. 본문 표의 $z'_h = 0$인 경우는 $\exp(0) = 1$이므로 분모에 정확히 $1$을 더한 것과 같습니다.
     - **직관**: 분모에 $\exp(z'_h)$를 더하는 것은 "값이 $\mathbf{0}$인 투명 토큰"을 하나 두고 남는 확률을 그리로 흘려보내는 것과 같아서, 실제 토큰 간 비율은 유지한 채 전체 출력 크기만 줄여 줍니다.
-    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
+    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md)
 
 ### 수치 예제
 

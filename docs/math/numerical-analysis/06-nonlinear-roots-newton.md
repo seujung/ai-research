@@ -354,7 +354,7 @@ $$
     H_L(\boldsymbol{\theta}_k)\,\Delta \boldsymbol{\theta}_k = -\nabla L(\boldsymbol{\theta}_k)
     $$
 
-    - 1차원 경사하강법 $\boldsymbol{\theta}_{k+1} = \boldsymbol{\theta}_k - \eta \nabla L(\boldsymbol{\theta}_k)$ 은 $H_L$ 을 스칼라 $\frac{1}{\eta} I$ 로 단순화한 것과 같아, 조건수가 나쁜 골짜기([3장](03-condition-number.md))에서 진동하며 선형 수렴합니다.
+    - 1차 경사하강법 $\boldsymbol{\theta}_{k+1} = \boldsymbol{\theta}_k - \eta \nabla L(\boldsymbol{\theta}_k)$ 은 $H_L$ 을 스칼라 $\frac{1}{\eta} I$ 로 단순화한 것과 같아, 조건수가 나쁜 골짜기([3장](03-condition-number.md))에서 진동하며 선형 수렴합니다.
     - 반면 뉴턴법은 $H_L(\boldsymbol{\theta}_k)^{-1}$ 로 곡률을 보정하여 모든 방향의 조건수를 $1$ 로 만든 뒤 한 번에 최솟점으로 향합니다. 다만 파라미터 수가 $n = 10^9$ 인 딥러닝에서는 $H_L \in \mathbb{R}^{n \times n}$ 저장($O(n^2)$)과 분해($O(n^3)$)가 불가능하므로, **준뉴턴법(BFGS/L-BFGS)** 으로 역헤시안을 저랭크 근사하거나 **가우스-뉴턴 / 대각 스케일링(Adam 등)** 으로 대체합니다.
 
 ### 수치 예제 2: 2차원 비선형 연립방정식의 뉴턴법 풀이

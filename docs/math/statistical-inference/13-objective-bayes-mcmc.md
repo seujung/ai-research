@@ -178,7 +178,7 @@ $$
     \log B_{\mathrm{BIC}}(x) = \left(\log f_{\hat{\theta}_1}(x) - \log f_{\hat{\theta}_0}(x)\right) - \frac{p_1 - p_0}{2}\log n = \frac{1}{2}\big\{W(x) - d\log n\big\}
     $$
 
-    직관적으로, 모수 하나를 늘릴 때마다 데이터 적합도($\log f_{\hat{\theta}}$)는 올라가지만 모수 공간의 부피가 $1/\sqrt{n}$ 씩 넓어지며 사전 확률이 흩어지기 때문에 모수당 $\frac{1}{2}\log n$ 만큼의 벌점이 자동으로 붙습니다.
+    직관적으로, 모수 하나를 늘릴 때마다 데이터 적합도($\log f_{\hat{\theta}}$)는 올라가지만 우도가 집중되는 폭이 그 모수 방향으로 $1/\sqrt{n}$ 배로 좁아져 사전 확률 가운데 그만큼만 주변 우도에 기여하기 때문에 모수당 $\frac{1}{2}\log n$ 만큼의 벌점이 자동으로 붙습니다.
 
     - **관련 기초 문서**: [12장. 교차 검증과 Cp](12-cross-validation-cp.md), [행렬 미적분](../matrix-calculus/index.md), [선형대수학](../linear-algebra/index.md)
 

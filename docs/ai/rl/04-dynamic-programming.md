@@ -103,7 +103,7 @@ def sweep(V):                          # two-array version
     return Vn
 ```
 
-$v_0 = 0$ 에서 시작한 두 배열 방식의 결과입니다. 첫 행의 값만 적습니다. 나머지 행은 대칭입니다.
+$v_0 = 0$ 에서 시작한 두 배열 방식의 결과입니다. 첫 행과 둘째 행의 값만 적습니다. 나머지 행은 대칭입니다.
 
 | $k$ | 첫 행 $v_k$ | 둘째 행 $v_k$ |
 | --- | --- | --- |
@@ -172,7 +172,7 @@ $$
 
     - $\mathbb{E}_{\pi'}[\,\cdot \mid S_t = s]$: 시점 $t$ 의 상태가 $s$ 일 때, 그 이후 모든 행동을 새 정책 $\pi'$ 로 고르며 진행했을 때의 **조건부 기댓값**입니다.
     - $q_\pi(s, \pi'(s))$: 상태 $s$ 에서만 $\pi'(s)$ 를 한 번 실행하고, 그 다음($t+1$ 시점)부터는 원래 정책 $\pi$ 를 따를 때의 기대 이득입니다.
-    - 한 단계만 $\pi'$ 로 바꿔도 이득이 줄지 않는다면($q_\pi(s, \pi'(s)) \ge v_\pi(s)$), 두 단계, 세 단계, 끝까지 $\pi'$ 로 바꿔도 이득이 계속 커진다는 것을 보이는 증명입니다.
+    - 한 단계만 $\pi'$ 로 바꿔도 이득이 줄지 않는다면($q_\pi(s, \pi'(s)) \ge v_\pi(s)$), 두 단계, 세 단계, 끝까지 $\pi'$ 로 바꿔도 이득이 줄지 않는다는 것을 보이는 증명입니다.
 
     **단계별 전개**
 
@@ -574,7 +574,7 @@ $T_\pi$ 의 증명은 더 쉽습니다. $\max_a$ 대신 $\pi(a \mid s)$ 가중 �
 
     *직관*: 벨만 연산자 $T_*$ 를 한 번 적용할 때마다 두 추정표 사이의 최대 오차가 할인율 $\gamma$ 비율 이상으로 쪼그라듭니다.
 
-    - **관련 기초 문서**: [벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [확률 모형](../../math/probability/01-probability-models.md)
+    - **관련 기초 문서**: [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [확률 모형](../../math/probability/01-probability-models.md)
 
 ### 바나흐 고정점 정리로부터
 
@@ -618,7 +618,7 @@ $$
 
     *직관*: 매 스윕마다 남은 오차가 적어도 $\gamma$ 배로 줄어드므로, 초기 오차가 아무리 커도 지수적으로 빠르게 유일한 정답 $v_*$ 에 수렴합니다.
 
-    - **관련 기초 문서**: [벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
 
 3장의 5×5 격자 세계($\gamma = 0.9$)에서 이 상한을 확인했습니다.
 

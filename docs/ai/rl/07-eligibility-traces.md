@@ -237,10 +237,10 @@ $$
 
     **단계별 전개**
 
-    1. 행동 정책 $b$로 뽑은 궤적 $A_{t+1}, S_{t+2}, \ldots, A_{t+n}$의 확률과 목표 정책 $\pi$에서의 확률을 비교하면, 환경의 전이 확률 $p(S_{k+1} \mid S_k, A_k)$는 두 정책에서 똑같으므로 분자·분모에서 모두 약분됩니다.
+    1. 행동 정책 $b$로 뽑은 궤적 $S_{t+1}, A_{t+1}, \ldots, S_{t+n}, A_{t+n}$의 확률과 목표 정책 $\pi$에서의 확률을 비교하면, 환경의 전이 확률 $p(S_{k+1} \mid S_k, A_k)$는 두 정책에서 똑같으므로 분자·분모에서 모두 약분됩니다.
 
     $$
-    \frac{P_\pi(A_{t+1}, S_{t+2}, \ldots, A_{t+n} \mid S_t, A_t)}{P_b(A_{t+1}, S_{t+2}, \ldots, A_{t+n} \mid S_t, A_t)}
+    \frac{P_\pi(S_{t+1}, A_{t+1}, \ldots, S_{t+n}, A_{t+n} \mid S_t, A_t)}{P_b(S_{t+1}, A_{t+1}, \ldots, S_{t+n}, A_{t+n} \mid S_t, A_t)}
     = \prod_{k=t+1}^{\min(t+n, T-1)} \frac{\pi(A_k \mid S_k)}{b(A_k \mid S_k)} = \rho_{t+1:t+n}
     $$
 
@@ -486,7 +486,7 @@ $$
 
     - $V_{\text{old}}$: 직전 시각 $t-1$에서 사용했던(갱신 전) 상태 $S_t$의 가치 추정값입니다.
     - $V(S_t) - V_{\text{old}}$: on-line 갱신 때문에 직전 단계까지 이미 $V(S_t)$가 변한 양입니다.
-    - 여기서 $E_t(s)$는 누적 흔적이 아니라 **더치 흔적(dutch trace)** $E_t(s) = (1-\alpha)\gamma\lambda E_{t-1}(s) + \mathbf{1}[s = S_t]$를 뜻합니다(표 형식에서는 $\alpha$가 곱해져 $(1-\alpha)$가 들어갑니다).
+    - 여기서 $E_t(s)$는 누적 흔적이 아니라 **더치 흔적(dutch trace)** 을 뜻합니다. 방문한 상태는 $E_t(S_t) = (1-\alpha)\gamma\lambda E_{t-1}(S_t) + 1$, 나머지 상태 $s \ne S_t$는 $E_t(s) = \gamma\lambda E_{t-1}(s)$입니다(표 형식에서는 방문한 상태에만 $(1-\alpha)$가 들어갑니다).
 
     **단계별 전개**
 

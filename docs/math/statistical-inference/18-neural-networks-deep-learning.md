@@ -148,7 +148,7 @@ $$
 
     즉, 선형 오토인코더가 데이터를 가장 잘 압축·복원하려고 찾은 공간은 결국 데이터의 분산을 가장 많이 보존하는 PCA 부분공간과 일치합니다.
 
-    - **관련 기초 문서**: [선형대수학 개관](../linear-algebra/index.md), [행렬 미적분학 개관](../matrix-calculus/index.md), [7장. 제임스-스타인 추정과 리지 회귀](07-james-stein-ridge.md)
+    - **관련 기초 문서**: [선형대수학 개관](../linear-algebra/index.md), [행렬 미적분학 개관](../matrix-calculus/index.md)
 
 단일 은닉층 비선형 오토인코더는 비선형 PCA 역할을 합니다.
 

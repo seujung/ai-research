@@ -156,7 +156,7 @@ tags:
     \mathbb{E}[\mathrm{Err}] - \mathbb{E}[\mathrm{RSS}] = \mathbb{E}\!\left[\sum_{i=1}^n \big((y_i^* - \hat{y}_i)^2 - (y_i - \hat{y}_i)^2\big)\right] = 2 \sum_{i=1}^n \mathrm{cov}(\hat{y}_i, y_i)
     $$
 
-    (이는 $y_i^*$ 가 $\hat{y}_i$ 와 독립이므로 $\mathrm{cov}(\hat{y}_i, y_i^*) = 0$ 이지만 $\mathrm{cov}(\hat{y}_i, y_i) \ge 0$ 이기 때문입니다.) 선형 회귀에서 $\hat{\mathbf{y}} = H\mathbf{y}$ (사영 행렬 $H$ 의 대각합 $\mathrm{tr}(H) = p$) 일 때 $\sum_{i=1}^n \mathrm{cov}(\hat{y}_i, y_i) = p\sigma^2$ 이므로 맬로우즈의 $C_p$ 추정량을 얻습니다.
+    (이는 $y_i^*$ 가 $\hat{y}_i$ 와 독립이므로 $\mathrm{cov}(\hat{y}_i, y_i^*) = 0$ 이지만 $\mathrm{cov}(\hat{y}_i, y_i)$ 는 일반적으로 $0$ 이 아니기 때문입니다.) 선형 회귀에서 $\hat{\mathbf{y}} = H\mathbf{y}$ (사영 행렬 $H$ 의 대각합 $\mathrm{tr}(H) = p$) 일 때 $\sum_{i=1}^n \mathrm{cov}(\hat{y}_i, y_i) = p\sigma^2$ 이므로 맬로우즈의 $C_p$ 추정량을 얻습니다.
 
     $$
     C_p = \mathrm{RSS} + 2p\sigma^2

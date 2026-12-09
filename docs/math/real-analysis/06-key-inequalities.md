@@ -292,7 +292,7 @@ $$
 실패 확률 상한을 $\delta \in (0, 1)$ 이하로 두고 역으로 $t$ 에 대해 풀면, 신뢰도 $1 - \delta$ 로 참 평균이 놓이는 **신뢰 구간 반지름(confidence radius)** 을 얻습니다.
 
 $$
-2 e^{-2nt^2} \le \delta \quad \Longleftrightarrow \quad t = \sqrt{\frac{\ln(2/\delta)}{2n}}
+2 e^{-2nt^2} \le \delta \quad \Longleftrightarrow \quad t \ge \sqrt{\frac{\ln(2/\delta)}{2n}}
 $$
 
 즉 오차가 $\sqrt{\frac{\ln(1/\delta)}{n}}$ 스케일로 줄어들어, 실패 확률 $\delta$ 를 $100$ 배 줄여도 표본 수는 단지 $\ln(100)$ 배만 늘리면 됩니다.

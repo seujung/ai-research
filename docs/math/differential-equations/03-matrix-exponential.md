@@ -88,7 +88,7 @@ $$
     e^A e^B - e^{A+B} = \frac{1}{2}(AB - BA) + \cdots = \frac{1}{2}[A, B] + \cdots
     $$
 
-    따라서 $AB = BA$ (가환)이면 모든 차수의 이항전개 $(A+B)^k = \sum_{j=0}^k \binom{k}{j} A^j B^{k-j}$ 가 스칼라와 똑같이 성립해 $e^{A+B} = e^A e^B$ 가 되지만, 비가환일 때는 $e^{A+B} \neq e^A e^B$ 입니다.
+    따라서 $AB = BA$ (가환)이면 모든 차수의 이항전개 $(A+B)^k = \sum_{j=0}^k \binom{k}{j} A^j B^{k-j}$ 가 스칼라와 똑같이 성립해 $e^{A+B} = e^A e^B$ 가 되지만, 비가환일 때는 일반적으로 $e^{A+B} \neq e^A e^B$ 입니다.
 
 ---
 

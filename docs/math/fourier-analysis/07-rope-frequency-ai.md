@@ -73,7 +73,7 @@ $$
     = \operatorname{Re}\!\left[q_j^{\mathbb{C}}\, \overline{k_j^{\mathbb{C}}}\, e^{i(m-n)\theta_j}\right]
     $$
 
-    여기서는 $\overline{e^{in\theta_j}} = e^{-in\theta_j}$ 성질을 썼습니다. $q_j^{\mathbb{C}} \overline{k_j^{\mathbb{C}}} = (\mathbf{q}_{[j]}\cdot \mathbf{k}_{[j]}) + i(\mathbf{q}_{[j]} \times \mathbf{k}_{[j]})$ 를 풀어 쓰면, 내적이 상대 거리 $\Delta = n - m$ 의 코사인($\cos(\Delta\theta_j)$) 과 사인($\sin(\Delta\theta_j)$) 의 선형 결합으로 나타남을 알 수 있습니다.
+    여기서는 $\overline{e^{in\theta_j}} = e^{-in\theta_j}$ 성질을 썼습니다. $q_j^{\mathbb{C}} \overline{k_j^{\mathbb{C}}} = (\mathbf{q}_{[j]}\cdot \mathbf{k}_{[j]}) - i(\mathbf{q}_{[j]} \times \mathbf{k}_{[j]})$ (단, $\mathbf{q}_{[j]} \times \mathbf{k}_{[j]} = q_{2j}k_{2j+1} - q_{2j+1}k_{2j}$)를 풀어 쓰면, 내적이 상대 거리 $\Delta = n - m$ 의 코사인($\cos(\Delta\theta_j)$) 과 사인($\sin(\Delta\theta_j)$) 의 선형 결합으로 나타남을 알 수 있습니다.
 
 ### 수치 예제 1: $4$ 차원 RoPE의 상대 위치 불변성 검증
 
@@ -284,7 +284,7 @@ $$
 \hat{V}_2(s) = \frac{1}{6} - \frac{1}{\pi^2}\cos(2\pi s) \approx 0.16667 - 0.10132\cos(2\pi s)
 $$
 
-     구간 $[0, 1]$ 전체에서 평균 제곱근 오차(RMSE)가 불과 **$0.02057$** (최대 오차 $0.06535$)입니다.
+     구간 $[0, 1]$ 전체에서 평균 제곱근 오차(RMSE)가 불과 **$0.02056$** (최대 오차 $0.06535$)입니다.
    - $4$ 차 근사 ($k \le 4$): $-\frac{1}{4\pi^2}\cos(4\pi s)$ 항 하나를 더하면 RMSE가 **$0.01009$** 로 절반으로 줄어듭니다.
 3. **학습률 스케일링 적용**: 기본 학습률이 $\alpha_0 = 0.01$ 이라면 $w_2$ 는 $\alpha_2 = 0.01 / 2 = 0.005$, $w_4$ 는 $\alpha_4 = 0.01 / 4 = 0.0025$ 로 줄여 줌으로써 고주파 가중치가 오버슈트 없이 부드럽게 참 계수 $w_2^* \approx -0.10132$, $w_4^* \approx -0.02533$ 으로 수렴합니다.
 

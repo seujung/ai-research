@@ -543,7 +543,7 @@ $$
 
     **단계별 전개**
 
-    1. 사영 행렬 성질 $\Pi^\top D \Pi = D X (X^\top D X)^{-1} X^\top D$ 를 쓰면 $\overline{\mathrm{PBE}}(\mathbf{w})$ 는 세 행렬의 곱으로 정리됩니다. 여기서 $\mathbf{A} \doteq \mathbb{E}[\rho_t (\mathbf{x}_t - \gamma \mathbf{x}_{t+1}) \mathbf{x}_t^\top]$, $\mathbf{C} \doteq \mathbb{E}[\mathbf{x}_t \mathbf{x}_t^\top]$, $\mathbf{b} \doteq \mathbb{E}[\rho_t \delta_t \mathbf{x}_t]$ 로 두면 다음과 같습니다.
+    1. 사영 행렬 성질 $\Pi^\top D \Pi = D X (X^\top D X)^{-1} X^\top D$ 를 쓰면 $\overline{\mathrm{PBE}}(\mathbf{w})$ 는 세 행렬의 곱으로 정리됩니다. 여기서 $\mathbf{A} \doteq \mathbb{E}[\rho_t \mathbf{x}_t (\mathbf{x}_t - \gamma \mathbf{x}_{t+1})^\top]$, $\mathbf{C} \doteq \mathbb{E}[\mathbf{x}_t \mathbf{x}_t^\top]$, $\mathbf{b} \doteq \mathbb{E}[\rho_t \delta_t \mathbf{x}_t]$ 로 두면 다음과 같습니다.
 
     $$
     \overline{\mathrm{PBE}}(\mathbf{w}) = \mathbf{b}^\top \mathbf{C}^{-1} \mathbf{b}, \qquad -\tfrac{1}{2}\nabla_{\mathbf{w}} \overline{\mathrm{PBE}}(\mathbf{w}) = \mathbf{A}^\top \mathbf{C}^{-1} \mathbf{b}

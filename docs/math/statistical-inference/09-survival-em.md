@@ -255,7 +255,7 @@ $20$회 반복 후 추정치는 $\hat{\mu}_1 = 1.86$, $\hat{\mu}_2 = 1.064$, $\h
     \log f_{\theta^{(j+1)}}(\boldsymbol{o}) \ge \log f_{\theta^{(j)}}(\boldsymbol{o})
     $$
 
-    5. **한 줄 직관**: E-단계로 만든 대리 함수 $Q(\theta \mid \theta^{(j)})$ 는 현재 위치 $\theta^{(j)}$ 에서 관측 로그우도와 정확히 접하면서 항상 그 아래쪽에 놓이는 하한선(ELBO) 역할을 하므로, M-단계에서 하한선을 끌어올릴 때마다 실제 관측 우도도 반드시 함께 올라갑니다.
+    5. **한 줄 직관**: E-단계로 만든 대리 함수 $Q(\theta \mid \theta^{(j)})$ 에 $\theta$ 와 무관한 상수(현재 사후분포 $p_{\theta^{(j)}}(\boldsymbol{u} \mid \boldsymbol{o})$ 의 엔트로피)를 더한 함수는 현재 위치 $\theta^{(j)}$ 에서 관측 로그우도와 정확히 접하면서 항상 그 아래쪽에 놓이는 하한선(ELBO) 역할을 하므로, M-단계에서 하한선을 끌어올릴 때마다 실제 관측 우도도 반드시 함께 올라갑니다.
 
     - **관련 기초 문서**: [5장 모수 모형과 지수족](05-parametric-exponential-families.md), [정보이론 기초](../information-theory/index.md), [확률론 기초](../probability/index.md)
 

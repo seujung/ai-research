@@ -548,7 +548,7 @@ $\delta_t \ge D > 0$ 이 항상 성립하므로 오차가 음수가 될 수 없�
     4. **할인율 $\gamma$ 와 충동성**: 표준 RL의 지수 할인 $V = \gamma^k R$ 은 지연 시간 $k$ 에 따라 선호 순서가 뒤집히지 않지만, 행동경제학의 **쌍곡선 할인(hyperbolic discounting)** $V = \frac{R}{1 + \kappa k}$ ($\kappa > 0$)은 눈앞의 작은 보상(약물)이 먼 미래의 큰 보상(건강)을 역전하는 **선호 역전(preference reversal)**을 설명할 때 함께 쓰입니다.
     - **핵심 직관**: 정상 보상은 가치가 커지면 오차 $\delta_t$ 가 $0$ 으로 꺼져 브레이크가 걸리지만, 약물은 $\delta_t \ge D > 0$ 으로 브레이크를 고장 내어 가치가 끝없이 치솟게 만듭니다.
 
-    - **관련 기초 문서**: [시간차 학습](06-td-learning.md), [볼록 함수](../../math/convex-optimization/03-convex-functions.md)
+    - **관련 기초 문서**: [시간차 학습](06-td-learning.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 <figure markdown>
 ![Redish 중독 모형](images/12-addiction.png)

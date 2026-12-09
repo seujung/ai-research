@@ -371,7 +371,7 @@ $h d_h = d_{\text{model}}$ 이면 네 사상 행렬의 매개변수는 합해서
 
     **직관**: 겉보기에는 $d_{\text{model}} \times d_{\text{model}}$ 크기의 큰 변환처럼 보여도, 중간에 $d_h$ 차원이라는 좁은 문을 지나기 때문에 헤드 하나가 한 번에 전달할 수 있는 독립 정보의 자유도는 최대 $d_h$ 차원으로 제한됩니다.
 
-    - **관련 기초 문서**: [선형대수학 개론](../../math/linear-algebra/index.md), [고윳값과 SVD](../../math/linear-algebra/05-eigenvalues.md)
+    - **관련 기초 문서**: [선형대수학 개론](../../math/linear-algebra/index.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md)
 
 ### 최근 모델의 선택
 
