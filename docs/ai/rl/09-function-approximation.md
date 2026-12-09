@@ -57,6 +57,28 @@ $$
 
 이것을 **평균 제곱 가치 오차(mean squared value error)** 라고 하고 이 노트에서는 VE로 줄여 씁니다. 제곱근 $\sqrt{\mathrm{VE}}$ 는 가치와 같은 단위의 오차입니다.
 
+??? note "수식 배경과 전개: 평균 제곱 가치 오차 $\overline{\mathrm{VE}}(\mathbf{w})$와 상태 분포 $\mu$"
+    **기호와 배경**
+
+    - $\doteq$: "왼쪽 기호를 오른쪽 식으로 정의한다"는 뜻의 정의 기호입니다.
+    - $\mathbf{w} \in \mathbb{R}^d$: $d$개의 실수로 이루어진 가중치(파라미터) 벡터입니다.
+    - $\mathcal{S}$: 모든 상태의 집합입니다.
+    - $\mu(s) \ge 0$: 상태 $s$의 중요도를 나타내는 가중치 분포로, 모든 상태에 대해 더하면 $\sum_{s \in \mathcal{S}} \mu(s) = 1$이 됩니다.
+    - $[v_\pi(s) - \hat v(s, \mathbf{w})]^2$: 참 가치와 근사 가치의 차이를 제곱해 항상 0 이상이 되게 만든 오차입니다.
+
+    **단계별 전개**
+
+    1. **왜 가중치 $\mu(s)$가 필요한가**: 가중치 수 $d$가 상태 수 $|\mathcal{S}|$보다 훨씬 작으면 모든 상태를 동시에 0 오차로 맞출 수 없습니다. 한 상태의 오차를 줄이면 다른 상태의 오차가 커지므로, 어떤 상태의 오차를 더 크게 볼지 타협 기준이 필요합니다.
+    2. **기댓값으로서의 해석**: $\mu(s)$를 "정책 $\pi$를 따라갈 때 상태 $s$에 머무르는 확률"로 보면, $\overline{\mathrm{VE}}(\mathbf{w})$는 곧 확률 분포 $\mu$에서 상태를 하나 뽑았을 때 오차 제곱의 **기댓값**입니다.
+
+    $$
+    \overline{\mathrm{VE}}(\mathbf{w}) = \sum_{s \in \mathcal{S}} \mu(s) \big[ v_\pi(s) - \hat v(s, \mathbf{w}) \big]^2 = \mathbb{E}_{S \sim \mu}\Big[ \big( v_\pi(S) - \hat v(S, \mathbf{w}) \big)^2 \Big]
+    $$
+
+    따라서 자주 방문하는 상태는 $\mu(s)$가 커서 정확히 맞추는 데 집중하고, 거의 안 가는 상태는 조금 틀려도 전체 $\overline{\mathrm{VE}}$에 미치는 영향이 작아집니다.
+
+    - **관련 기초 문서**: [확률 변수](../../math/probability/02-random-variables.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+
 ### on-policy 분포
 
 보통 $\mu$ 는 정책 $\pi$ 를 따를 때 각 상태에 머무는 시간의 비율로 잡습니다. 이것을 **on-policy 분포(on-policy distribution)** 라고 합니다. 에피소드형 과제에서는 시작 분포 $h(s)$ 에 의존합니다. 한 에피소드에서 상태 $s$ 에 머무는 평균 시간 단계를 $\eta(s)$ 라고 합니다. $s$ 에 머무는 경우는 두 가지입니다. 에피소드가 $s$ 에서 시작하거나, 직전 상태 $\bar s$ 에서 $s$ 로 넘어오는 경우입니다.
@@ -94,6 +116,28 @@ $$
 
 둘째 줄은 연쇄 법칙의 결과입니다. 제곱을 미분하면 2가 나오고 $\tfrac{1}{2}$ 과 상쇄합니다. 괄호 안의 부호가 음이므로 $-\nabla \hat v$ 가 나오고 앞의 음수와 만나 양수가 됩니다.
 
+??? note "수식 배경과 전개: 확률적 경사 하강법(SGD)과 연쇄 법칙"
+    **기호와 배경**
+
+    - $\nabla f(\mathbf{w})$ (그래디언트, gradient): 함수 $f(\mathbf{w})$를 각 가중치 성분 $w_1, w_2, \ldots, w_d$로 편미분해 모아 놓은 벡터 $\big(\frac{\partial f}{\partial w_1}, \ldots, \frac{\partial f}{\partial w_d}\big)^\top$입니다. 함수가 가장 가파르게 증가하는 방향을 가리킵니다.
+    - $-\nabla f(\mathbf{w})$: 함수가 가장 가파르게 **감소**하는 방향입니다. 오차를 줄이려면 이 방향으로 이동해야 합니다.
+    - $\alpha > 0$: 한 번에 얼마나 크게 이동할지 정하는 스텝 크기(학습률)입니다.
+
+    **단계별 전개**
+
+    1. 샘플 하나의 손실을 $f(\mathbf{w}) = \frac{1}{2}\big[ v_\pi(S_t) - \hat v(S_t, \mathbf{w}) \big]^2$로 둡니다. 앞에 $\frac{1}{2}$을 곱한 것은 미분할 때 튀어나오는 계수 $2$를 약분해 식을 깔끔하게 만들기 위함입니다.
+    2. $i$번째 가중치 $w_i$에 대해 **연쇄 법칙(chain rule)**으로 편미분합니다. 겉함수 $(\cdot)^2$을 미분하고, 속함수 $v_\pi(S_t) - \hat v(S_t, \mathbf{w})$를 $w_i$로 미분해 곱합니다(이때 $v_\pi(S_t)$는 $\mathbf{w}$와 무관한 상수이므로 미분하면 0입니다).
+
+    $$
+    \frac{\partial f}{\partial w_i} = \frac{1}{2} \cdot 2 \big[ v_\pi(S_t) - \hat v(S_t, \mathbf{w}) \big] \cdot \left( -\frac{\partial \hat v(S_t, \mathbf{w})}{\partial w_i} \right)
+    = -\big[ v_\pi(S_t) - \hat v(S_t, \mathbf{w}) \big] \frac{\partial \hat v(S_t, \mathbf{w})}{\partial w_i}
+    $$
+
+    3. 모든 $i=1,\ldots,d$를 한꺼번에 벡터로 묶으면 $\nabla f(\mathbf{w}) = -\big[ v_\pi(S_t) - \hat v(S_t, \mathbf{w}) \big] \nabla \hat v(S_t, \mathbf{w})$가 됩니다.
+    4. 경사 하강 갱신 $\mathbf{w}_{t+1} = \mathbf{w}_t - \alpha \nabla f(\mathbf{w}_t)$에 대입하면 마이너스 두 개가 만나 플러스가 되어 최종 식이 나옵니다.
+
+    - **관련 기초 문서**: [비제약 최적화](../../math/convex-optimization/09-unconstrained.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+
 한 번에 오차를 0으로 만들지 않고 작은 $\alpha$ 만큼만 움직이는 이유가 있습니다. 모든 상태의 오차를 0으로 만드는 $\mathbf{w}$ 는 보통 없습니다. 여러 상태 사이의 균형점을 찾아야 하므로 작은 걸음으로 평균을 냅니다.
 
 ### 참값 대신 목표 $U_t$
@@ -127,6 +171,30 @@ TD 갱신은 이 식에서 $\gamma \nabla \hat v(S_{t+1}, \mathbf{w})$ 항을 �
 $$
 \mathbf{w}_{t+1} = \mathbf{w}_t + \alpha \left[ R_{t+1} + \gamma \hat v(S_{t+1}, \mathbf{w}_t) - \hat v(S_t, \mathbf{w}_t) \right] \nabla \hat v(S_t, \mathbf{w}_t)
 $$
+
+??? note "수식 배경과 전개: 반경사(semi-gradient) TD(0)와 진짜 경사의 차이"
+    **기호와 배경**
+
+    - $U_t(\mathbf{w}) = R_{t+1} + \gamma \hat v(S_{t+1}, \mathbf{w})$: TD(0)의 목표값으로, 몬테카를로 이득 $G_t$와 달리 현재 가중치 $\mathbf{w}$에 의존합니다.
+    - **반경사(semi-gradient)**: 목표값 $U_t(\mathbf{w})$ 안에 들어 있는 $\mathbf{w}$의 미분은 무시하고, 오직 $\hat v(S_t, \mathbf{w})$의 미분만 사용하는 갱신 방식입니다.
+
+    **단계별 전개**
+
+    1. 만약 TD 오차 제곱 $g(\mathbf{w}) = \frac{1}{2}\big[ R_{t+1} + \gamma \hat v(S_{t+1}, \mathbf{w}) - \hat v(S_t, \mathbf{w}) \big]^2$의 **진짜 경사**를 구하려면, 연쇄 법칙에서 괄호 안의 두 함수 모두를 $\mathbf{w}$로 미분해야 합니다.
+
+    $$
+    \nabla g(\mathbf{w}) = \big[ U_t(\mathbf{w}) - \hat v(S_t, \mathbf{w}) \big] \Big( \gamma \nabla \hat v(S_{t+1}, \mathbf{w}) - \nabla \hat v(S_t, \mathbf{w}) \Big)
+    $$
+
+    2. 경사 하강 $\mathbf{w}_{t+1} = \mathbf{w}_t - \alpha \nabla g(\mathbf{w}_t)$에 넣으면 아래와 같이 두 항이 생깁니다.
+
+    $$
+    \mathbf{w}_{t+1} = \mathbf{w}_t + \alpha \big[ U_t - \hat v(S_t, \mathbf{w}_t) \big] \Big( \nabla \hat v(S_t, \mathbf{w}_t) - \gamma \nabla \hat v(S_{t+1}, \mathbf{w}_t) \Big)
+    $$
+
+    3. 반경사 TD(0)는 여기서 뒤의 $-\gamma \nabla \hat v(S_{t+1}, \mathbf{w}_t)$ 항을 의도적으로 버립니다. "움직이는 목표를 쫓아가는 대신, 현재 상태의 추정값만 목표 쪽으로 끌어당긴다"고 생각하면 됩니다. 이 때문에 어떤 단일 목적 함수의 경사 하강은 아니지만, 계산이 단순하고 온라인에서 훨씬 빠르게 수렴합니다.
+
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
 
 | 성질 | 경사 MC | 반경사 TD(0) |
 | --- | --- | --- |
@@ -175,6 +243,26 @@ $$
 \hat v(s, \mathbf{w}) \doteq \mathbf{w}^\top \mathbf{x}(s) = \sum_{i=1}^d w_i x_i(s), \qquad \nabla \hat v(s, \mathbf{w}) = \mathbf{x}(s)
 $$
 
+??? note "수식 배경과 전개: 선형 근사의 내적과 그래디언트"
+    **기호와 배경**
+
+    - $\mathbf{x}(s) = (x_1(s), \ldots, x_d(s))^\top \in \mathbb{R}^d$: 상태 $s$를 $d$개의 숫자로 요약해 표현한 **특징 벡터(feature vector)**입니다.
+    - $\top$ (전치, transpose): 세로로 세워진 열벡터를 가로로 눕힌 행벡터로 바꾸는 기호입니다.
+    - $\mathbf{w}^\top \mathbf{x}(s)$: 두 벡터의 대응하는 성분끼리 곱해 모두 더한 **내적(inner product)**입니다.
+
+    **단계별 전개**
+
+    1. 내적을 성분으로 풀면 $\hat v(s, \mathbf{w}) = w_1 x_1(s) + w_2 x_2(s) + \cdots + w_d x_d(s)$가 됩니다.
+    2. 이 식을 $j$번째 가중치 $w_j$로 편미분합니다. $i \ne j$인 항에는 $w_j$가 없으므로 미분하면 0이고, $i = j$인 항 $w_j x_j(s)$만 미분되어 $x_j(s)$가 남습니다.
+
+    $$
+    \frac{\partial \hat v(s, \mathbf{w})}{\partial w_j} = \frac{\partial}{\partial w_j} \sum_{i=1}^d w_i x_i(s) = x_j(s)
+    $$
+
+    3. 모든 성분 $j=1,\ldots,d$를 다시 벡터로 모으면 $\nabla \hat v(s, \mathbf{w}) = \big(x_1(s), \ldots, x_d(s)\big)^\top = \mathbf{x}(s)$가 됩니다. 즉 선형 함수에서는 그래디언트가 가중치 $\mathbf{w}$에 전혀 의존하지 않고 항상 특징 벡터 자체입니다.
+
+    - **관련 기초 문서**: [벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [직교성](../../math/linear-algebra/03-orthogonality.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+
 경사가 특징 벡터 자체이므로 갱신이 아주 단순해집니다. 선형의 경우 VE의 국소 최소는 전역 최소 하나뿐입니다. 따라서 경사 MC는 전역 최소로 수렴합니다. 상태 집계는 특징이 원-핫 벡터인 선형 근사입니다.
 
 ### TD 고정점 유도
@@ -199,6 +287,29 @@ $$
 $$
 \mathbf{w}_{\mathrm{TD}} = A^{-1} \mathbf{b}
 $$
+
+??? note "수식 배경과 전개: 선형 TD 고정점 $\mathbf{w}_{\mathrm{TD}} = A^{-1}\mathbf{b}$ 유도"
+    **기호와 배경**
+
+    - $\mathbf{x}_t \doteq \mathbf{x}(S_t)$: 시각 $t$ 상태의 특징 벡터(크기 $d \times 1$ 열벡터)입니다.
+    - $\mathbf{x}_t (\mathbf{x}_t - \gamma \mathbf{x}_{t+1})^\top$: 열벡터($d \times 1$)와 행벡터($1 \times d$)의 곱인 **외적(outer product)**으로, 크기가 $d \times d$인 행렬을 만듭니다.
+    - $A^{-1}$: 행렬 $A$의 **역행렬**로, $A^{-1}A = I$(단위행렬)를 만족합니다.
+    - 양의 정부호(positive definite): $0$이 아닌 모든 벡터 $\mathbf{y}$에 대해 $\mathbf{y}^\top A \mathbf{y} > 0$인 성질로, 이 성질이 있으면 오차가 0으로 줄어듭니다.
+
+    **단계별 전개**
+
+    1. 내적은 스칼라(숫자 1개)이므로 순서를 바꿔도 같습니다($\mathbf{w}_t^\top \mathbf{x} = \mathbf{x}^\top \mathbf{w}_t$). 이를 이용해 선형 TD(0)의 $\mathbf{w}_t$ 관련 항을 묶습니다.
+
+    $$
+    \big( \gamma \mathbf{w}_t^\top \mathbf{x}_{t+1} - \mathbf{w}_t^\top \mathbf{x}_t \big) \mathbf{x}_t
+    = -\mathbf{x}_t \big( \mathbf{x}_t^\top \mathbf{w}_t - \gamma \mathbf{x}_{t+1}^\top \mathbf{w}_t \big)
+    = -\mathbf{x}_t (\mathbf{x}_t - \gamma \mathbf{x}_{t+1})^\top \mathbf{w}_t
+    $$
+
+    2. 양변에 현재 가중치 $\mathbf{w}_t$가 주어졌을 때의 기댓값을 취하면 $\mathbb{E}[\mathbf{w}_{t+1} \mid \mathbf{w}_t] = \mathbf{w}_t + \alpha (\mathbf{b} - A \mathbf{w}_t)$가 됩니다.
+    3. 수렴점 $\mathbf{w}_{\mathrm{TD}}$에서는 평균적인 변화량이 $\mathbf{0}$이어야 하므로 $\mathbf{b} - A \mathbf{w}_{\mathrm{TD}} = \mathbf{0}$, 즉 $A \mathbf{w}_{\mathrm{TD}} = \mathbf{b}$를 풀면 $\mathbf{w}_{\mathrm{TD}} = A^{-1}\mathbf{b}$가 됩니다. (on-policy 분포에서는 $A$가 양의 정부호이므로 역행렬 $A^{-1}$이 반드시 존재합니다.)
+
+    - **관련 기초 문서**: [가우스 소거법과 선형 방정식](../../math/linear-algebra/01-gaussian-elimination.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [확률 과정](../../math/probability/05-stochastic-processes.md)
 
 이 점을 **TD 고정점(TD fixed point)** 이라고 합니다. 특징 행렬 $X$ (행이 $\mathbf{x}(s)^\top$), 대각 행렬 $D = \mathrm{diag}(\mu)$ 로 쓰면 $A = X^\top D (I - \gamma P_\pi) X$, $\mathbf{b} = X^\top D \mathbf{r}_\pi$ 입니다.
 
@@ -243,6 +354,26 @@ $$
 \hat{\mathbf{b}}_t = \sum_{k=0}^{t-1} R_{k+1} \mathbf{x}_k, \qquad \mathbf{w}_t = \hat A_t^{-1} \hat{\mathbf{b}}_t
 $$
 
+??? note "수식 배경과 전개: LSTD의 닫힌 해 $\hat A_t^{-1}\hat{\mathbf{b}}_t$와 정칙화 $\varepsilon I$"
+    **기호와 배경**
+
+    - $\hat A_t$, $\hat{\mathbf{b}}_t$: 각각 이론적인 기댓값 $A = \mathbb{E}[\mathbf{x}_k(\mathbf{x}_k-\gamma\mathbf{x}_{k+1})^\top]$와 $\mathbf{b} = \mathbb{E}[R_{k+1}\mathbf{x}_k]$를 $t$개의 실제 샘플 합으로 추정한 값입니다.
+    - $I$: 대각 성분만 1이고 나머지는 0인 $d \times d$ **단위행렬**입니다.
+    - $\varepsilon > 0$: 아주 작은 양수로, $\varepsilon I$를 더해 행렬이 역행렬을 갖지 못하는(특이 행렬) 상황을 막습니다.
+
+    **단계별 전개**
+
+    1. 원래 표본 평균은 합을 샘플 수 $t$로 나누어야 합니다: $\bar A_t = \frac{1}{t}\hat A_t$, $\bar{\mathbf{b}}_t = \frac{1}{t}\hat{\mathbf{b}}_t$ ($\varepsilon=0$일 때).
+    2. 하지만 역행렬을 곱하면 $\big(\frac{1}{t}\big)^{-1} = t$가 앞에 나와 $\frac{1}{t}$과 서로 약분됩니다.
+
+    $$
+    \bar A_t^{-1} \bar{\mathbf{b}}_t = \left(\frac{1}{t}\hat A_t\right)^{-1} \left(\frac{1}{t}\hat{\mathbf{b}}_t\right) = t \hat A_t^{-1} \cdot \frac{1}{t}\hat{\mathbf{b}}_t = \hat A_t^{-1} \hat{\mathbf{b}}_t
+    $$
+
+    3. 따라서 굳이 $t$로 나누지 않고 합만 누적해도 같은 해를 얻습니다. 초반에 $t < d$여서 $\sum \mathbf{x}_k(\cdots)^\top$의 계수(rank)가 부족할 때도 $\varepsilon I$ 덕분에 $\hat A_t$는 가역이며, 단계마다 매번 $O(d^3)$ 역행렬을 새로 구하는 대신 **셔먼-모리슨(Sherman-Morrison) 공식**으로 역행렬을 $O(d^2)$ 만에 직접 갱신할 수 있습니다.
+
+    - **관련 기초 문서**: [가우스 소거법과 선형 방정식](../../math/linear-algebra/01-gaussian-elimination.md), [피셔 최대우도 추정](../../math/statistical-inference/04-fisherian-mle.md)
+
 스텝 크기가 없어서 데이터 효율이 높습니다. 대신 셔먼-모리슨 공식으로 역행렬을 갱신해도 단계마다 $O(d^2)$ 계산과 메모리가 듭니다. 반경사 TD는 $O(d)$ 입니다.
 
 ## 6. 특징 구성
@@ -254,6 +385,25 @@ $$
 상태 $s$ 를 $[0, 1]$ 로 정규화합니다. $n$차 **다항식 기저(polynomial basis)** 는 $x_i(s) = s^i$, $i = 0, \ldots, n$ 입니다. 차원 $k$ 개 상태에서는 $\prod_j s_j^{c_{i,j}}$ 꼴의 항을 모두 쓰므로 특징 수가 $(n+1)^k$ 입니다.
 
 **푸리에 기저(Fourier basis)** 는 코사인을 씁니다. 1차원에서는 $x_i(s) = \cos(i \pi s)$ 입니다. $k$ 차원에서는 정수 벡터 $\mathbf{c}^i$ 마다 $x_i(\mathbf{s}) = \cos(\pi\, \mathbf{s}^\top \mathbf{c}^i)$ 입니다. 구간 $[0,1]$ 에서 코사인만으로 짝함수 연장을 하므로 사인 없이도 어떤 함수든 근사할 수 있습니다.
+
+??? note "수식 배경과 전개: 다항식 기저 vs 푸리에 기저와 직교성"
+    **기호와 배경**
+
+    - $s \in [0, 1]$: 원래 상태 범위를 최소 0, 최대 1로 맞춘(정규화한) 상태 값입니다.
+    - $\mathbf{c}^i = (c_{i,1}, \ldots, c_{i,k})^\top$: $k$차원 상태에서 각 차원의 차수(주파수)를 정하는 정수 벡터입니다. 예를 들어 2차원 $n=1$이면 $(0,0), (1,0), (0,1), (1,1)$의 4개 조합이 생깁니다.
+
+    **단계별 전개**
+
+    1. **다항식 기저의 한계**: $s \in [0, 1]$에서 $s^3, s^4, s^5$를 그려 보면 모두 0 근처에서 납작하고 1 근처에서 급격히 올라가는 비슷한 모양을 띱니다. 특징 벡터 성분끼리 서로 비슷하면(상관이 크면) 한 가중치를 바꿀 때 다른 특징의 영향과 뒤엉켜 경사 하강이 느려집니다.
+    2. **푸리에 기저의 직교성**: 서로 다른 정수 $m \neq n$에 대해 $\cos(m\pi s)$와 $\cos(n\pi s)$를 $[0, 1]$에서 곱해 적분하면 정확히 $0$이 됩니다.
+
+    $$
+    \int_0^1 \cos(m\pi s)\cos(n\pi s)\,ds = \frac{1}{2}\int_0^1 \big[\cos((m+n)\pi s) + \cos((m-n)\pi s)\big]\,ds = 0 \qquad (m \neq n)
+    $$
+
+    3. 즉 각 기저 함수가 서로 겹치지 않는 독립적인 "주파수 방향"(직교 기저)을 담당하므로, 가중치들이 서로 방해하지 않고 훨씬 빠르고 정확하게 수렴합니다.
+
+    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md)
 
 <figure markdown>
 ![기저 함수](images/09-basis-functions.png)
@@ -326,6 +476,25 @@ $$
 $$
 \alpha \doteq \left( \tau\, \mathbb{E}\left[ \mathbf{x}^\top \mathbf{x} \right] \right)^{-1}
 $$
+
+??? note "수식 배경과 전개: 선형 SGD 스텝 크기 규칙 $\alpha = (\tau \mathbb{E}[\mathbf{x}^\top \mathbf{x}])^{-1}$"
+    **기호와 배경**
+
+    - $\mathbf{x}^\top \mathbf{x} = \sum_{i=1}^d x_i^2 = \|\mathbf{x}\|_2^2$: 특징 벡터 길이의 제곱(L2 노름 제곱)입니다.
+    - $\tau \ge 1$: 같은 특징 벡터를 대략 몇 번 경험했을 때 목표값에 도달하게 만들지 정하는 시간 상수입니다.
+
+    **단계별 전개**
+
+    1. 선형 SGD 갱신 $\mathbf{w}_{t+1} = \mathbf{w}_t + \alpha \big[ U_t - \mathbf{w}_t^\top \mathbf{x}_t \big] \mathbf{x}_t$를 한 번 적용한 뒤, 같은 상태의 근사 가치가 얼마나 변하는지 양변에 $\mathbf{x}_t^\top$을 곱해 확인합니다.
+
+    $$
+    \mathbf{w}_{t+1}^\top \mathbf{x}_t - \mathbf{w}_t^\top \mathbf{x}_t = \alpha (\mathbf{x}_t^\top \mathbf{x}_t) \big[ U_t - \mathbf{w}_t^\top \mathbf{x}_t \big]
+    $$
+
+    2. 만약 $\alpha = (\mathbf{x}_t^\top \mathbf{x}_t)^{-1}$로 잡으면 우변의 $\alpha (\mathbf{x}_t^\top \mathbf{x}_t) = 1$이 되어, **단 1번**의 갱신만으로 $\mathbf{w}_{t+1}^\top \mathbf{x}_t = U_t$가 됩니다(오차가 한 번에 0이 되지만 노이즈에 크게 흔들립니다).
+    3. 이를 완화해 매번 오차의 $1/\tau$만큼만 이동하려면 $\alpha = (\tau \mathbb{E}[\mathbf{x}^\top \mathbf{x}])^{-1}$로 둡니다. 타일 부호화에서는 항상 $n$개의 특징만 1이고 나머지는 0이므로 $\mathbf{x}^\top \mathbf{x} = n$이 상수이고, 따라서 $\alpha = \frac{1}{\tau n}$이라는 실용적인 공식이 나옵니다.
+
+    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
 
 타일 부호화는 $\mathbf{x}^\top \mathbf{x} = n$ 이므로 $\alpha = 1/(\tau n)$ 입니다. 산악 자동차 실험의 $\alpha = 0.5/8$ 은 $\tau = 2$, $n = 8$ 에 해당합니다.
 

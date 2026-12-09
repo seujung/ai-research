@@ -53,6 +53,40 @@ $$
 \qquad \mathbf{z}_t = \gamma\lambda\mathbf{z}_{t-1} + \nabla\hat v(S_t,\mathbf{w}_t)
 $$
 
+??? note "수식 배경과 전개: TD-Gammon의 준 그래디언트 TD($\lambda$)와 적격 흔적 갱신"
+    **기호와 배경**
+
+    - $\mathbf{w}_t$: 시각 $t$ 에서 신경망의 가중치(파라미터)들을 한 줄로 묶은 **벡터**입니다.
+    - $\alpha$: **학습률(스텝 크기)**로, 한 번의 오차를 보고 가중치를 얼마나 크게 고칠지 정합니다.
+    - $\gamma$: **할인율**($0 \le \gamma \le 1$)로, 미래 보상을 현재 가치로 얼마나 줄여 볼지 정합니다. TD-Gammon에서는 게임이 끝날 때만 보상이 나오므로 $\gamma = 1$ 을 씁니다.
+    - $\lambda$: **흔적 감쇠 계수**($0 \le \lambda \le 1$)로, 과거 상태들의 책임을 얼마나 오래 기억할지 정합니다.
+    - $\nabla\hat v(S_t, \mathbf{w}_t)$: **그래디언트**로, "현재 상태 $S_t$ 의 추정 가치 $\hat v$ 를 높이려면 각 가중치 $\mathbf{w}_t$ 를 어느 방향으로 움직여야 하는가"를 알려 주는 민감도 벡터입니다.
+    - $\mathbf{z}_t$: **적격 흔적(eligibility trace)** 벡터로, 최근에 거친 상태들의 그래디언트를 지수적으로 감쇠시키며 누적해 둔 "책임 장부"입니다.
+
+    **단계별 전개**
+
+    1. **1단계 TD 오차 $\delta_t$ 계산**: 현재 예측 $\hat v(S_t, \mathbf{w}_t)$ 과 한 수 진행한 뒤 얻은 목표 $R_{t+1} + \gamma\hat v(S_{t+1}, \mathbf{w}_t)$ 의 차이를 구합니다.
+
+        $$
+        \delta_t = R_{t+1} + \gamma\hat v(S_{t+1}, \mathbf{w}_t) - \hat v(S_t, \mathbf{w}_t)
+        $$
+
+    2. **적격 흔적 $\mathbf{z}_t$ 누적**: 직전까지의 흔적 $\mathbf{z}_{t-1}$ 에 $\gamma\lambda$ 를 곱해 조금 지우고, 방금 방문한 상태 $S_t$ 의 그래디언트 $\nabla\hat v(S_t, \mathbf{w}_t)$ 를 더합니다. 이를 펼치면 과거의 모든 방문 기여가 합쳐집니다.
+
+        $$
+        \mathbf{z}_t = \sum_{k=0}^{t} (\gamma\lambda)^{t-k}\,\nabla\hat v(S_k, \mathbf{w}_k)
+        $$
+
+    3. **가중치 갱신**: 오차 $\delta_t$ 가 양수(예상보다 좋음)이면 지금까지 흔적이 남아 있는 모든 과거 상태의 가치를 높이는 방향으로 $\mathbf{w}_t$ 를 옮깁니다. 목표값 $\gamma\hat v(S_{t+1}, \mathbf{w}_t)$ 는 $\mathbf{w}_t$ 에 대한 미분을 생략하고 상수처럼 취급하므로 완전한 그래디언트가 아닌 **준 그래디언트(semi-gradient)** 방법이라 부릅니다.
+
+        $$
+        \mathbf{w}_{t+1} = \mathbf{w}_t + \alpha\,\delta_t\,\mathbf{z}_t
+        $$
+
+    한 줄 직관: 마지막에 이겼다는 결과($\delta_t > 0$)가 나오면, 직전에 둔 수들($\mathbf{z}_t$)에 거슬러 올라가며 점수를 함께 올려 줍니다.
+
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [7. 적격 흔적](07-eligibility-traces.md), [9. 함수 근사](09-function-approximation.md)
+
 경험은 **자기 대국(self-play)** 으로 얻었습니다. 수를 둘 때는 가능한 20여 수의 결과 위치, 즉 [6장](06-td-learning.md)의 사후 상태를 모두 평가하고 가치가 가장 큰 수를 고릅니다. 같은 망이 양쪽을 둡니다. 초기 가중치가 무작위라 처음 게임은 수백~수천 수가 걸렸지만, 수십 게임 뒤 빠르게 좋아졌습니다.
 
 | 버전 | 은닉 단위 | 학습 게임 수 | 상대 | 결과 |
@@ -99,6 +133,33 @@ $$
 Q(S,A) \leftarrow Q(S,A) + \alpha\Big[\int_{t_1}^{t_2} e^{-\beta(\tau-t_1)}R_\tau\,d\tau + e^{-\beta(t_2-t_1)}\min_a Q(S',a) - Q(S,A)\Big]
 $$
 
+??? note "수식 배경과 전개: 엘리베이터 배차의 연속 시간 할인과 SMDP Q-학습"
+    **기호와 배경**
+
+    - $t_1, t_2$: 연속 시간 위에서 현재 결정이 일어난 시각과 다음 결정이 일어난 시각입니다. 사건 간격 $\Delta t = t_2 - t_1$ 이 매번 다릅니다.
+    - $\beta > 0$: 연속 시간 **할인 상수**입니다. 이산 시간의 $\gamma^k$ 대신 지수 감쇠 $e^{-\beta\tau}$ 를 써서 시간이 흐를수록 보상의 비중을 줄입니다($\gamma = e^{-\beta}$ 와 같은 역할).
+    - $\int_{t_1}^{t_2} (\cdots)\,d\tau$: 이산 합 $\sum$ 의 연속 시간 버전인 **적분**으로, $t_1$ 부터 $t_2$ 까지 매 순간 쌓이는 대기 비용 $R_\tau$ 에 할인 $e^{-\beta(\tau - t_1)}$ 을 곱해 모두 더한 값입니다.
+    - $\min_a Q(S', a)$: 여기서 $Q$ 는 보상이 아니라 **대기 시간 제곱(비용)** 을 추정하므로, 가장 좋은 행동은 최댓값($\max$)이 아니라 최솟값($\min$)을 고르는 행동입니다.
+
+    **단계별 전개**
+
+    1. **이득의 분리**: 시각 $t_1$ 에서 출발하는 전체 누적 비용 $G_{t_1}$ 을 다음 결정 시각 $t_2$ 이전과 이후로 나눕니다.
+
+        $$
+        G_{t_1} = \int_{t_1}^{\infty} e^{-\beta(\tau-t_1)} R_\tau\,d\tau = \int_{t_1}^{t_2} e^{-\beta(\tau-t_1)} R_\tau\,d\tau + e^{-\beta(t_2-t_1)} \int_{t_2}^{\infty} e^{-\beta(\tau-t_2)} R_\tau\,d\tau
+        $$
+
+    2. **부트스트래핑 치환**: 두 번째 적분 $\int_{t_2}^{\infty} e^{-\beta(\tau-t_2)} R_\tau\,d\tau$ 는 시각 $t_2$ 의 상태 $S'$ 에서 시작하는 최적 미래 비용이므로 $\min_a Q(S', a)$ 로 근사합니다.
+    3. **TD 목표와 갱신**: 구간 누적 비용과 할인된 미래 비용을 더한 값이 TD 목표가 되며, 현재 추정 $Q(S, A)$ 와의 차이에 학습률 $\alpha$ 를 곱해 갱신합니다.
+
+        $$
+        \text{목표} = \int_{t_1}^{t_2} e^{-\beta(\tau-t_1)} R_\tau\,d\tau + e^{-\beta(t_2-t_1)}\min_a Q(S', a)
+        $$
+
+    한 줄 직관: 결정 사이 시간이 길수록($t_2 - t_1$ 이 클수록) 다음 상태 가치에 곱해지는 할인율 $e^{-\beta(t_2-t_1)}$ 이 작아져 불확실한 먼 미래를 덜 반영합니다.
+
+    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [6. 시간차 학습](06-td-learning.md), [../../math/probability/05-stochastic-processes.md](../../math/probability/05-stochastic-processes.md)
+
 $e^{-\beta(t_2-t_1)}$ 은 사건 사이 시간에 따라 바뀌는 할인율입니다. 행동 가치는 입력 47개, 은닉 20개, 출력 2개(서기, 지나가기)의 신경망으로 근사했습니다. 입력에는 홀 버튼마다 눌린 시간, 결정할 엘리베이터의 위치와 방향, 다른 엘리베이터의 "발자국"이 들어갔습니다. RL1은 엘리베이터마다 망을 따로 두었고, RL2는 망 하나를 공유했습니다. 학습에는 시뮬레이션 약 60,000시간이 들었습니다. 저녁 퇴근 시간대(하행 피크)에서 두 방식 모두 산업용 휴리스틱과 연구용 최적화 방법보다 좋은 성능을 냈습니다.
 
 ## 5. 동적 채널 할당
@@ -130,6 +191,34 @@ Watson은 베팅마다 행동 가치를 계산했습니다. $p_{DD}$ 는 그 범
 $$
 \hat q(s, \text{bet}) = p_{DD}\,\hat v(S_W + \text{bet}, \ldots) + (1-p_{DD})\,\hat v(S_W - \text{bet}, \ldots)
 $$
+
+??? note "수식 배경과 전개: Watson의 Daily-Double 베팅 기댓값 최대화와 위험 조정"
+    **기호와 배경**
+
+    - $p_{DD}$: 해당 문제 범주에서 Watson이 정답을 맞힐 확률($0 \le p_{DD} \le 1$)입니다. 틀릴 확률은 자동으로 $1 - p_{DD}$ 입니다.
+    - $S_W$: 베팅 직전 Watson의 현재 점수이고, $\text{bet}$ 은 이번에 걸 금액입니다. ($\ldots$ 은 상대방 점수, 남은 문제 수 등 나머지 상태 변수입니다.)
+    - $\hat v(\cdot)$: 학습된 **상태 가치 함수**로, 그 점수를 가지고 남은 게임을 이어 갔을 때 최종적으로 우승할 확률을 추정합니다.
+    - $\hat q(s, \text{bet})$: 상태 $s$ 에서 $\text{bet}$ 만큼 걸었을 때의 **행동 가치(기대 우승 확률)** 입니다.
+
+    **단계별 전개**
+
+    1. **기댓값 정의 적용**: 베팅 결과는 "정답(확률 $p_{DD}$)"과 "오답(확률 $1 - p_{DD}$)" 두 가지뿐입니다. 이산 확률 변수의 기댓값 공식 $\mathbb{E}[X] = \sum_i p_i x_i$ 를 적용합니다.
+
+        $$
+        \hat q(s, \text{bet}) = p_{DD}\cdot\hat v(S_W + \text{bet}, \ldots) + (1 - p_{DD})\cdot\hat v(S_W - \text{bet}, \ldots)
+        $$
+
+    2. **최적 베팅과 위험의 문제**: 위험 중립 정책은 단순히 $\arg\max_{\text{bet}} \hat q(s, \text{bet})$ 를 고릅니다. 하지만 이 식은 분산(최악의 경우 점수 폭락)을 신경 쓰지 않으므로, 사후 상태 가치의 표준편차 $\sigma_{\text{bet}}$ 를 구해 일부를 뺍니다. 두 결과만 있을 때 분산은 $p_{DD}(1-p_{DD})(\hat v_+ - \hat v_-)^2$ 이므로 표준편차는 다음과 같습니다.
+
+        $$
+        \sigma_{\text{bet}} = \sqrt{p_{DD}(1 - p_{DD})}\,\big|\hat v(S_W + \text{bet}, \ldots) - \hat v(S_W - \text{bet}, \ldots)\big|
+        $$
+
+    3. **위험 조정 목적**: $\hat q(s, \text{bet}) - c\,\sigma_{\text{bet}}$ 를 최대화하면 기대 승률을 조금 양보하는 대신 틀렸을 때의 치명타를 피하는 보수적 베팅을 고르게 됩니다.
+
+    한 줄 직관: 점수를 따는 것 자체가 목표가 아니라 "이 베팅이 최종 우승 확률을 얼마나 올리는가"의 평균과 흔들림을 함께 저울질합니다.
+
+    - **관련 기초 문서**: [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md), [3. 유한 마르코프 결정 과정](03-finite-mdp.md)
 
 이 식은 "행동 가치는 그 행동 뒤 사후 상태 가치의 기댓값"이라는 관계 그대로입니다. $\hat v$ 는 TD-Gammon과 같은 비선형 TD($\lambda$)와 신경망으로 학습했습니다. 다만 자기 대국 대신 수백만 번의 시뮬레이션 게임에서 학습했습니다. 상대는 약 300,000개 문제의 기록에서 만든 인간 참가자 모형(평균, 챔피언, 그랜드 챔피언)이었습니다. Watson은 사람과 너무 달라서 자기 대국으로는 인간 상대의 상태 분포를 탐색할 수 없습니다. 게다가 Jeopardy!는 상대의 확신도를 모르는 불완전 정보 게임입니다.
 
@@ -173,6 +262,34 @@ Q-학습을 고른 이유는 모델 프리이면서 off-policy이기 때문입�
 
     목표가 갱신 대상 파라미터에 의존하면 [10장](10-off-policy-approximation.md)의 진동과 발산이 생길 수 있습니다. 목표를 잠시 고정하면 문제가 지도 학습의 회귀에 가까워집니다.
 3. **오차 자르기**: 괄호 안의 TD 오차를 $[-1, 1]$ 로 자릅니다. 제곱 오차 대신 후버 손실을 쓰는 것과 같습니다.
+
+??? note "수식 배경과 전개: DQN 목표 망(Target Network)과 준 그래디언트 손실 함수"
+    **기호와 배경**
+
+    - $\mathbf{w}_t$: 매 단계 학습으로 바뀌는 **온라인 Q-망**의 가중치 벡터입니다.
+    - $\mathbf{w}^-$: $C$ 번 갱신마다 $\mathbf{w}_t$ 를 복사해 잠시 얼려 두는 **목표 망(target network)** 의 가중치 벡터입니다.
+    - $\max_a \tilde q(S_{t+1}, a, \mathbf{w}^-)$: 다음 상태 $S_{t+1}$ 에서 가능한 모든 행동 $a$ 중 가장 큰 추정 가치를 고릅니다.
+    - $\nabla\hat q(S_t, A_t, \mathbf{w}_t)$: 현재 선택했던 $(S_t, A_t)$ 의 가치 추정을 $\mathbf{w}_t$ 로 미분한 그래디언트 벡터입니다.
+
+    **단계별 전개**
+
+    1. **지도 학습식 손실 함수 구성**: 목표 망이 만들어 내는 TD 목표값 $y_t = R_{t+1} + \gamma\max_a \tilde q(S_{t+1}, a, \mathbf{w}^-)$ 를 고정된 정답 레이블처럼 취급하고, 제곱 오차 손실 $L(\mathbf{w}_t)$ 를 정의합니다.
+
+        $$
+        L(\mathbf{w}_t) = \frac{1}{2}\Big( y_t - \hat q(S_t, A_t, \mathbf{w}_t) \Big)^2
+        $$
+
+    2. **경사 하강법 미분**: $\mathbf{w}^-$ 는 상수로 고정되어 있으므로 $y_t$ 의 $\mathbf{w}_t$ 에 대한 미분은 $0$ 입니다. 연쇄 법칙으로 $L(\mathbf{w}_t)$ 를 미분하면 다음과 같습니다.
+
+        $$
+        \nabla_{\mathbf{w}_t} L(\mathbf{w}_t) = -\Big( y_t - \hat q(S_t, A_t, \mathbf{w}_t) \Big)\nabla_{\mathbf{w}_t}\hat q(S_t, A_t, \mathbf{w}_t)
+        $$
+
+    3. **갱신 식 도출**: 손실을 줄이는 방향($-\alpha\nabla_{\mathbf{w}_t}L$)으로 이동하면 두 음의 부호가 상쇄되어 본문의 DQN 갱신 식이 나옵니다. 만약 $\mathbf{w}^-$ 대신 $\mathbf{w}_t$ 를 그대로 쓰면, $\mathbf{w}_t$ 가 바뀔 때마다 정답 $y_t$ 도 함께 움직여 값이 끝없이 발산할 수 있습니다.
+
+    한 줄 직관: 시험 채점 기준($\mathbf{w}^-$)을 며칠에 한 번만 바꾸고 고정해 두어야 학생($\mathbf{w}_t$)이 안정적으로 답을 맞혀 갑니다.
+
+    - **관련 기초 문서**: [9. 함수 근사](09-function-approximation.md), [10. 근사를 쓰는 off-policy 학습](10-off-policy-approximation.md), [../../math/convex-optimization/09-unconstrained.md](../../math/convex-optimization/09-unconstrained.md)
 
 ### 작은 재현: CartPole 구성 요소 제거 실험
 
@@ -231,6 +348,33 @@ AlphaGo Zero(Silver 등, 2017)는 인간 데이터와 손으로 만든 특징을
     $$
 
     $v$ 는 실제 결과 $z$ 로, $\mathbf{p}$ 는 탐색이 개선한 $\boldsymbol\pi$ 로 끌려갑니다.
+
+??? note "수식 배경과 전개: AlphaGo Zero의 다중 머리 손실 함수와 교차 엔트로피"
+    **기호와 배경**
+
+    - $z \in \{-1, +1\}$: 게임이 끝난 뒤 확인된 실제 승패(패배 $-1$, 승리 $+1$)입니다.
+    - $v$: 신경망이 예측한 현재 차례의 승리 확률(가치 머리 출력)입니다.
+    - $\boldsymbol\pi$: MCTS 탐색을 1,600번 돌려 얻은 개선된 수 확률 분포 벡터입니다.
+    - $\mathbf{p}$: 신경망이 MCTS 없이 바로 낸 수 확률 분포 벡터(정책 머리 출력)입니다.
+    - $\boldsymbol\pi^\top \log \mathbf{p}$: 두 벡터의 **내적(dot product)** 으로, 각 합법수 $a$ 에 대해 $\sum_a \pi_a \log p_a$ 를 뜻합니다. ($\top$ 는 열벡터를 행벡터로 눕히는 전치 기호입니다.)
+    - $\|\theta\|^2$: 모든 신경망 가중치 제곱의 합(L2 노름 제곱)으로, 가중치가 너무 커지는 과적합을 막는 규제 항입니다. $c$ 는 그 세기입니다.
+
+    **단계별 전개**
+
+    1. **가치 손실 $(z - v)^2$**: 회귀 문제의 평균 제곱 오차입니다. $v = z$ 일 때 최솟값 $0$ 이 되며, 예측 승리 확률을 실제 게임 결과에 맞춥니다.
+    2. **정책 손실 $-\boldsymbol\pi^\top \log\mathbf{p}$**: 확률 분포 $\boldsymbol\pi$ 와 $\mathbf{p}$ 사이의 **교차 엔트로피(cross-entropy)** 입니다. 전개하면 다음과 같습니다.
+
+        $$
+        -\boldsymbol\pi^\top \log\mathbf{p} = -\sum_a \pi_a \log p_a = \mathbb{D}_{\text{KL}}(\boldsymbol\pi \,\|\, \mathbf{p}) + H(\boldsymbol\pi)
+        $$
+
+        여기서 $H(\boldsymbol\pi) = -\sum_a \pi_a \log \pi_a$ 는 $\theta$ 와 무관한 상수이므로, $-\boldsymbol\pi^\top \log\mathbf{p}$ 를 최소화하는 것은 곧 $\mathbf{p}$ 를 탐색 정책 $\boldsymbol\pi$ 에 KL 발산 기준으로 가장 가깝게 끌어당기는 것과 같습니다.
+
+    3. **전체 손실**: 가치 오차(제곱 오차) + 정책 오차(교차 엔트로피) + 가중치 크기 벌점($c\|\theta\|^2$)을 더해 한 번의 역전파로 두 머리를 동시에 학습합니다.
+
+    한 줄 직관: 가치 머리는 최종 승패($z$)를 맞히도록, 정책 머리는 한 단계 앞선 MCTS의 방문 비율($\boldsymbol\pi$)을 모방하도록 함께 훈련합니다.
+
+    - **관련 기초 문서**: [8. 계획과 학습](08-planning-learning.md), [../../math/linear-algebra/03-orthogonality.md](../../math/linear-algebra/03-orthogonality.md), [../../math/convex-optimization/09-unconstrained.md](../../math/convex-optimization/09-unconstrained.md)
 
 490만 판의 자기 대국(약 3일) 뒤 Elo는 4,308이었습니다. 판 후이를 이긴 AlphaGo는 3,144, 이세돌을 이긴 버전은 3,739였습니다. 이세돌을 이긴 버전과의 100판에서 100승했습니다. 더 큰 망으로 40일 학습한 버전은 Elo 5,185에 이르렀습니다. 인간 데이터를 쓰는 AlphaGo Master(4,858)를 89승 11패로 이겼습니다. 같은 구조를 인간 기보로 지도 학습한 망은 처음에는 더 강했지만, 하루 학습한 AlphaGo Zero에 뒤처졌습니다.
 
@@ -362,6 +506,34 @@ v_\pi(s) = \sum_{\omega\in\Omega(s)}\pi(\omega|s)\Big[r(s,\omega) + \sum_{s'}p(s
 \qquad
 v_{k+1}(s) = \max_{\omega\in\Omega(s)}\Big[r(s,\omega) + \sum_{s'}p(s'|s,\omega)\,v_k(s')\Big]
 $$
+
+??? note "수식 배경과 전개: 옵션(Options)의 SMDP 모델과 벨만 방정식"
+    **기호와 배경**
+
+    - $\omega = \langle\pi_\omega, \gamma_\omega\rangle$: 여러 단계에 걸쳐 실행되는 매크로 행동인 **옵션**입니다. 내부 정책 $\pi_\omega$ 로 움직이다가 종료 함수 $\gamma_\omega$ 에 따라 끝납니다.
+    - $\Omega(s)$: 상태 $s$ 에서 선택할 수 있는 모든 옵션들의 집합입니다.
+    - $\tau$: 옵션이 언제 끝날지 나타내는 무작위 소요 시간(단계 수)입니다.
+    - $\Pr\{S_k = s', \tau = k \mid \cdots\}$: 옵션이 정확히 $k$ 단계 걸려 상태 $s'$ 에서 끝날 확률입니다.
+
+    **단계별 전개**
+
+    1. **왜 전이 확률 $p(s' \mid s, \omega)$ 안에 할인율 $\gamma^k$ 를 넣는가**: 옵션마다 걸리는 시간 $k$ 가 다릅니다. 만약 $k=3$ 단계 뒤에 $s'$ 에 도착했다면 미래 가치 $v_\pi(s')$ 에 $\gamma^3$ 을 곱해 할인해야 합니다. 모든 가능한 종료 시점 $k=1, 2, \ldots$ 에 대해 할인 인자 $\gamma^k$ 와 확률을 곱해 미리 합쳐 두면, 한 줄의 다중 시간 축약 전이 모델이 됩니다.
+
+        $$
+        p(s' \mid s, \omega) = \sum_{k=1}^{\infty} \gamma^k \Pr\{S_k = s',\, \tau = k \mid S_0 = s,\, \omega\}
+        $$
+
+    2. **일반 벨만 방정식으로의 환원**: 보상 모델 $r(s, \omega)$ 가 옵션 진행 중 얻은 할인 보상 합을 담고, $p(s' \mid s, \omega)$ 가 이미 $\gamma^k$ 할인을 흡수했으므로, SMDP의 가치 방정식에서도 기존 MDP와 똑같은 덧셈 꼴이 나옵니다.
+
+        $$
+        v_\pi(s) = \sum_{\omega\in\Omega(s)} \pi(\omega \mid s)\Big[ r(s, \omega) + \sum_{s'} p(s' \mid s, \omega)\, v_\pi(s') \Big]
+        $$
+
+    3. **가치 반복의 가속**: 각 상태가 $1$ 단계 기본 행동만 쓰면 가치가 한 칸씩 퍼지지만, $\Omega(s)$ 에 "방 출구까지 이동" 같은 옵션이 있으면 한 번의 $\max_\omega$ 갱신만으로 여러 단계 떨어진 출구 상태의 가치를 즉시 끌어옵니다.
+
+    한 줄 직관: 옵션이 걸리는 다양한 시간과 할인을 전이 모델 $p(s'\mid s,\omega)$ 에 미리 녹여 넣으면, 여러 단계짜리 행동도 1단계 행동처럼 깔끔하게 벨만 방정식으로 풀 수 있습니다.
+
+    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [4. 동적 프로그래밍](04-dynamic-programming.md), [../../math/probability/05-stochastic-processes.md](../../math/probability/05-stochastic-processes.md)
 
 $\Omega(s)$ 가 기본 행동만 담으면 [4장](04-dynamic-programming.md)의 가치 반복입니다. 옵션을 더하면 한 번의 백업이 여러 단계를 건너뜁니다.
 

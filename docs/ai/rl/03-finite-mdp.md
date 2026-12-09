@@ -71,6 +71,30 @@ $$
 
 1판은 $\mathcal{P}^a_{ss'}$ 와 $\mathcal{R}^a_{ss'}$ 두 양으로 환경을 적었습니다. 이 표기는 보상의 기댓값만 담고 분포는 담지 못합니다. 2판은 결합 분포 $p(s', r \mid s, a)$ 를 기본으로 씁니다.
 
+??? note "수식 배경과 전개: 동역학 $p(s', r \mid s, a)$의 주변화와 조건부 기댓값"
+    - **기호와 배경**:
+        - $\mathcal{S}$, $\mathcal{A}(s)$, $\mathcal{R}$: 각각 가능한 상태의 집합, 상태 $s$ 에서 고를 수 있는 행동의 집합, 가능한 보상의 집합입니다.
+        - $\Pr\{A \mid B\}$: 사건 $B$ 가 일어났다는 조건 아래 사건 $A$ 가 일어날 **조건부 확률** 입니다.
+        - $p(s', r \mid s, a)$: 현재 상태 $s$ 에서 행동 $a$ 를 했을 때, 다음 상태가 $s'$ 이고 보상이 $r$ 일 **결합 확률(joint probability)** 입니다.
+
+    - **단계별 전개**:
+        1. **상태 전이 확률(주변화)**: 보상 $r$ 이 무엇이든 상관없이 다음 상태가 $s'$ 일 확률을 구하려면, 가능한 모든 보상 $r \in \mathcal{R}$ 에 대해 결합 확률을 더합니다. 이를 **주변화(marginalization)** 라고 합니다.
+
+        $$
+        p(s' \mid s, a) = \sum_{r \in \mathcal{R}} p(s', r \mid s, a)
+        $$
+
+        2. **기대 보상**: $(s, a)$ 에서 받을 보상 $R_{t+1}$ 의 기댓값은 모든 $(s', r)$ 쌍에 대해 $r$ 과 결합 확률 $p(s', r \mid s, a)$ 를 곱해 더한 뒤, 합 순서를 바꾼 것입니다.
+
+        $$
+        r(s, a) = \sum_{s' \in \mathcal{S}} \sum_{r \in \mathcal{R}} r\, p(s', r \mid s, a) = \sum_{r \in \mathcal{R}} r \sum_{s' \in \mathcal{S}} p(s', r \mid s, a)
+        $$
+
+        3. **전이별 기대 보상**: 다음 상태 $s'$ 까지 이미 주어졌을 때 보상 $r$ 의 조건부 확률은 베이즈 정의에 의해 $\Pr(R_{t+1}=r \mid s, a, s') = \frac{p(s', r \mid s, a)}{p(s' \mid s, a)}$ 입니다. 여기에 $r$ 을 곱해 더하면 $r(s, a, s')$ 가 됩니다.
+        4. **직관**: 결합 확률 $p(s', r \mid s, a)$ 하나만 알면, 불필요한 변수를 합으로 없애거나(주변화) 조건부 확률로 나누어 상태 전이 확률과 기대 보상을 모두 이끌어 낼 수 있습니다.
+
+    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [확률변수](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
+
 ## 2. 목표와 보상
 
 ### 보상 가설
@@ -122,6 +146,30 @@ $$
 
 $\gamma = 0$ 이면 에이전트는 바로 다음 보상 $R_{t+1}$ 만 봅니다. 이런 에이전트를 근시안적이라고 합니다. $\gamma$ 가 1에 가까울수록 먼 미래를 강하게 반영합니다. $1/(1-\gamma)$ 는 대략 "몇 단계 앞까지 보는가"를 나타냅니다. $\gamma = 0.9$ 이면 약 10단계, $\gamma = 0.99$ 이면 약 100단계입니다.
 
+??? note "수식 배경과 전개: 할인 이득 $G_t$의 무한 등비급수 수렴과 상한"
+    - **기호와 배경**:
+        - $\gamma$ (감마): $0 \le \gamma < 1$ 인 **할인율(discount rate)** 입니다. 미래로 한 단계 갈 때마다 보상의 가중치가 $\gamma$ 배로 줄어듭니다.
+        - $|x|$: **절댓값** 기호로, 부호를 떼고 크기만 봅니다.
+        - $R_{\max}$: 모든 시점의 보상 크기가 넘지 못하는 유한한 상한($|R_k| \le R_{\max}$)입니다.
+
+    - **단계별 전개**:
+        1. 삼각 부등식 $|a + b| \le |a| + |b|$ 를 무한 합에 적용하고 각 보상을 상한 $R_{\max}$ 로 바꿉니다.
+
+        $$
+        |G_t| = \left| \sum_{k=0}^{\infty} \gamma^k R_{t+k+1} \right| \le \sum_{k=0}^{\infty} \gamma^k |R_{t+k+1}| \le R_{\max} \sum_{k=0}^{\infty} \gamma^k
+        $$
+
+        2. 이제 무한 등비급수 $S = 1 + \gamma + \gamma^2 + \gamma^3 + \cdots$ 의 합을 구합니다. 양변에 $\gamma$ 를 곱해 빼면 중간 항이 모두 사라집니다.
+
+        $$
+        S - \gamma S = (1 + \gamma + \gamma^2 + \cdots) - (\gamma + \gamma^2 + \gamma^3 + \cdots) = 1
+        $$
+
+        3. $0 \le \gamma < 1$ 이므로 $1 - \gamma > 0$ 으로 나눌 수 있어 $S = \frac{1}{1 - \gamma}$ 이 됩니다. 따라서 $|G_t| \le \frac{R_{\max}}{1 - \gamma}$ 로 항상 유한합니다.
+        4. **직관**: 보상이 무한히 계속 들어오더라도 매 단계 $\gamma < 1$ 을 곱해 크기를 줄여 주면, 전체 합은 $\frac{R_{\max}}{1 - \gamma}$ 를 결코 넘지 못하고 안전한 유한값으로 수렴합니다.
+
+    - **관련 기초 문서**: [표본과 극한](../../math/probability/04-sampling-limits.md)
+
 ### 재귀식
 
 이득은 한 단계 뒤의 이득으로 쓸 수 있습니다. 첫 항을 떼고 나머지를 $\gamma$ 로 묶습니다.
@@ -135,6 +183,29 @@ G_t &= R_{t+1} + \gamma R_{t+2} + \gamma^2 R_{t+3} + \gamma^3 R_{t+4} + \cdots \
 $$
 
 이 식은 $t < T$ 인 모든 시점에서 성립합니다. 종료 시점에서는 $G_T = 0$ 으로 둡니다. 이 한 줄이 이 책 전체의 출발점입니다. 기댓값을 취하면 벨만 방정식이 되고, 샘플로 바꾸면 6장의 TD 학습이 됩니다.
+
+??? note "수식 배경과 전개: 이득의 재귀식 $G_t = R_{t+1} + \gamma G_{t+1}$ 유도"
+    - **기호와 배경**:
+        - $\sum_{k=0}^{\infty} \gamma^k R_{t+k+1}$: 현재 시점 $t$ 부터 시작하는 무한 할인 합입니다.
+        - 재귀식(recursive relation)은 $G_t$ 를 바로 한 단계 뒤의 같은 양 $G_{t+1}$ 로 표현한 식입니다.
+
+    - **단계별 전개**:
+        1. $G_t$ 의 시그마 합에서 $k = 0$ 인 첫 항($\gamma^0 R_{t+1} = R_{t+1}$)만 떼어 냅니다.
+
+        $$
+        G_t = R_{t+1} + \sum_{k=1}^{\infty} \gamma^k R_{t+k+1}
+        $$
+
+        2. 남은 합에서 공통 인수 $\gamma$ 를 앞으로 묶어 내고, 첨자를 $m = k - 1$ 로 바꿉니다($k = 1$ 이면 $m = 0$).
+
+        $$
+        \sum_{k=1}^{\infty} \gamma^k R_{t+k+1} = \gamma \sum_{k=1}^{\infty} \gamma^{k-1} R_{t+k+1} = \gamma \sum_{m=0}^{\infty} \gamma^m R_{(t+1)+m+1} = \gamma G_{t+1}
+        $$
+
+        3. 유한한 에피소드($t < T$)에서도 마지막 항이 $\gamma^{T-t-1} R_T = \gamma \cdot \gamma^{T-(t+1)-1} R_T$ 가 되고 $G_T = 0$ 으로 약속하면 같은 식 $G_t = R_{t+1} + \gamma G_{t+1}$ 이 성립합니다.
+        4. **직관**: 앞으로 받을 총이득은 "당장 받을 보상 $R_{t+1}$"과 "한 단계 뒤에서 시작할 총이득 $G_{t+1}$ 을 $\gamma$ 만큼 할인한 값"의 합입니다.
+
+    - **관련 기초 문서**: [확률과정](../../math/probability/05-stochastic-processes.md), [1. 강화 학습 문제](01-rl-problem.md)
 
 ### 수치 예시
 
@@ -204,6 +275,24 @@ $$
 $$
 \Pr\{S_{t+1} = s', R_{t+1} = r \mid S_0, A_0, \ldots, S_t, A_t\} = p(s', r \mid S_t, A_t)
 $$
+
+??? note "수식 배경과 전개: 마르코프 성질과 조건부 독립의 의미"
+    - **기호와 배경**:
+        - $(S_0, A_0, R_1, \ldots, S_t, A_t)$: 처음부터 현재 시점 $t$ 까지 쌓인 **전체 역사(history)** 입니다.
+        - **마르코프 성질(Markov property)**: 다음 상태 $S_{t+1}$ 과 보상 $R_{t+1}$ 의 확률 분포가 과거의 모든 역사를 볼 필요 없이 현재 상태 $S_t$ 와 행동 $A_t$ 만으로 완전히 정해진다는 성질입니다.
+
+    - **단계별 전개**:
+        1. 확률론의 용어로 말하면, $(S_{t+1}, R_{t+1})$ 은 $(S_t, A_t)$ 가 주어졌을 때 과거 $(S_0, A_0, \ldots, R_t)$ 와 **조건부 독립(conditionally independent)** 입니다.
+        2. 이 성질이 없으면 시점 $t$ 가 길어질수록 조건에 들어가는 변수 개수가 늘어나 궤적 확률을 계산하기 어렵습니다.
+        3. 마르코프 성질이 있으면 확률의 연쇄 법칙(chain rule)을 써서 긴 궤적 하나의 확률을 한 단계 확률들의 곱($\prod$)으로 간단히 쪼갤 수 있습니다.
+
+        $$
+        \Pr(S_0, A_0, R_1, S_1, \ldots, S_T) = \Pr(S_0) \prod_{t=0}^{T-1} \pi(A_t \mid S_t)\, p(S_{t+1}, R_{t+1} \mid S_t, A_t)
+        $$
+
+        4. **직관**: 현재 상태 $S_t$ 가 과거의 핵심 정보를 모두 압축해 담고 있으므로, 에이전트는 과거를 일일이 기억하지 않고 지금 상태만 보고도 최선의 결정을 내릴 수 있습니다.
+
+    - **관련 기초 문서**: [확률과정](../../math/probability/05-stochastic-processes.md), [확률 모형](../../math/probability/01-probability-models.md)
 
 이 등식이 모든 $s'$, $r$, 역사에서 성립할 때 그 상태를 **마르코프 상태** 라고 합니다. 마르코프 상태는 과거를 버리지만 미래 예측에 필요한 정보는 모두 남깁니다. 체스의 현재 판 배치가 그렇습니다. 어떤 수순으로 이 배치에 왔는지는 앞으로의 게임에 영향을 주지 않습니다. 날아가는 포탄도 현재 위치와 속도만 알면 궤적이 정해집니다.
 
@@ -289,6 +378,35 @@ $$
 q_\pi(s, a) = \sum_{s', r} p(s', r \mid s, a)\left[ r + \gamma v_\pi(s') \right]
 $$
 
+??? note "수식 배경과 전개: $v_\pi$와 $q_\pi$ 사이의 한 단계 연결 식"
+    - **기호와 배경**:
+        - $v_\pi(s)$: 상태 $s$ 에서 정책 $\pi$ 를 따를 때의 기대 이득(상태 가치)입니다.
+        - $q_\pi(s, a)$: 상태 $s$ 에서 행동 $a$ 를 먼저 고르고 그 뒤부터 정책 $\pi$ 를 따를 때의 기대 이득(행동 가치)입니다.
+        - $\pi(a \mid s)$: 상태 $s$ 에서 행동 $a$ 를 고를 확률입니다.
+
+    - **단계별 전개**:
+        1. **첫째 식($v_\pi \leftarrow q_\pi$)**: 전체 기댓값의 법칙 $\mathbb{E}[X \mid S] = \sum_a P(A=a \mid S)\,\mathbb{E}[X \mid S, A=a]$ 를 $X = G_t$ 에 적용합니다.
+
+        $$
+        v_\pi(s) = \mathbb{E}_\pi[G_t \mid S_t = s] = \sum_{a \in \mathcal{A}(s)} \pi(a \mid s)\, \mathbb{E}_\pi[G_t \mid S_t = s, A_t = a] = \sum_{a} \pi(a \mid s)\, q_\pi(s, a)
+        $$
+
+        2. **둘째 식($q_\pi \leftarrow v_\pi$)**: $q_\pi(s, a)$ 의 정의에 재귀식 $G_t = R_{t+1} + \gamma G_{t+1}$ 을 넣고, 한 단계 결과 $(S_{t+1}=s', R_{t+1}=r)$ 에 대해 전체 기댓값의 법칙을 씁니다.
+
+        $$
+        q_\pi(s, a) = \sum_{s', r} p(s', r \mid s, a)\,\mathbb{E}_\pi\big[r + \gamma G_{t+1} \mid S_t = s, A_t = a, S_{t+1} = s', R_{t+1} = r\big]
+        $$
+
+        3. 기댓값의 선형성으로 $r$ 을 밖으로 빼고, 마르코프 성질에 의해 $S_{t+1} = s'$ 가 주어지면 $G_{t+1}$ 의 기댓값은 $S_t, A_t$ 와 무관하게 $v_\pi(s')$ 가 됩니다.
+
+        $$
+        q_\pi(s, a) = \sum_{s', r} p(s', r \mid s, a)\big[ r + \gamma v_\pi(s') \big]
+        $$
+
+        4. **직관**: $v_\pi(s)$ 는 각 행동의 가치 $q_\pi(s, a)$ 를 정책 확률로 평균 낸 값이고, $q_\pi(s, a)$ 는 한 걸음 나간 뒤 받는 보상 $r$ 과 다음 상태의 할인 가치 $\gamma v_\pi(s')$ 를 환경 확률로 평균 낸 값입니다.
+
+    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [확률과정](../../math/probability/05-stochastic-processes.md)
+
 ### 벨만 기대 방정식 유도
 
 $v_\pi$ 의 정의에 이득의 재귀식 $G_t = R_{t+1} + \gamma G_{t+1}$ 을 넣습니다.
@@ -314,6 +432,29 @@ $$
 $$
 q_\pi(s, a) = \sum_{s', r} p(s', r \mid s, a)\left[ r + \gamma \sum_{a'} \pi(a' \mid s')\, q_\pi(s', a') \right]
 $$
+
+??? note "수식 배경과 전개: $v_\pi$와 $q_\pi$의 벨만 기대 방정식 완성"
+    - **기호와 배경**:
+        - $\sum_{s', r}$: $\sum_{s' \in \mathcal{S}} \sum_{r \in \mathcal{R}}$ 을 줄여 쓴 이중 합 기호로, 가능한 모든 다음 상태 $s'$ 과 보상 $r$ 의 쌍을 더한다는 뜻입니다.
+        - $a'$: 다음 상태 $s'$ 에서 고를 행동을 현재 행동 $a$ 와 구별하기 위해 붙인 프라임($'$) 기호입니다.
+
+    - **단계별 전개**:
+        1. 바로 앞의 두 연결 식 $v_\pi(s) = \sum_a \pi(a \mid s)\, q_\pi(s, a)$ 와 $q_\pi(s, a) = \sum_{s', r} p(s', r \mid s, a)[r + \gamma v_\pi(s')]$ 를 서로 대입합니다.
+        2. $v_\pi(s)$ 식의 $q_\pi(s, a)$ 자리에 두 번째 식을 그대로 넣으면 $v_\pi$ 의 벨만 방정식이 나옵니다.
+
+        $$
+        v_\pi(s) = \sum_a \pi(a \mid s) \sum_{s', r} p(s', r \mid s, a)\big[ r + \gamma v_\pi(s') \big]
+        $$
+
+        3. 반대로 $q_\pi(s, a)$ 식의 $v_\pi(s')$ 자리에 첫 번째 식 $v_\pi(s') = \sum_{a'} \pi(a' \mid s')\, q_\pi(s', a')$ 를 넣으면 $q_\pi$ 의 벨만 방정식이 나옵니다.
+
+        $$
+        q_\pi(s, a) = \sum_{s', r} p(s', r \mid s, a)\left[ r + \gamma \sum_{a'} \pi(a' \mid s')\, q_\pi(s', a') \right]
+        $$
+
+        4. **직관**: 벨만 기대 방정식은 "현재 가치"와 "한 단계 뒤의 가치"가 반드시 만족해야 하는 자기 일관성(self-consistency) 등식입니다.
+
+    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [4. 동적 계획법](04-dynamic-programming.md)
 
 ### 백업 다이어그램
 
@@ -345,6 +486,33 @@ v_\pi = (I - \gamma P_\pi)^{-1} r_\pi
 $$
 
 가역인 이유는 이렇습니다. $P_\pi$ 의 각 행은 합이 1인 확률 벡터이므로 고윳값의 절댓값이 1 이하입니다. 따라서 $\gamma P_\pi$ 의 고윳값은 절댓값이 $\gamma < 1$ 이하이고 $I - \gamma P_\pi$ 의 고윳값은 0이 될 수 없습니다.
+
+??? note "수식 배경과 전개: 벨만 방정식의 행렬 꼴과 $(I - \gamma P_\pi)$의 가역성"
+    - **기호와 배경**:
+        - $|\mathcal{S}|$: 상태의 총개수(예: 5×5 격자에서는 $25$)입니다.
+        - $v_\pi, r_\pi \in \mathbb{R}^{|\mathcal{S}|}$: 모든 상태의 가치와 기대 보상을 세로로 나열한 길이 $|\mathcal{S}|$ 의 열벡터입니다.
+        - $P_\pi \in \mathbb{R}^{|\mathcal{S}| \times |\mathcal{S}|}$: $(s, s')$ 원소가 정책 $\pi$ 아래에서 $s \to s'$ 로 갈 확률 $P_\pi[s, s']$ 인 정방행렬입니다.
+        - $I$: 대각선 원소만 $1$ 이고 나머지는 $0$ 인 **단위 행렬(identity matrix)** 입니다.
+        - $M^{-1}$: 행렬 $M$ 의 **역행렬(inverse matrix)** 로, $M^{-1} M = I$ 를 만족합니다.
+
+    - **단계별 전개**:
+        1. 벨만 방정식을 $r(s, a)$ 와 $p(s' \mid s, a)$ 로 정리하면 각 상태 $s$ 마다 선형 방정식 하나가 나옵니다.
+
+        $$
+        v_\pi(s) = r_\pi[s] + \gamma \sum_{s' \in \mathcal{S}} P_\pi[s, s']\, v_\pi(s')
+        $$
+
+        2. $|\mathcal{S}|$ 개의 식을 행렬 곱셈 $P_\pi v_\pi$ 로 한꺼번에 묶고, $\gamma P_\pi v_\pi$ 를 왼쪽으로 옮깁니다.
+
+        $$
+        v_\pi - \gamma P_\pi v_\pi = r_\pi \quad \Longrightarrow \quad (I - \gamma P_\pi) v_\pi = r_\pi
+        $$
+
+        3. $P_\pi$ 의 각 행은 확률 분포이므로 모든 원소가 $0$ 이상이고 행의 합이 $1$ 입니다. 이런 확률 행렬의 고윳값 $\lambda$ 는 항상 $|\lambda| \le 1$ 입니다.
+        4. 따라서 $I - \gamma P_\pi$ 의 고윳값은 $1 - \gamma\lambda$ 꼴이며, $\gamma < 1$ 이므로 $|1 - \gamma\lambda| \ge 1 - \gamma|\lambda| \ge 1 - \gamma > 0$ 이 되어 고윳값 $0$ 을 갖지 않습니다. 즉 역행렬 $(I - \gamma P_\pi)^{-1}$ 이 반드시 존재합니다.
+        5. **직관**: 상태 수가 작을 때는 벨만 기대 방정식이 중학교 때 배우는 연립일차방정식($Ax = b$)과 똑같은 구조이므로 행렬 역산 한 번으로 정확한 해 $v_\pi$ 를 구할 수 있습니다.
+
+    - **관련 기초 문서**: [가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md), [고윳값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
 
 ## 8. 격자 세계와 재활용 로봇 풀기
 
@@ -456,6 +624,27 @@ q_*(s, a) = \sum_{s', r} p(s', r \mid s, a)\left[ r + \gamma \max_{a'} q_*(s', a
 $$
 
 이 두 식이 **벨만 최적 방정식(Bellman optimality equation)** 입니다. 기대 방정식의 $\sum_a \pi(a \mid s)$ 가 $\max_a$ 로 바뀌었습니다. 이 식에는 특정 정책이 나오지 않습니다. 대신 $\max$ 때문에 비선형입니다. 유한 MDP에서는 해가 하나뿐입니다. 근거는 4장의 축약 사상 논증입니다.
+
+??? note "수식 배경과 전개: 벨만 최적 방정식 $v_*$와 $q_*$의 유도와 비선형성"
+    - **기호와 배경**:
+        - $\max_\pi v_\pi(s)$: 가능한 모든 정책 $\pi$ 중에서 상태 $s$ 의 가치를 가장 크게 만드는 최댓값입니다.
+        - $v_*(s), q_*(s, a)$: 최적 정책 $\pi_*$ 를 따를 때의 상태 가치와 행동 가치입니다.
+        - $\max_{a \in \mathcal{A}(s)}$: 상태 $s$ 에서 고를 수 있는 행동들 중 가장 큰 값을 고르는 연산입니다.
+
+    - **단계별 전개**:
+        1. **왜 $\sum_a \pi_*(a \mid s)\, q_*(s, a) = \max_a q_*(s, a)$ 일까요?** 어떤 확률 분포 $\pi(a \mid s) \ge 0$ ($\sum_a \pi(a \mid s) = 1$) 로 가중 평균을 내더라도 그 값은 최댓값 $\max_a q_*(s, a)$ 를 넘을 수 없습니다.
+
+        $$
+        \sum_{a} \pi(a \mid s)\, q_*(s, a) \le \sum_{a} \pi(a \mid s) \max_{a'} q_*(s, a') = \max_{a'} q_*(s, a')
+        $$
+
+        2. 이 상한을 달성하는 정책은 $q_*(s, a)$ 가 최대인 행동에 확률 $1$ 을 몰아주는 결정적 정책이므로 $v_*(s) = \max_a q_*(s, a)$ 가 성립합니다.
+        3. 여기에 $q_*(s, a) = \sum_{s', r} p(s', r \mid s, a)[r + \gamma v_*(s')]$ 을 대입하면 $v_*$ 의 벨만 최적 방정식이 됩니다.
+        4. 반대로 $q_*(s, a)$ 식의 $v_*(s')$ 자리에 $v_*(s') = \max_{a'} q_*(s', a')$ 를 대입하면 $q_*$ 의 벨만 최적 방정식을 얻습니다.
+        5. **왜 비선형일까요?** $\max(x_1, x_2)$ 는 덧셈과 상수곱만으로 이루어진 선형 연산이 아니므로, 앞 절처럼 $(I - \gamma P)^{-1} r$ 한 번의 행렬 역산으로 풀 수 없고 반복 계산(동적 계획법 등)이 필요합니다.
+        6. **직관**: 벨만 최적 방정식은 "지금 가장 좋은 행동을 고르고, 다음 상태에서도 계속 최선만 고른다면 가치가 얼마여야 하는가"를 적은 최적성의 자기 일관성 조건입니다.
+
+    - **관련 기초 문서**: [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [4. 동적 계획법](04-dynamic-programming.md)
 
 ### 최적 가치에서 최적 정책으로
 

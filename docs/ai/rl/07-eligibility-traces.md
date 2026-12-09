@@ -33,6 +33,27 @@ $$
 G_{t:t+n} = R_{t+1} + \gamma R_{t+2} + \cdots + \gamma^{n-1} R_{t+n} + \gamma^n V(S_{t+n})
 $$
 
+??? note "수식 배경과 전개: $n$단계 이득 $G_{t:t+n}$의 구조와 극한"
+    **기호와 배경**
+
+    - $G_{t:t+n}$: 시각 $t$에서 출발해 $n$단계 동안 실제로 받은 보상에, $n$단계 뒤 상태의 추정 가치 $V(S_{t+n})$를 더해 만든 목표값입니다.
+    - $R_{t+k}$: $t+k-1$에서 $t+k$로 넘어갈 때 받은 보상입니다.
+    - $\gamma \in [0, 1]$: 할인율(discount factor)로, 미래의 보상을 현재 가치로 환산할 때 곱하는 비율입니다. $k$단계 뒤 보상에는 $\gamma^{k-1}$이 곱해집니다.
+    - $V(S_{t+n})$: 아직 보지 않은 $t+n$ 이후의 미래 보상 합을 대신하는 현재의 추정값입니다(부트스트래핑).
+
+    **단계별 전개**
+
+    1. 전체 이득 $G_t$를 $n$단계 지점 $t+n$을 기준으로 앞부분과 뒷부분으로 나눕니다.
+    
+    $$
+    G_t = \underbrace{R_{t+1} + \gamma R_{t+2} + \cdots + \gamma^{n-1} R_{t+n}}_{\text{실제 관측한 } n\text{개의 보상}} + \gamma^n \underbrace{\big( R_{t+n+1} + \gamma R_{t+n+2} + \cdots \big)}_{G_{t+n}}
+    $$
+
+    2. 아직 겪지 않은 뒷부분 $G_{t+n}$의 기댓값을 현재 추정값 $V(S_{t+n})$으로 바꿔 넣으면 $G_{t:t+n}$이 됩니다.
+    3. $n=1$이면 실제 보상 $R_{t+1}$ 하나만 쓰고 $\gamma V(S_{t+1})$을 더하므로 TD(0)의 목표가 됩니다. 반대로 에피소드가 시각 $T$에 끝나 $t+n \ge T$이면, $T$ 이후에는 보상도 상태도 없으므로 $V(S_{t+n})$ 항이 사라져 몬테카를로 이득 $G_t$와 정확히 같아집니다.
+
+    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [6. 시간차 학습](06-td-learning.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+
 $t+n$ 을 이 이득의 **지평(horizon)** 이라고 부릅니다. 지평이 에피소드 끝을 넘으면($t + n \ge T$) 뒤의 항이 없으므로 $G_{t:t+n} = G_t$ 입니다. 따라서 $n = 1$ 이면 TD(0), $n = \infty$ 이면 몬테카를로입니다.
 
 | 방법 | 목표 | 쓰는 실제 보상 수 | 부트스트래핑 |
@@ -130,6 +151,41 @@ $$
 
 기댓값의 절댓값은 절댓값의 최댓값을 넘지 못합니다. 따라서 위 부등식이 나옵니다. 에피소드가 지평 전에 끝나면 남는 오차 항이 0이므로 부등식은 더 쉽게 성립합니다.
 
+??? note "수식 배경과 전개: $n$단계 이득의 오차 감소 성질 증명"
+    **기호와 배경**
+
+    - $\mathbb{E}_\pi[\cdot \mid S_t = s]$: 상태 $s$에서 출발해 정책 $\pi$를 따랐을 때의 조건부 기댓값입니다.
+    - $|v(s) - v_\pi(s)|$: 상태 $s$에서 현재 추정값 $v(s)$와 참값 $v_\pi(s)$ 사이의 오차 크기입니다.
+    - $\max_s |v(s) - v_\pi(s)|$: 모든 상태 중 가장 큰 오차(최악의 오차)입니다.
+
+    **단계별 전개**
+
+    1. 참 가치 함수 $v_\pi$는 벨만 방정식 $v_\pi(s) = \mathbb{E}_\pi[R_{t+1} + \gamma v_\pi(S_{t+1}) \mid S_t = s]$를 만족합니다. 이 식을 $S_{t+1}, S_{t+2}, \ldots, S_{t+n-1}$에 대해 $n$번 반복해 펼칩니다.
+
+    $$
+    v_\pi(s) = \mathbb{E}_\pi\big[ R_{t+1} + \gamma R_{t+2} + \cdots + \gamma^{n-1} R_{t+n} + \gamma^n v_\pi(S_{t+n}) \mid S_t = s \big]
+    $$
+
+    2. $n$단계 이득의 기댓값 $\mathbb{E}_\pi[G_{t:t+n} \mid S_t = s]$에서 위 식을 빼면, 두 식에 똑같이 들어 있는 $n$개의 보상 항이 모두 상쇄됩니다.
+
+    $$
+    \mathbb{E}_\pi[G_{t:t+n} \mid S_t = s] - v_\pi(s) = \gamma^n \, \mathbb{E}_\pi\big[ v(S_{t+n}) - v_\pi(S_{t+n}) \mid S_t = s \big]
+    $$
+
+    3. 양변에 절댓값을 씌우고, 기댓값의 성질($|\mathbb{E}[X]| \le \mathbb{E}[|X|]$)과 "어떤 수의 평균은 그중 최댓값을 넘지 못한다"는 사실을 적용합니다.
+
+    $$
+    \begin{aligned}
+    \big| \mathbb{E}_\pi[G_{t:t+n} \mid S_t = s] - v_\pi(s) \big|
+    &\le \gamma^n \, \mathbb{E}_\pi\big[ |v(S_{t+n}) - v_\pi(S_{t+n})| \mid S_t = s \big] \\
+    &\le \gamma^n \max_{s'} |v(s') - v_\pi(s')|
+    \end{aligned}
+    $$
+
+    4. 이 부등식은 출발 상태 $s$가 무엇이든 성립하므로, 좌변의 최댓값을 취해도 $\gamma^n \max_{s'} |v(s') - v_\pi(s')|$ 이하입니다. 즉 $\gamma < 1$이면 $n$이 커질수록 목표의 최악 오차가 지수적으로 줄어듭니다.
+
+    - **관련 기초 문서**: [4. 동적 계획법](04-dynamic-programming.md), [기댓값과 분산](../../math/probability/03-expectation.md), [확률 과정](../../math/probability/05-stochastic-processes.md)
+
 19상태 랜덤 워크에 $\gamma = 0.9$ 를 주고 $v = 0$ 에서 계산해 봅니다. 처음 최대 오차는 0.696입니다.
 
 | $n$ | 1 | 2 | 4 | 8 | 16 |
@@ -171,6 +227,27 @@ $$
 $$
 Q(S_t, A_t) \leftarrow Q(S_t, A_t) + \alpha \, \rho_{t+1:t+n} \big[ G_{t:t+n} - Q(S_t, A_t) \big]
 $$
+
+??? note "수식 배경과 전개: off-policy 중요도 샘플링 비 $\rho_{t:h}$"
+    **기호와 배경**
+
+    - $\prod_{k=t}^{\min(h, T-1)}$: 합 기호 $\sum$의 곱셈 버전으로, $k=t$부터 $\min(h, T-1)$까지 각 항을 모두 곱하라는 뜻입니다.
+    - $\pi(A_k \mid S_k)$와 $b(A_k \mid S_k)$: 각각 목표 정책 $\pi$와 실제 데이터를 모은 행동 정책 $b$가 상태 $S_k$에서 행동 $A_k$를 고를 확률입니다.
+    - $\rho_{t+1:t+n}$: $t+1$부터 $t+n$까지의 행동 선택 확률 비를 모두 곱한 **중요도 샘플링 비(importance sampling ratio)**입니다.
+
+    **단계별 전개**
+
+    1. 행동 정책 $b$로 뽑은 궤적 $A_{t+1}, S_{t+2}, \ldots, A_{t+n}$의 확률과 목표 정책 $\pi$에서의 확률을 비교하면, 환경의 전이 확률 $p(S_{k+1} \mid S_k, A_k)$는 두 정책에서 똑같으므로 분자·분모에서 모두 약분됩니다.
+
+    $$
+    \frac{P_\pi(A_{t+1}, S_{t+2}, \ldots, A_{t+n} \mid S_t, A_t)}{P_b(A_{t+1}, S_{t+2}, \ldots, A_{t+n} \mid S_t, A_t)}
+    = \prod_{k=t+1}^{\min(t+n, T-1)} \frac{\pi(A_k \mid S_k)}{b(A_k \mid S_k)} = \rho_{t+1:t+n}
+    $$
+
+    2. 여기서 $k$가 $t$가 아니라 $t+1$부터 시작하는 이유는 $Q(S_t, A_t)$를 갱신할 때 이미 $S_t$와 $A_t$가 주어졌기 때문입니다. $A_t$를 고른 확률은 조건으로 고정되어 보정할 필요가 없습니다.
+    3. 이 비를 곱해 주면 $\mathbb{E}_b[\rho_{t+1:t+n} G_{t:t+n} \mid S_t, A_t] = \mathbb{E}_\pi[G_{t:t+n} \mid S_t, A_t]$가 되어 편향 없이 목표 정책의 가치를 배울 수 있습니다. 다만 여러 단계의 비를 곱하므로 값이 0이 되거나 매우 커져 분산이 크게 뜁니다.
+
+    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [확률 모형](../../math/probability/01-probability-models.md), [기댓값과 분산](../../math/probability/03-expectation.md)
 
 $A_t$ 는 이미 정해진 행동이므로 비는 $t+1$ 부터 곱합니다. 예를 들어 $\pi$ 가 탐욕이고 $b$ 가 두 행동을 0.5씩 고르면, 각 비는 탐욕 행동일 때 2, 아닐 때 0입니다. $n = 3$ 이고 세 행동이 모두 탐욕이면 $\rho = 8$ 입니다. 하나라도 탐욕이 아니면 갱신이 0이 됩니다. 이 극단적인 값이 off-policy n단계 방법의 분산이 큰 이유입니다.
 
@@ -217,6 +294,34 @@ $$
 G_t^\lambda = R_{t+1} + \gamma \big[ (1-\lambda) V(S_{t+1}) + \lambda G_{t+1}^\lambda \big]
 $$
 
+??? note "수식 배경과 전개: $\lambda$-이득의 가중치 합 $= 1$ 증명과 재귀식"
+    **기호와 배경**
+
+    - $\lambda \in [0, 1]$: 몇 단계 앞의 보상을 얼마나 길게 반영할지 조절하는 가중치 파라미터입니다.
+    - $\sum_{n=1}^{\infty}$: $n=1, 2, 3, \ldots$ 끝없이 더하는 무한 급수입니다.
+    - $(1-\lambda)\lambda^{n-1}$: $n$단계 이득 $G_{t:t+n}$에 부여되는 가중치입니다.
+
+    **단계별 전개**
+
+    1. **가중치의 합이 1임을 증명합니다.** $0 \le \lambda < 1$일 때 등비급수 $S = \sum_{n=1}^{\infty} \lambda^{n-1} = 1 + \lambda + \lambda^2 + \cdots$의 양변에 $\lambda$를 곱해 빼면 $(1-\lambda)S = 1$이므로 $S = \frac{1}{1-\lambda}$입니다. 따라서 전체 가중치의 합은 다음과 같습니다.
+
+    $$
+    (1-\lambda) \sum_{n=1}^{\infty} \lambda^{n-1} = (1-\lambda) \cdot \frac{1}{1-\lambda} = 1
+    $$
+
+    2. **에피소드가 시각 $T$에 끝날 때** $n \ge T-t$인 $G_{t:t+n}$은 모두 전체 이득 $G_t$와 같습니다. 이 항들의 가중치 합은 첫 항이 $(1-\lambda)\lambda^{T-t-1}$이고 공비가 $\lambda$인 무한 등비급수이므로 $\frac{(1-\lambda)\lambda^{T-t-1}}{1-\lambda} = \lambda^{T-t-1}$로 깔끔하게 합쳐집니다.
+    3. **재귀식을 유도합니다.** $G_t^\lambda$ 정의에서 $n=1$ 항을 앞으로 빼고, 나머지 $n \ge 2$ 항은 $m = n-1$로 치환합니다. $G_{t:t+m+1} = R_{t+1} + \gamma G_{t+1:t+1+m}$이므로 다음과 같이 정리됩니다.
+
+    $$
+    \begin{aligned}
+    G_t^\lambda &= (1-\lambda) G_{t:t+1} + (1-\lambda) \sum_{m=1}^{\infty} \lambda^m \big( R_{t+1} + \gamma G_{t+1:t+1+m} \big) \\
+    &= (1-\lambda)\big( R_{t+1} + \gamma V(S_{t+1}) \big) + \lambda R_{t+1} + \gamma\lambda \underbrace{(1-\lambda)\sum_{m=1}^{\infty} \lambda^{m-1} G_{t+1:t+1+m}}_{G_{t+1}^\lambda} \\
+    &= R_{t+1} + \gamma \big[ (1-\lambda) V(S_{t+1}) + \lambda G_{t+1}^\lambda \big]
+    \end{aligned}
+    $$
+
+    - **관련 기초 문서**: [확률 변수](../../math/probability/02-random-variables.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+
 다음 상태에서 "추정값을 믿을 확률" $1-\lambda$ 와 "한 단계 더 볼 확률" $\lambda$ 를 섞는다고 읽을 수 있습니다.
 
 수치로 확인합니다. $\gamma = 1$, $\lambda = 0.5$ 이고 4단계 에피소드의 보상이 $(0, 0, 0, 1)$ 입니다. 추정값은 $V(S_0) = 0$, $V(S_1) = 0.2$, $V(S_2) = 0.4$, $V(S_3) = 0.6$ 입니다.
@@ -247,6 +352,35 @@ $\lambda$ 를 **흔적 감쇠 파라미터(trace-decay parameter)** 라고 부�
 $$
 V(s) \leftarrow V(s) + \alpha \, \delta_t \, E_t(s), \qquad \text{모든 } s
 $$
+
+??? note "수식 배경과 전개: 적격 흔적 $E_t(s)$와 지시 함수 $\mathbf{1}[s = S_t]$"
+    **기호와 배경**
+
+    - $E_t(s)$: 시각 $t$에서 상태 $s$가 얼마나 "최근에, 자주" 방문되었는지를 기록한 **적격 흔적(eligibility trace)**입니다.
+    - $\mathbf{1}[s = S_t]$: **지시 함수(indicator function)**로, 대괄호 안의 조건 $s = S_t$가 참이면 $1$, 거짓이면 $0$을 돌려줍니다.
+    - $\delta_t = R_{t+1} + \gamma V(S_{t+1}) - V(S_t)$: 시각 $t$에서 관측한 1단계 TD 오차입니다.
+
+    **단계별 전개**
+
+    1. 에피소드 시작 시 $E_{-1}(s) = 0$으로 두고, 재귀식 $E_t(s) = \gamma\lambda E_{t-1}(s) + \mathbf{1}[s = S_t]$를 $t=0, 1, 2$에 대해 차례로 펼쳐 봅니다.
+
+    $$
+    \begin{aligned}
+    E_0(s) &= \mathbf{1}[s = S_0] \\
+    E_1(s) &= \gamma\lambda \mathbf{1}[s = S_0] + \mathbf{1}[s = S_1] \\
+    E_2(s) &= (\gamma\lambda)^2 \mathbf{1}[s = S_0] + \gamma\lambda \mathbf{1}[s = S_1] + \mathbf{1}[s = S_2]
+    \end{aligned}
+    $$
+
+    2. 일반 시각 $t$로 묶어 쓰면 다음과 같은 합 형태가 됩니다.
+
+    $$
+    E_t(s) = \sum_{k=0}^{t} (\gamma\lambda)^{t-k} \mathbf{1}[s = S_k]
+    $$
+
+    3. 즉 시각 $t$에 생긴 오차 $\delta_t$는 $t-k$단계 전에 방문한 상태 $S_k$에게 $(\gamma\lambda)^{t-k}$만큼 줄어든 비율로 배분됩니다. $\lambda=0$이면 $k=t$일 때만 $0^0=1$로 살아남아 $E_t(s)=\mathbf{1}[s=S_t]$가 되므로 TD(0)와 같아집니다.
+
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [확률 과정](../../math/probability/05-stochastic-processes.md)
 
 ```python
 def td_lambda_episode(V, env_step, s, lam, alpha, gamma=1.0, kind="acc"):
@@ -314,6 +448,29 @@ $$
 = \sum_{k=0}^{T-1} \alpha \, \delta_k \underbrace{\sum_{t=0}^{k} (\gamma\lambda)^{k-t} \mathbf{1}[S_t = s]}_{E_k(s)}
 $$
 
+??? note "수식 배경과 전개: 전방 관점과 후방 관점의 등가성 증명"
+    **기호와 배경**
+
+    - $\sum_{t=0}^{T-1}\sum_{k=t}^{T-1}$: 두 인덱스 $(t, k)$가 $0 \le t \le k \le T-1$을 만족하는 모든 쌍에 대한 이중 합입니다.
+    - $V$ 고정 가정(off-line): 에피소드가 끝날 때까지 $V(s)$ 값을 바꾸지 않고 증분만 모아 둔다는 뜻입니다.
+
+    **단계별 전개**
+
+    1. **$\lambda$-오차의 망원 전개**: 재귀식 $G_t^\lambda = R_{t+1} + \gamma(1-\lambda)V(S_{t+1}) + \gamma\lambda G_{t+1}^\lambda$ 양변에서 $V(S_t)$를 빼고, 우변에 $\gamma\lambda V(S_{t+1})$을 더했다가 빼서 항을 다시 묶습니다.
+
+    $$
+    \begin{aligned}
+    G_t^\lambda - V(S_t) &= R_{t+1} + \gamma V(S_{t+1}) - \gamma\lambda V(S_{t+1}) - V(S_t) + \gamma\lambda G_{t+1}^\lambda \\
+    &= \underbrace{\big[ R_{t+1} + \gamma V(S_{t+1}) - V(S_t) \big]}_{\delta_t} + \gamma\lambda \big[ G_{t+1}^\lambda - V(S_{t+1}) \big]
+    \end{aligned}
+    $$
+
+    2. 같은 식을 $t+1, t+2, \ldots$에 계속 대입하고 에피소드 끝 $T$에서 $V(S_T)=0$, $G_T^\lambda=0$임을 쓰면 $G_t^\lambda - V(S_t) = \sum_{k=t}^{T-1} (\gamma\lambda)^{k-t}\delta_k$를 얻습니다.
+    3. **이중 합의 순서 교환**: 인덱스 조건 $0 \le t \le k \le T-1$은 "$t$를 먼저 $0\sim T-1$로 돌리고 $k$를 $t\sim T-1$로 돌리는 것"과 "$k$를 먼저 $0\sim T-1$로 돌리고 $t$를 $0\sim k$로 돌리는 것"이 완전히 같습니다.
+    4. 따라서 바깥 합을 $k$로 바꾸고 $\delta_k$를 밖으로 빼면, 안쪽 합 $\sum_{t=0}^{k} (\gamma\lambda)^{k-t}\mathbf{1}[S_t=s]$가 바로 앞에서 유도한 누적 흔적 $E_k(s)$가 됩니다. 즉 미래를 보고 계산한 총 변화량과 과거 흔적으로 매 단계 나눈 총 변화량이 정확히 일치합니다.
+
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [기댓값과 분산](../../math/probability/03-expectation.md)
+
 밑줄 친 부분이 바로 누적 흔적입니다. 따라서 off-line λ-이득 알고리즘과 누적 흔적을 쓰는 off-line TD(λ)는 에피소드가 끝날 때 같은 값을 줍니다. 19상태 랜덤 워크의 실제 에피소드 10개로 두 구현을 돌려 보았습니다. $\lambda = 0.4, 0.8, 0.95$ 에서 최대 차이는 부동소수점 수준인 0이었습니다.
 
 ### on-line에서는 근사입니다
@@ -323,6 +480,21 @@ on-line에서는 $V$ 가 에피소드 중에 바뀝니다. 따라서 위 유도�
 $$
 V(s) \leftarrow V(s) + \alpha \big[ \delta_t + V(S_t) - V_{\text{old}} \big] E_t(s) - \alpha \, \mathbf{1}[s = S_t] \big[ V(S_t) - V_{\text{old}} \big]
 $$
+
+??? note "수식 배경과 전개: True Online TD($\lambda$)와 보정 항의 역할"
+    **기호와 배경**
+
+    - $V_{\text{old}}$: 직전 시각 $t-1$에서 사용했던(갱신 전) 상태 $S_t$의 가치 추정값입니다.
+    - $V(S_t) - V_{\text{old}}$: on-line 갱신 때문에 직전 단계까지 이미 $V(S_t)$가 변한 양입니다.
+    - 여기서 $E_t(s)$는 누적 흔적이 아니라 **더치 흔적(dutch trace)** $E_t(s) = (1-\alpha)\gamma\lambda E_{t-1}(s) + \mathbf{1}[s = S_t]$를 뜻합니다(표 형식에서는 $\alpha$가 곱해져 $(1-\alpha)$가 들어갑니다).
+
+    **단계별 전개**
+
+    1. **왜 보정이 필요한가**: off-line 유도에서는 $V$가 고정되어 있었지만, on-line에서는 매 단계 $V$가 바뀝니다. 예를 들어 시각 $t$에 $V(S_t)$가 이미 바뀌어 있으면, $\delta_t$ 안에 들어 있는 $-V(S_t)$가 이전 값 $V_{\text{old}}$와 달라져 앞선 단계들의 $\lambda$-이득 목표와 어긋납니다.
+    2. $\delta_t = R_{t+1} + \gamma V(S_{t+1}) - V(S_t)$에 $V(S_t) - V_{\text{old}}$를 더하면 $R_{t+1} + \gamma V(S_{t+1}) - V_{\text{old}}$가 되어, 직전 값 기준의 오차로 되돌릴 수 있습니다.
+    3. 반면 현재 상태 $s = S_t$ 자체는 이미 $V(S_t)$까지 갱신된 상태이므로, 중복 반영을 막기 위해 마지막 항 $-\alpha \mathbf{1}[s = S_t][V(S_t) - V_{\text{old}}]$를 빼 줍니다. 이 두 보정이 더치 흔적의 $(1-\alpha)$ 감쇠와 맞물려, 매 단계가 끝날 때마다 그 시점까지 관측한 **절단 $\lambda$-이득(truncated $\lambda$-return)**의 정확한 online 갱신과 일치하게 됩니다.
+
+    - **관련 기초 문서**: [6. 시간차 학습](06-td-learning.md), [9. 함수 근사](09-function-approximation.md)
 
 $V_{\text{old}}$ 는 직전 단계에서 계산해 둔 $V(S_t)$ 입니다. 선형 함수 근사 형태의 유도는 [9장](09-function-approximation.md)에서 다룹니다.
 
@@ -430,6 +602,35 @@ $$
 $$
 E_t(s) = \rho_t \big( \gamma\lambda E_{t-1}(s) + \mathbf{1}[s = S_t] \big), \qquad V(s) \leftarrow V(s) + \alpha \, \delta_t \, E_t(s)
 $$
+
+??? note "수식 배경과 전개: 제어 변량을 포함한 off-policy $\lambda$-이득과 흔적"
+    **기호와 배경**
+
+    - $\rho_t = \frac{\pi(A_t \mid S_t)}{b(A_t \mid S_t)}$: 시각 $t$의 단일 단계 중요도 샘플링 비입니다.
+    - $(1-\rho_t)V(S_t)$: 기댓값을 바꾸지 않으면서 분산을 줄이기 위해 더하는 **제어 변량(control variate)** 항입니다.
+
+    **단계별 전개**
+
+    1. **제어 변량이 기댓값을 바꾸지 않는 이유**: 행동 $A_t$는 행동 정책 $b$에서 뽑히므로 $\rho_t$의 조건부 기댓값은 항상 $1$입니다.
+
+    $$
+    \mathbb{E}_b[\rho_t \mid S_t] = \sum_a b(a \mid S_t) \frac{\pi(a \mid S_t)}{b(a \mid S_t)} = \sum_a \pi(a \mid S_t) = 1
+    $$
+
+    2. 따라서 $\mathbb{E}_b[(1 - \rho_t) V(S_t) \mid S_t] = (1 - 1)V(S_t) = 0$이므로 목표의 기댓값은 그대로 유지됩니다.
+    3. **후방 흔적 식 유도**: $G_t^{\lambda s}$ 정의식 양변에서 $V(S_t)$를 빼면 $(1-\rho_t)V(S_t) - V(S_t) = -\rho_t V(S_t)$가 되어 깔끔하게 $\rho_t$로 묶입니다.
+
+    $$
+    \begin{aligned}
+    G_t^{\lambda s} - V(S_t)
+    &= \rho_t \Big( R_{t+1} + \gamma \big[ (1-\lambda)V(S_{t+1}) + \lambda G_{t+1}^{\lambda s} \big] - V(S_t) \Big) \\
+    &= \rho_t \Big( \delta_t + \gamma\lambda \big[ G_{t+1}^{\lambda s} - V(S_{t+1}) \big] \Big)
+    \end{aligned}
+    $$
+
+    4. 이를 끝까지 펼치고 5절과 똑같이 합의 순서를 바꾸면, 각 $\delta_k$에 곱해지는 계수가 $E_k(s) = \rho_k (\gamma\lambda E_{k-1}(s) + \mathbf{1}[s=S_k])$를 만족함을 알 수 있습니다.
+
+    - **관련 기초 문서**: [5. 몬테카를로 방법](05-monte-carlo.md), [기댓값과 분산](../../math/probability/03-expectation.md)
 
 on-policy이면 $\rho_t = 1$ 이므로 보통의 누적 흔적입니다. 목표 정책이 고를 리 없는 행동이면 $\rho_t = 0$ 이고 흔적이 모두 잘립니다. Watkins의 Q(λ)는 이 규칙에서 $\pi$ 가 탐욕인 특수한 경우와 비슷합니다. 반대로 $\pi$ 가 $b$ 보다 더 자주 고르는 행동이면 $\rho_t > 1$ 이고 흔적이 커집니다. 비의 곱은 분산을 키우므로, 함수 근사와 함께 쓰면 안정성 문제가 생깁니다. 이 문제는 [10장](10-off-policy-approximation.md)에서 다룹니다.
 

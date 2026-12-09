@@ -45,6 +45,29 @@ $$
 
 선호도는 특징 $\mathbf{x}(s,a)$ 의 선형 함수일 수도 있고 신경망의 출력일 수도 있습니다. 분모는 확률의 합을 1로 맞추는 역할만 합니다. 이 형태를 **행동 선호도의 소프트맥스(soft-max in action preferences)** 라고 합니다.
 
+??? note "수식 배경과 전개: 소프트맥스 정책 선호도와 확률적 정책의 필요성"
+    **기호와 배경**
+
+    - $\theta \in \mathbb{R}^{d'}$: 정책을 결정하는 $d'$ 차원 실수 파라미터 벡터입니다.
+    - $h(s, a, \theta) \in \mathbb{R}$: 상태 $s$ 에서 행동 $a$ 를 얼마나 좋아하는지를 나타내는 실수 값 **선호도(preference)**입니다. 음수든 아주 큰 양수든 제한이 없습니다.
+    - $\mathbf{x}(s, a)$: 상태-행동 쌍을 나타내는 특징 벡터이며, $\theta^\top \mathbf{x}(s, a) = \sum_{i=1}^{d'} \theta_i x_i(s, a)$ 는 두 벡터의 **내적**입니다.
+    - $e^{h}$: 자연상수 $e \approx 2.718$ 을 밑으로 하는 지수 함수입니다. 어떤 실수를 넣어도 항상 양수($> 0$)가 됩니다.
+
+    **단계별 전개**
+
+    1. 확률이 되려면 ① 모든 값이 $0$ 이상이어야 하고, ② 가능한 모든 행동 $b$ 에 대해 합이 $1$ 이어야 합니다.
+    2. 먼저 각 선호도 $h(s, a, \theta)$ 에 지수 함수를 씌워 양수 $e^{h(s,a,\theta)} > 0$ 로 만듭니다.
+    3. 모든 행동 $b$ 의 지수 값을 더한 $\sum_b e^{h(s,b,\theta)}$ 로 나누면, 각 행동의 확률이 $(0, 1)$ 사이에 놓이고 전체 합이 정확히 $1$ 이 됩니다.
+
+    $$
+    \sum_a \pi(a \mid s, \theta) = \sum_a \frac{e^{h(s,a,\theta)}}{\sum_b e^{h(s,b,\theta)}} = \frac{\sum_a e^{h(s,a,\theta)}}{\sum_b e^{h(s,b,\theta)}} = 1
+    $$
+
+    4. 특정 행동 $a^*$ 의 선호도 $h(s, a^*, \theta)$ 가 다른 행동보다 $\Delta$ 만큼 크면 확률 비율은 $e^{\Delta}$ 배가 됩니다. 따라서 $\Delta \to \infty$ 로 커지면 $\pi(a^* \mid s, \theta) \to 1$ 로 결정적 정책에 자연스럽게 다가갈 수 있습니다.
+    - **핵심 직관**: 소프트맥스는 제한 없는 실수 점수(선호도)를 양수 비율로 바꾼 뒤 합이 $1$ 이 되도록 정규화해, 부드럽고 미분 가능한 확률 분포를 만듭니다.
+
+    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [다중 선택 밴딧](02-bandits.md)
+
 행동 가치에 소프트맥스를 씌우는 것과는 다릅니다. 행동 가치는 참값으로 수렴합니다. 참값의 차이는 유한하므로 확률도 0이나 1이 아닌 특정 값에 머뭅니다. 선호도는 특정 값으로 수렴할 필요가 없습니다. 최적 정책이 결정적이면 최적 행동의 선호도가 한없이 커지고, 정책은 결정적 정책에 다가갑니다. ε-탐욕은 언제나 ε의 확률로 무작위 행동을 합니다.
 
 ### 확률적 정책이 나은 경우: 짧은 복도
@@ -153,6 +176,35 @@ $$
 
 괄호 안은 평균 에피소드 길이입니다. 양수 상수이므로 비례 관계가 성립합니다. 증명에서 상태 분포의 미분은 한 번도 나오지 않았습니다. 상태 분포의 효과는 $\eta(s)$ 라는 가중치로만 들어갔습니다.
 
+??? note "수식 배경과 전개: 정책 그래디언트 정리의 단계별 유도"
+    **기호와 배경**
+
+    - $\nabla$: 파라미터 $\theta$ 에 대한 **그래디언트(기울기 벡터)** $\nabla_\theta$ 를 줄여 쓴 기호입니다.
+    - $v_\pi(s), q_\pi(s, a)$: 정책 $\pi$ 를 따를 때의 상태 가치와 행동 가치입니다. 둘 다 $\pi$ 를 통해 $\theta$ 에 의존합니다.
+    - $\Pr(s \to x, k, \pi)$: 정책 $\pi$ 를 따를 때 상태 $s$ 에서 출발해 정확히 $k$ 단계 만에 상태 $x$ 에 도달할 확률입니다.
+    - $\eta(s) = \sum_{k=0}^\infty \Pr(s_0 \to s, k, \pi)$: 한 에피소드 동안 상태 $s$ 를 방문하는 기대 횟수입니다.
+
+    **단계별 전개**
+
+    1. $v_\pi(s) = \sum_a \pi(a \mid s) q_\pi(s, a)$ 양변에 미분의 **곱의 법칙** $(fg)' = f'g + fg'$ 을 적용합니다.
+
+    $$
+    \nabla v_\pi(s) = \sum_a \Big[ \nabla \pi(a \mid s)\, q_\pi(s, a) + \pi(a \mid s)\, \nabla q_\pi(s, a) \Big]
+    $$
+
+    2. $q_\pi(s, a) = \sum_{s', r} p(s', r \mid s, a)[r + v_\pi(s')]$ 에서 환경의 전이 확률 $p(s', r \mid s, a)$ 와 보상 $r$ 은 정책 파라미터 $\theta$ 와 무관한 상수이므로 미분하면 $0$ 이 됩니다. 따라서 $\nabla q_\pi(s, a) = \sum_{s'} p(s' \mid s, a)\,\nabla v_\pi(s')$ 만 남습니다.
+    3. 이를 1번 식에 넣고 $\phi(s) \doteq \sum_a \nabla \pi(a \mid s)\, q_\pi(s, a)$ 로 묶으면 $\nabla v_\pi(s) = \phi(s) + \sum_{s'} \Pr(s \to s', 1, \pi)\,\nabla v_\pi(s')$ 가 됩니다.
+    4. 우변의 $\nabla v_\pi(s')$ 자리에 같은 식을 끝없이 대입해 펼치면($k = 0, 1, 2, \dots$), $\sum_{s'} \Pr(s \to s', 1, \pi) \Pr(s' \to x, k, \pi) = \Pr(s \to x, k+1, \pi)$ 가 되어 모든 미래 단계의 합으로 바뀝니다.
+
+    $$
+    \nabla v_\pi(s_0) = \sum_{x \in \mathcal{S}} \sum_{k=0}^{\infty} \Pr(s_0 \to x, k, \pi)\, \phi(x) = \sum_{x \in \mathcal{S}} \eta(x)\, \phi(x)
+    $$
+
+    5. 마지막으로 전체 기대 방문 횟수 $L = \sum_{s'} \eta(s')$ 로 나누고 곱해 정규화된 분포 $\mu(x) = \eta(x)/L$ 로 쓰면 $\nabla J(\theta) = L \sum_x \mu(x) \sum_a q_\pi(x, a) \nabla \pi(a \mid x)$ 를 얻습니다.
+    - **핵심 직관**: 상태 가치가 다음 상태의 가치로 이어지는 재귀 구조를 끝까지 펼치면, 복잡한 상태 분포의 미분 $\nabla \mu(s)$ 가 사라지고 on-policy 방문 비율 $\mu(s)$ 만 가중치로 남습니다.
+
+    - **관련 기초 문서**: [확률 과정과 마르코프 연쇄](../../math/probability/05-stochastic-processes.md), [MDP와 벨만 방정식](03-finite-mdp.md)
+
 ## 3. REINFORCE: 몬테카를로 정책 그래디언트
 
 ### 유도
@@ -192,6 +244,39 @@ $$
 $$
 
 고른 행동의 특징에서 정책 아래 특징의 평균을 뺀 값입니다. 짧은 복도에서 $\theta = (-1.47, 1.47)$ 이면 오른쪽 확률은 $p = 1/(1 + e^{2.94}) = 0.050$ 입니다. 평균 특징은 $[p, 1-p] = [0.050, 0.950]$ 입니다. 오른쪽을 고르면 적격 벡터는 $[0.950, -0.950]$ 입니다. 왼쪽을 고르면 $[-0.050, 0.050]$ 입니다. 드물게 고른 행동일수록 한 번의 갱신이 크게 움직입니다.
+
+??? note "수식 배경과 전개: 로그-미분 트릭(REINFORCE)과 소프트맥스 적격 벡터 미분"
+    **기호와 배경**
+
+    - $\ln x$: 자연로그 $\log_e x$ 입니다. 미분 공식 $\nabla \ln f(\theta) = \frac{\nabla f(\theta)}{f(\theta)}$ 를 **로그-미분 트릭(log-derivative trick)** 또는 스코어 함수(score function)라고 합니다.
+    - $G_t$: 시점 $t$ 이후 실제로 얻은 총 보상(이득)이며, 조건부 기댓값이 $\mathbb{E}_\pi[G_t \mid S_t, A_t] = q_\pi(S_t, A_t)$ 입니다.
+    - $\nabla \ln \pi(A_t \mid S_t, \theta)$: 현재 고른 행동의 로그 확률을 가장 빠르게 높이는 방향인 **적격 벡터(eligibility vector)**입니다.
+
+    **단계별 전개**
+
+    1. 정책 그래디언트 정리의 행동 합 $\sum_a q_\pi(S_t, a)\,\nabla \pi(a \mid S_t, \theta)$ 를 샘플 $A_t \sim \pi$ 의 기댓값으로 바꾸기 위해, 각 항에 $\frac{\pi(a \mid S_t, \theta)}{\pi(a \mid S_t, \theta)} = 1$ 을 곱합니다.
+
+    $$
+    \sum_a \pi(a \mid S_t, \theta)\, q_\pi(S_t, a)\, \frac{\nabla \pi(a \mid S_t, \theta)}{\pi(a \mid S_t, \theta)} = \mathbb{E}_\pi\Big[ q_\pi(S_t, A_t)\, \nabla \ln \pi(A_t \mid S_t, \theta) \Bigm| S_t \Big]
+    $$
+
+    2. 여기에 $q_\pi(S_t, A_t) = \mathbb{E}_\pi[G_t \mid S_t, A_t]$ 를 대입하고 반복 기댓값 법칙을 쓰면, 샘플 하나만으로 계산 가능한 REINFORCE 갱신식 $G_t \nabla \ln \pi(A_t \mid S_t, \theta)$ 가 나옵니다.
+    3. 이제 선형 소프트맥스 정책 $\pi(a \mid s, \theta) = \frac{e^{\theta^\top \mathbf{x}(s,a)}}{\sum_b e^{\theta^\top \mathbf{x}(s,b)}}$ 에 자연로그를 취합니다.
+
+    $$
+    \ln \pi(a \mid s, \theta) = \theta^\top \mathbf{x}(s, a) - \ln \sum_b e^{\theta^\top \mathbf{x}(s, b)}
+    $$
+
+    4. $\theta$ 로 미분하면 첫째 항은 $\mathbf{x}(s, a)$ 가 되고, 둘째 항은 로그 미분과 지수 함수 미분의 연쇄 법칙에 의해 다음과 같이 정리됩니다.
+
+    $$
+    \nabla_\theta \ln \sum_b e^{\theta^\top \mathbf{x}(s, b)} = \frac{\sum_b e^{\theta^\top \mathbf{x}(s, b)}\, \mathbf{x}(s, b)}{\sum_b e^{\theta^\top \mathbf{x}(s, b)}} = \sum_b \pi(b \mid s, \theta)\, \mathbf{x}(s, b)
+    $$
+
+    5. 두 항을 합치면 $\nabla \ln \pi(a \mid s, \theta) = \mathbf{x}(s, a) - \sum_b \pi(b \mid s, \theta)\,\mathbf{x}(s, b)$ 가 됩니다.
+    - **핵심 직관**: 로그-미분 트릭은 모든 행동을 합산하는 식을 '실제 고른 행동 하나의 샘플'로 바꿔 주며, 소프트맥스에서는 '고른 행동의 특징 - 평균 특징'이라는 깔끔한 형태로 나타납니다.
+
+    - **관련 기초 문서**: [기댓값과 조건부 기댓값](../../math/probability/03-expectation.md), [피셔 가능도와 MLE](../../math/statistical-inference/04-fisherian-mle.md), [몬테카를로 방법](05-monte-carlo.md)
 
 ### 알고리즘
 
@@ -249,6 +334,37 @@ b^* = \frac{\mathbb{E}[\psi^2\, G]}{\mathbb{E}[\psi^2]}
 $$
 
 $b^*$ 는 $\psi^2$ 으로 가중한 이득의 평균입니다. 가중치가 고르면 $b^* \approx \mathbb{E}[G \mid s] = v_\pi(s)$ 입니다. 따라서 상태 가치 추정 $\hat{v}(S_t, \mathbf{w})$ 를 기준선으로 쓰면 자연스럽습니다. 상태마다 기준선이 달라야 하는 이유도 여기서 나옵니다. 모든 행동의 가치가 높은 상태에서는 높은 기준선이 있어야 행동 사이의 차이가 드러납니다.
+
+??? note "수식 배경과 전개: 기준선(Baseline)의 무편향성과 분산 최소화 조건"
+    **기호와 배경**
+
+    - $b(s)$: 상태 $s$ 에만 의존하고 행동 $a$ 에는 의존하지 않는 임의의 함수(**기준선**)입니다.
+    - $\psi \doteq \nabla \ln \pi(A \mid s, \theta)$: 간단히 스칼라로 둔 적격 벡터입니다.
+    - $\operatorname{Var}[X] = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$: 확률 변수 $X$ 의 **분산**으로, 값이 평균 주위에서 얼마나 흔들리는지를 잽니다.
+
+    **단계별 전개**
+
+    1. **무편향성 증명**: 기준선 $b(s)$ 를 뺐을 때 추가되는 항의 기댓값은 $0$ 입니다. $b(s)$ 는 행동 $a$ 와 무관하므로 $\sum_a$ 밖으로 나올 수 있고, $\nabla$ 와 $\sum_a$ 의 순서를 바꿀 수 있기 때문입니다.
+
+    $$
+    \mathbb{E}_\pi\big[ b(s)\, \nabla \ln \pi(A \mid s) \big] = \sum_a \pi(a \mid s)\, b(s)\, \frac{\nabla \pi(a \mid s)}{\pi(a \mid s)} = b(s)\, \nabla \Big( \sum_a \pi(a \mid s) \Big) = b(s)\, \nabla(1) = 0
+    $$
+
+    2. **분산 최소화 유도**: $g(b) = (G - b)\psi$ 의 평균 $\mathbb{E}[g(b)] = \mathbb{E}[G\psi] - b\,\mathbb{E}[\psi] = \mathbb{E}[G\psi]$ 는 $b$ 와 무관합니다($\mathbb{E}[\psi]=0$ 이므로). 이제 분산을 $b$ 에 대해 전개합니다.
+
+    $$
+    \operatorname{Var}[g(b)] = \mathbb{E}[(G - b)^2 \psi^2] - (\mathbb{E}[G\psi])^2 = \mathbb{E}[G^2 \psi^2] - 2b\,\mathbb{E}[G\psi^2] + b^2\,\mathbb{E}[\psi^2] - (\mathbb{E}[G\psi])^2
+    $$
+
+    3. 이 식은 $b$ 에 대한 아래로 볼록한 이차함수입니다. $b$ 로 미분해 $0$ 으로 두면 최솟값을 주는 $b^*$ 를 얻습니다.
+
+    $$
+    \frac{d}{db} \operatorname{Var}[g(b)] = -2\,\mathbb{E}[G\psi^2] + 2b\,\mathbb{E}[\psi^2] = 0 \quad \Longrightarrow \quad b^* = \frac{\mathbb{E}[\psi^2 G]}{\mathbb{E}[\psi^2]}
+    $$
+
+    - **핵심 직관**: 기준선은 행동과 무관하므로 기댓값(방향)은 전혀 바꾸지 않으면서, 이득 $G_t$ 의 절대 크기를 줄여 학습의 흔들림(분산)만 크게 낮춥니다.
+
+    - **관련 기초 문서**: [기댓값과 분산](../../math/probability/03-expectation.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
 
 짧은 복도에서 확인합니다. $p = 0.4$ 로 정책을 고정하고 에피소드 200,000개를 만들었습니다. 각 에피소드마다 $\sum_t (G_t - b)\psi_t$ 를 계산합니다. 이것은 $\theta_0$ 방향의 그래디언트 추정입니다. 해석적으로 구한 참 그래디언트는 $J'(p)\, p(1-p) = 4.67$ 입니다.
 
@@ -324,6 +440,32 @@ $$
 
 TD 오차는 어드밴티지의 불편 추정입니다. 따라서 $\delta_t$ 가 양수이면 방금 고른 행동을 강화합니다. 음수이면 약화합니다. 실제 크리틱은 근사이므로 $\delta_t$ 는 편향을 가집니다. 이 편향은 부트스트래핑 자체 때문이 아니라 크리틱의 오차 때문입니다. 대신 분산이 크게 줄어듭니다. TD가 몬테카를로보다 자주 나은 이유와 같습니다. 이 관점이 A2C의 이름(advantage actor-critic)의 출처입니다.
 
+??? note "수식 배경과 전개: 액터-크리틱 TD 오차 $\delta_t$가 어드밴티지 추정인 이유"
+    **기호와 배경**
+
+    - $A_\pi(s, a) \doteq q_\pi(s, a) - v_\pi(s)$: 상태 $s$ 에서 평균적인 선택($v_\pi(s)$) 대비 행동 $a$ 를 골랐을 때 얼마나 더 이득인지 나타내는 **어드밴티지(advantage)**입니다.
+    - $\delta_t = R_{t+1} + \gamma \hat v(S_{t+1}, \mathbf{w}) - \hat v(S_t, \mathbf{w})$: 크리틱이 계산하는 1단계 TD 오차입니다.
+    - $\mathbb{E}_\pi[\cdot \mid S_t = s, A_t = a]$: 현재 상태 $s$ 와 행동 $a$ 가 주어졌을 때, 다음 보상 $R_{t+1}$ 과 다음 상태 $S_{t+1}$ 에 대해 평균을 낸 조건부 기댓값입니다.
+
+    **단계별 전개**
+
+    1. 크리틱이 참 가치 함수와 같다고 가정하면($\hat v = v_\pi$), $\delta_t$ 의 조건부 기댓값은 다음과 같습니다.
+
+    $$
+    \mathbb{E}_\pi[\delta_t \mid S_t = s, A_t = a] = \mathbb{E}_\pi[R_{t+1} + \gamma v_\pi(S_{t+1}) - v_\pi(s) \mid S_t = s, A_t = a]
+    $$
+
+    2. $v_\pi(s)$ 는 이미 $S_t = s$ 로 고정된 상수이므로 기댓값 밖으로 나옵니다. 앞부분 $\mathbb{E}_\pi[R_{t+1} + \gamma v_\pi(S_{t+1}) \mid s, a]$ 는 벨만 방정식에 의해 정확히 $q_\pi(s, a)$ 입니다.
+
+    $$
+    \mathbb{E}_\pi[\delta_t \mid S_t = s, A_t = a] = q_\pi(s, a) - v_\pi(s) = A_\pi(s, a)
+    $$
+
+    3. REINFORCE에서 기준선 $v_\pi(s)$ 를 뺀 항 $G_t - v_\pi(s)$ 는 에피소드 끝까지 기다려야 하고 분산이 크지만, $\delta_t$ 는 한 단계 뒤의 크리틱 추정 $\hat v(S_{t+1})$ 을 써서 분산을 대폭 줄입니다.
+    - **핵심 직관**: 크리틱의 1단계 TD 오차 $\delta_t$ 는 평균적으로 '방금 고른 행동이 기대보다 얼마나 더 좋았는가(어드밴티지)'와 정확히 일치합니다.
+
+    - **관련 기초 문서**: [기댓값과 조건부 기댓값](../../math/probability/03-expectation.md), [시간차 학습](06-td-learning.md)
+
 ### 초안의 표 형식 액터-크리틱
 
 초안 11.1절은 표 형식 선호도 $H(s, a)$ 를 쓰는 고전적 액터-크리틱을 소개합니다. 갱신은 $H(S_t, A_t) \leftarrow H(S_t, A_t) + \beta \delta_t$ 입니다. 변형으로 $\beta\delta_t[1 - \pi(A_t \mid S_t)]$ 를 더하는 방식도 있습니다. 이 변형은 정책 그래디언트의 특수한 경우입니다. 표 형식 소프트맥스에서 특징은 상태-행동 쌍의 원-핫 벡터입니다. 적격 벡터의 $(S_t, A_t)$ 성분은 $1 - \pi(A_t \mid S_t)$ 이고, $(S_t, b)$ 성분은 $-\pi(b \mid S_t)$ 입니다. 초안의 변형은 첫 성분만 남긴 꼴입니다. 이 구조는 [2장](02-bandits.md)의 그래디언트 밴딧을 상태가 있는 문제로 넓힌 형태입니다.
@@ -378,6 +520,33 @@ J(\pi) &= \sum_s \mu_\pi(s)\, v^\gamma_\pi(s) = \sum_s \mu_\pi(s) \sum_a \pi(a \
 $$
 
 따라서 $J(\pi) = r(\pi)/(1-\gamma)$ 입니다. 정책의 순서는 평균 보상 $r(\pi)$ 의 순서와 똑같고 $\gamma$ 와 무관합니다. 세 상태 고리 A→B→C→A에서 A에 도착할 때만 보상 1을 받는 경우로 확인합니다. $r(\pi) = 1/3$ 입니다. NumPy로 할인 가치를 풀면 $\gamma = 0.9$ 에서 세 상태의 가치는 $(2.989, 3.321, 3.690)$ 이고 평균은 $3.333 = (1/3)/0.1$ 입니다. $\gamma = 0.5$ 에서는 평균이 $0.667 = (1/3)/0.5$ 입니다.
+
+??? note "수식 배경과 전개: 평균 보상 설정에서 할인 가치 합이 $r(\pi)/(1-\gamma)$인 이유"
+    **기호와 배경**
+
+    - $\mu_\pi(s)$: 끝없는(연속형) 과제에서 정책 $\pi$ 를 오래 따랐을 때 상태 $s$ 에 머무르는 **정상 분포(stationary distribution)** 비율입니다.
+    - $v_\pi^\gamma(s)$: 할인율 $\gamma \in [0, 1)$ 을 적용한 상태 가치 함수입니다.
+    - $r(\pi)$: 정책 $\pi$ 를 따를 때 한 단계당 받는 장기 **평균 보상(average reward)**입니다.
+
+    **단계별 전개**
+
+    1. 정상 분포 $\mu_\pi$ 는 한 단계 전이가 일어나도 분포가 변하지 않는 성질 $\sum_s \mu_\pi(s) \sum_a \pi(a \mid s) p(s' \mid s, a) = \mu_\pi(s')$ 를 만족합니다.
+    2. 할인 가치의 정상 분포 가중 평균 $J(\pi) = \sum_s \mu_\pi(s)\, v_\pi^\gamma(s)$ 에 벨만 방정식 $v_\pi^\gamma(s) = \sum_a \pi(a \mid s) \sum_{s',r} p(s', r \mid s, a)[r + \gamma v_\pi^\gamma(s')]$ 를 대입해 두 항으로 나눕니다.
+
+    $$
+    J(\pi) = \underbrace{\sum_s \mu_\pi(s) \sum_a \pi(a \mid s) \sum_{s',r} p(s', r \mid s, a)\, r}_{r(\pi)} + \gamma \sum_{s'} v_\pi^\gamma(s') \underbrace{\sum_s \mu_\pi(s) \sum_a \pi(a \mid s) p(s' \mid s, a)}_{\mu_\pi(s')}
+    $$
+
+    3. 첫째 항은 평균 보상 $r(\pi)$ 이고, 둘째 항은 $\gamma \sum_{s'} \mu_\pi(s') v_\pi^\gamma(s') = \gamma J(\pi)$ 입니다.
+
+    $$
+    J(\pi) = r(\pi) + \gamma J(\pi) \quad \Longrightarrow \quad (1 - \gamma) J(\pi) = r(\pi) \quad \Longrightarrow \quad J(\pi) = \frac{r(\pi)}{1 - \gamma}
+    $$
+
+    4. $1/(1-\gamma)$ 는 정책 $\pi$ 와 무관한 양수 상수이므로, 할인율 $\gamma$ 를 아무리 바꿔도 어떤 정책이 더 나은지 순위는 전혀 바뀌지 않습니다.
+    - **핵심 직관**: 시작 상태가 없는 연속형 과제에서는 할인을 써도 결국 평균 보상 $r(\pi)$ 에 상수 $1/(1-\gamma)$ 를 곱한 것과 같아지므로, 처음부터 평균 보상과 차분 이득을 쓰는 편이 깔끔합니다.
+
+    - **관련 기초 문서**: [확률 과정과 마르코프 연쇄](../../math/probability/05-stochastic-processes.md), [MDP와 벨만 방정식](03-finite-mdp.md)
 
 더 근본적인 문제도 있습니다. 함수 근사에서는 [4장](04-dynamic-programming.md)의 정책 개선 정리가 성립하지 않습니다. 한 상태의 할인 가치를 올려도 전체 정책이 나아진다는 보장이 없습니다. 정책 그래디언트 정리가 그 자리를 대신하는 보장입니다. 할인율 $\gamma$ 는 문제의 파라미터에서 해법의 파라미터로 바뀝니다.
 
@@ -499,6 +668,37 @@ $$
 
 해석은 직관적입니다. 평균보다 큰 행동이 좋은 결과를 내면 $\mu$ 가 그쪽으로 움직입니다. 표준편차 하나보다 멀리 떨어진 행동이 좋으면 $\sigma$ 가 커집니다. 가까운 행동이 좋으면 $\sigma$ 가 작아집니다. 예를 들어 $\mu = 0$, $\sigma = 1$, $a = 1.5$ 이면 평균 쪽 성분은 $1.5$, 표준편차 쪽 성분은 $1.5^2 - 1 = 1.25$ 입니다.
 
+??? note "수식 배경과 전개: 연속 가우시안 정책의 로그 밀도 미분"
+    **기호와 배경**
+
+    - $\mu(s, \theta) = \theta_\mu^\top \mathbf{x}_\mu(s)$: 연속 행동의 중심(평균)을 내는 선형 함수입니다.
+    - $\sigma(s, \theta) = \exp(\theta_\sigma^\top \mathbf{x}_\sigma(s)) > 0$: 탐험의 폭(표준편차)입니다. 항상 양수가 되도록 지수 함수 $\exp(\cdot)$ 를 씌웠습니다.
+    - $\theta = [\theta_\mu, \theta_\sigma]^\top$: 평균 파라미터와 표준편차 파라미터를 하나로 묶은 전체 파라미터 벡터입니다.
+
+    **단계별 전개**
+
+    1. 정규 분포 확률 밀도 함수 $\pi(a \mid s, \theta) = \frac{1}{\sigma \sqrt{2\pi}} \exp\big(-\frac{(a-\mu)^2}{2\sigma^2}\big)$ 에 자연로그 $\ln$ 을 취해 곱셈과 나눗셈을 덧셈·뺄셈으로 바꿉니다.
+
+    $$
+    \ln \pi(a \mid s, \theta) = -\ln \sigma - \tfrac{1}{2}\ln(2\pi) - \frac{(a - \mu)^2}{2\sigma^2}
+    $$
+
+    2. **평균 파라미터 $\theta_\mu$ 로 미분**: $\mu$ 가 포함된 항은 마지막 항뿐입니다. $\frac{\partial}{\partial \mu}\big(-\frac{(a-\mu)^2}{2\sigma^2}\big) = \frac{a-\mu}{\sigma^2}$ 이고, $\nabla_{\theta_\mu} \mu = \mathbf{x}_\mu(s)$ 이므로 연쇄 법칙에 의해 다음과 같습니다.
+
+    $$
+    \nabla_{\theta_\mu} \ln \pi(a \mid s, \theta) = \frac{a - \mu(s, \theta)}{\sigma(s, \theta)^2}\, \mathbf{x}_\mu(s)
+    $$
+
+    3. **표준편차 파라미터 $\theta_\sigma$ 로 미분**: $\ln \sigma = \theta_\sigma^\top \mathbf{x}_\sigma(s)$ 이므로 첫째 항의 미분은 $-\mathbf{x}_\sigma(s)$ 입니다. 상수항 $-\frac{1}{2}\ln(2\pi)$ 은 $0$ 이 됩니다. 마지막 항의 $\sigma^{-2} = \exp(-2\theta_\sigma^\top \mathbf{x}_\sigma(s))$ 를 미분하면 $-2\sigma^{-2}\mathbf{x}_\sigma(s)$ 가 됩니다.
+
+    $$
+    \nabla_{\theta_\sigma} \ln \pi(a \mid s, \theta) = -\mathbf{x}_\sigma(s) - \frac{(a-\mu)^2}{2}\big(-2\sigma^{-2}\mathbf{x}_\sigma(s)\big) = \left( \frac{(a - \mu(s, \theta))^2}{\sigma(s, \theta)^2} - 1 \right) \mathbf{x}_\sigma(s)
+    $$
+
+    - **핵심 직관**: 평균 $\mu$ 는 좋은 행동이 나온 방향으로 끌려가고, 표준편차 $\sigma$ 는 좋은 행동이 $\pm 1\sigma$ 바깥에 있으면 넓어지고 안쪽에 있으면 좁아집니다.
+
+    - **관련 기초 문서**: [확률 변수와 분포](../../math/probability/02-random-variables.md), [지수족 분포](../../math/statistical-inference/05-parametric-exponential-families.md)
+
 ### 실험: 한 단계 연속 행동 과제
 
 상태가 하나이고 한 단계로 끝나는 과제를 만들었습니다. 보상은 $R = -(A - 2)^2$ 이고 최선 행동은 $a = 2$ 입니다. $\mathbf{x}_\mu = \mathbf{x}_\sigma = 1$ 로 두면 $\mu = \theta_\mu$, $\sigma = e^{\theta_\sigma}$ 입니다. 기준선은 보상의 지수 이동 평균(스텝 0.05)입니다. 정책 스텝 크기는 0.01이고, 초기 정책은 $\mu = 0$, $\sigma = 1$ 입니다. 50번 반복해 평균했습니다.
@@ -529,6 +729,34 @@ $$
 | DPG | 결정적 정책 $a = \mu_\theta(s)$ 에 대한 그래디언트 $\mathbb{E}[\nabla_\theta \mu_\theta(s) \nabla_a q(s,a)\vert_{a=\mu_\theta(s)}]$ 입니다. 가우시안 정책에서 $\sigma \to 0$ 인 극한입니다. | [Silver et al. (2014)](https://proceedings.mlr.press/v32/silver14.html) |
 | DDPG | DPG에 심층 신경망 크리틱, 재현 버퍼, 목표 네트워크를 더한 off-policy 액터-크리틱입니다. | [Lillicrap et al. (2015)](https://arxiv.org/abs/1509.02971) |
 | SAC | 보상에 정책 엔트로피를 더한 목표로 확률적 정책을 off-policy로 배웁니다. 1절의 확률적 정책과 8절의 가우시안 정책을 씁니다. | [Haarnoja et al. (2018)](https://arxiv.org/abs/1801.01290) |
+
+??? note "수식 배경과 전개: TRPO의 KL 제약·자연 그래디언트와 PPO 클립 목적 함수"
+    **기호와 배경**
+
+    - $\mathbb{D}_{\mathrm{KL}}(\pi_{\theta_{\text{old}}} \parallel \pi_\theta)$: 옛 정책과 새 정책 두 확률 분포가 얼마나 다른지 재는 **KL 발산(Kullback-Leibler divergence)**입니다. 두 분포가 같으면 $0$ 입니다.
+    - $r_t(\theta) = \frac{\pi_\theta(A_t \mid S_t)}{\pi_{\theta_{\text{old}}}(A_t \mid S_t)}$: 옛 정책 대비 새 정책의 확률 비율(**중요도 비율**)입니다. $\theta = \theta_{\text{old}}$ 이면 $r_t(\theta) = 1$ 입니다.
+    - $\hat A_t$: 크리틱이나 GAE로 추정한 어드밴티지입니다. $\epsilon$ (예: $0.2$)은 비율이 $1$ 에서 너무 멀어지지 않게 막는 **클립(clip) 범위**입니다.
+
+    **단계별 전개**
+
+    1. 일반 경사 상승 $\theta + \alpha \nabla J$ 는 파라미터 공간의 유클리드 거리만 재므로, $\theta$ 를 조금만 바꿔도 행동 확률 $\pi_\theta$ 가 급변해 성능이 무너질 수 있습니다.
+    2. **TRPO** 는 확률 분포 자체의 변화량(KL 발산)을 작은 상수 $\delta$ 이하로 제한한 채 대리 목적 함수를 최대화합니다.
+
+    $$
+    \max_\theta\; \mathbb{E}_t\big[ r_t(\theta)\,\hat A_t \big] \quad \text{subject to} \quad \mathbb{E}_t\big[ \mathbb{D}_{\mathrm{KL}}(\pi_{\theta_{\text{old}}}(\cdot \mid S_t) \parallel \pi_\theta(\cdot \mid S_t)) \big] \le \delta
+    $$
+
+    3. KL 발산을 $\theta_{\text{old}}$ 주위에서 2차 테일러 근사하면 $\mathbb{D}_{\mathrm{KL}} \approx \frac{1}{2}(\theta - \theta_{\text{old}})^\top F (\theta - \theta_{\text{old}})$ 가 됩니다. 여기서 $F$ 는 **피셔 정보 행렬(Fisher information matrix)**입니다. 이 제약을 라그랑주 승수법으로 풀면 갱신 방향은 $F^{-1} \nabla J(\theta)$ (**자연 그래디언트**)가 되지만, 역행렬 $F^{-1}$ 계산이 무겁습니다.
+    4. **PPO** 는 무거운 2차 행렬 $F^{-1}$ 대신, 확률 비율 $r_t(\theta)$ 를 $[1-\epsilon, 1+\epsilon]$ 구간으로 잘라내는 **클립 목적 함수**로 같은 효과를 1차 미분(SGD/Adam)만으로 얻습니다.
+
+    $$
+    L^{\mathrm{CLIP}}(\theta) = \mathbb{E}_t\Big[ \min\big( r_t(\theta)\,\hat A_t,\; \operatorname{clip}(r_t(\theta), 1-\epsilon, 1+\epsilon)\,\hat A_t \big) \Big]
+    $$
+
+    5. 어드밴티지 $\hat A_t > 0$ 일 때 $r_t(\theta) > 1+\epsilon$ 을 넘기면 $\min$ 이 값을 $1+\epsilon$ 에 고정해 더 이상 확률을 키우지 않습니다. 반대로 $\hat A_t < 0$ 일 때 $r_t(\theta) < 1-\epsilon$ 보다 내려가면 더 이상 확률을 줄이지 않아 정책 붕괴를 막습니다.
+    - **핵심 직관**: TRPO는 KL 발산이라는 안전 울타리 안에서 자연 그래디언트로 걷고, PPO는 확률 비율이 $1 \pm \epsilon$ 울타리를 넘으면 기울기를 $0$ 으로 잘라 간편하게 같은 안전성을 얻습니다.
+
+    - **관련 기초 문서**: [쌍대성과 KKT 조건](../../math/convex-optimization/05-duality.md), [피셔 가능도와 MLE](../../math/statistical-inference/04-fisherian-mle.md), [RLVR과 GRPO](15-rlvr-grpo.md)
 
 ## 정리
 

@@ -45,6 +45,30 @@ $$
 
 $\rho_t$ 가 곱해지는 이유는 [5장](05-monte-carlo.md)과 같습니다. $\mathbb{E}_b[\rho_t f(A_t) \mid S_t] = \mathbb{E}_\pi[f(A_t) \mid S_t]$ 이므로, 행동 정책의 샘플로 목표 정책의 기대 TD 오차를 맞춥니다.
 
+??? note "수식 배경과 전개: 반경사 off-policy TD(0)와 중요도 샘플링 비"
+    **기호와 배경**
+
+    - $\pi(A_t \mid S_t)$: 학습하고 싶은 **목표 정책(target policy)**이 상태 $S_t$ 에서 행동 $A_t$ 를 고를 확률입니다.
+    - $b(A_t \mid S_t)$: 실제로 데이터를 모으는 **행동 정책(behavior policy)**이 상태 $S_t$ 에서 행동 $A_t$ 를 고를 확률입니다.
+    - $\rho_t \doteq \frac{\pi(A_t \mid S_t)}{b(A_t \mid S_t)}$: 두 확률의 비인 **중요도 샘플링 비(importance sampling ratio)**입니다. 기호 $\doteq$ 는 '정의한다'는 뜻입니다.
+    - $\delta_t$: 현재 가치 추정 $\hat v$ 로 계산한 1단계 TD 오차입니다. $\gamma \in [0, 1]$ 은 미래 보상을 현재 가치로 줄여 주는 **할인율**입니다.
+    - $\nabla \hat v(S_t, \mathbf{w}_t)$: 가중치 벡터 $\mathbf{w}_t$ 에 대한 근사 가치 함수의 **기울기(그래디언트)** 벡터입니다. $\alpha > 0$ 은 한 번에 이동하는 크기인 **스텝 크기(학습률)**입니다.
+    - $\mathbb{E}_b[\cdot \mid S_t]$: 상태 $S_t$ 가 주어졌을 때 행동 $A_t$ 를 행동 정책 $b$ 로 뽑아 평균(기댓값)을 낸다는 뜻입니다.
+
+    **단계별 전개**
+
+    1. 행동 정책 $b$ 로 행동 $A_t$ 를 뽑았을 때, 임의의 함수 $f(A_t)$ 에 $\rho_t$ 를 곱해 조건부 기댓값을 구하면 다음과 같습니다.
+
+    $$
+    \mathbb{E}_b[\rho_t f(A_t) \mid S_t] = \sum_a b(a \mid S_t) \frac{\pi(a \mid S_t)}{b(a \mid S_t)} f(a) = \sum_a \pi(a \mid S_t) f(a) = \mathbb{E}_\pi[f(A_t) \mid S_t]
+    $$
+
+    2. 여기서 $f(A_t) = \delta_t \nabla \hat v(S_t, \mathbf{w}_t)$ 를 넣으면, 한 상태 $S_t$ 안에서의 기대 갱신 방향은 목표 정책 $\pi$ 를 따랐을 때와 같아집니다.
+    3. 하지만 상태 $S_t$ 자체는 여전히 행동 정책 $b$ 가 방문하는 비율 $d_b(S_t)$ 로 등장합니다. 따라서 전체 상태에 대한 기대 갱신은 목표 정책의 분포 $d_\pi(S_t)$ 가 아닌 $d_b(S_t)$ 로 가중되며, 이 불일치가 함수 근사에서 발산의 원인이 됩니다.
+    - **핵심 직관**: $\rho_t$ 는 각 상태에서 어떤 행동을 얼마나 자주 골랐는지는 교정하지만, 어떤 상태에 얼마나 자주 머무르는지까지는 교정하지 못합니다.
+
+    - **관련 기초 문서**: [기댓값과 조건부 기댓값](../../math/probability/03-expectation.md), [몬테카를로 방법](05-monte-carlo.md), [함수 근사](09-function-approximation.md)
+
 ### 행동 가치와 다단계 형태
 
 | 알고리즘 | 갱신의 핵심 | 중요도 샘플링 |
@@ -141,6 +165,30 @@ DP 쪽은 무작위성이 전혀 없습니다. 그래도 1,000 스윕 뒤 $w_1 \
 
 원인은 기대 갱신 행렬에 있습니다. 기대 갱신은 $\mathbf{w} \leftarrow \mathbf{w} + \alpha M \mathbf{w}$ 이고 $M = \sum_s d(s)\, \mathbf{x}(s) (\gamma \mathbf{x}(7) - \mathbf{x}(s))^\top$ 입니다. 균등 분포 $d$ 로 계산한 $M$ 의 고윳값에는 양수 0.239와 0.022가 있습니다. 양수 고윳값 방향으로는 $\alpha$ 가 아무리 작아도 커집니다. 같은 갱신을 on-policy 분포(7번째 상태만)로 하면 고윳값은 $-0.05$ 와 0뿐입니다.
 
+??? note "수식 배경과 전개: 치명적 삼중주와 Baird 반례의 발산 조건"
+    **기호와 배경**
+
+    - **치명적 삼중주(deadly triad)**: ① 함수 근사, ② 부트스트래핑, ③ off-policy 학습 세 가지가 동시에 모일 때 가중치가 발산할 수 있는 현상입니다.
+    - $d(s)$: 갱신 시 각 상태 $s$ 가 선택되는 확률(분포)입니다. Baird 반례의 DP 버전에서는 7개 상태를 균등하게 $d(s) = 1/7$ 로 씁니다.
+    - $\mathbf{x}(s)$: 상태 $s$ 를 나타내는 특징 열벡터이며, $(\cdot)^\top$ 는 행과 열을 바꾼 **전치(transpose)**를 뜻합니다.
+    - $M$: 기대 갱신 행렬로, 벡터 $\mathbf{w}$ 에 곱해져 다음 변화량 $\alpha M \mathbf{w}$ 를 만듭니다.
+
+    **단계별 전개**
+
+    1. 먼저 단순한 $w \to 2w$ 조각에서는 한 단계마다 가중치가 $w_{t+1} = (1 + \alpha(2\gamma - 1))w_t$ 로 변합니다. 스텝 크기 $\alpha > 0$ 일 때 배율 $|1 + \alpha(2\gamma - 1)| > 1$ 이면 $|w_t|$ 가 무한히 커집니다. $2\gamma - 1 > 0$, 즉 $\gamma > 0.5$ 이면 $\alpha$ 를 아무리 작게 줄여도 배율이 항상 $1$ 보다 큽니다.
+    2. Baird 반례에서는 선형 가치 근사 $\hat v(s, \mathbf{w}) = \mathbf{x}(s)^\top \mathbf{w}$ 와 목표 정책(항상 상태 7로 전이, 보상 $0$)을 씁니다. 기대 TD 오차는 $\bar\delta(s) = \gamma \mathbf{x}(7)^\top \mathbf{w} - \mathbf{x}(s)^\top \mathbf{w} = (\gamma \mathbf{x}(7) - \mathbf{x}(s))^\top \mathbf{w}$ 입니다.
+    3. 이를 모든 상태에 대해 분포 $d(s)$ 로 가중 평균한 기대 갱신은 다음과 같습니다.
+
+    $$
+    \Delta \mathbf{w} = \alpha \sum_{s=1}^{7} d(s)\, \mathbf{x}(s) (\gamma \mathbf{x}(7) - \mathbf{x}(s))^\top \mathbf{w} = \alpha M \mathbf{w}
+    $$
+
+    4. 행렬 $M$ 의 고윳값 $\lambda$ 와 고유벡터 $\mathbf{u}$ 는 $M\mathbf{u} = \lambda \mathbf{u}$ 를 만족합니다. 가중치 $\mathbf{w}$ 를 고유벡터 성분으로 분해하면, $\mathbf{u}$ 방향의 성분은 매 단계 $(1 + \alpha \lambda)$ 배가 됩니다.
+    5. 균등 분포 $d(s) = 1/7$ 일 때 $M$ 은 양의 고윳값($0.239, 0.022$)을 가지므로, 그 방향에서는 $\alpha > 0$ 인 한 $(1 + \alpha\lambda) > 1$ 이 되어 반드시 발산합니다. 반면 on-policy 분포($d(7)=1$)에서는 모든 고윳값이 $0$ 이하($-0.05, 0$)이므로 발산하지 않습니다.
+    - **핵심 직관**: 행렬 $M$ 에 양의 고윳값이 하나라도 있으면, 그 고유벡터 방향으로 가중치가 매 단계 증폭되어 스텝 크기를 줄여도 발산을 막을 수 없습니다.
+
+    - **관련 기초 문서**: [고윳값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [함수 근사](09-function-approximation.md)
+
 ## 3. 치명적 삼중주
 
 ### 세 요소
@@ -198,6 +246,40 @@ $$
 
 $v_\pi$ 의 투영 $\Pi v_\pi$ 가 VE 최소점이고, MC 방법이 점근적으로 가는 곳입니다.
 
+??? note "수식 배경과 전개: 가중 노름과 사영 행렬 $\Pi$의 유도"
+    **기호와 배경**
+
+    - $v \in \mathbb{R}^{|\mathcal{S}|}$: 모든 상태 $s_1, \dots, s_{|\mathcal{S}|}$ 의 가치를 세로로 나열한 벡터입니다.
+    - $X \in \mathbb{R}^{|\mathcal{S}| \times d}$: 각 행이 상태 $s$ 의 특징 벡터 $\mathbf{x}(s)^\top$ 인 **특징 행렬**입니다. 선형 근사 가치 함수는 행렬 곱 $v_{\mathbf{w}} = X\mathbf{w}$ 로 표현됩니다.
+    - $D = \mathrm{diag}(\mu(s_1), \dots, \mu(s_{|\mathcal{S}|}))$: 대각 원소에 상태 분포 $\mu(s) \ge 0$ 이 들어 있고 나머지는 $0$ 인 **대각 행렬**입니다.
+    - $\lVert v \rVert_\mu^2$: 상태 분포 $\mu$ 로 가중치를 준 벡터 $v$ 의 길이 제곱(가중 노름 제곱)입니다.
+    - $\arg\min_{\mathbf{w}}$: 뒤의 식을 가장 작게 만드는 가중치 $\mathbf{w}$ 를 찾는다는 기호입니다.
+
+    **단계별 전개**
+
+    1. 가중 제곱 오차 $f(\mathbf{w}) = \lVert v - X\mathbf{w} \rVert_\mu^2 = (v - X\mathbf{w})^\top D (v - X\mathbf{w})$ 를 전개합니다.
+
+    $$
+    f(\mathbf{w}) = v^\top D v - 2 \mathbf{w}^\top X^\top D v + \mathbf{w}^\top X^\top D X \mathbf{w}
+    $$
+
+    2. 최솟값을 찾기 위해 $\mathbf{w}$ 로 미분(그래디언트 $\nabla_{\mathbf{w}} f(\mathbf{w})$ 계산)하여 $\mathbf{0}$ 으로 둡니다. 대칭 행렬 $X^\top D X$ 에 대해 $\nabla_{\mathbf{w}}(\mathbf{w}^\top A \mathbf{w}) = 2A\mathbf{w}$ 공식을 씁니다.
+
+    $$
+    \nabla_{\mathbf{w}} f(\mathbf{w}) = -2 X^\top D v + 2 X^\top D X \mathbf{w} = \mathbf{0}
+    $$
+
+    3. 양변을 $2$ 로 나누고 $X^\top D X$ 의 역행렬 $(X^\top D X)^{-1}$ 을 왼쪽에 곱하면 최적 가중치 $\mathbf{w}^*$ 를 얻습니다.
+
+    $$
+    \mathbf{w}^* = (X^\top D X)^{-1} X^\top D v
+    $$
+
+    4. 이 $\mathbf{w}^*$ 로 만든 근사 가치 함수 $X\mathbf{w}^*$ 가 바로 $v$ 를 $X$ 가 펼치는 부분 공간으로 내린 **사영(투영)** $\Pi v$ 입니다. 따라서 사영 행렬은 $\Pi = X (X^\top D X)^{-1} X^\top D$ 입니다.
+    - **핵심 직관**: $\Pi$ 는 우리가 표현할 수 없는 복잡한 함수 $v$ 에 가장 가까운 '선형 근사 평면 위의 그림자'를 찾아 주는 행렬입니다.
+
+    - **관련 기초 문서**: [직교성과 사영](../../math/linear-algebra/03-orthogonality.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md)
+
 ### 벨만 오차와 투영 벨만 오차
 
 벨만 연산자 $B_\pi$ 를 다음처럼 정의합니다.
@@ -221,6 +303,29 @@ $$
 $$
 
 $B_\pi v_{\mathbf{w}}$ 는 보통 부분 공간 밖으로 나갑니다. DP는 그 밖의 점에서 다시 $B_\pi$ 를 적용해 $v_\pi$ 로 갑니다. 근사에서는 밖의 점을 저장할 수 없으므로 매번 $\Pi$ 로 되돌립니다. $\Pi B_\pi$ 를 반복하는 과정의 고정점이 **투영 벨만 오차(PBE)** 가 0인 점입니다. 이 점이 [9장](09-function-approximation.md)의 TD 고정점 $\mathbf{w}_{\mathrm{TD}}$ 입니다.
+
+??? note "수식 배경과 전개: 벨만 오차 $\overline{\mathrm{BE}}$와 사영 벨만 오차 $\overline{\mathrm{PBE}}$의 차이"
+    **기호와 배경**
+
+    - $B_\pi$: 현재 가치 함수 $v$ 를 한 단계 앞 내다보기(보상 + $\gamma \times$ 다음 상태 가치의 기댓값)로 갱신하는 **벨만 연산자**입니다. 참 가치 $v_\pi$ 만이 $B_\pi v_\pi = v_\pi$ 를 만족합니다.
+    - $\bar\delta_{\mathbf{w}} \doteq B_\pi v_{\mathbf{w}} - v_{\mathbf{w}}$: 각 상태 $s$ 에서 계산한 기대 TD 오차를 모은 벡터로, **벨만 오차 벡터**라고 합니다.
+    - $\overline{\mathrm{BE}}(\mathbf{w}) = \lVert \bar\delta_{\mathbf{w}} \rVert_\mu^2$: 벨만 오차 벡터 자체의 가중 크기 제곱입니다.
+    - $\overline{\mathrm{PBE}}(\mathbf{w}) = \lVert \Pi \bar\delta_{\mathbf{w}} \rVert_\mu^2$: 벨만 오차 벡터를 선형 근사 공간으로 사영($\Pi$)한 뒤의 가중 크기 제곱입니다.
+
+    **단계별 전개**
+
+    1. 선형 근사 공간 안에 있는 함수 $v_{\mathbf{w}} = X\mathbf{w}$ 에 벨만 연산자 $B_\pi$ 를 적용한 결과 $B_\pi v_{\mathbf{w}}$ 는 대개 선형 근사 공간 **바깥**에 놓입니다.
+    2. 이때 직각삼각형의 피타고라스 정리를 가중 노름에 적용하면, 전체 벨만 오차는 공간 안쪽 성분(PBE)과 공간 수직 성분(직교 오차)으로 나뉩니다.
+
+    $$
+    \overline{\mathrm{BE}}(\mathbf{w}) = \lVert B_\pi v_{\mathbf{w}} - v_{\mathbf{w}} \rVert_\mu^2 = \lVert \Pi \bar\delta_{\mathbf{w}} \rVert_\mu^2 + \lVert (I - \Pi) \bar\delta_{\mathbf{w}} \rVert_\mu^2 = \overline{\mathrm{PBE}}(\mathbf{w}) + \lVert (I - \Pi) B_\pi v_{\mathbf{w}} \rVert_\mu^2
+    $$
+
+    3. 여기서 $\Pi v_{\mathbf{w}} = v_{\mathbf{w}}$ 이므로 $\Pi \bar\delta_{\mathbf{w}} = \Pi B_\pi v_{\mathbf{w}} - v_{\mathbf{w}}$ 입니다. 따라서 $\overline{\mathrm{PBE}}(\mathbf{w}) = 0$ 이라는 것은 $v_{\mathbf{w}} = \Pi B_\pi v_{\mathbf{w}}$ 인 고정점, 즉 TD 고정점 $\mathbf{w}_{\mathrm{TD}}$ 를 뜻합니다.
+    4. 반면 $\overline{\mathrm{BE}}(\mathbf{w})$ 는 표현 불가능한 수직 성분 $\lVert (I - \Pi) B_\pi v_{\mathbf{w}} \rVert_\mu^2$ 까지 함께 줄이려 하므로, TD 고정점이나 가치 오차 최소점($\Pi v_\pi$)과 다른 곳에 멈춥니다.
+    - **핵심 직관**: $\overline{\mathrm{BE}}$ 는 선형 근사가 닿을 수 없는 방향의 오차까지 억지로 줄이려 하지만, $\overline{\mathrm{PBE}}$ 는 근사 공간 안에서만 앞뒤 일관성($\Pi B_\pi v_{\mathbf{w}} = v_{\mathbf{w}}$)을 맞춥니다.
+
+    - **관련 기초 문서**: [직교성과 사영](../../math/linear-algebra/03-orthogonality.md), [함수 근사](09-function-approximation.md)
 
 ### 세 상태 예제
 
@@ -297,6 +402,28 @@ $$
 $$
 
 이것이 **잔차 경사(residual-gradient)** 알고리즘입니다. 두 기댓값의 곱이 있고 둘 다 $S_{t+1}$ 에 의존합니다. 곱의 불편 추정을 얻으려면 같은 $S_t$ 에서 독립인 다음 상태 샘플이 두 개 필요합니다. 실제 환경에서는 하나만 얻습니다. 결정론적 환경이거나 시뮬레이터로 되돌아갈 수 있을 때만 동작합니다.
+
+??? note "수식 배경과 전개: 순진한 잔차 경사와 이중 샘플링 문제"
+    **기호와 배경**
+
+    - $\overline{\mathrm{TDE}}(\mathbf{w})$: 기대하기 전의 단일 전이 TD 오차 제곱 $\mathbb{E}_b[\rho_t \delta_t^2]$ 의 평균입니다.
+    - $\overline{\mathrm{BE}}(\mathbf{w})$: 상태 $S_t$ 에서 먼저 기댓값을 취한 뒤 제곱한 $\mathbb{E}_b[\rho_t \delta_t \mid S_t]^2$ 의 평균입니다.
+    - $\nabla (\mathbb{E}[X]^2) = 2\,\mathbb{E}[X]\,\nabla \mathbb{E}[X]$: 합성 함수 미분의 **연쇄 법칙(chain rule)**입니다.
+
+    **단계별 전개**
+
+    1. 확률 변수 $X$ 에 대해 $\mathbb{E}[X^2] = (\mathbb{E}[X])^2 + \operatorname{Var}(X)$ 입니다. 따라서 $\overline{\mathrm{TDE}}$ 는 벨만 오차 $\overline{\mathrm{BE}}$ 에 TD 오차의 분산 $\operatorname{Var}(\delta_t)$ 까지 더한 값입니다. 순진한 잔차 경사는 이 분산까지 줄이려다 A-split 예제에서 틀린 값으로 수렴합니다.
+    2. 분산을 빼고 순수하게 $\overline{\mathrm{BE}}$ 를 미분하면 두 기댓값의 곱이 나옵니다.
+
+    $$
+    \tfrac{1}{2} \nabla \left( \mathbb{E}_b[\rho_t \delta_t]^2 \right) = \mathbb{E}_b[\rho_t \delta_t] \cdot \nabla \mathbb{E}_b[\rho_t \delta_t]
+    $$
+
+    3. 만약 같은 전이 샘플 $S_{t+1}$ 하나만 뽑아 두 괄호에 동시에 넣으면, $\mathbb{E}[XY] = \mathbb{E}[X]\mathbb{E}[Y] + \operatorname{Cov}(X, Y)$ 때문에 공분산 항 $\operatorname{Cov}$ 만큼 **편향(bias)**이 생깁니다. (실제로는 TDE의 경사로 되돌아갑니다.)
+    4. 편향 없이 곱의 기댓값을 추정하려면 서로 독립인 두 다음 상태 $S_{t+1}^{(1)}, S_{t+1}^{(2)}$ 를 뽑아 앞 괄호에는 $S_{t+1}^{(1)}$, 뒤 괄호에는 $S_{t+1}^{(2)}$ 를 넣는 **이중 샘플링(double sampling)**이 필요합니다.
+    - **핵심 직관**: 기댓값의 곱을 한 번의 경험으로 추정하면 두 항이 같은 무작위성을 공유해 가짜 상관관계(분산)가 섞이므로, 서로 독립인 두 번째 다음 상태가 반드시 필요합니다.
+
+    - **관련 기초 문서**: [기댓값과 분산](../../math/probability/03-expectation.md), [표본평균과 극한 정리](../../math/probability/04-sampling-limits.md)
 
 ### 잔차 경사의 한계
 
@@ -407,6 +534,35 @@ $$
 
 이것이 **TDC(TD with gradient correction)** 또는 GTD(0)입니다. 반경사 TD(0)의 갱신 $\rho_t \delta_t \mathbf{x}_t$ 에 보정 항 $-\gamma \rho_t \mathbf{x}_{t+1} (\mathbf{x}_t^\top \mathbf{v}_t)$ 가 붙은 꼴입니다.
 
+??? note "수식 배경과 전개: PBE 그래디언트 전개와 GTD2·TDC의 이중 시간척도"
+    **기호와 배경**
+
+    - $\mathbf{x}_t \doteq \mathbf{x}(S_t)$: 시점 $t$ 상태의 특징 벡터입니다. $\mathbf{x}_t \mathbf{x}_t^\top$ 는 외적(outer product)으로 만든 $d \times d$ 행렬입니다.
+    - $\mathbf{v}_t \in \mathbb{R}^d$: 이중 샘플링 문제를 피하기 위해 따로 학습하는 **보조 가중치 벡터**입니다.
+    - $\alpha, \beta > 0$: 각각 주 가중치 $\mathbf{w}$ 와 보조 가중치 $\mathbf{v}$ 의 스텝 크기입니다.
+
+    **단계별 전개**
+
+    1. 사영 행렬 성질 $\Pi^\top D \Pi = D X (X^\top D X)^{-1} X^\top D$ 를 쓰면 $\overline{\mathrm{PBE}}(\mathbf{w})$ 는 세 행렬의 곱으로 정리됩니다. 여기서 $\mathbf{A} \doteq \mathbb{E}[\rho_t (\mathbf{x}_t - \gamma \mathbf{x}_{t+1}) \mathbf{x}_t^\top]$, $\mathbf{C} \doteq \mathbb{E}[\mathbf{x}_t \mathbf{x}_t^\top]$, $\mathbf{b} \doteq \mathbb{E}[\rho_t \delta_t \mathbf{x}_t]$ 로 두면 다음과 같습니다.
+
+    $$
+    \overline{\mathrm{PBE}}(\mathbf{w}) = \mathbf{b}^\top \mathbf{C}^{-1} \mathbf{b}, \qquad -\tfrac{1}{2}\nabla_{\mathbf{w}} \overline{\mathrm{PBE}}(\mathbf{w}) = \mathbf{A}^\top \mathbf{C}^{-1} \mathbf{b}
+    $$
+
+    2. 뒤의 두 항 $\mathbf{v} = \mathbf{C}^{-1} \mathbf{b} = \mathbb{E}[\mathbf{x}_t \mathbf{x}_t^\top]^{-1} \mathbb{E}[\rho_t \delta_t \mathbf{x}_t]$ 는 특징 $\mathbf{x}_t$ 로 $\rho_t \delta_t$ 를 예측하는 선형 최소 제곱 해입니다. 따라서 LMS 규칙 $\mathbf{v}_{t+1} = \mathbf{v}_t + \beta \rho_t (\delta_t - \mathbf{v}_t^\top \mathbf{x}_t)\mathbf{x}_t$ 로 $O(d)$ 비용에 근사할 수 있습니다.
+    3. 이 $\mathbf{v}_t$ 를 $\mathbf{A}^\top \mathbf{v}_t$ 에 그대로 대입해 샘플로 바꾼 것이 **GTD2** 입니다.
+    4. **TDC** 는 $\mathbf{A}^\top = \mathbb{E}[\mathbf{x}_t \mathbf{x}_t^\top] - \gamma \mathbb{E}[\rho_t \mathbf{x}_{t+1} \mathbf{x}_t^\top] = \mathbf{C} - \gamma \mathbb{E}[\rho_t \mathbf{x}_{t+1} \mathbf{x}_t^\top]$ 로 쪼갠 뒤 곱합니다.
+
+    $$
+    \mathbf{A}^\top \mathbf{C}^{-1} \mathbf{b} = \mathbf{C} \mathbf{C}^{-1} \mathbf{b} - \gamma \mathbb{E}[\rho_t \mathbf{x}_{t+1} \mathbf{x}_t^\top] \mathbf{C}^{-1} \mathbf{b} = \mathbb{E}[\rho_t \delta_t \mathbf{x}_t] - \gamma \mathbb{E}[\rho_t \mathbf{x}_{t+1} \mathbf{x}_t^\top] \mathbf{v}
+    $$
+
+    5. 앞 항 $\rho_t \delta_t \mathbf{x}_t$ 는 기존의 반경사 TD(0) 갱신이며, 뒤 항 $-\gamma \rho_t \mathbf{x}_{t+1}(\mathbf{x}_t^\top \mathbf{v}_t)$ 만 보정으로 붙습니다.
+    6. $\mathbf{w}$ 갱신이 정확한 $\mathbf{v} \approx \mathbf{C}^{-1}\mathbf{b}$ 를 전제하므로, $\mathbf{v}$ 가 $\mathbf{w}$ 변화보다 훨씬 빠르게 따라잡도록 $\alpha / \beta \to 0$ 인 **이중 시간척도(two-timescale)** 조건을 둡니다.
+    - **핵심 직관**: 이중 샘플링 대신 별도의 빠른 보조 학습기 $\mathbf{v}$ 로 기대 TD 오차의 사영을 따로 기억해 두면, 한 번의 샘플만으로도 PBE의 진짜 경사를 따라갈 수 있습니다.
+
+    - **관련 기초 문서**: [선형 연립방정식과 가우스 소거](../../math/linear-algebra/01-gaussian-elimination.md), [비제약 최적화](../../math/convex-optimization/09-unconstrained.md), [함수 근사](09-function-approximation.md)
+
 ```python
 delta = r + gamma * x_next @ w - x @ w
 w += alpha * rho * (delta * x - gamma * x_next * (x @ v))
@@ -459,6 +615,35 @@ $M_t$ 의 상태별 기댓값에 행동 분포를 곱한 것을 $f(s) = d_b(s)\,
 $$
 \mathbf{f} = \mathbf{d}_b + \gamma P_\pi^\top \mathbf{f} \quad \Rightarrow \quad \mathbf{f} = (I - \gamma P_\pi^\top)^{-1} \mathbf{d}_b
 $$
+
+??? note "수식 배경과 전개: 강조 TD(Emphatic TD)의 가중치 $M_t$와 후속 분포 $\mathbf{f}$"
+    **기호와 배경**
+
+    - $I_t \ge 0$: 시점 $t$ 의 상태 $S_t$ 에 부여하는 **관심(interest)** 가중치입니다. 보통 모든 상태에 $I_t = 1$ 을 둡니다.
+    - $M_t$: **강조(emphasis)** 스칼라 값으로, 현재 상태의 갱신 크기를 조절합니다.
+    - $\mathbf{d}_b$: 행동 정책 $b$ 아래에서 각 상태가 방문되는 비율 벡터입니다.
+    - $P_\pi$: 목표 정책 $\pi$ 아래에서 상태 $s$ 가 상태 $s'$ 로 전이할 확률 $P_\pi(s, s') = \sum_a \pi(a \mid s) p(s' \mid s, a)$ 를 모은 전이 확률 행렬입니다.
+    - $\mathbf{f}$: 각 상태 $s$ 가 기대 갱신에서 최종적으로 받는 유효 가중치 벡터로, $f(s) = d_b(s)\,\mathbb{E}_b[M_t \mid S_t = s]$ 입니다.
+
+    **단계별 전개**
+
+    1. 강조의 재귀식 $M_t = \gamma \rho_{t-1} M_{t-1} + I_t$ ($I_t = 1$) 의 양변에 상태 $S_t = s$ 로 가는 확률을 곱해 기댓값을 취합니다.
+    2. 상태 $s$ 에 도달하는 직전 상태가 $s'$ 일 확률과 전이 가중치를 모으면, 직전 강조가 $\gamma \rho_{t-1}$ 만큼 할인·교정되어 $s$ 로 흘러들어옵니다. 이때 $\mathbb{E}_b[\rho_{t-1} \mid S_{t-1}=s', S_t=s]$ 는 전이 확률을 행동 정책 $b$ 에서 목표 정책 $\pi$ 로 바꿉니다.
+
+    $$
+    f(s) = d_b(s) + \gamma \sum_{s'} d_b(s')\, \mathbb{E}_b[M_{t-1} \mid S_{t-1}=s']\, P_\pi(s', s) = d_b(s) + \gamma \sum_{s'} P_\pi(s', s)\, f(s')
+    $$
+
+    3. 이를 벡터와 행렬로 쓰면 $\sum_{s'} P_\pi(s', s) f(s') = (P_\pi^\top \mathbf{f})_s$ 이므로 다음과 같이 정리됩니다.
+
+    $$
+    \mathbf{f} = \mathbf{d}_b + \gamma P_\pi^\top \mathbf{f} \quad \Rightarrow \quad (I - \gamma P_\pi^\top)\mathbf{f} = \mathbf{d}_b \quad \Rightarrow \quad \mathbf{f} = (I - \gamma P_\pi^\top)^{-1} \mathbf{d}_b
+    $$
+
+    4. $\mathbf{f}$ 를 대각에 둔 행렬 $\mathrm{diag}(\mathbf{f})$ 로 기대 갱신 행렬을 만들면, 이 행렬이 양의 정부호 조건을 만족해 on-policy 때와 같은 수렴 보장을 회복합니다.
+    - **핵심 직관**: $M_t$ 는 과거 상태에서 목표 정책을 따라 지금 상태까지 살아서 도착한 확률 흐름을 누적해, off-policy 데이터의 상태 분포를 on-policy 분포처럼 되살려 줍니다.
+
+    - **관련 기초 문서**: [확률 과정과 마르코프 연쇄](../../math/probability/05-stochastic-processes.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
 
 Baird 반례에서는 $P_\pi$ 가 모든 상태를 7번째 상태로 보냅니다. NumPy로 풀면 위쪽 상태는 $f = 1/7 = 0.143$, 7번째 상태는 $f = 99.14$ 입니다. 목표 정책은 7번째 상태에 머무르므로 그곳을 강하게 강조합니다. 기대 갱신은 $\mathbf{w} \leftarrow \mathbf{w} + \alpha X^\top \mathrm{diag}(\mathbf{f})\, \bar\delta_{\mathbf{w}}$ 입니다.
 

@@ -84,6 +84,36 @@ $$
 p^*(y_1 \succ y_2 \mid x) = \frac{\exp r^*(x, y_1)}{\exp r^*(x, y_1) + \exp r^*(x, y_2)} = \sigma\big(r^*(x, y_1) - r^*(x, y_2)\big)
 $$
 
+??? note "수식 배경과 전개: Bradley-Terry 선호 확률 모형과 상수 불변성"
+    **기호와 배경**
+
+    - $y_1 \succ y_2$: 프롬프트 $x$ 에 대해 사람이 응답 $y_1$ 을 $y_2$ 보다 더 낫다고 선택하는 사건입니다.
+    - $r^*(x, y)$: 사람 마음속에 있는 **숨은 참 보상(점수)** 입니다. 실수 전체 값을 가질 수 있습니다.
+    - $\exp(u) = e^u$: 지수 함수입니다. 어떤 점수 $r^*$ 가 음수더라도 $\exp(r^*) > 0$ 이 되어 항상 양수 가중치로 바뀝니다.
+    - $\sigma(z) = \frac{1}{1 + e^{-z}}$: **로지스틱 시그모이드 함수**입니다. 어떤 실수 $z$ 도 $0$ 과 $1$ 사이의 확률 값으로 압축해 줍니다.
+
+    **단계별 전개**
+
+    1. **소프트맥스 분수에서 시그모이드로 변환**: 분자와 분모를 모두 $\exp r^*(x, y_1)$ 로 나눕니다. 지수 법칙 $\frac{e^a}{e^b} = e^{a-b}$ 를 씁니다.
+
+        $$
+        \frac{\exp r^*(x, y_1)}{\exp r^*(x, y_1) + \exp r^*(x, y_2)} = \frac{1}{1 + \exp\big(r^*(x, y_2) - r^*(x, y_1)\big)} = \frac{1}{1 + \exp\big(-(r^*(x, y_1) - r^*(x, y_2))\big)}
+        $$
+
+        이는 정확히 $\sigma\big(r^*(x, y_1) - r^*(x, y_2)\big)$ 입니다.
+
+    2. **상수 이동 불변성**: 모든 응답의 보상에 $x$ 에만 의존하는 상수 $c(x)$ 를 더한 새 보상 $\tilde r(x, y) = r^*(x, y) + c(x)$ 를 생각해 봅시다. 두 응답의 차이를 구하면 $c(x)$ 가 상쇄됩니다.
+
+        $$
+        \tilde r(x, y_1) - \tilde r(x, y_2) = \big(r^*(x, y_1) + c(x)\big) - \big(r^*(x, y_2) + c(x)\big) = r^*(x, y_1) - r^*(x, y_2)
+        $$
+
+        따라서 비교 데이터만으로는 보상의 절대적 영점($0$ 점 기준)을 알 수 없고, 두 응답 사이의 **점수 차이**만 학습됩니다.
+
+    한 줄 직관: 두 응답의 절대 점수가 얼마인지는 중요하지 않고, "얼마나 더 나은가(점수 차)"만이 승률을 결정합니다.
+
+    - **관련 기초 문서**: [../../math/probability/01-probability-models.md](../../math/probability/01-probability-models.md), [../../math/statistical-inference/08-glm-regression-trees.md](../../math/statistical-inference/08-glm-regression-trees.md)
+
 $\sigma(z) = 1/(1+e^{-z})$ 입니다. 보상 차이가 1이면 선호 확률은 $\sigma(1) = 0.731$ 이고, 차이가 0이면 0.5입니다. 이 모형은 차이만 봅니다. 모든 응답의 보상에 같은 상수를 더해도 선호 확률은 같습니다. 따라서 보상은 프롬프트마다 상수 하나만큼 정해지지 않습니다. InstructGPT는 RL 전에 시연 응답의 평균 점수가 0이 되도록 편향을 맞춥니다.
 
 ### 음의 로그 우도 손실
@@ -99,6 +129,35 @@ $\Delta = r_\phi(x, y_w) - r_\phi(x, y_l)$ 로 두고 미분합니다. $\frac{d}
 $$
 \nabla_\phi \mathcal{L}_R = -\mathbb{E}\big[ \sigma(-\Delta)\, \big( \nabla_\phi r_\phi(x, y_w) - \nabla_\phi r_\phi(x, y_l) \big) \big]
 $$
+
+??? note "수식 배경과 전개: 보상 모델의 음의 로그 우도 손실과 그래디언트 유도"
+    **기호와 배경**
+
+    - $\mathcal{D} = \{(x, y_w, y_l)\}$: 사람이 고른 선호 비교 데이터셋입니다. $y_w$ 는 이긴(win) 응답, $y_l$ 은 진(lose) 응답입니다.
+    - $\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}}[\cdot]$: 데이터셋에서 무작위로 뽑은 비교 쌍들에 대한 **평균(기댓값)** 입니다.
+    - $\Delta = r_\phi(x, y_w) - r_\phi(x, y_l)$: 보상 모델이 예측한 "승자 점수 − 패자 점수" 차이입니다.
+    - $\nabla_\phi$: 보상 모델의 신경망 파라미터 $\phi$ 에 대한 **그래디언트(미분 벡터)** 입니다.
+
+    **단계별 전개**
+
+    1. **최대 우도 추정(MLE)에서 손실 함수로**: 데이터셋의 모든 독립 비교 쌍에서 모델이 정답($y_w \succ y_l$)을 맞힐 확률의 곱 $\prod \sigma(\Delta)$ 를 최대화하려면, 로그를 씌워 곱을 합으로 바꾸고 음수를 붙여 최소화 문제로 만듭니다.
+
+        $$
+        \mathcal{L}_R(\phi) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}}\big[\log \sigma(\Delta)\big]
+        $$
+
+    2. **$\log \sigma(\Delta)$ 의 미분**: 시그모이드 $\sigma(\Delta) = (1 + e^{-\Delta})^{-1}$ 의 도함수는 $\sigma'(\Delta) = \sigma(\Delta)(1 - \sigma(\Delta))$ 입니다. 여기에 로그 미분 $\frac{d}{d\Delta}\log u = \frac{u'}{u}$ 을 적용합니다.
+
+        $$
+        \frac{d}{d\Delta}\log \sigma(\Delta) = \frac{\sigma(\Delta)(1 - \sigma(\Delta))}{\sigma(\Delta)} = 1 - \sigma(\Delta) = \frac{e^{-\Delta}}{1 + e^{-\Delta}} = \frac{1}{1 + e^{\Delta}} = \sigma(-\Delta)
+        $$
+
+    3. **연쇄 법칙 적용**: $\nabla_\phi \log \sigma(\Delta) = \sigma(-\Delta)\,\nabla_\phi \Delta$ 이고 $\nabla_\phi \Delta = \nabla_\phi r_\phi(x, y_w) - \nabla_\phi r_\phi(x, y_l)$ 이므로 본문의 그래디언트 식이 완성됩니다.
+    4. **부호 확인**: 경사 하강법은 $-\nabla_\phi \mathcal{L}_R$ 방향으로 움직이므로, $r_\phi(x, y_w)$ 는 올리고($+$), $r_\phi(x, y_l)$ 은 내리는($-$) 방향으로 갱신됩니다. 이때 $\Delta \ll 0$ (모델이 반대로 틀렸을 때)이면 $\sigma(-\Delta) \approx 1$ 로 크게 고치고, $\Delta \gg 0$ (이미 확실히 맞혔을 때)이면 $\sigma(-\Delta) \approx 0$ 으로 거의 건드리지 않습니다.
+
+    한 줄 직관: 보상 모델이 승자와 패자의 순서를 헷갈릴수록($\sigma(-\Delta)$ 가 클수록) 승자 점수는 더 세게 올리고 패자 점수는 더 세게 깎습니다.
+
+    - **관련 기초 문서**: [../../math/probability/07-likelihood-inference.md](../../math/probability/07-likelihood-inference.md), [../../math/statistical-inference/04-fisherian-mle.md](../../math/statistical-inference/04-fisherian-mle.md)
 
 모델이 순서를 틀리게 매길수록($\Delta < 0$) 가중치 $\sigma(-\Delta)$ 가 1에 가깝습니다. 이미 확실히 맞힌 쌍은 거의 갱신하지 않습니다. 이 가중치 구조는 5절의 DPO 그래디언트에 그대로 다시 나옵니다. 실제 보상 모델은 SFT 모델의 마지막 층 위에 스칼라 출력 층을 얹습니다. Stiennon et al. (2020)과 InstructGPT가 이 방식을 씁니다. InstructGPT는 프롬프트마다 응답 $K = 4 \sim 9$ 개의 순위를 받습니다. 여기서 쌍 $\binom{K}{2}$ 개를 만들고, 한 프롬프트의 쌍을 한 배치 원소로 묶습니다. 쌍을 따로 섞으면 한 에폭 만에 과적합했다고 보고합니다. 보상 모델 크기는 6B입니다.
 
@@ -135,6 +194,28 @@ $$
 \max_{\pi} \; \mathbb{E}_{x \sim \mathcal{D},\, y \sim \pi(\cdot \mid x)} \big[ r(x, y) \big] - \beta\, \mathbb{D}_{\text{KL}}\big[ \pi(\cdot \mid x) \,\|\, \pi_{\text{ref}}(\cdot \mid x) \big]
 $$
 
+??? note "수식 배경과 전개: KL-정규화 RLHF 목적 함수의 의미와 트레이드오프"
+    **기호와 배경**
+
+    - $\pi(\cdot \mid x)$: 우리가 학습시키려는 현재 언어 모델(정책)의 응답 분포입니다.
+    - $\pi_{\text{ref}}(\cdot \mid x)$: 기준이 되는 **참조 정책**으로, 보통 SFT(지도 미세 조정)를 마친 초기 모델을 얼려 두고 씁니다.
+    - $\mathbb{D}_{\text{KL}}[\pi \,\|\, \pi_{\text{ref}}]$: **KL 발산(Kullback-Leibler divergence)** 으로, 새 정책 $\pi$ 가 참조 정책 $\pi_{\text{ref}}$ 에서 얼마나 달라졌는지 재는 비대칭 거리입니다.
+
+        $$
+        \mathbb{D}_{\text{KL}}\big[\pi(\cdot \mid x) \,\|\, \pi_{\text{ref}}(\cdot \mid x)\big] = \sum_y \pi(y \mid x)\log\frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)} = \mathbb{E}_{y \sim \pi(\cdot \mid x)}\left[\log\frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)}\right]
+        $$
+
+    - $\beta > 0$: 보상 점수와 KL 벌점 사이의 균형을 맞추는 하이퍼파라미터입니다.
+
+    **단계별 전개**
+
+    1. **KL 발산의 두 성질**: $\mathbb{D}_{\text{KL}}[\pi \,\|\, \pi_{\text{ref}}] \ge 0$ 이 항상 성립하며, $\pi = \pi_{\text{ref}}$ 일 때만 정확히 $0$ 입니다. 또한 $\pi_{\text{ref}}(y \mid x) \approx 0$ 인 엉뚱한 응답 $y$ 에 $\pi(y \mid x) > 0$ 을 주면 $\log(\pi/\pi_{\text{ref}})$ 가 폭발하므로 큰 벌점을 받습니다.
+    2. **두 항의 줄다리기**: 첫째 항 $\mathbb{E}[r(x, y)]$ 은 보상이 가장 높은 응답을 향해 $\pi$ 를 끌어당기고, 둘째 항 $-\beta\,\mathbb{D}_{\text{KL}}$ 은 $\pi_{\text{ref}}$ 근처에 머무르도록 고무줄처럼 붙잡습니다. $\beta$ 가 크면 SFT 모델과 거의 비슷하게 유지되고, $\beta$ 가 작으면 보상을 좇아 과감하게 변합니다.
+
+    한 줄 직관: SFT 모델이라는 안전한 닻($\pi_{\text{ref}}$)에 고무줄($\beta\,\mathbb{D}_{\text{KL}}$)을 매달아 두고, 보상($r$)이 높은 쪽으로만 조심스럽게 헤엄쳐 가는 목적 함수입니다.
+
+    - **관련 기초 문서**: [../../math/probability/03-expectation.md](../../math/probability/03-expectation.md), [../../math/convex-optimization/03-convex-functions.md](../../math/convex-optimization/03-convex-functions.md)
+
 $\beta > 0$ 는 정규화의 세기입니다. Stiennon et al.은 이 KL 항의 역할을 둘로 설명합니다. 하나는 엔트로피 보너스처럼 탐험을 돕고 한 모드로 무너지지 않게 막는 역할입니다. 다른 하나는 보상 모델이 본 적 없는 출력으로 가지 않게 하는 역할입니다.
 
 ### 닫힌 형태 최적해 유도
@@ -165,6 +246,44 @@ KL 발산은 0 이상이고, 두 분포가 같을 때만 0입니다. 따라서 �
 $$
 \boxed{\;\pi^*(y \mid x) \propto \pi_{\text{ref}}(y \mid x)\, \exp\big(r(x, y)/\beta\big)\;}
 $$
+
+??? note "수식 배경과 전개: 라그랑주 승수로 최적 정책 $\pi^*(y\mid x) \propto \pi_{\text{ref}}(y\mid x)\exp(r(x,y)/\beta)$ 유도"
+    **기호와 배경**
+
+    - 본문에서는 KL 발산 항을 하나로 묶는 방식으로 해를 보였지만, 확률 분포의 조건 $\sum_y \pi(y \mid x) = 1$ 을 제약으로 둔 **라그랑주 승수법(Lagrange multiplier method)** 으로 직접 미분해도 같은 답이 나옵니다.
+    - $\lambda$: 모든 응답 확률의 합이 $1$ 이어야 한다는 등식 제약을 붙이기 위해 도입한 **라그랑주 승수** 스칼라입니다.
+
+    **단계별 전개**
+
+    1. **라그랑지안(Lagrangian) 세우기**: 고정된 프롬프트 $x$ 에 대해, 각 응답 $y$ 의 확률 $\pi(y \mid x)$ 를 변수로 보고 목적 함수에 제약식 $\lambda\big(\sum_y \pi(y \mid x) - 1\big)$ 을 더합니다.
+
+        $$
+        \mathcal{L}(\pi, \lambda) = \sum_y \pi(y \mid x)\,r(x, y) - \beta \sum_y \pi(y \mid x)\log\frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \lambda\left(\sum_y \pi(y \mid x) - 1\right)
+        $$
+
+    2. **특정 응답 $\pi(y \mid x)$ 에 대해 편미분 $= 0$**: 곱의 미분법 $\frac{d}{du}(u\log u) = \log u + 1$ 을 씁니다.
+
+        $$
+        \frac{\partial \mathcal{L}}{\partial \pi(y \mid x)} = r(x, y) - \beta\left(\log\frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + 1\right) + \lambda = 0
+        $$
+
+    3. **$\pi(y \mid x)$ 에 대해 정리**: 로그 항을 왼쪽으로 모으고 양변을 $\beta$ 로 나눕니다.
+
+        $$
+        \log\frac{\pi(y \mid x)}{\pi_{\text{ref}}(y \mid x)} = \frac{1}{\beta}r(x, y) + \frac{\lambda}{\beta} - 1
+        $$
+
+    4. **지수 함수 적용 및 정규화**: 양변에 $\exp(\cdot)$ 를 취하면 상수 항 $\exp(\lambda/\beta - 1)$ 은 모든 $y$ 에 공통으로 곱해지는 상수 $1/Z(x)$ 가 됩니다.
+
+        $$
+        \pi^*(y \mid x) = \pi_{\text{ref}}(y \mid x)\,\exp\Big(\frac{r(x, y)}{\beta}\Big)\,\underbrace{\exp\Big(\frac{\lambda}{\beta} - 1\Big)}_{= 1/Z(x)}
+        $$
+
+        확률의 합 $\sum_y \pi^*(y \mid x) = 1$ 이 되도록 $Z(x) = \sum_y \pi_{\text{ref}}(y \mid x)\exp(r(x, y)/\beta)$ 를 정하면 닫힌 형태 최적해가 유도됩니다.
+
+    한 줄 직관: 확률 합이 1이라는 제약 아래 미분해 $0$ 을 풀면, 원래 확률 $\pi_{\text{ref}}$ 에 보상의 지수 가중치 $\exp(r/\beta)$ 를 곱한 볼츠만(소프트맥스) 분포가 유일한 최적해로 튀어나옵니다.
+
+    - **관련 기초 문서**: [../../math/convex-optimization/05-duality.md](../../math/convex-optimization/05-duality.md), [../../math/convex-optimization/10-equality-constrained.md](../../math/convex-optimization/10-equality-constrained.md)
 
 해석은 단순합니다. 참조 정책을 보상의 지수로 다시 가중합니다. $\beta \to \infty$ 이면 $\pi^* \to \pi_{\text{ref}}$ 입니다. $\beta \to 0$ 이면 $\pi_{\text{ref}}$ 의 지지 집합 안에서 보상이 가장 큰 응답으로 모입니다. 같은 꼴이 [2장](02-bandits.md)의 소프트맥스 행동 선택과 최대 엔트로피 강화 학습(SAC, [11장](11-policy-gradient.md) 9절)에도 나옵니다. 차이는 균등 분포 대신 $\pi_{\text{ref}}$ 를 사전 분포로 쓴다는 점입니다.
 
@@ -216,6 +335,34 @@ $$
 $$
 r_t = -\beta \log \frac{\pi_\theta(y_t \mid s_t)}{\pi_{\text{ref}}(y_t \mid s_t)} + \mathbf{1}[t = T]\; r_\phi(x, y)
 $$
+
+??? note "수식 배경과 전개: 토큰별 KL 패널티의 합이 응답 전체 KL이 되는 이유"
+    **기호와 배경**
+
+    - $s_t = (x, y_{<t})$: $t$ 번째 토큰을 만들기 직전의 문맥(상태)입니다.
+    - $\mathbf{1}[t = T]$: **지시 함수(indicator function)** 로, 현재 토큰이 응답의 마지막 토큰($t = T$)일 때만 $1$, 그 전($t < T$)에는 $0$ 입니다.
+    - $r_\phi(x, y)$: 응답 전체가 완성된 뒤 보상 모델이 매기는 최종 점수입니다.
+
+    **단계별 전개**
+
+    1. **응답 확률의 분해**: 자기회귀 언어 모델은 조건부 확률의 연쇄 법칙에 따라 $\pi_\theta(y \mid x) = \prod_{t=1}^T \pi_\theta(y_t \mid s_t)$ 입니다.
+    2. **로그 비의 합으로 변환**: 분수 안에서 곱셈이 일어나므로, 로그를 씌우면 나눗셈과 곱셈이 모두 덧셈·뺄셈으로 풀립니다.
+
+        $$
+        \log\frac{\pi_\theta(y \mid x)}{\pi_{\text{ref}}(y \mid x)} = \log\prod_{t=1}^T \frac{\pi_\theta(y_t \mid s_t)}{\pi_{\text{ref}}(y_t \mid s_t)} = \sum_{t=1}^T \log\frac{\pi_\theta(y_t \mid s_t)}{\pi_{\text{ref}}(y_t \mid s_t)}
+        $$
+
+    3. **할인 없는($\gamma=1$) 총 이득과 기댓값**: 매 토큰의 보상 $r_t$ 를 $t=1$ 부터 $T$ 까지 모두 더하면 다음과 같습니다.
+
+        $$
+        \sum_{t=1}^T r_t = r_\phi(x, y) - \beta\sum_{t=1}^T \log\frac{\pi_\theta(y_t \mid s_t)}{\pi_{\text{ref}}(y_t \mid s_t)} = r_\phi(x, y) - \beta\log\frac{\pi_\theta(y \mid x)}{\pi_{\text{ref}}(y \mid x)}
+        $$
+
+        여기에 $y \sim \pi_\theta(\cdot \mid x)$ 에 대한 기댓값을 취하면 정확히 3절의 KL-정규화 목적 함수 $\mathbb{E}[r_\phi(x, y)] - \beta\,\mathbb{D}_{\text{KL}}[\pi_\theta \,\|\, \pi_{\text{ref}}]$ 와 일치합니다.
+
+    한 줄 직관: 마지막에만 점수를 주면 중간 토큰들이 방향을 잃기 쉬우므로, 전체 KL 벌점을 토큰마다 쪼개어 매 단계 즉각적인 피드백을 줍니다.
+
+    - **관련 기초 문서**: [3. 유한 마르코프 결정 과정](03-finite-mdp.md), [11. 정책 근사](11-policy-gradient.md), [../../math/probability/01-probability-models.md](../../math/probability/01-probability-models.md)
 
 할인 없는($\gamma = 1$) 이득 $\sum_t r_t$ 는 정확히 $R(x, y)$ 입니다. 그 기댓값은 3절의 목적 함수입니다. KL 항이 토큰마다 들어가므로 가치 함수는 마지막 보상만 기다리지 않습니다. 참조 정책에서 멀어지는 토큰은 즉시 음의 보상을 받습니다. InstructGPT는 이것을 "토큰마다 SFT 모델로부터의 KL 패널티"라고 부르고 $\beta = 0.02$ 를 씁니다. Stiennon et al.의 주 실험은 $\beta = 0.05$ 입니다.
 
@@ -301,6 +448,32 @@ $$
 \mathcal{L}_{\text{DPO}}(\pi_\theta; \pi_{\text{ref}}) = -\mathbb{E}_{(x, y_w, y_l) \sim \mathcal{D}} \Big[ \log \sigma\Big( \beta \log \frac{\pi_\theta(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} - \beta \log \frac{\pi_\theta(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)} \Big) \Big]
 $$
 
+??? note "수식 배경과 전개: DPO 손실 함수의 대수적 유도와 분할 함수 $Z(x)$ 소거"
+    **기호와 배경**
+
+    - $Z(x) = \sum_y \pi_{\text{ref}}(y \mid x)\exp(r(x, y)/\beta)$: 가능한 모든 응답 $y$ 를 다 더해야 구할 수 있는 **분할 함수**로, LLM에서는 계산이 불가능합니다.
+    - DPO의 핵심 아이디어는 "보상을 먼저 구하고 최적 정책을 찾는 것" 대신, 3절의 최적해 공식을 거꾸로 뒤집어 **보상을 정책 $\pi^*$ 의 함수로 표현**하는 것입니다.
+
+    **단계별 전개**
+
+    1. **최적 정책 식을 보상에 대해 풀기**: $\pi^*(y \mid x) = \frac{1}{Z(x)}\pi_{\text{ref}}(y \mid x)\exp(r(x, y)/\beta)$ 의 양변을 $\pi_{\text{ref}}(y \mid x)$ 로 나누고 $Z(x)$ 를 곱한 뒤 자연로그를 취합니다.
+
+        $$
+        \frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)}\,Z(x) = \exp\Big(\frac{r(x, y)}{\beta}\Big) \;\Longrightarrow\; r(x, y) = \beta\log\frac{\pi^*(y \mid x)}{\pi_{\text{ref}}(y \mid x)} + \beta\log Z(x)
+        $$
+
+    2. **Bradley-Terry 모형에 대입**: 위 식을 $p^*(y_w \succ y_l \mid x) = \sigma\big(r(x, y_w) - r(x, y_l)\big)$ 에 그대로 넣습니다. 두 응답 $y_w, y_l$ 이 같은 프롬프트 $x$ 를 공유하므로 $\beta\log Z(x)$ 가 정확히 상쇄됩니다.
+
+        $$
+        r(x, y_w) - r(x, y_l) = \beta\log\frac{\pi^*(y_w \mid x)}{\pi_{\text{ref}}(y_w \mid x)} + \cancel{\beta\log Z(x)} - \beta\log\frac{\pi^*(y_l \mid x)}{\pi_{\text{ref}}(y_l \mid x)} - \cancel{\beta\log Z(x)}
+        $$
+
+    3. **파라미터 정책 $\pi_\theta$ 로 치환**: 알 수 없는 $\pi^*$ 자리에 학습할 언어 모델 $\pi_\theta$ 를 넣고, 비교 데이터의 음의 로그 우도 $-\mathbb{E}[\log p_\theta(y_w \succ y_l \mid x)]$ 를 취하면 바로 $\mathcal{L}_{\text{DPO}}$ 가 됩니다.
+
+    한 줄 직관: 계산 불가능한 정규화 상수 $Z(x)$ 가 프롬프트 $x$ 에만 의존하기 때문에, 두 응답의 보상 차이를 구하는 순간 마법처럼 지워집니다.
+
+    - **관련 기초 문서**: [../../math/probability/07-likelihood-inference.md](../../math/probability/07-likelihood-inference.md), [../../math/statistical-inference/04-fisherian-mle.md](../../math/statistical-inference/04-fisherian-mle.md)
+
 정리하면 DPO는 KL 정규화 해를 뒤집어 보상을 정책으로 쓰고, 그 보상을 보상 모델의 NLL 손실에 넣은 방법입니다. 일종의 **변수 변환(change of variables)** 입니다. 정책이 곧 보상 모델이고, 그 보상의 최적 정책이 곧 자기 자신입니다. 강화 학습 단계와 정책 샘플링이 모두 없어집니다. 필요한 것은 $\pi_\theta$ 와 $\pi_{\text{ref}}$ 로 $y_w$, $y_l$ 의 로그 확률을 계산하는 순전파뿐입니다.
 
 ### 그래디언트의 가중치 해석
@@ -310,6 +483,27 @@ $$
 $$
 \nabla_\theta \mathcal{L}_{\text{DPO}} = -\beta\, \mathbb{E}_{\mathcal{D}} \Big[ \underbrace{\sigma\big(\hat r_\theta(x, y_l) - \hat r_\theta(x, y_w)\big)}_{\text{암묵적 보상이 틀릴수록 큼}} \big( \underbrace{\nabla_\theta \log \pi_\theta(y_w \mid x)}_{y_w \text{ 확률을 올림}} - \underbrace{\nabla_\theta \log \pi_\theta(y_l \mid x)}_{y_l \text{ 확률을 내림}} \big) \Big]
 $$
+
+??? note "수식 배경과 전개: DPO 암묵적 보상과 그래디언트 가중치 $\sigma(\hat r_l - \hat r_w)$ 유도"
+    **기호와 배경**
+
+    - $\hat r_\theta(x, y) = \beta \log \frac{\pi_\theta(y \mid x)}{\pi_{\text{ref}}(y \mid x)}$: 언어 모델 $\pi_\theta$ 가 참조 모델 대비 얼마나 확률을 높였는지를 점수로 환산한 **암묵적 보상(implicit reward)** 입니다. (이해를 돕기 위해 $\hat r_w = \hat r_\theta(x, y_w)$, $\hat r_l = \hat r_\theta(x, y_l)$ 로 줄여 씁니다.)
+    - $\nabla_\theta \log \pi_\theta(y \mid x)$: 응답 $y$ 의 로그 확률을 높이는 파라미터 방향입니다. $\pi_{\text{ref}}$ 는 고정되어 있으므로 미분하면 $0$ 입니다.
+
+    **단계별 전개**
+
+    1. **단일 쌍의 손실 미분**: 한 비교 쌍에 대한 손실은 $\ell = -\log \sigma(\hat r_w - \hat r_l)$ 입니다. 2절에서 증명한 $\frac{d}{d\Delta}\log \sigma(\Delta) = \sigma(-\Delta)$ 공식을 $\Delta = \hat r_w - \hat r_l$ 에 적용합니다.
+
+        $$
+        \nabla_\theta \ell = -\sigma\big(-(\hat r_w - \hat r_l)\big)\,\nabla_\theta (\hat r_w - \hat r_l) = -\sigma(\hat r_l - \hat r_w)\,\big(\nabla_\theta \hat r_w - \nabla_\theta \hat r_l\big)
+        $$
+
+    2. **암묵적 보상 미분 대입**: $\hat r_\theta(x, y) = \beta\log\pi_\theta(y \mid x) - \beta\log\pi_{\text{ref}}(y \mid x)$ 를 $\theta$ 로 미분하면 고정된 $\pi_{\text{ref}}$ 항은 사라지고 $\nabla_\theta \hat r_\theta(x, y) = \beta\,\nabla_\theta \log\pi_\theta(y \mid x)$ 만 남습니다.
+    3. **가중치 $\sigma(\hat r_l - \hat r_w)$ 의 의미**: 만약 모델이 이미 $\hat r_w \gg \hat r_l$ 로 올바르게 순위를 매기고 있다면 $\hat r_l - \hat r_w \ll 0$ 이므로 가중치 $\sigma(\hat r_l - \hat r_w) \approx 0$ 이 되어 거의 갱신하지 않습니다. 반대로 모델이 나쁜 응답에 더 높은 보상을 주고 있다면($\hat r_l > \hat r_w$) 가중치가 $0.5 \sim 1$ 로 커져 강하게 교정합니다.
+
+    한 줄 직관: 이 가중치 $\sigma(\hat r_l - \hat r_w)$ 덕분에 DPO는 이미 맞힌 쉬운 쌍은 건너뛰고, 현재 모델이 순서를 거꾸로 알고 있는 쌍에 집중해 확률을 수정합니다.
+
+    - **관련 기초 문서**: [11. 정책 근사](11-policy-gradient.md), [../../math/convex-optimization/09-unconstrained.md](../../math/convex-optimization/09-unconstrained.md)
 
 [11장](11-policy-gradient.md)의 REINFORCE와 비교하면 구조가 보입니다. $\nabla \log \pi$ 는 적격 벡터이고, 앞의 가중치가 이득 역할을 합니다. $y_w$ 에는 양의 이득, $y_l$ 에는 음의 이득을 주는 셈입니다. 다만 샘플이 현재 정책에서 나오지 않습니다. 고정된 데이터에서 나오므로 DPO는 오프라인 방법입니다. 가중치는 암묵적 보상이 쌍의 순서를 얼마나 틀렸는지에 비례합니다. Rafailov et al.은 이 가중치를 뺀 단순 버전이 모델을 망가뜨린다고 보고합니다.
 
@@ -458,6 +652,32 @@ Gao et al. (2022)은 이 현상을 정량화했습니다. 사람 대신 Instruct
 $$
 R_{\text{bon}}(d) = d\,(\alpha_{\text{bon}} - \beta_{\text{bon}} d), \qquad R_{\text{RL}}(d) = d\,(\alpha_{\text{RL}} - \beta_{\text{RL}} \log d)
 $$
+
+??? note "수식 배경과 전개: 보상 과최적화 스케일링 법칙 $R_{\text{bon}}(d)$ 와 $R_{\text{RL}}(d)$"
+    **기호와 배경**
+
+    - $d = \sqrt{\mathbb{D}_{\text{KL}}(\pi \,\|\, \pi_{\text{init}})}$: 초기 정책 $\pi_{\text{init}}$ 에서 새 정책 $\pi$ 가 얼마나 멀어졌는지 재는 거리 척도입니다. KL 발산에 제곱근을 씌워 거리 단위로 맞췄습니다.
+    - $R_{\text{bon}}(d), R_{\text{RL}}(d)$: 초기 정책 대비 **진짜(금) 보상**의 증가량입니다. 프록시 보상 점수가 아니라 실제 품질을 나타냅니다.
+    - $\alpha, \beta > 0$: 실험으로 맞추는 양수 계수입니다. 보상 모델 크기가 크고 학습 데이터가 많을수록 $\alpha$ 는 크거나 $\beta$ 가 작아져 정점이 늦게 옵니다.
+
+    **단계별 전개**
+
+    1. **best-of-$n$ 의 KL 거리**: $\pi_{\text{init}}$ 에서 $n$ 개를 뽑아 프록시 최고점을 고르는 정책은 $\pi_{\text{init}}$ 과의 KL 발산이 정확히 $\mathbb{D}_{\text{KL}} = \log n - \frac{n-1}{n}$ 입니다. ($n=1$ 이면 $0$, $n$ 이 커져도 $\log n$ 으로 아주 천천히 커집니다.)
+    2. **정점(과최적화 시작점) 찾기**: 각 식을 거리 $d$ 로 미분해 $0$ 이 되는 지점에서 진짜 보상이 최댓값을 찍습니다.
+
+        $$
+        \frac{d R_{\text{bon}}}{dd} = \alpha_{\text{bon}} - 2\beta_{\text{bon}} d = 0 \;\Longrightarrow\; d^*_{\text{bon}} = \frac{\alpha_{\text{bon}}}{2\beta_{\text{bon}}}
+        $$
+
+        $$
+        \frac{d R_{\text{RL}}}{dd} = \alpha_{\text{RL}} - \beta_{\text{RL}}(\log d + 1) = 0 \;\Longrightarrow\; d^*_{\text{RL}} = \exp\Big(\frac{\alpha_{\text{RL}}}{\beta_{\text{RL}}} - 1\Big)
+        $$
+
+    3. **붕괴 구간**: $d > d^*$ 가 되면 괄호 안의 두 번째 항($-\beta_{\text{bon}} d$ 또는 $-\beta_{\text{RL}}\log d$)이 앞의 $\alpha$ 를 압도하면서 $R(d)$ 가 가파르게 추락합니다.
+
+    한 줄 직관: 프록시 보상을 따라 초기 모델에서 조금($d \le d^*$) 움직일 때는 진짜 품질도 함께 오르지만, 한계선 $d^*$ 를 넘어가면 보상 모델의 허점을 파고들며 진짜 품질이 무너집니다.
+
+    - **관련 기초 문서**: [../../math/convex-optimization/09-unconstrained.md](../../math/convex-optimization/09-unconstrained.md), [../../math/probability/04-sampling-limits.md](../../math/probability/04-sampling-limits.md)
 
 best-of-$n$ 은 $n$ 개를 샘플링해 프록시 점수가 가장 높은 것을 고르는 방법입니다. 그 KL은 해석적으로 $\log n - (n-1)/n$ 입니다. 두 식 모두 처음에는 $d$ 에 비례해 오르다가 최댓값을 지나 떨어집니다. 보상 모델이 클수록, 데이터가 많을수록 계수는 부드럽게 좋아집니다.
 

@@ -91,6 +91,35 @@ $$
 
 2단계에서는 두 성분이 함께 나오므로 $\delta = 1 - w_{\text{소리}} - w_{\text{빛}}$ 입니다. 이미 $w_{\text{소리}}\approx 1$ 이면 $\delta \approx 0$ 입니다. 빛의 가중치는 거의 움직이지 않습니다. 예측 오차가 없으므로 "놀람"이 없습니다. 놀람이 없으면 학습도 없습니다.
 
+??? note "수식 배경과 전개: Rescorla-Wagner 학습 규칙과 차단(blocking)의 지수 수렴"
+    **기호와 배경**
+
+    - $\mathbf{x}(S_t)$: 시행 $t$ 에 어떤 자극(CS)이 제시되었는지를 $1$ 과 $0$ 으로 표시한 **특징 벡터**입니다.
+    - $\mathbf{w}_t$: 각 자극 성분이 US를 얼마나 강하게 예측하는지를 나타내는 **연합 강도(가중치) 벡터**입니다.
+    - $\hat v(S_t, \mathbf{w}_t) = \mathbf{w}_t^\top \mathbf{x}(S_t)$: 제시된 자극들의 연합 강도를 모두 더한 **총 예측값**입니다.
+    - $R_t$: 실제 나타난 무조건 자극(US)의 크기입니다. $\delta_t = R_t - \hat v(S_t, \mathbf{w}_t)$ 는 **예측 오차('놀람')**입니다.
+    - $\alpha \in (0, 1)$: 한 시행에서 오차의 몇 %만큼 가중치를 고칠지 정하는 **학습률(스텝 크기)**입니다.
+
+    **단계별 전개**
+
+    1. 오차 제곱 손실 함수 $L(\mathbf{w}) = \frac{1}{2}(R_t - \mathbf{w}^\top \mathbf{x}(S_t))^2$ 를 $\mathbf{w}$ 로 미분하면 연쇄 법칙에 의해 $\nabla_{\mathbf{w}} L(\mathbf{w}) = -(R_t - \mathbf{w}^\top \mathbf{x}(S_t))\,\mathbf{x}(S_t) = -\delta_t \mathbf{x}(S_t)$ 가 됩니다. 따라서 $\mathbf{w}_{t+1} = \mathbf{w}_t + \alpha \delta_t \mathbf{x}(S_t)$ 는 오차를 줄이는 확률적 경사 하강법 한 걸음입니다.
+    2. 1단계에서 소리만 주고 $R_t = 1$, 초기값 $w_{\text{소리}}^{(0)} = 0$ 으로 두면 매 시행 남은 오차 $e_n \doteq 1 - w_{\text{소리}}^{(n)}$ 은 다음과 같이 줄어듭니다.
+
+    $$
+    1 - w_{\text{소리}}^{(n+1)} = 1 - \big( w_{\text{소리}}^{(n)} + \alpha (1 - w_{\text{소리}}^{(n)}) \big) = (1 - \alpha)(1 - w_{\text{소리}}^{(n)})
+    $$
+
+    3. 처음 오차 $1 - w_{\text{소리}}^{(0)} = 1$ 에서 시작해 $n$ 번 거듭 곱하면 $1 - w_{\text{소리}}^{(n)} = (1 - \alpha)^n$ 이 됩니다. 이를 $w_{\text{소리}}^{(n)}$ 에 대해 풀면 닫힌 식을 얻습니다.
+
+    $$
+    w_{\text{소리}}^{(n)} = 1 - (1 - \alpha)^n
+    $$
+
+    4. $n$ 이 커지면 $(1-\alpha)^n \to 0$ 이므로 $w_{\text{소리}} \to 1$ 에 수렴합니다. 그 결과 2단계에서 빛을 함께 주어도 $\delta = 1 - (w_{\text{소리}} + w_{\text{빛}}) \approx 0$ 이 되어 $w_{\text{빛}}$ 은 거의 $0$ 에 머무릅니다(차단 현상).
+    - **핵심 직관**: 학습은 자극의 동시 발생 자체가 아니라 '실제 결과와 총 예측 사이의 오차 $\delta_t$'가 $0$ 이 아닐 때만 일어나며, 이미 다른 자극이 그 오차를 설명해 버리면 새 자극은 배울 틈이 없습니다.
+
+    - **관련 기초 문서**: [비제약 최적화](../../math/convex-optimization/09-unconstrained.md), [함수 근사](09-function-approximation.md)
+
 통제 집단은 처음부터 두 성분이 함께 나옵니다. 두 가중치는 같은 양씩 자라고, 합 $s = w_{\text{소리}}+w_{\text{빛}}$ 은 $s \leftarrow s + 2\alpha(1-s)$ 로 1에 다가갑니다. 대칭이므로 각각 $1/2$ 에 수렴합니다.
 
 <figure markdown>
@@ -144,6 +173,33 @@ CSC 표현에서는 시점마다 가중치가 따로 있으므로 표 형식 TD�
 $$
 \hat v_{u-k} = \gamma^{\,k-1}
 $$
+
+??? note "수식 배경과 전개: TD 모형과 Rescorla-Wagner의 대응 및 CSC 지수 예측"
+    **기호와 배경**
+
+    - $\gamma \in [0, 1]$: 한 시간 단계(예: 0.01초)마다 미래 예측의 가치를 얼마나 줄이는지 정하는 **할인율**입니다.
+    - $\lambda \in [0, 1]$: 과거에 켜졌던 자극의 기억(**적격 흔적** $\mathbf{z}_t$)이 매 단계 얼마나 남아 있는지 정하는 **흔적 감쇠율**입니다.
+    - $u$: 무조건 자극(US, 크기 $R_u = 1$)이 도착하는 시점이며, $u-k$ 는 그보다 $k$ 단계 앞선 시점입니다.
+
+    **단계별 전개**
+
+    1. **Rescorla-Wagner로의 환원**: TD($\lambda$) 식 $\delta_t = R_{t+1} + \gamma \hat v(S_{t+1}, \mathbf{w}_t) - \hat v(S_t, \mathbf{w}_t)$ 과 $\mathbf{z}_t = \gamma\lambda \mathbf{z}_{t-1} + \mathbf{x}(S_t)$ 에서 $\gamma = 0$ (또는 $\gamma > 0, \lambda = 0$ 이고 다음 상태 예측 무시)으로 두면 $\mathbf{z}_t = \mathbf{x}(S_t)$ 와 $\delta_t = R_{t+1} - \hat v(S_t, \mathbf{w}_t)$ 가 되어 시행 수준 Rescorla-Wagner 규칙과 정확히 같은 꼴이 됩니다.
+    2. **CSC 지수 예측 유도**: 학습이 완전히 끝나면 모든 시점 $t$ 에서 TD 오차가 $\delta_t = 0$ 이 됩니다. US가 도착하는 시점 $u$ 이후에는 더 이상 보상이 없으므로 $\hat v_u = 0$ 입니다.
+    3. US 직전 시점 $u-1$ ($k=1$)에서 $\delta_{u-1} = R_u + \gamma \hat v_u - \hat v_{u-1} = 0$ 이므로, $R_u = 1$, $\hat v_u = 0$ 을 대입하면 다음과 같습니다.
+
+    $$
+    \hat v_{u-1} = R_u + \gamma \cdot 0 = 1 = \gamma^{0}
+    $$
+
+    4. 그 앞 시점 $u-2$ ($k=2$)에서는 보상이 $R_{u-1} = 0$ 이므로 $\delta_{u-2} = 0 + \gamma \hat v_{u-1} - \hat v_{u-2} = 0$ 에서 $\hat v_{u-2} = \gamma \hat v_{u-1} = \gamma^1$ 을 얻습니다. 이를 $k$ 단계 거슬러 올라가면 일반식을 얻습니다.
+
+    $$
+    \hat v_{u-k} = \gamma \hat v_{u-k+1} = \cdots = \gamma^{k-1} \hat v_{u-1} = \gamma^{k-1}
+    $$
+
+    - **핵심 직관**: TD 학습은 다음 시점의 예측을 현재 시점의 목표로 삼는 부트스트래핑 덕분에, US 시점의 가치 $1$ 이 시간 축을 거꾸로 타고 $\gamma$ 배씩 줄어들며 CS 시작점까지 퍼져 나갑니다.
+
+    - **관련 기초 문서**: [시간차 학습](06-td-learning.md), [n단계 TD와 적격 흔적](07-eligibility-traces.md)
 
 예측은 US에 다가갈수록 지수적으로 커집니다. 동물의 CR도 US 시점에 가까울수록 커집니다. 토끼의 순막은 US가 올 시점에 가장 많이 닫힙니다.
 
@@ -259,6 +315,28 @@ Adams(1982)는 훈련량을 바꾸었습니다. 보상된 레버 누르기 100�
 
 Daw, Niv, Dayan(2005)은 계산적 설명을 제안했습니다. 뇌는 두 과정을 함께 돌리고, 각 과정이 행동을 제안합니다. 확신도가 더 높은 쪽의 제안을 따릅니다. 학습 초기에는 짧은 예측을 이어 붙이는 모델 기반 과정이 더 믿을 만합니다. 짧은 예측은 적은 경험으로도 정확해지기 때문입니다. 경험이 쌓이면 모델 프리 과정이 더 믿을 만해집니다. 계획은 모델 오차와 가지치기 같은 지름길 때문에 실수하기 쉽습니다. 따라서 훈련이 길어지면 습관으로 넘어갑니다.
 
+??? note "수식 배경과 전개: 모델 기반 vs 모델 프리 중재(arbitration) 가중치"
+    **기호와 배경**
+
+    - $q_{\mathrm{MB}}(s, a), q_{\mathrm{MF}}(s, a)$: 각각 **모델 기반(goal-directed)** 시스템과 **모델 프리(habit)** 시스템이 추정한 행동 가치입니다.
+    - $\sigma_{\mathrm{MB}}^2(s, a), \sigma_{\mathrm{MF}}^2(s, a)$: 두 시스템이 자신의 가치 추정에 대해 느끼는 **불확실성(추정 분산)**입니다. 분산이 작을수록 확신도(정밀도 $\tau = 1/\sigma^2$)가 높습니다.
+    - $w_{\mathrm{MB}} \in [0, 1]$: 최종 행동 선택 시 모델 기반 시스템의 의견을 얼마나 반영할지 정하는 **중재 가중치(arbitration weight)**입니다.
+
+    **단계별 전개**
+
+    1. 서로 독립인 두 추정치 $q_{\mathrm{MB}}$ 와 $q_{\mathrm{MF}}$ 를 합쳐 전체 추정 분산이 가장 작아지도록 가중 평균을 내면, 각 시스템의 가중치는 불확실성의 역수(정밀도)에 비례합니다.
+
+    $$
+    w_{\mathrm{MB}}(s, a) = \frac{\sigma_{\mathrm{MB}}^{-2}(s, a)}{\sigma_{\mathrm{MB}}^{-2}(s, a) + \sigma_{\mathrm{MF}}^{-2}(s, a)} = \frac{\sigma_{\mathrm{MF}}^2(s, a)}{\sigma_{\mathrm{MB}}^2(s, a) + \sigma_{\mathrm{MF}}^2(s, a)}
+    $$
+
+    2. 이 가중치로 결합된 최종 가치 $q(s, a) = w_{\mathrm{MB}}\, q_{\mathrm{MB}}(s, a) + (1 - w_{\mathrm{MB}})\, q_{\mathrm{MF}}(s, a)$ 를 이용해 행동을 고릅니다.
+    3. **훈련 초기**: 모델 기반 시스템은 1단계 전이 정보만 모으면 되므로 $\sigma_{\mathrm{MB}}^2$ 가 빠르게 줄어드는 반면, 모델 프리 시스템은 긴 경로의 보상을 역전파해야 해서 $\sigma_{\mathrm{MF}}^2$ 가 큽니다. 따라서 $w_{\mathrm{MB}} \approx 1$ 이 되어 목표 지향적으로 행동합니다.
+    4. **과잉 훈련 후**: 모델 프리 시스템의 경험이 충분히 쌓여 $\sigma_{\mathrm{MF}}^2$ 가 아주 작아지면, 모델 기반 계획의 근사·가지치기 오차 때문에 오히려 $\sigma_{\mathrm{MF}}^2 < \sigma_{\mathrm{MB}}^2$ 가 역전됩니다. 그 결과 $w_{\mathrm{MB}} \to 0$ 으로 떨어져 습관으로 전환됩니다.
+    - **핵심 직관**: 뇌는 목표 지향(모델 기반)과 습관(모델 프리) 중 '지금 시점에 덜 불확실하고 더 믿을 만한 쪽'에 더 큰 투표권($w_{\mathrm{MB}}$)을 주는 방식으로 두 시스템을 중재합니다.
+
+    - **관련 기초 문서**: [베이즈 추론](../../math/probability/08-bayesian-inference.md), [계획과 학습](08-planning-learning.md)
+
 ## 9. 도파민과 보상 예측 오차 가설
 
 ### 신경과학 기초
@@ -303,6 +381,41 @@ $$
 **학습 완료.** 단서부터 보상 직전까지의 모든 예측 상태가 $V = R^\star$ 를 가집니다. 예측 상태끼리의 전이는 $\delta = 0 + R^\star - R^\star = 0$ 입니다. 마지막 예측 상태에서 보상 상태로의 전이는 $\delta = R^\star + 0 - R^\star = 0$ 입니다. 단서 직전 상태의 가치는 0이므로, 단서로의 전이에서 $\delta = 0 + R^\star - 0 = R^\star$ 입니다. 반응이 가장 이른 예측 단서로 옮겨 갑니다.
 
 **보상 생략.** 학습이 끝난 뒤 보상을 빼면, 보상 시점에서 $\delta = 0 + 0 - R^\star = -R^\star$ 입니다. 발화가 기저 아래로 떨어지는 것과 같습니다. 음의 오차가 정확히 "보상이 왔어야 할 시점"에 나타난다는 점이 중요합니다. 뇌가 보상의 크기뿐 아니라 시점도 예측한다는 뜻입니다.
+
+??? note "수식 배경과 전개: 도파민 보상 예측 오차 $\delta_t$의 세 가지 발화 패턴 유도"
+    **기호와 배경**
+
+    - $V_t \doteq \hat v(S_t)$: CSC 표현에서 시점 $t$ 의 상태 가치입니다. 단서(빛) 이전에는 $0$ 이고, 단서 시점 $t_{\mathrm{CS}}$ 부터 보상 직전 시점 $t_{\mathrm{US}}-1$ 까지가 예측 구간입니다.
+    - $R^\star > 0$: 보상 시점 $t_{\mathrm{US}}$ 에 주어지는 주스(보상)의 크기입니다.
+    - $\delta_{t-1} = R_t + \gamma V_t - V_{t-1}$: 시점 $t$ 의 결과를 보고 계산되는 TD 오차입니다. 여기서는 짧은 간격이라 $\gamma \approx 1$ 로 둡니다.
+
+    **단계별 전개**
+
+    1. **예측되지 않은 보상 (학습 초기)**: 아직 학습 전이라 모든 시점의 가치 예측이 $V_t = 0$ 입니다. 보상 시점 $t_{\mathrm{US}}$ 에 $R_{t_{\mathrm{US}}} = R^\star$ 가 들어오면 오차는 다음과 같습니다.
+
+    $$
+    \delta_{t_{\mathrm{US}}-1} = R^\star + 1 \cdot 0 - 0 = +R^\star > 0
+    $$
+
+    2. **예측된 보상 (학습 완료)**: 반복 훈련 후 예측 구간($t_{\mathrm{CS}} \le t < t_{\mathrm{US}}$)의 가치가 모두 $V_t = R^\star$ 로 수렴합니다. 이제 세 구간에서 오차를 계산합니다.
+
+    $$
+    \begin{aligned}
+    \text{단서 시점 } (t = t_{\mathrm{CS}}): &\quad \delta = 0 + R^\star - 0 = +R^\star > 0 \\
+    \text{중간 시점 } (t_{\mathrm{CS}} < t < t_{\mathrm{US}}): &\quad \delta = 0 + R^\star - R^\star = 0 \\
+    \text{보상 시점 } (t = t_{\mathrm{US}}): &\quad \delta = R^\star + 0 - R^\star = 0
+    \end{aligned}
+    $$
+
+    3. **생략된 보상 (학습 후 보상 누락)**: 학습된 가치 $V_{t_{\mathrm{US}}-1} = R^\star$ 는 그대로인데, 보상 시점 $t_{\mathrm{US}}$ 에 실제 보상이 $R_{t_{\mathrm{US}}} = 0$ 으로 빠지면 오차는 음수가 됩니다.
+
+    $$
+    \delta_{t_{\mathrm{US}}-1} = 0 + 0 - R^\star = -R^\star < 0
+    $$
+
+    - **핵심 직관**: 도파민의 위상성 발화는 보상 $R_t$ 자체가 아니라 '기대보다 얼마나 더 좋았는가($R_t + V_t - V_{t-1}$)'를 방송하며, 학습이 끝나면 놀람이 보상 시점에서 단서 시점으로 완전히 옮겨 갑니다.
+
+    - **관련 기초 문서**: [시간차 학습](06-td-learning.md), [기댓값과 조건부 기댓값](../../math/probability/03-expectation.md)
 
 <figure markdown>
 ![TD 오차로 재현한 도파민 반응의 세 패턴](images/12-dopamine-td.png)
@@ -414,6 +527,28 @@ $$
 $$
 
 $\delta_t \ge D > 0$ 이 항상 성립하므로 오차가 음수가 될 수 없습니다. 오차 교정이 멈춥니다. 정상 보상이면 $\hat v(S_t)$ 가 $R$ 에 이르러 $\delta$ 가 0이 됩니다. 그러나 약물이면 $\hat v$ 가 $R$ 을 넘어도 $\delta = D$ 가 남습니다. 따라서 약물과 연결된 상태의 가치는 매 시행 $\alpha D$ 씩 끝없이 커집니다.
+
+??? note "수식 배경과 전개: Redish 중독 모형의 비감쇠 오차와 할인율의 역할"
+    **기호와 배경**
+
+    - $D > 0$: 중독성 약물이 뇌의 도파민 농도를 약리학적으로 직접 끌어올려 생기는 **비보상성 도파민 증가분**입니다.
+    - $\max(a, b)$: 두 값 $a$ 와 $b$ 중 더 큰 값을 택하는 함수입니다.
+    - $\gamma \in (0, 1)$: 미래 보상을 현재 가치로 환산할 때 적용하는 **지수적 할인율**입니다.
+
+    **단계별 전개**
+
+    1. **정상 보상의 수렴 ($D = 0$)**: 소비 상태의 가치 $\hat v(S_{\mathrm{소비}})$ 가 커질수록 $\delta_t = R - \hat v(S_{\mathrm{소비}})$ 가 줄어들어, $\hat v(S_{\mathrm{소비}}) = R$ 에 도달하면 $\delta_t = 0$ 이 되어 학습이 멈춥니다. 단서 상태는 $\hat v(S_{\mathrm{단서}}) = \gamma \hat v(S_{\mathrm{소비}}) = \gamma R$ 로 유한하게 수렴합니다.
+    2. **Redish 약물 모형 ($D > 0$)**: 약물이 개입하면 $\delta_t = \max(R + \gamma \hat v(S_{t+1}) - \hat v(S_t) + D,\, D)$ 가 됩니다. $\hat v(S_{\mathrm{소비}})$ 가 아무리 커져서 앞 항이 음수가 되더라도, $\max(\cdot, D)$ 에 의해 오차가 최소 $D > 0$ 아래로 내려가지 못합니다.
+    3. 따라서 충분히 큰 $\hat v$ 에서도 매 시행 갱신량은 다음과 같이 양의 상수로 고정됩니다.
+
+    $$
+    \hat v_{n+1}(S_{\mathrm{소비}}) = \hat v_n(S_{\mathrm{소비}}) + \alpha \delta_t = \hat v_n(S_{\mathrm{소비}}) + \alpha D \quad \Longrightarrow \quad \hat v_n(S_{\mathrm{소비}}) \approx \hat v_0 + n \alpha D \to \infty
+    $$
+
+    4. **할인율 $\gamma$ 와 충동성**: 표준 RL의 지수 할인 $V = \gamma^k R$ 은 지연 시간 $k$ 에 따라 선호 순서가 뒤집히지 않지만, 행동경제학의 **쌍곡선 할인(hyperbolic discounting)** $V = \frac{R}{1 + \kappa k}$ ($\kappa > 0$)은 눈앞의 작은 보상(약물)이 먼 미래의 큰 보상(건강)을 역전하는 **선호 역전(preference reversal)**을 설명할 때 함께 쓰입니다.
+    - **핵심 직관**: 정상 보상은 가치가 커지면 오차 $\delta_t$ 가 $0$ 으로 꺼져 브레이크가 걸리지만, 약물은 $\delta_t \ge D > 0$ 으로 브레이크를 고장 내어 가치가 끝없이 치솟게 만듭니다.
+
+    - **관련 기초 문서**: [시간차 학습](06-td-learning.md), [볼록 함수](../../math/convex-optimization/03-convex-functions.md)
 
 <figure markdown>
 ![Redish 중독 모형](images/12-addiction.png)
