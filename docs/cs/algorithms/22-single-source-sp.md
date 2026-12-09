@@ -175,7 +175,7 @@ $i$ 번째 패스 뒤에는 간선 $i$ 개 이하인 최단 경로를 가진 정
 <figcaption markdown>
 <span class="fig-title"><b>Figure 2.</b> Bellman-Ford의 패스별 추정값</span>
 
-파란 숫자는 각 패스 뒤의 $v.d$, 파란 간선은 $\pi$ 가 가리키는 간선입니다. 간선 3개짜리 최단 경로 $s \to a \to b \to c \to d$ 는 4번째 패스에서 확정됩니다.
+파란 숫자는 각 패스 뒤의 $v.d$, 파란 간선은 $\pi$ 가 가리키는 간선입니다. 간선 4개짜리 최단 경로 $s \to a \to b \to c \to d$ 는 4번째 패스에서 확정됩니다.
 </figcaption>
 </figure>
 

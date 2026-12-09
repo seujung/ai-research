@@ -329,9 +329,9 @@ $$
 H(t) = \frac{\hbar\omega_1}{2}\left[\sigma_z\cos\alpha + \sigma_x\sin\alpha\cos\omega t + \sigma_y\sin\alpha\sin\omega t\right]
 $$
 
-**회전 좌표계.** 자기장과 함께 $\omega$ 로 도는 좌표계로 옮깁니다. 변환은 $\chi = U\chi_R$, $U = e^{i\omega t\sigma_z/2}$ 입니다.
-$U^\dagger \sigma_z U = \sigma_z$ 이고 $U^\dagger \sigma_x U = \sigma_x\cos\omega t + \sigma_y\sin\omega t$ 입니다.
-$\tilde H = U^\dagger H U - i\hbar U^\dagger \dot U$ 에 넣습니다. $\dot U = i\frac{\omega}{2}\sigma_z U$ 이므로 시간 의존 항이 정확히 지워집니다.
+**회전 좌표계.** 자기장과 함께 $\omega$ 로 도는 좌표계로 옮깁니다. 변환은 $\chi = U\chi_R$, $U = e^{-i\omega t\sigma_z/2}$ 입니다.
+$U^\dagger \sigma_z U = \sigma_z$ 이고 $U^\dagger \sigma_x U = \sigma_x\cos\omega t - \sigma_y\sin\omega t$ 입니다.
+$\tilde H = U^\dagger H U - i\hbar U^\dagger \dot U$ 에 넣습니다. $\dot U = -i\frac{\omega}{2}\sigma_z U$ 이므로 시간 의존 항이 정확히 지워집니다.
 
 $$
 \tilde H = \frac{\hbar}{2}\left[(\omega_1\cos\alpha - \omega)\sigma_z + \omega_1\sin\alpha\,\sigma_x\right]

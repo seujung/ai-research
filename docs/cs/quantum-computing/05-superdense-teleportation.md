@@ -162,7 +162,7 @@ $$
 &= \frac{1}{2}\lvert \beta_{00} \rangle\left(\alpha_0\lvert 0 \rangle + \alpha_1\lvert 1 \rangle\right)
 + \frac{1}{2}\lvert \beta_{01} \rangle\left(\alpha_1\lvert 0 \rangle + \alpha_0\lvert 1 \rangle\right) \\
 &\quad + \frac{1}{2}\lvert \beta_{10} \rangle\left(\alpha_0\lvert 0 \rangle - \alpha_1\lvert 1 \rangle\right)
-+ \frac{1}{2}\lvert \beta_{11} \rangle\left(\alpha_1\lvert 0 \rangle - \alpha_0\lvert 1 \rangle\right) \\
++ \frac{1}{2}\lvert \beta_{11} \rangle\left(\alpha_0\lvert 1 \rangle - \alpha_1\lvert 0 \rangle\right) \\
 &= \frac{1}{2}\lvert \beta_{00} \rangle\lvert \psi \rangle
 + \frac{1}{2}\lvert \beta_{01} \rangle(X\lvert \psi \rangle)
 + \frac{1}{2}\lvert \beta_{10} \rangle(Z\lvert \psi \rangle)
@@ -170,7 +170,7 @@ $$
 \end{aligned}
 $$
 
-마지막 항을 확인하면 $XZ(\alpha_0\lvert 0 \rangle + \alpha_1\lvert 1 \rangle) = X(\alpha_0\lvert 0 \rangle - \alpha_1\lvert 1 \rangle) = \alpha_0\lvert 1 \rangle - \alpha_1\lvert 0 \rangle$ 인데, 위 식에서는 $\alpha_1\lvert 0 \rangle - \alpha_0\lvert 1 \rangle = -(XZ\lvert \psi \rangle)$ 로 전역 부호 $-1$ 만 다릅니다. 물리 상태는 전역 위상을 무시하므로 둘은 같은 상태입니다.
+마지막 항을 확인하면 $XZ(\alpha_0\lvert 0 \rangle + \alpha_1\lvert 1 \rangle) = X(\alpha_0\lvert 0 \rangle - \alpha_1\lvert 1 \rangle) = \alpha_0\lvert 1 \rangle - \alpha_1\lvert 0 \rangle$ 이고, 위 식의 $\lvert \beta_{11} \rangle$ 항과 같습니다.
 
 ### 앨리스의 벨 측정과 밥의 복원
 
@@ -181,7 +181,7 @@ $$
 | `0, 0` | $\alpha_0\lvert 0 \rangle + \alpha_1\lvert 1 \rangle = \lvert \psi \rangle$ | $I$ | $\lvert \psi \rangle$ |
 | `0, 1` | $\alpha_1\lvert 0 \rangle + \alpha_0\lvert 1 \rangle = X\lvert \psi \rangle$ | $X$ | $X^2\lvert \psi \rangle = \lvert \psi \rangle$ |
 | `1, 0` | $\alpha_0\lvert 0 \rangle - \alpha_1\lvert 1 \rangle = Z\lvert \psi \rangle$ | $Z$ | $Z^2\lvert \psi \rangle = \lvert \psi \rangle$ |
-| `1, 1` | $\alpha_1\lvert 0 \rangle - \alpha_0\lvert 1 \rangle = -XZ\lvert \psi \rangle$ | $ZX$ ($X$ 다음 $Z$) | $-Z(X^2)Z\lvert \psi \rangle = -\lvert \psi \rangle \equiv \lvert \psi \rangle$ |
+| `1, 1` | $\alpha_0\lvert 1 \rangle - \alpha_1\lvert 0 \rangle = XZ\lvert \psi \rangle$ | $ZX$ ($X$ 다음 $Z$) | $Z(X^2)Z\lvert \psi \rangle = \lvert \psi \rangle$ |
 
 <figure markdown>
 ![양자 텔레포테이션 양자 회로](images/05-teleportation-circuit.png)
@@ -252,7 +252,7 @@ $$
 - $\mathrm{CNOT}(Z \otimes I)$ 는 제어 비트가 변하지 않으므로 그대로 교환합니다.
 - $\mathrm{CNOT}(I \otimes Z)$ 는 위상 $(-1)^b$ 를 붙인 뒤 $b \mapsto b \oplus a$ 로 바꾸므로, $\mathrm{CNOT}$ 뒤에서 위상 $(-1)^b = (-1)^{a + (b\oplus a)}$ 를 붙이는 $Z \otimes Z$ 와 같습니다.
 
-네 가지 파울리 전파 규칙을 묶으면 임의의 비트 $m_1, m_2, m_3, m_4 \in \{0, 1\}$ 에 대해 다음 항등식이 성립합니다(전역 위상 $(-1)^{m_2 m_3}$ 제외).
+네 가지 파울리 전파 규칙을 묶으면 임의의 비트 $m_1, m_2, m_3, m_4 \in \{0, 1\}$ 에 대해 다음 항등식이 성립합니다.
 
 $$
 \mathrm{CNOT}\left(Z^{m_1} X^{m_2} \otimes Z^{m_3} X^{m_4}\right)

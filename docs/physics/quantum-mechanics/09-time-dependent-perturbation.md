@@ -268,7 +268,7 @@ $$
 \ddot c_b = -\frac{iV_{ba}}{2\hbar}i(\omega_0-\omega)c_a e^{i(\omega_0-\omega)t} - \left(\frac{|V_{ab}|}{2\hbar}\right)^2 c_b
 $$
 
-첫 항은 다시 $\dot c_b$ 로 되돌아갑니다. 이렇게 얻은 식이 감쇠 진동자 꼴입니다.
+첫 항은 다시 $\dot c_b$ 로 되돌아갑니다. 이렇게 얻은 식은 계수가 상수인 2계 선형 방정식입니다.
 
 $$
 \ddot c_b + i\Delta\dot c_b + \frac{\Omega^2}{4}c_b = 0
@@ -283,11 +283,11 @@ $$
 $$
 
 $c_b \propto e^{i\lambda t}$ 를 넣으면 특성 방정식이 $\lambda^2 + \Delta\lambda - \Omega^2/4 = 0$ 입니다. 근은 $\lambda = \frac{-\Delta \pm \Omega'}{2}$ 입니다.
-해는 $c_b = e^{i\Delta t/2}\left[A\cos\frac{\Omega't}{2} + B\sin\frac{\Omega't}{2}\right]$ 꼴입니다. 초기 조건 $c_b(0) = 0$ 에서 $A = 0$ 입니다.
+해는 $c_b = e^{-i\Delta t/2}\left[A\cos\frac{\Omega't}{2} + B\sin\frac{\Omega't}{2}\right]$ 꼴입니다. 초기 조건 $c_b(0) = 0$ 에서 $A = 0$ 입니다.
 $\dot c_b(0) = -iV_{ba}/(2\hbar) = -i\Omega/2$ 에서 $B = -i\Omega/\Omega'$ 입니다.
 
 $$
-c_b(t) = -\frac{i\Omega}{\Omega'}\,e^{i\Delta t/2}\sin\left(\frac{\Omega't}{2}\right)
+c_b(t) = -\frac{i\Omega}{\Omega'}\,e^{-i\Delta t/2}\sin\left(\frac{\Omega't}{2}\right)
 $$
 
 정확한 전이 확률은 이 계수의 크기 제곱입니다.
@@ -457,7 +457,7 @@ $$
 <span class="fig-title"><b>Figure 4.</b> 시간이 길어질수록 봉우리가 좁아지고 높아집니다</span>
 
 곡선 셋은 같은 전이 확률을 측정 시각만 바꾸어 그린 것입니다. 세 곡선의 넓이는 모두 같습니다.
-시간이 $n$ 배가 되면 높이는 $n$ 배, 폭은 $1/n$ 이 됩니다. 그래서 넓이가 $\pi$ 로 일정합니다.
+시간이 $n$ 배가 되면 높이는 $n$ 배, 폭은 $1/n$ 이 됩니다. 그래서 넓이가 일정합니다. 그림은 넓이가 1이 되도록 세로축을 정규화했습니다.
 이 극한이 델타 함수이고, 그것이 페르미 황금률이 공명 진동수만 골라내는 이유입니다.
 </figcaption>
 </figure>

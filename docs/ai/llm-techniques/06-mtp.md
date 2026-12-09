@@ -59,7 +59,7 @@ $$
 
     4. MTP의 $\mathcal{L}^{(k)}$ 도 같은 식입니다. 정답만 $k$ 칸 뒤의 토큰 $t_{i+k}$ 로 바뀝니다.
 
-    **직관**: 손실은 정답 토큰에 준 확률의 로그입니다. 정답에 낮은 확률을 줄수록 손실이 급하게 커집니다.
+    **직관**: 손실은 정답 토큰에 준 확률의 음의 로그입니다. 정답에 낮은 확률을 줄수록 손실이 급하게 커집니다.
 
     - **관련 기초 문서**: [교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [우도 추론](../../math/probability/07-likelihood-inference.md)
 

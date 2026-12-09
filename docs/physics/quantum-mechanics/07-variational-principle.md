@@ -196,10 +196,10 @@ $$
 
 **삼각형** $\psi = A(a - |x|)$, $|x| < a$ 밖에서는 0:
 규격화는 $2A^2\int_0^a(a-x)^2dx = 2A^2\cdot a^3/3 = 1$ 에서 $A^2 = 3/(2a^3)$ 입니다.
-미분은 $\psi' = \mp A$ 로 크기가 일정합니다. $\int|\psi'|^2dx = 2A^2 a = 3/a$ 입니다.
+미분은 $\psi' = \mp A$ 로 크기가 일정합니다. $\int|\psi'|^2dx = 2A^2 a = 3/a^2$ 입니다.
 
 $$
-\langle T \rangle = \frac{\hbar^2}{2m}\cdot\frac{3}{a} = \frac{3\hbar^2}{2ma^2}, \qquad
+\langle T \rangle = \frac{\hbar^2}{2m}\cdot\frac{3}{a^2} = \frac{3\hbar^2}{2ma^2}, \qquad
 \langle V \rangle = \frac{1}{2}m\omega^2\cdot 2A^2\int_0^a x^2(a-x)^2dx = \frac{m\omega^2a^2}{20}
 $$
 
@@ -373,7 +373,7 @@ $$
 $$
 
 마지막 항의 계수를 확인합니다. $\frac{5Z}{8a}\cdot\frac{e^2}{4\pi\epsilon_0} = \frac{5Z}{8}\cdot(-2E_1) = -\frac{5Z}{4}E_1$ 입니다.
-가운데 항은 $\langle 1/r_1\rangle + \langle 1/r_2\rangle = 2Z/a$ 이므로 $2(Z-2)\cdot\frac{2Z}{a}\cdot\frac{e^2}{4\pi\epsilon_0} = -4Z(Z-2)E_1$ 입니다. 모으면 다음과 같습니다.
+가운데 항은 $\langle 1/r_1\rangle + \langle 1/r_2\rangle = 2Z/a$ 이므로 $(Z-2)\cdot\frac{2Z}{a}\cdot\frac{e^2}{4\pi\epsilon_0} = -4Z(Z-2)E_1$ 입니다. 모으면 다음과 같습니다.
 
 $$
 \langle H \rangle(Z) = \left[-2Z^2 + \frac{27}{4}Z\right] E_1
