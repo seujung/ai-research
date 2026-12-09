@@ -71,6 +71,53 @@ $$
 $\partial \Psi / \partial t = -i \omega \Psi$ 의 해는 $e^{-i\omega t}$ 이고, 이 함수는 크기가 1로 일정한 채 위상만 돕니다.
 $i$ 가 없다면 해는 $e^{-\omega t}$ 처럼 지수적으로 줄어들 뿐입니다.
 
+??? note "수식 배경과 전개: 시간 1계 방정식의 풀이와 오일러 공식"
+    **기호와 배경**: 본문은 $\partial \Psi / \partial t = -i\omega\Psi$ 의 해가 $e^{-i\omega t}$ 라고 적었습니다. 이 해는 1계 선형 상미분방정식을 푸는 표준 절차에서 나옵니다. 여기서는 $x$ 를 고정하고 $\Psi$ 를 $t$ 만의 함수로 봅니다.
+
+    - $\omega$: 양의 실수 상수입니다.
+    - $\Psi(0)$: $t = 0$ 에서의 값, 곧 초기 조건입니다.
+    - $|z|$: 복소수 $z = a + ib$ 의 크기 $\sqrt{a^2 + b^2}$ 입니다.
+
+    **단계별 전개**:
+
+    1. 우변을 왼쪽으로 옮기고 양변에 $e^{i\omega t}$ 를 곱합니다. 이 인자를 적분 인자라고 부릅니다.
+
+    $$
+    e^{i\omega t}\left(\frac{d\Psi}{dt} + i\omega\Psi\right) = 0
+    $$
+
+    2. 좌변은 곱의 미분 꼴입니다. 미분이 0이면 그 양은 상수입니다.
+
+    $$
+    \frac{d}{dt}\left[e^{i\omega t}\,\Psi(t)\right] = 0
+    \quad\Longrightarrow\quad
+    e^{i\omega t}\,\Psi(t) = \Psi(0)
+    $$
+
+    3. 양변에 $e^{-i\omega t}$ 를 곱하면 해가 나옵니다.
+
+    $$
+    \Psi(t) = \Psi(0)\,e^{-i\omega t}
+    $$
+
+    4. 오일러 공식으로 실수부와 허수부를 나눕니다. 크기는 시간과 무관하게 1입니다.
+
+    $$
+    e^{-i\omega t} = \cos\omega t - i\sin\omega t,
+    \qquad
+    \left|e^{-i\omega t}\right|^2 = \cos^2\omega t + \sin^2\omega t = 1
+    $$
+
+    5. $i$ 가 없는 방정식 $d\Psi/dt = -\omega\Psi$ 에 같은 절차를 쓰면 적분 인자가 $e^{\omega t}$ 입니다. 해의 크기가 시간에 따라 줄어듭니다.
+
+    $$
+    \Psi(t) = \Psi(0)\,e^{-\omega t}
+    $$
+
+    **직관**: 계수가 실수이면 해는 줄어들고, 계수가 순허수이면 해는 크기를 지킨 채 복소평면에서 돕니다. 전체 확률이 보존되려면 뒤쪽이어야 합니다.
+
+    - **관련 기초 문서**: [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 ## 2. 통계적 해석 (1.2절)
 
 ### 보른 규칙
@@ -213,6 +260,55 @@ $\rho(x)\,dx$ 가 "$x$ 와 $x + dx$ 사이에서 발견할 확률"입니다. 이
 | 분산 | $\sigma^2 = \langle j^2 \rangle - \langle j \rangle^2$ | $\sigma^2 = \langle x^2 \rangle - \langle x \rangle^2$ |
 
 양자역학에서는 $\rho(x) = |\Psi(x, t)|^2$ 입니다. 다음 절부터 이 공식을 파동 함수에 직접 적용합니다.
+
+??? note "수식 배경과 전개: 합을 적분으로 바꾸는 근거와 균일 분포 예"
+    **기호와 배경**: 본문의 표는 이산 공식의 합을 적분으로 바꾸었습니다. 근거는 구간을 잘게 나눈 합의 극한입니다.
+
+    - $\Delta x$: 잘게 나눈 구간 하나의 폭입니다.
+    - $x_k$: $k$ 번째 구간의 대표점입니다.
+    - $\rho(x_k)\,\Delta x$: $k$ 번째 구간에서 발견할 확률의 근삿값입니다.
+
+    **단계별 전개**:
+
+    1. $k$ 번째 구간의 확률 $P_k \approx \rho(x_k)\,\Delta x$ 를 이산 기댓값 공식에 넣습니다.
+
+    $$
+    \langle x \rangle \approx \sum_k x_k\,P_k = \sum_k x_k\,\rho(x_k)\,\Delta x
+    $$
+
+    2. $\Delta x \to 0$ 으로 보내면 이 합은 적분의 정의 그대로입니다.
+
+    $$
+    \langle x \rangle = \int_{-\infty}^{\infty} x\,\rho(x)\,dx
+    $$
+
+    3. 분산 공식도 같은 방식으로 확인합니다. $\int \rho\,dx = 1$ 과 $\int x\rho\,dx = \langle x \rangle$ 를 씁니다.
+
+    $$
+    \sigma^2 = \int (x - \langle x \rangle)^2 \rho\,dx
+    = \langle x^2 \rangle - 2\langle x \rangle\langle x \rangle + \langle x \rangle^2
+    = \langle x^2 \rangle - \langle x \rangle^2
+    $$
+
+    4. 구체적인 예로 구간 $[0, a]$ 에서 $\rho = 1/a$ 인 균일 분포를 계산합니다.
+
+    $$
+    \langle x \rangle = \int_0^a \frac{x}{a}\,dx = \frac{a}{2},
+    \qquad
+    \langle x^2 \rangle = \int_0^a \frac{x^2}{a}\,dx = \frac{a^2}{3}
+    $$
+
+    5. 분산과 표준 편차는 다음과 같습니다.
+
+    $$
+    \sigma^2 = \frac{a^2}{3} - \frac{a^2}{4} = \frac{a^2}{12},
+    \qquad
+    \sigma = \frac{a}{\sqrt{12}} \approx 0.289\,a
+    $$
+
+    **직관**: 확률 밀도는 확률이 아니라 단위 길이당 확률입니다. 폭을 곱해야 확률이 됩니다. 그래서 $\rho$ 자체는 1보다 커도 됩니다.
+
+    - **관련 기초 문서**: [확률 변수와 분포](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
 
 ## 4. 규격화 (1.4절)
 
@@ -588,6 +684,55 @@ $$
 ### 수치 예: 가우스 파동 묶음
 
 등호가 성립하는 상태는 가우스 함수입니다. $|\Psi(x)|^2$ 이 표준 편차 $\sigma_x$ 인 정규 분포이면, 운동량 분포도 정규 분포이고 그 표준 편차는 정확히 $\sigma_p = \hbar / (2\sigma_x)$ 입니다.
+
+??? note "수식 배경과 전개: 가우스 함수의 푸리에 변환과 운동량 폭"
+    **기호와 배경**: 운동량 분포는 $\Psi(x)$ 를 파수 $k$ 의 성분으로 나눈 푸리에 변환 $\phi(k)$ 의 크기 제곱입니다. 운동량은 $p = \hbar k$ 입니다. 푸리에 변환 쌍은 [2장](02-time-independent-schrodinger.md) 4절에서 다시 나옵니다.
+
+    - $\Psi(x) = (2\pi\sigma_x^2)^{-1/4}\,e^{-x^2/4\sigma_x^2}$: $|\Psi|^2$ 이 표준 편차 $\sigma_x$ 인 정규 분포가 되는 파동 함수입니다.
+    - $\phi(k) = \frac{1}{\sqrt{2\pi}}\int \Psi(x)\,e^{-ikx}\,dx$: 파수 공간의 파동 함수입니다.
+    - $\alpha = 1/(4\sigma_x^2)$: 지수를 짧게 쓰기 위한 상수입니다.
+
+    **단계별 전개**:
+
+    1. 피적분 함수의 지수 $-\alpha x^2 - ikx$ 를 완전제곱으로 고칩니다.
+
+    $$
+    -\alpha x^2 - ikx = -\alpha\left(x + \frac{ik}{2\alpha}\right)^2 - \frac{k^2}{4\alpha}
+    $$
+
+    2. 가우스 적분 $\int_{-\infty}^{\infty} e^{-\alpha(x + c)^2}dx = \sqrt{\pi/\alpha}$ 는 $c$ 가 복소수여도 성립합니다.
+
+    $$
+    \int_{-\infty}^{\infty} e^{-\alpha x^2 - ikx}\,dx = \sqrt{\frac{\pi}{\alpha}}\;e^{-k^2/4\alpha}
+    $$
+
+    3. $\sqrt{\pi/\alpha} = 2\sigma_x\sqrt{\pi}$ 이고 $k^2/4\alpha = \sigma_x^2 k^2$ 입니다. 앞의 상수를 곱합니다.
+
+    $$
+    \phi(k) = (2\pi\sigma_x^2)^{-1/4}\cdot\frac{2\sigma_x\sqrt{\pi}}{\sqrt{2\pi}}\;e^{-\sigma_x^2 k^2}
+    = (2\pi\sigma_x^2)^{-1/4}\,\sqrt{2}\,\sigma_x\;e^{-\sigma_x^2 k^2}
+    $$
+
+    4. 크기 제곱을 구하고 정규 분포의 표준 꼴과 비교합니다.
+
+    $$
+    |\phi(k)|^2 = \frac{2\sigma_x}{\sqrt{2\pi}}\;e^{-2\sigma_x^2 k^2}
+    = \frac{1}{\sqrt{2\pi}\,\sigma_k}\;e^{-k^2/2\sigma_k^2},
+    \qquad
+    \sigma_k = \frac{1}{2\sigma_x}
+    $$
+
+    5. $p = \hbar k$ 이므로 폭도 $\hbar$ 배가 됩니다.
+
+    $$
+    \sigma_p = \hbar\,\sigma_k = \frac{\hbar}{2\sigma_x},
+    \qquad
+    \sigma_x\,\sigma_p = \frac{\hbar}{2}
+    $$
+
+    **직관**: 가우스 함수의 푸리에 변환은 다시 가우스 함수입니다. 한쪽 폭이 다른 쪽 폭의 역수에 비례하므로 두 폭의 곱이 일정합니다. 수학 교재는 지수에 $2\pi$ 를 넣는 규약을 써서 상수가 조금 다릅니다.
+
+    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [확률 변수와 분포](../../math/probability/02-random-variables.md)
 
 <figure markdown>
 ![가우스 파동 묶음의 위치 분포와 운동량 분포](images/01-gaussian-xp.png)

@@ -38,6 +38,38 @@ $$
 
 이 벡터 $c$ 를 $a$ 와 $b$ 의 **합성곱(convolution)** $c = a \otimes b$ 라고 합니다. 계산에 $\Theta(n^2)$ 시간이 걸리고, $C$ 의 차수 한계는 $2n - 1$ 입니다.
 
+??? note "수식 배경과 전개: 다항식 곱의 계수가 합성곱이 되는 이유"
+    **기호와 배경**: 두 다항식을 곱한 뒤 같은 차수의 항을 모읍니다.
+
+    - $a_k$ 는 $A$ 의 $x^k$ 계수, $b_l$ 은 $B$ 의 $x^l$ 계수입니다.
+    - 차수 한계 밖의 계수는 0으로 봅니다. 즉 $k \ge n$ 이면 $a_k = b_k = 0$ 입니다.
+
+    **단계별 전개**:
+
+    1. 두 합을 곱하면 모든 쌍 $(k, l)$ 의 곱이 나옵니다. $x^k \cdot x^l = x^{k+l}$ 입니다.
+
+    $$
+    A(x)\,B(x) = \Big(\sum_{k=0}^{n-1} a_k x^k\Big)\Big(\sum_{l=0}^{n-1} b_l x^l\Big) = \sum_{k=0}^{n-1}\sum_{l=0}^{n-1} a_k b_l\, x^{k+l}
+    $$
+
+    2. 차수 $j = k + l$ 이 같은 항을 모읍니다. $l = j - k$ 이므로 $x^j$ 의 계수는 다음과 같습니다.
+
+    $$
+    c_j = \sum_{k=0}^{j} a_k\, b_{j-k}
+    $$
+
+    3. 가장 높은 차수는 $k = l = n - 1$ 에서 나오는 $2n - 2$ 입니다. 따라서 계수는 $c_0, \ldots, c_{2n-2}$ 의 $2n - 1$ 개입니다.
+
+    4. 뒤의 손계산 예시 $(1 + 2x)(3 + 4x)$ 로 확인합니다.
+
+    $$
+    c_0 = 1 \cdot 3 = 3, \qquad c_1 = 1 \cdot 4 + 2 \cdot 3 = 10, \qquad c_2 = 2 \cdot 4 = 8
+    $$
+
+    **직관**: 합성곱은 첨자의 합이 같은 쌍끼리 곱해 더하는 연산입니다. 쌍이 $n^2$ 개이므로 직접 계산하면 $\Theta(n^2)$ 입니다.
+
+    - **관련 기초 문서**: [합성곱 정리와 필터링](../../math/fourier-analysis/04-convolution-theorem.md), [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
+
 ### 점-값 표현
 
 **점-값 표현**은 서로 다른 점 $n$ 개에서의 값입니다.
@@ -110,6 +142,45 @@ $$
 
 반감 보조정리는 소거 보조정리에서 나옵니다. $\omega_n^{n/2} = \omega_2 = -1$ 이므로 $\omega_n^{k + n/2} = -\omega_n^k$ 이고, 두 수의 제곱은 같습니다.
 
+??? note "수식 배경과 전개: 오일러 공식으로 세 보조정리 확인하기"
+    **기호와 배경**: 단위근을 지수 꼴로 쓰면 세 보조정리가 지수 계산이 됩니다.
+
+    - $e^{i\theta} = \cos\theta + i\sin\theta$ 는 단위원 위에서 각도 $\theta$ 에 있는 점입니다.
+    - $\omega_n^k = e^{2\pi i k/n}$ 은 각도 $2\pi k/n$ 에 있는 점입니다.
+    - $n \nmid k$ 는 $k$ 가 $n$ 의 배수가 아니라는 뜻입니다.
+
+    **단계별 전개**:
+
+    1. 소거 보조정리는 지수의 분수를 약분한 결과입니다.
+
+    $$
+    \omega_{dn}^{dk} = e^{2\pi i\,dk/(dn)} = e^{2\pi i\,k/n} = \omega_n^k
+    $$
+
+    2. $\omega_n^{n/2}$ 은 각도 $\pi$ 에 있는 점입니다.
+
+    $$
+    \omega_n^{n/2} = e^{\pi i} = \cos\pi + i\sin\pi = -1
+    $$
+
+    3. 2번에서 $\omega_n^{k+n/2} = \omega_n^k \cdot \omega_n^{n/2} = -\omega_n^k$ 입니다. 제곱하면 부호가 사라집니다. 마지막 등호는 $d = 2$ 인 소거 보조정리입니다.
+
+    $$
+    \big(\omega_n^{k+n/2}\big)^2 = \big(-\omega_n^k\big)^2 = \omega_n^{2k} = \omega_{n/2}^{k}
+    $$
+
+    4. 합 보조정리는 공비가 $\omega_n^k$ 인 등비급수의 합입니다. $n \nmid k$ 이면 공비가 1이 아니므로 합 공식을 쓸 수 있습니다. $(\omega_n^k)^n = (\omega_n^n)^k = 1$ 이므로 분자가 0입니다.
+
+    $$
+    \sum_{j=0}^{n-1} \big(\omega_n^k\big)^j = \frac{(\omega_n^k)^n - 1}{\omega_n^k - 1} = \frac{1 - 1}{\omega_n^k - 1} = 0
+    $$
+
+    5. $n = 4$, $k = 1$ 로 확인합니다. $\omega_4 = i$ 이고 $1 + i + (-1) + (-i) = 0$ 입니다.
+
+    **직관**: 단위근의 곱셈은 각도의 덧셈입니다. 원을 고르게 나눈 점들을 모두 더하면 서로 상쇄되어 0이 됩니다.
+
+    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+
 <figure markdown>
 ![8차 단위근과 반감 보조정리](images/30-roots-of-unity.png)
 <figcaption markdown>
@@ -158,6 +229,40 @@ $$
 
 곱하는 계수 $\omega_n^k$ 를 **회전 인자(twiddle factor)** 라고 합니다. 재귀 관계는 $T(n) = 2T(n/2) + \Theta(n)$ 이고, 마스터 정리로 $T(n) = \Theta(n \lg n)$ 입니다.
 
+??? note "수식 배경과 전개: FFT의 합치기 식 유도와 $n = 4$ 예"
+    **기호와 배경**: 분해식 $A(x) = A^{\text{even}}(x^2) + x\,A^{\text{odd}}(x^2)$ 에 단위근을 넣습니다.
+
+    - $y_k^{\text{even}} = A^{\text{even}}(\omega_{n/2}^k)$ 와 $y_k^{\text{odd}} = A^{\text{odd}}(\omega_{n/2}^k)$ 는 재귀 호출이 돌려준 값입니다.
+    - $k$ 는 $0$ 부터 $n/2 - 1$ 까지 움직입니다.
+
+    **단계별 전개**:
+
+    1. $x = \omega_n^k$ 를 넣습니다. 반감 보조정리에 따라 $(\omega_n^k)^2 = \omega_{n/2}^k$ 입니다.
+
+    $$
+    y_k = A^{\text{even}}\big(\omega_{n/2}^k\big) + \omega_n^k\, A^{\text{odd}}\big(\omega_{n/2}^k\big) = y_k^{\text{even}} + \omega_n^k\, y_k^{\text{odd}}
+    $$
+
+    2. $x = \omega_n^{k+n/2}$ 를 넣습니다. 제곱은 1번과 같은 $\omega_{n/2}^k$ 이고, 앞에 곱하는 수만 $-\omega_n^k$ 로 바뀝니다.
+
+    $$
+    y_{k+n/2} = y_k^{\text{even}} - \omega_n^k\, y_k^{\text{odd}}
+    $$
+
+    3. 뒤의 손계산 예시 $A(x) = 1 + 2x$ 로 확인합니다. $n = 4$ 이므로 $a = (1, 2, 0, 0)$ 입니다. 짝수 항 $(1, 0)$ 의 DFT는 $(1, 1)$ 이고 홀수 항 $(2, 0)$ 의 DFT는 $(2, 2)$ 입니다. $\omega_4^0 = 1$, $\omega_4^1 = i$ 입니다.
+
+    $$
+    y_0 = 1 + 2 = 3, \quad y_1 = 1 + 2i, \quad y_2 = 1 - 2 = -1, \quad y_3 = 1 - 2i
+    $$
+
+    4. 이 값은 손계산 표의 $A$ 열과 같습니다. 재귀 호출 두 번의 결과를 곱셈 $n/2$ 번으로 합쳤습니다.
+
+    5. 재귀 관계를 펼칩니다. 깊이마다 합치는 비용의 합이 $cn$ 이고 깊이는 $\lg n$ 개입니다. 따라서 $T(n) = cn \lg n + \Theta(n)$ 입니다.
+
+    **직관**: 절반 크기의 결과 하나가 출력 두 개에 쓰입니다. 부호만 바꾸어 다시 쓰기 때문에 계산량이 절반으로 줄어듭니다.
+
+    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 ```python
 import cmath
 
@@ -188,6 +293,40 @@ a_j = \frac{1}{n} \sum_{k=0}^{n-1} y_k\, \omega_n^{-kj}
 $$
 
 $V_n^{-1} V_n$ 의 $(j', j)$ 성분은 $\frac{1}{n}\sum_k \omega_n^{k(j - j')}$ 입니다. $j = j'$ 이면 1, 아니면 합 보조정리로 0입니다. 역 DFT는 $\omega_n$ 을 $\omega_n^{-1}$ 로 바꾸고 결과를 $n$ 으로 나눈 FFT입니다. 따라서 보간도 $\Theta(n \lg n)$ 입니다.
+
+??? note "수식 배경과 전개: 역 DFT 공식이 원래 계수를 돌려주는 이유"
+    **기호와 배경**: 역 DFT 공식에 DFT의 정의를 넣어 $a_j$ 가 나오는지 확인합니다.
+
+    - $y_k = \sum_{j'} a_{j'}\,\omega_n^{kj'}$ 는 DFT의 정의입니다. 합의 첨자를 $j'$ 으로 적어 $j$ 와 구분합니다.
+    - $j$ 와 $j'$ 은 모두 $0$ 부터 $n - 1$ 사이의 정수입니다.
+
+    **단계별 전개**:
+
+    1. 역 DFT 공식의 우변에 $y_k$ 를 넣습니다. 지수 법칙으로 두 거듭제곱을 합칩니다.
+
+    $$
+    \frac{1}{n}\sum_{k=0}^{n-1} y_k\,\omega_n^{-kj} = \frac{1}{n}\sum_{k=0}^{n-1}\sum_{j'=0}^{n-1} a_{j'}\,\omega_n^{k(j'-j)}
+    $$
+
+    2. 더하는 순서를 바꾸어 $a_{j'}$ 을 밖으로 꺼냅니다.
+
+    $$
+    = \sum_{j'=0}^{n-1} a_{j'} \left(\frac{1}{n}\sum_{k=0}^{n-1} \big(\omega_n^{\,j'-j}\big)^k\right)
+    $$
+
+    3. 괄호 안을 경우로 나눕니다. $j' = j$ 이면 1을 $n$ 번 더해 $n$ 으로 나누므로 1입니다. $j' \ne j$ 이면 $j' - j$ 가 $n$ 의 배수가 아니므로 합 보조정리에 따라 0입니다.
+
+    4. 따라서 $j' = j$ 인 항만 남고 결과는 $a_j$ 입니다.
+
+    5. 뒤의 손계산 예시에서 $c_0$ 은 네 값의 평균입니다. $j = 0$ 이면 곱하는 수가 모두 $\omega_n^0 = 1$ 이기 때문입니다.
+
+    $$
+    c_0 = \tfrac{1}{4}\big(21 + (-5 + 10i) + 1 + (-5 - 10i)\big) = \tfrac{12}{4} = 3
+    $$
+
+    **직관**: 서로 다른 주파수의 단위근 열은 곱해 더하면 0이 됩니다. 그래서 역변환이 원하는 계수 하나만 골라냅니다.
+
+    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
 
 ### 합성곱 정리
 

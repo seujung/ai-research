@@ -66,6 +66,48 @@ $$
 \sum_i \alpha_i f(x_i) \ge f\Big(\sum_i \alpha_i x_i\Big), \qquad E_X[f(X)] \ge f(E_X[X])
 $$
 
+??? note "수식 배경과 전개: 볼록성 정의에서 젠센 부등식까지"
+    **기호와 배경**: 볼록성의 정의는 두 점의 가중 평균을 다룹니다. 같은 정의를 거듭 적용하면 점이 여러 개일 때로 넓어집니다.
+
+    - $\alpha_i \ge 0$, $\sum_i \alpha_i = 1$: 가중치입니다. 확률로 읽을 수 있습니다.
+    - $E_X[\cdot]$: 확률 변수 $X$ 의 기댓값입니다.
+
+    **단계별 전개**:
+
+    1. 점이 두 개이면 $\alpha_1 = \lambda$, $\alpha_2 = 1 - \lambda$ 로 둔 볼록성의 정의 그대로입니다.
+
+    2. 점이 세 개이면 뒤의 두 점을 먼저 한 점으로 묶습니다. $\bar{x} = \frac{\alpha_2 x_2 + \alpha_3 x_3}{1 - \alpha_1}$ 로 두면 전체 평균은 $\alpha_1 x_1 + (1 - \alpha_1)\bar{x}$ 입니다. 정의를 적용합니다.
+
+    $$
+    f\big(\alpha_1 x_1 + (1 - \alpha_1)\bar{x}\big) \le \alpha_1 f(x_1) + (1 - \alpha_1)\,f(\bar{x})
+    $$
+
+    3. $\bar{x}$ 는 $x_2$ 와 $x_3$ 의 가중 평균이므로 정의를 한 번 더 적용합니다.
+
+    $$
+    (1 - \alpha_1)\,f(\bar{x}) \le \alpha_2 f(x_2) + \alpha_3 f(x_3)
+    $$
+
+    4. 두 부등식을 이으면 세 점의 젠센 부등식입니다. 같은 방법으로 점을 하나씩 늘릴 수 있습니다.
+
+    $$
+    f(\alpha_1 x_1 + \alpha_2 x_2 + \alpha_3 x_3) \le \alpha_1 f(x_1) + \alpha_2 f(x_2) + \alpha_3 f(x_3)
+    $$
+
+    5. $\alpha_i$ 를 $X = x_i$ 일 확률로 읽으면 좌변은 $f(E_X[X])$ 이고 우변은 $E_X[f(X)]$ 입니다.
+
+    6. $f(x) = x^2$ 을 넣으면 두 변의 차가 분산의 정의입니다. 분산이 0 이상이라는 사실이 젠센 부등식의 한 경우입니다.
+
+    $$
+    E_X[X^2] - (E_X[X])^2 = \mathrm{Var}(X) \ge 0
+    $$
+
+    7. 로그처럼 오목한 함수에서는 부등호의 방향이 반대입니다. $E_X[\log X] \le \log E_X[X]$ 입니다. ELBO 유도는 이 방향을 씁니다.
+
+    **직관**: 볼록 함수는 그릇 모양입니다. 여러 점에서 잰 높이의 평균은 평균 위치에서 잰 높이보다 낮을 수 없습니다.
+
+    - **관련 기초 문서**: [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [변분 자유 에너지와 ELBO](../../math/information-theory/06-variational-free-energy.md)
+
 "함숫값의 평균은 평균의 함숫값보다 작지 않다"로 읽습니다. $X$ 가 1과 3을 같은 확률로 갖고 $f(x)=x^2$ 이면 $f(E[X]) = 2^2 = 4$ 이고 $E[f(X)] = (1+9)/2 = 5$ 입니다. 이 차이 $5-4=1$ 이 바로 $X$ 의 분산입니다. 젠센 부등식은 로그 우도의 하한(ELBO)을 유도할 때 자주 쓰입니다.
 
 ### 성질
@@ -130,6 +172,43 @@ $\eta=0.2$ 는 0.06에 도착하지만, $\eta=0.05$ 는 느리고 $\eta=1.1$ 은
 
 가장 큰 곡률이 학습률의 상한을 정하고, 가장 작은 곡률이 수렴 속도를 정합니다. 두 값의 비 $\lambda_{\max}/\lambda_{\min} = 20$ 을 **조건수(condition number)** 라고 합니다. 조건수가 클수록 경사 하강법은 느립니다. $\eta=0.4$ 로 20스텝을 진행해도 $x_1$ 은 $-5$ 에서 $-0.94$ 까지만 움직입니다.
 
+??? note "수식 배경과 전개: 이차 함수에서 경사 하강법의 수렴 조건과 속도"
+    **기호와 배경**: 좌표가 분리된 이차 함수에서는 경사 하강법의 모든 스텝을 닫힌 식으로 쓸 수 있습니다.
+
+    - $f(\mathbf{x}) = \frac{1}{2}\sum_i \lambda_i x_i^2$: 본문 예는 $\lambda_1 = 0.2$, $\lambda_2 = 4$ 입니다.
+    - $x_i^{(t)}$: $t$ 스텝 뒤의 $i$ 번째 좌표입니다.
+    - $\kappa = \lambda_{\max}/\lambda_{\min}$: 조건수입니다.
+
+    **단계별 전개**:
+
+    1. 기울기의 $i$ 번째 성분은 $\lambda_i x_i$ 입니다. 갱신식에 넣으면 좌표마다 상수를 곱하는 식이 됩니다.
+
+    $$
+    x_i \leftarrow x_i - \eta\lambda_i x_i = (1 - \eta\lambda_i)\,x_i
+    $$
+
+    2. $t$ 번 되풀이하면 등비수열입니다.
+
+    $$
+    x_i^{(t)} = (1 - \eta\lambda_i)^t\,x_i^{(0)}
+    $$
+
+    3. 0으로 수렴하려면 공비의 절댓값이 1보다 작아야 합니다.
+
+    $$
+    |1 - \eta\lambda_i| < 1 \Leftrightarrow 0 < \eta\lambda_i < 2 \Leftrightarrow \eta < \frac{2}{\lambda_i}
+    $$
+
+    4. 모든 좌표가 이 조건을 만족해야 합니다. 가장 엄격한 조건은 $\lambda_i$ 가 가장 큰 좌표에서 나옵니다. 본문 예에서는 $\eta < 2/4 = 0.5$ 입니다.
+
+    5. 가장 느린 좌표는 $\lambda_{\min}$ 쪽입니다. $\eta < 2/\lambda_{\max}$ 이므로 $\eta\lambda_{\min} < 2/\kappa$ 이고, 공비는 $1 - 2/\kappa$ 보다 큽니다. $\kappa = 20$ 이면 공비가 $0.9$ 보다 큽니다.
+
+    6. $\eta = 0.4$ 로 확인합니다. $x_1$ 의 공비는 $1 - 0.4 \times 0.2 = 0.92$ 입니다. 20스텝 뒤에는 $-5 \times 0.92^{20} = -5 \times 0.189 = -0.94$ 입니다.
+
+    **직관**: 경사 하강법 한 스텝은 오차를 일정 비율로 줄이는 축약 사상입니다. 학습률은 가장 가파른 방향에 맞춰 정하므로, 완만한 방향은 조건수가 클수록 오래 걸립니다.
+
+    - **관련 기초 문서**: [조건수와 수치적 안정성](../../math/numerical-analysis/03-condition-number.md), [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [비선형 계, 평형점과 리아푸노프 안정성](../../math/differential-equations/06-nonlinear-stability.md)
+
 ### 뉴턴법과 전처리
 
 2차 항까지 쓰면 **뉴턴법(Newton's method)** 이 나옵니다. $f(\mathbf{x}+\boldsymbol{\epsilon}) \approx f(\mathbf{x}) + \boldsymbol{\epsilon}^\top \nabla f + \frac{1}{2}\boldsymbol{\epsilon}^\top \mathbf{H} \boldsymbol{\epsilon}$ 를 최소화하면 다음 갱신을 얻습니다.
@@ -137,6 +216,49 @@ $\eta=0.2$ 는 0.06에 도착하지만, $\eta=0.05$ 는 느리고 $\eta=1.1$ 은
 $$
 \mathbf{x} \leftarrow \mathbf{x} - \mathbf{H}^{-1} \nabla f(\mathbf{x})
 $$
+
+??? note "수식 배경과 전개: 2차 근사를 최소화해 뉴턴 스텝 얻기"
+    **기호와 배경**: 뉴턴법은 현재 점 주변을 이차 함수로 근사하고 그 이차 함수의 최솟값으로 한 번에 이동합니다.
+
+    - $\boldsymbol{\epsilon}$: 현재 점에서 움직일 변위입니다.
+    - $\nabla f$, $\mathbf{H}$: 현재 점의 기울기와 헤세 행렬입니다. $\mathbf{H}$ 는 대칭 행렬입니다.
+    - $m(\boldsymbol{\epsilon})$: 2차 근사 함수입니다.
+
+    **단계별 전개**:
+
+    1. 2차 근사를 변위의 함수로 씁니다.
+
+    $$
+    m(\boldsymbol{\epsilon}) = f(\mathbf{x}) + \boldsymbol{\epsilon}^\top\nabla f + \frac{1}{2}\boldsymbol{\epsilon}^\top\mathbf{H}\boldsymbol{\epsilon}
+    $$
+
+    2. $\boldsymbol{\epsilon}$ 으로 미분합니다. 1차 항은 $\nabla f$ 를, 대칭 행렬의 이차 형식은 $\mathbf{H}\boldsymbol{\epsilon}$ 을 남깁니다.
+
+    $$
+    \nabla_{\boldsymbol{\epsilon}}\,m = \nabla f + \mathbf{H}\boldsymbol{\epsilon}
+    $$
+
+    3. 0으로 두고 풉니다. $\mathbf{H}$ 가 양의 정부호이면 이 점이 $m$ 의 최솟값입니다.
+
+    $$
+    \nabla f + \mathbf{H}\boldsymbol{\epsilon} = \mathbf{0} \quad\Longrightarrow\quad \boldsymbol{\epsilon} = -\mathbf{H}^{-1}\nabla f
+    $$
+
+    4. 앞의 이차 함수에서는 $\nabla f = (0.2x_1,\ 4x_2)$ 이고 $\mathbf{H} = \mathrm{diag}(0.2, 4)$ 입니다. $\mathbf{H}^{-1}\nabla f = (x_1, x_2)$ 이므로 갱신 결과는 $\mathbf{x} - \mathbf{x} = \mathbf{0}$ 입니다. 2차 근사가 정확하므로 한 스텝에 끝납니다.
+
+    5. 1차원에서는 $x \leftarrow x - f'(x)/f''(x)$ 입니다. $f(x) = \cosh(0.5x)$ 이면 $f' = 0.5\sinh(0.5x)$, $f'' = 0.25\cosh(0.5x)$ 입니다.
+
+    $$
+    x \leftarrow x - 2\tanh(0.5x)
+    $$
+
+    $x_0 = 1$ 에서 $1 - 2 \times 0.4621 = 0.0758$ 입니다. 아래 표의 첫 값입니다.
+
+    6. 같은 점에서 경사 하강법($\eta = 1$)은 $1 - 0.5\sinh(0.5) = 1 - 0.2606 = 0.739$ 입니다.
+
+    **직관**: 경사 하강법은 기울기만 보고 정해진 보폭으로 움직입니다. 뉴턴법은 곡률로 보폭을 정합니다. 곡률이 큰 방향은 짧게, 작은 방향은 길게 움직입니다.
+
+    - **관련 기초 문서**: [헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md), [비선형 방정식과 뉴턴법](../../math/numerical-analysis/06-nonlinear-roots-newton.md), [제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 이차 함수에서는 한 스텝 만에 최솟값에 도착합니다. 위 예에서 $(-5,-2)$ 는 바로 $(0,0)$ 이 됩니다. $f(x)=\cosh(0.5x)$, $x_0=1$ 로 비교합니다.
 
@@ -178,6 +300,42 @@ $$
 $$
 E[R(\bar{\mathbf{x}})] - R^* \le \frac{r^2 + L^2 \sum_{t=1}^T \eta_t^2}{2\sum_{t=1}^T \eta_t}
 $$
+
+??? note "수식 배경과 전개: 고정 학습률을 대입해 $rL/\sqrt{T}$ 얻기"
+    **기호와 배경**: 상한의 우변은 학습률에 따라 달라집니다. 학습률을 상수로 두고 우변을 가장 작게 만드는 값을 찾습니다.
+
+    - $\eta_t = \eta$: 모든 스텝에서 같은 학습률입니다.
+    - $T$: 전체 스텝 수입니다.
+
+    **단계별 전개**:
+
+    1. 합을 계산합니다. $\sum_t \eta_t = T\eta$ 이고 $\sum_t \eta_t^2 = T\eta^2$ 입니다. 우변을 두 항으로 나눕니다.
+
+    $$
+    \frac{r^2 + L^2 T\eta^2}{2T\eta} = \frac{r^2}{2T\eta} + \frac{L^2\eta}{2}
+    $$
+
+    2. 두 항은 반대로 움직입니다. 첫 항은 시작점에서 최솟값까지 가는 비용이고 $\eta$ 가 클수록 작습니다. 둘째 항은 기울기 잡음의 비용이고 $\eta$ 가 클수록 큽니다.
+
+    3. $\eta$ 로 미분해 0으로 둡니다.
+
+    $$
+    -\frac{r^2}{2T\eta^2} + \frac{L^2}{2} = 0 \quad\Longrightarrow\quad \eta = \frac{r}{L\sqrt{T}}
+    $$
+
+    4. 이 값을 1단계 식에 넣습니다. 두 항이 같은 값이 됩니다.
+
+    $$
+    \frac{r^2}{2T}\cdot\frac{L\sqrt{T}}{r} + \frac{L^2}{2}\cdot\frac{r}{L\sqrt{T}} = \frac{rL}{2\sqrt{T}} + \frac{rL}{2\sqrt{T}} = \frac{rL}{\sqrt{T}}
+    $$
+
+    5. $r = 1$, $L = 2$, $T = 100$ 이면 $\eta = 1/(2 \times 10) = 0.05$ 이고 상한은 $2/10 = 0.2$ 입니다.
+
+    6. 목표 오차 $\varepsilon$ 에 필요한 스텝 수는 $rL/\sqrt{T} = \varepsilon$ 을 풀어 $T = (rL/\varepsilon)^2$ 입니다. 오차를 10분의 1로 줄이려면 스텝이 100배 필요합니다.
+
+    **직관**: 고정 학습률은 "빨리 다가가기"와 "덜 흔들리기"를 맞바꿉니다. 두 비용이 같아지는 지점이 최선이고, 그 값은 스텝 수의 제곱근에 반비례합니다.
+
+    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md)
 
 $\eta = r/(L\sqrt{T})$ 로 고정하면 우변은 $rL/\sqrt{T}$ 가 됩니다. 수렴 속도는 $O(1/\sqrt{T})$ 입니다. $r=1$, $L=2$ 이면 $T=100$ 에서 상한은 $0.2$ 이고 $T=10000$ 에서 $0.02$ 입니다. 스텝을 100배 늘려야 오차 상한이 10분의 1로 줄어듭니다.
 
@@ -259,6 +417,49 @@ $\beta=0$ 이면 일반 경사 하강법입니다. 조건수가 나쁜 이차 �
 ### 이차 함수에서의 분석
 
 볼록 이차 함수는 헤세 행렬의 고유벡터 좌표로 바꾸면 좌표별로 분리됩니다. 따라서 스칼라 함수 $f(x) = \frac{\lambda}{2}x^2$ 만 분석하면 충분합니다. 경사 하강법은 $0 < \eta\lambda < 2$ 에서 수렴합니다. 모멘텀은 $0 < \eta\lambda < 2 + 2\beta$ 에서 수렴합니다. 위 예의 $x_2$ 좌표는 $\eta\lambda = 0.6 \times 4 = 2.4$ 입니다. 경사 하강법의 한계 2는 넘고, $\beta=0.5$ 모멘텀의 한계 3 안에는 있습니다. 모멘텀은 안정하게 쓸 수 있는 학습률의 범위를 넓힙니다.
+
+??? note "수식 배경과 전개: 모멘텀의 수렴 범위 $0 < \eta\lambda < 2 + 2\beta$ 의 유도"
+    **기호와 배경**: 본문은 수렴 범위를 결과만 적었습니다. 속도 변수를 소거하면 $x$ 만의 2차 점화식이 되고, 그 특성 방정식의 근이 수렴을 정합니다.
+
+    - $f(x) = \frac{\lambda}{2}x^2$ 이므로 기울기는 $\lambda x$ 입니다.
+    - 모멘텀: $v_t = \beta v_{t-1} + \lambda x_{t-1}$, $x_t = x_{t-1} - \eta v_t$
+    - $z$: 한 스텝마다 $x$ 에 곱해지는 배율입니다. 복소수일 수 있습니다.
+
+    **단계별 전개**:
+
+    1. 둘째 식에서 $\eta v_t = x_{t-1} - x_t$ 입니다. 첫 식에 $\eta$ 를 곱하고 $\eta v_t$ 와 $\eta v_{t-1}$ 을 이 관계로 바꿉니다.
+
+    $$
+    x_{t-1} - x_t = \beta\,(x_{t-2} - x_{t-1}) + \eta\lambda\,x_{t-1}
+    $$
+
+    2. $x_t$ 로 정리하면 직전 두 값으로 다음 값을 정하는 점화식입니다.
+
+    $$
+    x_t = (1 + \beta - \eta\lambda)\,x_{t-1} - \beta\,x_{t-2}
+    $$
+
+    3. $x_t = z^t$ 꼴의 해를 넣고 $z^{t-2}$ 로 나누면 특성 방정식입니다. 좌변을 $p(z)$ 라고 부릅니다.
+
+    $$
+    p(z) = z^2 - (1 + \beta - \eta\lambda)\,z + \beta = 0
+    $$
+
+    4. 두 근의 절댓값이 모두 1보다 작으면 $x_t$ 가 0으로 수렴합니다. 두 근의 곱은 상수항 $\beta$ 입니다. 근이 복소수이면 두 근은 켤레이므로 $|z|^2 = \beta < 1$ 입니다. 이 경우는 항상 수렴합니다.
+
+    5. 근이 실수인 경우입니다. $p$ 는 아래로 볼록한 포물선입니다. $p(1) > 0$ 이고 $p(-1) > 0$ 이면 구간 $(-1, 1)$ 안의 근은 0개 또는 2개입니다. 두 근의 곱이 $\beta < 1$ 이므로 적어도 하나는 구간 안에 있습니다. 따라서 둘 다 구간 안에 있습니다.
+
+    $$
+    p(1) = \eta\lambda > 0, \qquad p(-1) = 2 + 2\beta - \eta\lambda > 0
+    $$
+
+    6. 두 조건을 합치면 $0 < \eta\lambda < 2 + 2\beta$ 입니다. $\beta = 0$ 이면 경사 하강법의 범위 $0 < \eta\lambda < 2$ 입니다.
+
+    7. 본문의 $x_2$ 좌표로 확인합니다. $\eta\lambda = 2.4$, $\beta = 0.5$ 이면 $p(z) = z^2 + 0.9z + 0.5$ 입니다. 판별식 $0.81 - 2 < 0$ 이므로 근은 복소수이고 $|z| = \sqrt{0.5} \approx 0.707$ 입니다. 스텝마다 크기가 약 0.707배로 줄어듭니다.
+
+    **직관**: 모멘텀은 직전 이동을 기억하는 2차 점화식입니다. 진동하는 방향에서는 직전 이동이 다음 기울기와 반대 부호라서 서로 상쇄됩니다. 그만큼 더 큰 학습률을 견딥니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [비선형 계, 평형점과 리아푸노프 안정성](../../math/differential-equations/06-nonlinear-stability.md)
 
 ## 7. Adagrad
 

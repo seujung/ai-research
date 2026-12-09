@@ -58,6 +58,38 @@ $$
 (x, y, z) = (\sin\theta \cos\varphi,\; \sin\theta \sin\varphi,\; \cos\theta)
 $$
 
+??? note "수식 배경과 전개: 직교하는 두 상태가 블로흐 구의 정반대 점에 놓이는 이유"
+    **기호와 배경**: 블로흐 구에서 점 $(\theta, \varphi)$ 의 정반대 점은 $(\pi - \theta, \varphi + \pi)$ 입니다. 이 두 점에 대응하는 상태의 내적이 $0$ 임을 확인합니다.
+
+    - $\lvert \psi \rangle = \cos\frac{\theta}{2}\lvert 0 \rangle + e^{i\varphi}\sin\frac{\theta}{2}\lvert 1 \rangle$: 점 $(\theta, \varphi)$ 의 상태입니다.
+    - $\lvert \psi_\perp \rangle$: 정반대 점 $(\pi - \theta, \varphi + \pi)$ 의 상태입니다.
+
+    **단계별 전개**:
+
+    1. 정반대 점의 각도를 대입합니다. $\cos\frac{\pi - \theta}{2} = \sin\frac{\theta}{2}$, $\sin\frac{\pi - \theta}{2} = \cos\frac{\theta}{2}$, $e^{i(\varphi + \pi)} = -e^{i\varphi}$ 입니다.
+
+    $$
+    \lvert \psi_\perp \rangle = \sin\frac{\theta}{2}\lvert 0 \rangle - e^{i\varphi}\cos\frac{\theta}{2}\lvert 1 \rangle
+    $$
+
+    2. 내적을 구합니다. 브라 쪽의 $e^{i\varphi}$ 는 켤레 $e^{-i\varphi}$ 가 되어 켓 쪽의 $e^{i\varphi}$ 와 상쇄됩니다.
+
+    $$
+    \langle \psi \mid \psi_\perp \rangle = \cos\frac{\theta}{2}\sin\frac{\theta}{2} - e^{-i\varphi} e^{i\varphi}\sin\frac{\theta}{2}\cos\frac{\theta}{2} = 0
+    $$
+
+    3. 좌표 $z = \cos\theta$ 는 계산 기저 측정 확률과 이어집니다. 반각 공식 $\cos^2\frac{\theta}{2} = \frac{1 + \cos\theta}{2}$ 를 씁니다.
+
+    $$
+    p(0) = \cos^2\frac{\theta}{2} = \frac{1 + z}{2}, \qquad p(1) = \sin^2\frac{\theta}{2} = \frac{1 - z}{2}
+    $$
+
+    4. 적도 위의 $\lvert + \rangle$ 는 $z = 0$ 이므로 $p(0) = p(1) = \frac{1}{2}$ 입니다. 북극 $\lvert 0 \rangle$ 은 $z = 1$ 이므로 $p(0) = 1$ 입니다.
+
+    **직관**: 상태 벡터 공간에서 직교는 $90^\circ$ 이지만 블로흐 구에서는 $180^\circ$ 입니다. 각도를 절반으로 쓰는 $\theta/2$ 가 이 두 배 차이를 맞춥니다.
+
+    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+
 | 상태 | $(\theta, \varphi)$ | 블로흐 좌표 $(x, y, z)$ | 위치 |
 | --- | --- | --- | --- |
 | $\lvert 0 \rangle$ | $(0, \text{임의})$ | $(0, 0, 1)$ | 북극 ($+z$) |
@@ -174,6 +206,44 @@ p(i) = \langle \psi \rvert P_i \lvert \psi \rangle, \qquad
 \lvert \psi' \rangle = \frac{P_i\lvert \psi \rangle}{\sqrt{p(i)}}
 $$
 
+??? note "수식 배경과 전개: 사영 측정의 확률이 합 $1$ 이 되고 측정 후 상태가 단위 벡터인 이유"
+    **기호와 배경**: 측정 규칙이 확률 분포를 주려면 $p(i) \ge 0$ 이고 합이 $1$ 이어야 합니다. 사영 연산자의 세 조건이 이를 보장합니다.
+
+    - $P_i^\dagger = P_i$, $P_i^2 = P_i$: 사영 연산자의 정의입니다. 두 조건을 합치면 $P_i^\dagger P_i = P_i$ 입니다.
+    - $\sum_i P_i = I$: 사영 연산자들이 전체 공간을 빠짐없이 나눈다는 조건입니다.
+
+    **단계별 전개**:
+
+    1. 사영된 벡터 $P_i\lvert \psi \rangle$ 의 노름 제곱이 곧 확률입니다. 노름 제곱이므로 음이 아닙니다.
+
+    $$
+    \lVert P_i\lvert \psi \rangle \rVert^2 = \langle \psi \rvert P_i^\dagger P_i \lvert \psi \rangle = \langle \psi \rvert P_i \lvert \psi \rangle = p(i) \ge 0
+    $$
+
+    2. 모든 결과에 대해 더하면 합 기호가 안으로 들어가 항등 연산자가 됩니다.
+
+    $$
+    \sum_i p(i) = \langle \psi \rvert \left(\sum_i P_i\right) \lvert \psi \rangle = \langle \psi \mid \psi \rangle = 1
+    $$
+
+    3. 측정 후 상태는 사영된 벡터를 그 노름 $\sqrt{p(i)}$ 로 나눈 것입니다. 따라서 길이가 $1$ 입니다.
+
+    $$
+    \langle \psi' \mid \psi' \rangle = \frac{\langle \psi \rvert P_i^\dagger P_i \lvert \psi \rangle}{p(i)} = \frac{p(i)}{p(i)} = 1
+    $$
+
+    4. 앞의 손계산 예에 적용합니다. 첫째 큐비트가 $0$ 인 부분 공간의 사영 연산자는 $P_0 = \lvert 0 \rangle\langle 0 \rvert \otimes I$ 입니다.
+
+    $$
+    P_0\lvert \psi \rangle = \frac{1}{\sqrt{11}}\lvert 00 \rangle + \sqrt{\frac{5}{11}}\lvert 01 \rangle, \qquad p(0) = \frac{1}{11} + \frac{5}{11} = \frac{6}{11}
+    $$
+
+    5. $\sqrt{6/11}$ 으로 나누면 본문의 붕괴 상태 $\lvert 0 \rangle\left(\frac{1}{\sqrt{6}}\lvert 0 \rangle + \sqrt{\frac{5}{6}}\lvert 1 \rangle\right)$ 가 나옵니다.
+
+    **직관**: 사영 측정은 상태 벡터를 서로 직교하는 부분 공간 성분으로 나눕니다. 피타고라스 정리에 따라 각 성분 길이의 제곱을 모두 더하면 전체 길이의 제곱 $1$ 이 됩니다.
+
+    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [확률 모형](../../math/probability/01-probability-models.md)
+
 물리 관측량은 에르미트 연산자 $M$ 으로 나타납니다. 스펙트럼 분해 $M = \sum_i m_i P_i$ 에서 실수 고유값 $m_i$ 가 측정값이고, $P_i$ 가 그 고유 공간으로의 사영 연산자입니다. 측정 기댓값은 다음과 같습니다.
 
 $$
@@ -207,6 +277,46 @@ $$
 
 서로 다른 앙상블이라도 밀도 행렬 $\rho$ 가 같으면 모든 측정 통계가 같습니다. 예를 들어 $\{(\lvert 0 \rangle, 1/2), (\lvert 1 \rangle, 1/2)\}$ 과 $\{(\lvert + \rangle, 1/2), (\lvert - \rangle, 1/2)\}$ 는 둘 다 $\rho = \frac{1}{2}I$ 로 구별할 수 없는 **완전 혼합 상태**입니다.
 
+??? note "수식 배경과 전개: 측정 확률 $p(m) = \mathrm{Tr}(P_m \rho)$ 의 유도와 두 앙상블의 동일성"
+    **기호와 배경**: 혼합 상태에는 불확실성이 두 겹으로 있습니다. 어떤 순수 상태가 준비되었는지 모르고, 그 상태를 측정한 결과도 확률적입니다.
+
+    - $p_i$: 순수 상태 $\lvert \psi_i \rangle$ 가 준비되었을 확률입니다.
+    - $\langle \psi_i \rvert P_m \lvert \psi_i \rangle$: $\lvert \psi_i \rangle$ 가 준비되었을 때 결과 $m$ 이 나올 조건부 확률입니다.
+    - $\mathrm{Tr}(A\lvert \psi \rangle\langle \psi \rvert) = \langle \psi \rvert A \lvert \psi \rangle$: 2장의 대각합 항등식에 연산자 $A$ 를 끼운 형태입니다.
+
+    **단계별 전개**:
+
+    1. 전확률 법칙에 따라 준비 확률과 조건부 확률을 곱해 모두 더합니다.
+
+    $$
+    p(m) = \sum_i p_i \,\langle \psi_i \rvert P_m \lvert \psi_i \rangle
+    $$
+
+    2. 각 항을 대각합으로 바꿉니다.
+
+    $$
+    p(m) = \sum_i p_i \,\mathrm{Tr}\left(P_m \lvert \psi_i \rangle\langle \psi_i \rvert\right)
+    $$
+
+    3. 대각합은 선형이므로 합과 계수 $p_i$ 를 안으로 넣습니다. 괄호 안이 $\rho$ 가 됩니다.
+
+    $$
+    p(m) = \mathrm{Tr}\left(P_m \sum_i p_i \lvert \psi_i \rangle\langle \psi_i \rvert\right) = \mathrm{Tr}(P_m \rho)
+    $$
+
+    4. 확률이 $\rho$ 에만 의존하므로 $\rho$ 가 같은 앙상블은 구별되지 않습니다. 두 앙상블의 $\rho$ 를 항등 연산자 분해로 계산합니다.
+
+    $$
+    \frac{1}{2}\lvert 0 \rangle\langle 0 \rvert + \frac{1}{2}\lvert 1 \rangle\langle 1 \rvert = \frac{1}{2}I, \qquad
+    \frac{1}{2}\lvert + \rangle\langle + \rvert + \frac{1}{2}\lvert - \rangle\langle - \rvert = \frac{1}{2}I
+    $$
+
+    5. $\rho = \frac{1}{2}I$ 이면 어떤 기저 $\{\lvert \phi_0 \rangle, \lvert \phi_1 \rangle\}$ 로 측정해도 $p(m) = \frac{1}{2}\langle \phi_m \mid \phi_m \rangle = \frac{1}{2}$ 입니다.
+
+    **직관**: 밀도 연산자는 준비 과정의 세부 사항 가운데 측정 통계에 영향을 주는 부분만 남긴 요약입니다.
+
+    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [기댓값](../../math/probability/03-expectation.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+
 ### 혼합 상태와 블로흐 벡터
 
 모든 1큐비트 밀도 연산자는 파울리 기저 $\{I, X, Y, Z\}$ 로 전개할 수 있습니다. $X, Y, Z$ 의 대각합이 $0$ 이고 $\mathrm{Tr}(\rho) = 1$ 이므로 $I$ 의 계수는 항상 $1/2$ 입니다.
@@ -217,6 +327,46 @@ $$
 $$
 
 고유값은 $\frac{1 \pm \lvert \mathbf{r} \rvert}{2}$ 이므로 양의 준정부호 조건은 $\lvert \mathbf{r} \rvert \le 1$ 입니다. 순수 상태는 구면($\lvert \mathbf{r} \rvert = 1$), 혼합 상태는 **블로흐 구 내부**($\lvert \mathbf{r} \rvert < 1$)에 놓이며 순수도는 $\mathrm{Tr}(\rho^2) = \frac{1 + \lvert \mathbf{r} \rvert^2}{2}$ 입니다.
+
+??? note "수식 배경과 전개: 블로흐 벡터에서 고유값 $\frac{1 \pm \lvert \mathbf{r} \rvert}{2}$ 과 순수도를 구하는 과정"
+    **기호와 배경**: $2 \times 2$ 행렬의 두 고유값은 대각합과 행렬식만으로 정해집니다. 고유값의 합이 대각합이고 곱이 행렬식입니다.
+
+    - $\lvert \mathbf{r} \rvert^2 = r_x^2 + r_y^2 + r_z^2$: 블로흐 벡터 길이의 제곱입니다.
+    - $\lambda_+, \lambda_-$: $\rho$ 의 두 고유값입니다.
+
+    **단계별 전개**:
+
+    1. 대각합은 대각 성분의 합입니다.
+
+    $$
+    \lambda_+ + \lambda_- = \mathrm{Tr}(\rho) = \frac{(1 + r_z) + (1 - r_z)}{2} = 1
+    $$
+
+    2. 행렬식을 구합니다. 앞의 계수 $\frac{1}{2}$ 이 두 번 곱해져 $\frac{1}{4}$ 이 됩니다. $(r_x - i r_y)(r_x + i r_y) = r_x^2 + r_y^2$ 입니다.
+
+    $$
+    \lambda_+ \lambda_- = \det\rho = \frac{(1 + r_z)(1 - r_z) - (r_x^2 + r_y^2)}{4} = \frac{1 - \lvert \mathbf{r} \rvert^2}{4}
+    $$
+
+    3. 합이 $1$ 이고 곱이 $\frac{1 - \lvert \mathbf{r} \rvert^2}{4}$ 인 두 수는 이차방정식 $\lambda^2 - \lambda + \frac{1 - \lvert \mathbf{r} \rvert^2}{4} = 0$ 의 근입니다.
+
+    $$
+    \lambda_\pm = \frac{1 \pm \sqrt{1 - (1 - \lvert \mathbf{r} \rvert^2)}}{2} = \frac{1 \pm \lvert \mathbf{r} \rvert}{2}
+    $$
+
+    4. 작은 고유값 $\lambda_- = \frac{1 - \lvert \mathbf{r} \rvert}{2}$ 가 음이 아니려면 $\lvert \mathbf{r} \rvert \le 1$ 이어야 합니다.
+
+    5. $\rho^2$ 의 고유값은 $\lambda_\pm^2$ 이므로 순수도는 두 제곱의 합입니다.
+
+    $$
+    \mathrm{Tr}(\rho^2) = \frac{(1 + \lvert \mathbf{r} \rvert)^2 + (1 - \lvert \mathbf{r} \rvert)^2}{4} = \frac{1 + \lvert \mathbf{r} \rvert^2}{2}
+    $$
+
+    6. $\mathbf{r} = (-\frac{1}{3}, 0, 0)$ 이면 고유값은 $\frac{2}{3}, \frac{1}{3}$ 이고 순수도는 $\frac{1 + 1/9}{2} = \frac{5}{9}$ 입니다. 아래 그림의 값과 같습니다.
+
+    **직관**: 블로흐 벡터의 길이는 상태가 얼마나 순수한지를 나타냅니다. 길이가 $1$ 이면 고유값이 $1, 0$ 인 순수 상태이고, 길이가 $0$ 이면 고유값이 $\frac{1}{2}, \frac{1}{2}$ 인 완전 혼합 상태입니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
 
 <figure markdown>
 ![블로흐 구 내부의 혼합 상태와 순수도 곡선](images/03-bloch-mixed.png)

@@ -40,6 +40,42 @@ $$
 중간에 측정을 넣은 고전 확률 합산은 $\sum_{j=0}^3 (1/4)(1/4) = 4/16 = 0.25$ 입니다.
 반면 중간 측정이 없는 양자 계산은 $\lvert \frac{1}{4} - \frac{1}{4} + \frac{1}{4} - \frac{1}{4} \rvert^2 = 0$ 으로 상쇄 간섭을 일으킵니다. 만약 $\beta_{j,3}$ 이 모두 $+1/2$ 이면 $\lvert 1/4 + 1/4 + 1/4 + 1/4 \rvert^2 = 1.0$ 으로 보강 간섭을 일으킵니다.
 
+??? note "수식 배경과 전개: 두 확률 공식의 차이는 교차항의 합"
+    **기호와 배경**: 경로 $j$ 의 진폭을 $a_j = \alpha_{0,j}\beta_{j,3}$ 라 둡니다. 고전 공식은 $\sum_j \lvert a_j \rvert^2$ 이고 양자 공식은 $\left\lvert \sum_j a_j \right\rvert^2$ 입니다.
+
+    - $a_j^*$: $a_j$ 의 켤레 복소수입니다. $\lvert z \rvert^2 = z^* z$ 입니다.
+    - $\sum_{j \neq k}$: 서로 다른 두 경로의 순서쌍 $(j, k)$ 전체에 대한 합입니다. 경로가 $4$ 개이면 순서쌍은 $4 \times 3 = 12$ 개입니다.
+
+    **단계별 전개**:
+
+    1. 합의 절댓값 제곱을 이중 합으로 전개합니다.
+
+    $$
+    \left\lvert \sum_j a_j \right\rvert^2 = \left(\sum_j a_j^*\right)\left(\sum_k a_k\right) = \sum_{j,k} a_j^* a_k
+    $$
+
+    2. $j = k$ 인 항과 $j \neq k$ 인 항으로 나눕니다. 앞부분이 고전 확률이고 뒷부분이 간섭 항입니다.
+
+    $$
+    \left\lvert \sum_j a_j \right\rvert^2 = \sum_j \lvert a_j \rvert^2 + \sum_{j \neq k} a_j^* a_k
+    $$
+
+    3. 본문의 예에서 모든 $\beta_{j,3} = +\frac{1}{2}$ 이면 $a_j = \frac{1}{4}$ 입니다. 교차항 $12$ 개가 모두 $+\frac{1}{16}$ 입니다.
+
+    $$
+    \frac{4}{16} + \frac{12}{16} = 1
+    $$
+
+    4. $\beta_{j,3} = \left(\frac{1}{2}, -\frac{1}{2}, \frac{1}{2}, -\frac{1}{2}\right)$ 이면 $a_j = \left(\frac{1}{4}, -\frac{1}{4}, \frac{1}{4}, -\frac{1}{4}\right)$ 입니다. 부호가 같은 순서쌍은 $4$ 개, 부호가 다른 순서쌍은 $8$ 개입니다.
+
+    $$
+    \frac{4}{16} + \frac{4}{16} - \frac{8}{16} = 0
+    $$
+
+    **직관**: 중간 측정은 교차항을 지우는 연산입니다. 어느 경로를 지났는지 기록이 남으면 서로 다른 경로의 진폭이 더는 만나지 못합니다.
+
+    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 <figure markdown>
 ![고전 확률 합산과 양자 진폭 간섭 비교](images/06-prob-vs-quantum.png)
 <figcaption markdown>
@@ -86,18 +122,22 @@ $f(0) \oplus f(1) = 0$ 이면 $f(0)=f(1)$ 인 **상수**(constant) 함수이고,
 
 1. 초기 상태: $\lvert \psi_0 \rangle = \lvert 0 \rangle\lvert - \rangle$ (여기서 $\lvert - \rangle = H\lvert 1 \rangle$).
 2. 첫째 큐비트에 아다마르 $H$ 적용:
-   $$
-   \lvert \psi_1 \rangle = \frac{\lvert 0 \rangle + \lvert 1 \rangle}{\sqrt{2}}\lvert - \rangle
-   $$
+
+    $$
+    \lvert \psi_1 \rangle = \frac{\lvert 0 \rangle + \lvert 1 \rangle}{\sqrt{2}}\lvert - \rangle
+    $$
+
 3. 오라클 $U_f$ 적용 (위상 킥백):
-   $$
-   \lvert \psi_2 \rangle = \frac{(-1)^{f(0)}\lvert 0 \rangle + (-1)^{f(1)}\lvert 1 \rangle}{\sqrt{2}}\lvert - \rangle
-   = (-1)^{f(0)}\,\frac{\lvert 0 \rangle + (-1)^{f(0)\oplus f(1)}\lvert 1 \rangle}{\sqrt{2}}\lvert - \rangle
-   $$
-   여기서 $(-1)^{f(1)} = (-1)^{f(0)} (-1)^{f(0)\oplus f(1)}$ 을 이용했습니다.
+
+    $$
+    \lvert \psi_2 \rangle = \frac{(-1)^{f(0)}\lvert 0 \rangle + (-1)^{f(1)}\lvert 1 \rangle}{\sqrt{2}}\lvert - \rangle
+    = (-1)^{f(0)}\,\frac{\lvert 0 \rangle + (-1)^{f(0)\oplus f(1)}\lvert 1 \rangle}{\sqrt{2}}\lvert - \rangle
+    $$
+
+    여기서 $(-1)^{f(1)} = (-1)^{f(0)} (-1)^{f(0)\oplus f(1)}$ 을 이용했습니다.
 4. 첫째 큐비트에 $H$ 적용 후 측정:
-   - **상수 함수**($f(0)\oplus f(1) = 0$)이면 첫째 큐비트가 $(-1)^{f(0)}\lvert + \rangle$ 이므로 $H$ 를 거치면 $(-1)^{f(0)}\lvert 0 \rangle$ 이 되어 측정값이 항상 `0` 입니다.
-   - **균형 함수**($f(0)\oplus f(1) = 1$)이면 첫째 큐비트가 $(-1)^{f(0)}\lvert - \rangle$ 이므로 $H$ 를 거치면 $(-1)^{f(0)}\lvert 1 \rangle$ 이 되어 측정값이 항상 `1` 입니다.
+    - **상수 함수**($f(0)\oplus f(1) = 0$)이면 첫째 큐비트가 $(-1)^{f(0)}\lvert + \rangle$ 이므로 $H$ 를 거치면 $(-1)^{f(0)}\lvert 0 \rangle$ 이 되어 측정값이 항상 `0` 입니다.
+    - **균형 함수**($f(0)\oplus f(1) = 1$)이면 첫째 큐비트가 $(-1)^{f(0)}\lvert - \rangle$ 이므로 $H$ 를 거치면 $(-1)^{f(0)}\lvert 1 \rangle$ 이 되어 측정값이 항상 `1` 입니다.
 
 네 가지 가능한 1비트 함수($f \equiv 0$, $f \equiv 1$, 항등 $f(x)=x$, 부정 $f(x)=1-x$) 모두에서 첫째 큐비트 측정값이 정확히 $f(0) \oplus f(1)$ 입니다.
 
@@ -123,6 +163,48 @@ H^{\otimes n}\lvert x \rangle
 $$
 
 여기서 $x \cdot z = x_1 z_1 \oplus \dots \oplus x_n z_n$ 은 비트 내적의 법 2 합입니다. 특히 $x = 0\dots 0$ 이면 $H^{\otimes n}\lvert 0 \rangle^{\otimes n} = \frac{1}{\sqrt{2^n}}\sum_{x \in \{0,1\}^n}\lvert x \rangle$ 로 균등 중첩을 만듭니다.
+
+??? note "수식 배경과 전개: 부호 합 $\sum_z (-1)^{x \cdot z}$ 의 값과 $H^{\otimes n}$ 의 직교성"
+    **기호와 배경**: 도이치-조자와 사이먼 알고리즘의 상쇄는 모두 부호 합 하나에서 나옵니다. $x$ 가 $0\dots 0$ 일 때만 합이 살아남습니다.
+
+    - $x \cdot z = x_1 z_1 + \dots + x_n z_n$: 비트 내적입니다. $(-1)$ 의 지수에서는 짝수인지 홀수인지만 중요하므로 법 2 합과 같습니다.
+    - $\delta_{x,w}$: $x = w$ 이면 $1$, 아니면 $0$ 입니다.
+
+    **단계별 전개**:
+
+    1. 한 큐비트 공식을 확인합니다. $x_k = 0$ 이면 두 부호가 모두 $+$ 이고, $x_k = 1$ 이면 $z_k = 1$ 항만 $-$ 입니다.
+
+    $$
+    H\lvert 0 \rangle = \frac{\lvert 0 \rangle + \lvert 1 \rangle}{\sqrt{2}}, \qquad H\lvert 1 \rangle = \frac{\lvert 0 \rangle - \lvert 1 \rangle}{\sqrt{2}}
+    $$
+
+    2. $n = 2$, $x = 10$ 이면 $x \cdot z = z_1$ 입니다. $z_1 = 1$ 인 두 항에 $-$ 가 붙습니다.
+
+    $$
+    H^{\otimes 2}\lvert 10 \rangle = \frac{1}{2}\left(\lvert 00 \rangle + \lvert 01 \rangle - \lvert 10 \rangle - \lvert 11 \rangle\right)
+    $$
+
+    3. 부호 합은 비트마다 인수분해됩니다. 각 인수는 $x_k = 0$ 이면 $2$ 이고 $x_k = 1$ 이면 $0$ 입니다.
+
+    $$
+    \sum_{z \in \{0,1\}^n} (-1)^{x \cdot z} = \prod_{k=1}^n \left(1 + (-1)^{x_k}\right)
+    $$
+
+    4. 따라서 인수 가운데 하나라도 $0$ 이면 전체가 $0$ 입니다.
+
+    $$
+    \sum_{z \in \{0,1\}^n} (-1)^{x \cdot z} = 2^n\, \delta_{x,\,0\dots 0}
+    $$
+
+    5. $H^{\otimes n}$ 을 두 번 적용합니다. $(-1)^{x \cdot z}(-1)^{w \cdot z} = (-1)^{(x \oplus w) \cdot z}$ 이므로 4번 식에서 $w = x$ 인 항만 남습니다.
+
+    $$
+    H^{\otimes n} H^{\otimes n}\lvert x \rangle = \frac{1}{2^n}\sum_{w} \left(\sum_{z} (-1)^{(x \oplus w) \cdot z}\right)\lvert w \rangle = \lvert x \rangle
+    $$
+
+    **직관**: $H^{\otimes n}$ 은 비트마다 크기 $2$ 인 푸리에 변환을 적용하는 연산입니다. 실제로 크기 $2$ 인 이산 푸리에 변환 행렬에 $\frac{1}{\sqrt{2}}$ 을 곱하면 $H$ 가 됩니다.
+
+    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
 
 ### 회로 상태 추적
 
@@ -178,26 +260,32 @@ $$
 초기 상태 $\lvert 0 \rangle^{\otimes n}\lvert 0 \rangle^{\otimes n}$ 에서 회로의 각 단계를 따라갑니다.
 
 1. 첫째 레지스터에 $H^{\otimes n}$, 이어서 $U_f$ 적용:
-   $$
-   \lvert \psi_2 \rangle = \frac{1}{\sqrt{2^n}}\sum_{x \in \{0,1\}^n} \lvert x \rangle\lvert f(x) \rangle
-   $$
-   $s \neq 0$ 이면 $\{0,1\}^n$ 은 $2^{n-1}$ 개의 쌍 $\{x, x \oplus s\}$ 로 분할됩니다. 각 쌍의 대표자 집합을 $I$ 라 하면 위 상태는 다음과 같이 묶입니다.
-   $$
-   \lvert \psi_2 \rangle = \frac{1}{\sqrt{2^{n-1}}}\sum_{x \in I} \left(\frac{\lvert x \rangle + \lvert x \oplus s \rangle}{\sqrt{2}}\right)\lvert f(x) \rangle
-   $$
+
+    $$
+    \lvert \psi_2 \rangle = \frac{1}{\sqrt{2^n}}\sum_{x \in \{0,1\}^n} \lvert x \rangle\lvert f(x) \rangle
+    $$
+
+    $s \neq 0$ 이면 $\{0,1\}^n$ 은 $2^{n-1}$ 개의 쌍 $\{x, x \oplus s\}$ 로 분할됩니다. 각 쌍의 대표자 집합을 $I$ 라 하면 위 상태는 다음과 같이 묶입니다.
+
+    $$
+    \lvert \psi_2 \rangle = \frac{1}{\sqrt{2^{n-1}}}\sum_{x \in I} \left(\frac{\lvert x \rangle + \lvert x \oplus s \rangle}{\sqrt{2}}\right)\lvert f(x) \rangle
+    $$
+
 2. 둘째 레지스터를 측정해 어떤 값 $f(x_0)$ 을 얻으면(실제 실행에서는 생략 가능하며 부분 대각합과 같습니다), 첫째 레지스터는 $\frac{1}{\sqrt{2}}(\lvert x_0 \rangle + \lvert x_0 \oplus s \rangle)$ 로 붕괴합니다.
 3. 첫째 레지스터에 $H^{\otimes n}$ 적용 (Exercise 6.5.1):
-   $$
-   \begin{aligned}
-   H^{\otimes n}\left(\frac{\lvert x_0 \rangle + \lvert x_0 \oplus s \rangle}{\sqrt{2}}\right)
-   &= \frac{1}{\sqrt{2^{n+1}}}\sum_{w \in \{0,1\}^n} \left((-1)^{x_0 \cdot w} + (-1)^{(x_0 \oplus s)\cdot w}\right)\lvert w \rangle \\
-   &= \frac{1}{\sqrt{2^{n+1}}}\sum_{w \in \{0,1\}^n} (-1)^{x_0 \cdot w}\left(1 + (-1)^{s \cdot w}\right)\lvert w \rangle
-   \end{aligned}
-   $$
-   - $s \cdot w \equiv 1 \pmod 2$ 이면 $1 + (-1)^1 = 0$ 이므로 상쇄되어 사라집니다.
-   - $s \cdot w \equiv 0 \pmod 2$ 이면 $1 + (-1)^0 = 2$ 가 남아 진폭이 $\frac{2}{\sqrt{2^{n+1}}} = \frac{1}{\sqrt{2^{n-1}}}$ 이 됩니다.
 
-   따라서 $s^\perp = \{w \in \{0,1\}^n \mid s \cdot w \equiv 0 \pmod 2\}$ 라 두면, 상태는 $\frac{1}{\sqrt{2^{n-1}}}\sum_{w \in s^\perp}(-1)^{x_0\cdot w}\lvert w \rangle$ 이고, 측정하면 $s^\perp$ 위의 원소 $w_i$ 하나가 **균등 확률** $1/2^{n-1}$ 로 관측됩니다.
+    $$
+    \begin{aligned}
+    H^{\otimes n}\left(\frac{\lvert x_0 \rangle + \lvert x_0 \oplus s \rangle}{\sqrt{2}}\right)
+    &= \frac{1}{\sqrt{2^{n+1}}}\sum_{w \in \{0,1\}^n} \left((-1)^{x_0 \cdot w} + (-1)^{(x_0 \oplus s)\cdot w}\right)\lvert w \rangle \\
+    &= \frac{1}{\sqrt{2^{n+1}}}\sum_{w \in \{0,1\}^n} (-1)^{x_0 \cdot w}\left(1 + (-1)^{s \cdot w}\right)\lvert w \rangle
+    \end{aligned}
+    $$
+
+    - $s \cdot w \equiv 1 \pmod 2$ 이면 $1 + (-1)^1 = 0$ 이므로 상쇄되어 사라집니다.
+    - $s \cdot w \equiv 0 \pmod 2$ 이면 $1 + (-1)^0 = 2$ 가 남아 진폭이 $\frac{2}{\sqrt{2^{n+1}}} = \frac{1}{\sqrt{2^{n-1}}}$ 이 됩니다.
+
+    따라서 $s^\perp = \{w \in \{0,1\}^n \mid s \cdot w \equiv 0 \pmod 2\}$ 라 두면, 상태는 $\frac{1}{\sqrt{2^{n-1}}}\sum_{w \in s^\perp}(-1)^{x_0\cdot w}\lvert w \rangle$ 이고, 측정하면 $s^\perp$ 위의 원소 $w_i$ 하나가 **균등 확률** $1/2^{n-1}$ 로 관측됩니다.
 
 ### 손계산 예: $n=3$, $s = 101$ 복원하기
 
@@ -219,6 +307,47 @@ $$
 - **마르코프 부등식(Markov's inequality, Theorem A.1.1)**: 음이 아닌 확률 변수 $X$ 에 대해 $\Pr[X \ge c\,\mathbb{E}[X]] \le 1/c$. 기대 시간이 $T$ 인 알고리즘을 $3T$ 단계에서 중단하면 성공 확률이 $2/3$ 이상입니다.
 - **부분 공간 생성 표본 수(Theorem A.3.1)**: 차원이 $m$ 인 부분 공간 $H \le \mathbb{Z}_2^n$ 에서 무작위로 $m+4$ 개 표본을 뽑으면 $H$ 전체를 생성할 확률이 $\frac{7}{8} \cdot \frac{63}{64} \cdot \frac{15}{16} \cdot \frac{7}{8} > \frac{2}{3}$ 입니다($s^\perp$ 처럼 $m = n-1$ 이면 $n+3$ 개로 $2/3$ 이상).
 - **체르노프 부등식(Chernoff bound, Theorem A.1.3~A.1.4)**: 단일 실행의 성공 확률이 $p = \frac{1}{2} + \beta$ ($\beta > 0$)인 유계 오류 알고리즘을 $N$ 번 독립 실행해 다수결을 취하면, 오답을 낼 확률이 $\gamma^N$ ($\gamma = e^{-\beta^2 / (4(1+\beta))} < 1$)처럼 지수적으로 줄어듭니다. 오류 확률을 $\varepsilon$ 이하로 낮추는 데 $O(\log(1/\varepsilon))$ 회 반복으로 충분합니다.
+
+??? note "수식 배경과 전개: 마르코프 부등식의 증명과 체르노프 한계에서 반복 횟수 구하기"
+    **기호와 배경**: 마르코프 부등식은 기댓값만으로 큰 값이 나올 확률을 제한합니다. 체르노프 한계는 독립 반복의 오류 확률이 지수적으로 줄어든다고 말합니다.
+
+    - $X$: 음이 아닌 값을 갖는 확률 변수입니다. 여기서는 알고리즘의 실행 단계 수입니다.
+    - $\mathbb{E}[X] = \sum_x x \Pr[X = x]$: 기댓값입니다.
+    - $\gamma = e^{-\beta^2/(4(1+\beta))}$: 한 번 반복할 때마다 오류 한계에 곱해지는 수입니다.
+
+    **단계별 전개**:
+
+    1. 기준값 $a > 0$ 을 잡습니다. 기댓값의 합에서 $x \ge a$ 인 항만 남기면 값이 줄어듭니다. 버린 항이 음이 아니기 때문입니다.
+
+    $$
+    \mathbb{E}[X] = \sum_x x \Pr[X = x] \ge \sum_{x \ge a} x \Pr[X = x]
+    $$
+
+    2. 남은 항에서 $x$ 를 더 작은 값 $a$ 로 바꿉니다.
+
+    $$
+    \mathbb{E}[X] \ge a \sum_{x \ge a} \Pr[X = x] = a \Pr[X \ge a]
+    $$
+
+    3. $a = c\,\mathbb{E}[X]$ 를 넣고 양변을 $a$ 로 나눕니다.
+
+    $$
+    \Pr\left[X \ge c\,\mathbb{E}[X]\right] \le \frac{\mathbb{E}[X]}{c\,\mathbb{E}[X]} = \frac{1}{c}
+    $$
+
+    4. $c = 3$ 이면 실행이 $3T$ 단계를 넘길 확률이 $\frac{1}{3}$ 이하입니다. 따라서 $3T$ 단계 안에 끝날 확률은 $\frac{2}{3}$ 이상입니다.
+
+    5. 체르노프 한계 $\gamma^N \le \varepsilon$ 을 $N$ 에 대해 풉니다. 양변에 로그를 취하고 $\ln\gamma < 0$ 으로 나누면 부등호 방향이 바뀝니다.
+
+    $$
+    N \ln\gamma \le \ln\varepsilon \implies N \ge \frac{\ln(1/\varepsilon)}{\ln(1/\gamma)} = \frac{4(1+\beta)}{\beta^2}\ln\frac{1}{\varepsilon}
+    $$
+
+    6. $p = \frac{2}{3}$ 이면 $\beta = \frac{1}{6}$ 이고 $\frac{4(1+\beta)}{\beta^2} = \frac{4 \cdot 7/6}{1/36} = 168$ 입니다. 반복 횟수는 $\ln(1/\varepsilon)$ 에 비례합니다.
+
+    **직관**: 오류 확률을 $10$ 배 줄일 때마다 반복 횟수는 일정한 개수만 더 늘어납니다. 이 한계는 넉넉하게 잡은 값이어서 실제 오류 확률은 아래 그림처럼 더 빨리 줄어듭니다.
+
+    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [표본 분포와 극한](../../math/probability/04-sampling-limits.md)
 
 <figure markdown>
 ![체르노프 부등식과 반복 다수결에 따른 오류 확률 감쇠](images/06-chernoff-amplification.png)

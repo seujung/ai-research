@@ -53,6 +53,54 @@ $T \alpha = \lambda \alpha$ 를 만족하는 $\alpha \ne 0$ 을 **고유벡터**
 에르미트 행렬의 고유값은 실수이고, 다른 고유값의 고유벡터는 서로 수직이며, 고유벡터들은 공간 전체를 펼칩니다.
 이 세 성질이 양자역학에서 쓰는 전부입니다. 고유벡터를 새 기저로 잡으면 $T$ 는 대각 행렬이 됩니다. 이것이 **대각화**(diagonalization)입니다.
 
+??? note "수식 배경과 전개: 에르미트 행렬의 고유값이 실수이고 고유벡터가 수직인 이유"
+    **기호와 배경**: 본문은 에르미트 행렬의 세 성질을 증명 없이 적었습니다. 앞의 두 성질은 $\langle \alpha | T\beta \rangle = \langle T\alpha | \beta \rangle$ 한 줄에서 나옵니다.
+
+    - $T\alpha = \lambda\alpha$, $T\beta = \mu\beta$: 고유값이 $\lambda \ne \mu$ 인 두 고유벡터입니다.
+    - $\lambda^*$: $\lambda$ 의 켤레 복소수입니다.
+
+    **단계별 전개**:
+
+    1. 내적의 둘째 인자에 있는 상수는 그대로 나옵니다.
+
+    $$
+    \langle \alpha | T\alpha \rangle = \langle \alpha | \lambda\alpha \rangle = \lambda\,\langle \alpha | \alpha \rangle
+    $$
+
+    2. 첫째 인자에 있는 상수는 켤레가 붙어 나옵니다.
+
+    $$
+    \langle T\alpha | \alpha \rangle = \langle \lambda\alpha | \alpha \rangle = \lambda^*\,\langle \alpha | \alpha \rangle
+    $$
+
+    3. $T$ 가 에르미트이면 두 값이 같습니다. $\langle \alpha | \alpha \rangle > 0$ 이므로 $\lambda$ 는 실수입니다.
+
+    $$
+    (\lambda - \lambda^*)\,\langle \alpha | \alpha \rangle = 0
+    \quad\Longrightarrow\quad
+    \lambda = \lambda^*
+    $$
+
+    4. 서로 다른 두 고유벡터에 같은 계산을 합니다. $\lambda$ 가 실수라는 사실을 씁니다.
+
+    $$
+    \langle \alpha | T\beta \rangle = \mu\,\langle \alpha | \beta \rangle,
+    \qquad
+    \langle T\alpha | \beta \rangle = \lambda^*\,\langle \alpha | \beta \rangle = \lambda\,\langle \alpha | \beta \rangle
+    $$
+
+    5. 두 값이 같으므로 차는 0입니다. $\mu \ne \lambda$ 이므로 내적이 0입니다.
+
+    $$
+    (\mu - \lambda)\,\langle \alpha | \beta \rangle = 0
+    \quad\Longrightarrow\quad
+    \langle \alpha | \beta \rangle = 0
+    $$
+
+    **직관**: 측정값은 실수여야 하고, 서로 다른 측정 결과에 해당하는 상태는 구별되어야 합니다. 에르미트 조건 하나가 두 요구를 모두 채웁니다. 함수 공간에서도 내적을 적분으로 바꾸면 같은 증명이 그대로 통합니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
+
 ### 손계산 예: 2×2 실수 대칭 행렬
 
 $A = \begin{pmatrix} 2 & 1 \\ 1 & 2 \end{pmatrix}$ 의 고유값은 $\det(A - \lambda I) = (2-\lambda)^2 - 1 = 0$ 에서 $\lambda = 1, 3$ 입니다.
@@ -301,6 +349,44 @@ $$
 \langle f_{p'} | f_p \rangle = |A|^2 \int e^{i(p - p')x/\hbar} dx = |A|^2 \, 2\pi\hbar\, \delta(p - p')
 $$
 
+??? note "수식 배경과 전개: 평면파 적분이 델타 함수가 되는 이유"
+    **기호와 배경**: $\int e^{ikx}dx$ 는 보통의 뜻으로는 수렴하지 않습니다. 적분 구간을 $[-L, L]$ 로 자른 뒤 $L$ 을 키우는 극한으로 이해합니다.
+
+    - $k = (p - p')/\hbar$: 두 고유 함수의 파수 차이입니다.
+    - $L$: 적분을 자르는 길이입니다.
+
+    **단계별 전개**:
+
+    1. 유한 구간에서는 적분이 바로 계산됩니다.
+
+    $$
+    \int_{-L}^{L} e^{ikx}\,dx = \frac{e^{ikL} - e^{-ikL}}{ik} = \frac{2\sin kL}{k}
+    $$
+
+    2. 이 함수는 $k = 0$ 에서 높이가 $2L$ 이고, 처음 0이 되는 곳은 $k = \pm\pi/L$ 입니다. $L$ 이 커질수록 높고 좁아집니다.
+
+    3. 그런데 $k$ 로 적분한 넓이는 $L$ 과 무관합니다. $u = kL$ 로 치환하고 $\int_{-\infty}^{\infty}\frac{\sin u}{u}\,du = \pi$ 를 씁니다.
+
+    $$
+    \int_{-\infty}^{\infty}\frac{2\sin kL}{k}\,dk = 2\int_{-\infty}^{\infty}\frac{\sin u}{u}\,du = 2\pi
+    $$
+
+    4. 넓이가 $2\pi$ 로 고정된 채 원점으로 몰리므로 극한은 $2\pi\,\delta(k)$ 입니다.
+
+    $$
+    \int_{-\infty}^{\infty} e^{ikx}\,dx = 2\pi\,\delta(k)
+    $$
+
+    5. 변수를 $p$ 로 되돌립니다. $\delta(cx) = \delta(x)/|c|$ 에 $c = 1/\hbar$ 를 넣습니다.
+
+    $$
+    2\pi\,\delta\!\left(\frac{p - p'}{\hbar}\right) = 2\pi\hbar\,\delta(p - p')
+    $$
+
+    **직관**: $k \ne 0$ 이면 $e^{ikx}$ 의 양과 음이 상쇄되고, $k = 0$ 에서만 값이 쌓입니다. 이 극한은 각 점에서 함숫값이 수렴한다는 뜻이 아닙니다. 매끄러운 함수와 곱해 적분한 값이 수렴한다는 뜻입니다.
+
+    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
+
 $A = 1/\sqrt{2\pi\hbar}$ 로 잡으면 $\langle f_{p'} | f_p \rangle = \delta(p - p')$ 입니다. 크로네커 델타 $\delta_{mn}$ 자리에 디랙 델타가 들어간 셈입니다.
 이것을 **디랙 규격화**(Dirac normalization)라고 합니다. 위치의 고유 함수 $g_y(x) = \delta(x - y)$ 도 마찬가지로 $\langle g_{y'} | g_y \rangle = \delta(y - y')$ 입니다.
 전개식에서는 합이 적분으로 바뀝니다.
@@ -427,6 +513,47 @@ $$
 위치 표현에서 $p = -i\hbar\, \partial/\partial x$ 였듯이, 운동량 표현에서는 $x = i\hbar\, \partial/\partial p$ 입니다.
 어느 표현을 쓰든 물리적 예측은 같습니다. 위치가 나올 확률을 알고 싶으면 $|\Psi|^2$ 을, 운동량이면 $|\Phi|^2$ 을 보면 됩니다.
 
+??? note "수식 배경과 전개: 운동량 표현에서 위치가 미분이 되는 이유"
+    **기호와 배경**: 푸리에 변환에서는 한쪽 공간의 "변수 곱하기"가 다른 쪽 공간의 "미분"으로 바뀝니다. 본문의 $x = i\hbar\,\partial/\partial p$ 가 이 성질입니다.
+
+    - $\Phi(p)$: $\Psi(x)$ 의 푸리에 변환입니다. 시간 $t$ 는 고정해 두고 생략합니다.
+    - $x\Psi(x)$: 위치 연산자를 작용시킨 함수입니다.
+
+    **단계별 전개**:
+
+    1. 변환의 핵 $e^{-ipx/\hbar}$ 를 $p$ 로 미분하면 $x$ 가 내려옵니다.
+
+    $$
+    \frac{\partial}{\partial p}\,e^{-ipx/\hbar} = -\frac{ix}{\hbar}\,e^{-ipx/\hbar}
+    $$
+
+    2. $\Phi(p)$ 의 정의식을 $p$ 로 미분하고 $i\hbar$ 를 곱합니다. $i\hbar \cdot (-ix/\hbar) = x$ 입니다.
+
+    $$
+    i\hbar\,\frac{\partial\Phi}{\partial p}
+    = \frac{1}{\sqrt{2\pi\hbar}}\int \left[x\,\Psi(x)\right]e^{-ipx/\hbar}\,dx
+    $$
+
+    3. 우변은 $x\Psi$ 의 푸리에 변환입니다. 곧 위치 공간에서 $x$ 를 곱하는 일이 운동량 공간에서는 $i\hbar\,\partial/\partial p$ 입니다.
+
+    4. 푸리에 변환은 내적을 보존합니다. 플랑슈렐 정리입니다.
+
+    $$
+    \int \Psi_1^*(x)\,\Psi_2(x)\,dx = \int \Phi_1^*(p)\,\Phi_2(p)\,dp
+    $$
+
+    5. $\Psi_1 = \Psi$, $\Psi_2 = x\Psi$ 로 두면 기댓값을 어느 공간에서 계산해도 같습니다. $\Psi_1 = \Psi_2 = \Psi$ 로 두면 규격화도 같습니다.
+
+    $$
+    \langle x \rangle = \int \Psi^*\,x\,\Psi\,dx = \int \Phi^*\left(i\hbar\,\frac{\partial\Phi}{\partial p}\right)dp,
+    \qquad
+    \int|\Phi|^2\,dp = \int|\Psi|^2\,dx = 1
+    $$
+
+    **직관**: 위치 표현과 운동량 표현은 같은 벡터를 다른 기저에서 본 성분입니다. 푸리에 변환은 두 기저 사이의 길이를 바꾸지 않는 좌표 변환입니다.
+
+    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+
 ## 4. 불확정성 원리 (3.4절)
 
 ### 일반 불확정성 원리
@@ -434,6 +561,44 @@ $$
 1장에서 증명 없이 쓴 $\sigma_x \sigma_p \ge \hbar/2$ 는 임의의 두 관측량으로 일반화됩니다.
 $f = (\hat A - \langle A \rangle)\Psi$, $g = (\hat B - \langle B \rangle)\Psi$ 로 두면 $\sigma_A^2 = \langle f | f \rangle$, $\sigma_B^2 = \langle g | g \rangle$ 입니다.
 슈바르츠 부등식 $\langle f | f \rangle \langle g | g \rangle \ge |\langle f | g \rangle|^2$ 을 먼저 씁니다. 이 식은 두 벡터의 길이 곱이 내적보다 작지 않다는 뜻입니다.
+
+??? note "수식 배경과 전개: 슈바르츠 부등식의 증명"
+    **기호와 배경**: 본문은 슈바르츠 부등식을 증명 없이 썼습니다. 증명은 $g$ 를 $f$ 방향 성분과 그에 수직인 성분으로 나누는 계산입니다.
+
+    - $c = \langle f | g \rangle / \langle f | f \rangle$: $g$ 안에 든 $f$ 방향 성분의 계수입니다. $f \ne 0$ 이라고 둡니다.
+    - $h = g - cf$: $g$ 에서 $f$ 방향 성분을 뺀 나머지입니다.
+
+    **단계별 전개**:
+
+    1. $h$ 는 $f$ 와 수직입니다.
+
+    $$
+    \langle f | h \rangle = \langle f | g \rangle - c\,\langle f | f \rangle = 0
+    $$
+
+    2. $g = cf + h$ 의 길이 제곱을 전개합니다. 교차항에는 $\langle f | h \rangle$ 가 들어 있어 사라집니다.
+
+    $$
+    \langle g | g \rangle = |c|^2\,\langle f | f \rangle + \langle h | h \rangle
+    $$
+
+    3. $\langle h | h \rangle \ge 0$ 이므로 둘째 항을 버리면 부등식이 됩니다.
+
+    $$
+    \langle g | g \rangle \ge |c|^2\,\langle f | f \rangle = \frac{|\langle f | g \rangle|^2}{\langle f | f \rangle}
+    $$
+
+    4. 양변에 $\langle f | f \rangle$ 를 곱합니다.
+
+    $$
+    \langle f | f \rangle\,\langle g | g \rangle \ge |\langle f | g \rangle|^2
+    $$
+
+    5. 등호는 $h = 0$, 곧 $g = cf$ 일 때만 성립합니다. 이 조건이 뒤에서 최소 불확정성 파동 묶음을 정합니다.
+
+    **직관**: 빗변은 밑변보다 짧을 수 없다는 피타고라스 정리입니다. $g$ 의 길이는 $f$ 방향 그림자의 길이보다 작을 수 없습니다.
+
+    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
 
 남은 것은 $|\langle f | g \rangle|^2$ 의 하한입니다. 복소수 $z = \langle f | g \rangle$ 를 실수부와 허수부로 씁니다. $z = x + iy$ 이면 $|z|^2 = x^2 + y^2 \ge y^2$ 입니다.
 $y$ 는 $y = \frac{z - z^*}{2i}$ 입니다.

@@ -123,6 +123,49 @@ $$
 두 식의 핵심 차이는 가중치 읽기 $2P$ 입니다. prefill은 가중치를 한 번 읽어 $n$ 개 토큰에 씁니다. decode는 단계마다 가중치 전체를 다시 읽어 토큰 $B$ 개에만 씁니다.
 어텐션 항 $2n^2 \cdot 8192$ 는 인과 마스크로 점수와 가중합의 절반만 계산한다고 둔 값입니다.
 
+??? note "수식 배경과 전개: $2ndd'$ 에서 산술 강도 $n$ 과 $B$ 가 나오는 과정"
+    **기호와 배경**: FLOPs는 부동소수점 곱셈과 덧셈의 횟수입니다. 행렬 곱 하나의 횟수를 세고, 층의 모든 가중치 행렬에 대해 더합니다.
+
+    - $\mathbf{X} \in \mathbb{R}^{n \times d}$: 토큰 $n$ 개의 입력입니다. $\mathbf{W} \in \mathbb{R}^{d \times d'}$: 가중치 행렬입니다.
+    - $P$: 층 하나의 매개변수 수입니다. 각 가중치 행렬의 원소 수 $d\,d'$ 를 모두 더한 값입니다.
+    - BF16은 매개변수 하나가 2바이트이므로 가중치 읽기는 $2P$ 바이트입니다.
+
+    **단계별 전개**:
+
+    1. 출력 $\mathbf{X}\mathbf{W}$ 의 원소 하나는 길이 $d$ 인 내적입니다. 곱셈 $d$ 번과 덧셈 약 $d$ 번이 듭니다.
+
+    $$
+    (\mathbf{X}\mathbf{W})_{ij} = \sum_{l=1}^{d} X_{il}\,W_{lj} \quad\Longrightarrow\quad \text{약 } 2d \text{ FLOPs}
+    $$
+
+    2. 출력 원소는 $n \times d'$ 개입니다. 행렬 곱 하나의 비용이 나옵니다.
+
+    $$
+    n\,d' \times 2d = 2\,n\,d\,d'
+    $$
+
+    3. 층의 모든 가중치 행렬에 대해 더합니다. $\sum d\,d' = P$ 이므로 사상 부분의 비용은 $2nP$ 입니다.
+
+    $$
+    \sum_{\mathbf{W}} 2\,n\,d\,d' = 2n\sum_{\mathbf{W}} d\,d' = 2nP
+    $$
+
+    4. 어텐션 항과 KV 캐시 읽기를 빼고 산술 강도를 구합니다. prefill은 $n$, decode는 $B$ 가 남습니다.
+
+    $$
+    \text{prefill:}\ \frac{2nP}{2P} = n,\qquad \text{decode:}\ \frac{B\cdot 2P}{2P} = B
+    $$
+
+    5. $n = 2{,}048$ 에서 두 항을 모두 넣어 계산합니다. 어텐션 항이 FLOPs를 조금 더하므로 강도가 $n$ 보다 약간 큽니다.
+
+    $$
+    \frac{2 \times 2048 \times 877.7\text{M} + 2 \times 2048^2 \times 8192}{2 \times 877.7\text{M} + 4096 \times 2048} = \frac{3.664 \times 10^{12}}{1.764 \times 10^{9}} \approx 2{,}077
+    $$
+
+    **직관**: 산술 강도는 가중치를 한 번 읽어 몇 개 토큰에 쓰는지를 나타냅니다. prefill은 프롬프트 길이만큼, decode는 배치 크기만큼 나눠 씁니다.
+
+    - **관련 기초 문서**: [행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
+
 ### 산술 강도와 균형점
 
 **산술 강도**는 읽은 바이트당 FLOPs입니다. H100 SXM은 밀집 BF16 989 TFLOPS, HBM3 3.35 TB/s이므로 균형점이 다음과 같습니다.
@@ -132,6 +175,43 @@ $$
 $$
 
 산술 강도가 295보다 낮으면 메모리 대역폭이, 높으면 연산이 시간을 정합니다. [어텐션 3장](../attention/03-mqa-gqa.md)의 생성 단계 분석에서 쓴 값과 같습니다.
+
+??? note "수식 배경과 전개: 균형점과 층 하나 시간의 계산"
+    **기호와 배경**: GPU는 연산과 메모리 읽기를 함께 진행합니다. 둘 중 오래 걸리는 쪽이 전체 시간의 하한을 정합니다.
+
+    - $F = 989 \times 10^{12}$ FLOP/초: 연산 속도입니다. $W = 3.35 \times 10^{12}$ 바이트/초: 메모리 대역폭입니다.
+    - $N_{\text{flop}}$, $N_{\text{byte}}$: 한 단계의 FLOPs와 읽는 바이트 수입니다.
+    - 산술 강도는 $N_{\text{flop}}/N_{\text{byte}}$ 입니다.
+
+    **단계별 전개**:
+
+    1. 연산 시간과 메모리 시간을 각각 구하고 큰 값을 고릅니다.
+
+    $$
+    t \ge \max\!\left(\frac{N_{\text{flop}}}{F},\ \frac{N_{\text{byte}}}{W}\right)
+    $$
+
+    2. 두 시간이 같아지는 조건을 풉니다. 산술 강도가 $F/W$ 일 때입니다.
+
+    $$
+    \frac{N_{\text{flop}}}{F} = \frac{N_{\text{byte}}}{W} \quad\Longleftrightarrow\quad \frac{N_{\text{flop}}}{N_{\text{byte}}} = \frac{F}{W} \approx 295
+    $$
+
+    3. prefill $n = 2{,}048$ 은 산술 강도가 2,077입니다. 연산 시간이 더 깁니다.
+
+    $$
+    \frac{3.664 \times 10^{12}}{989 \times 10^{12}} = 3.70\,\text{ms} \quad>\quad \frac{1.764 \times 10^{9}}{3.35 \times 10^{12}} = 0.53\,\text{ms}
+    $$
+
+    4. decode $B = 1$, $c = 2{,}048$ 은 산술 강도가 1.0입니다. 메모리 시간이 더 깁니다.
+
+    $$
+    \frac{1.822 \times 10^{9}}{989 \times 10^{12}} = 0.002\,\text{ms} \quad<\quad \frac{1.764 \times 10^{9}}{3.35 \times 10^{12}} = 0.53\,\text{ms}
+    $$
+
+    **직관**: decode 한 단계는 연산기가 0.002ms면 끝낼 일을 가중치 읽기 때문에 0.53ms 동안 합니다. 남는 연산 능력을 쓰는 방법이 배치와 추측 디코딩입니다.
+
+    - **관련 기초 문서**: [행렬과 가우스 소거법](../../math/linear-algebra/01-gaussian-elimination.md)
 
 | 경우 | 산술 강도 | 병목 | 층 하나 시간 (GPU 1장) |
 | --- | --- | --- | --- |

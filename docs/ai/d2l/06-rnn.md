@@ -189,6 +189,45 @@ $$
 \text{PPL} = \exp\left(-\frac{1}{n} \sum_{t=1}^{n} \log P(x_t \mid x_{t-1}, \ldots, x_1)\right)
 $$
 
+??? note "수식 배경과 전개: 퍼플렉서티가 기하 평균의 역수인 이유"
+    **기호와 배경**: 정의 식의 지수 안을 로그의 성질로 정리하면 확률의 곱이 나옵니다.
+
+    - $p_t = P(x_t \mid x_{t-1}, \ldots, x_1)$: 모델이 $t$ 번째 정답 토큰에 준 확률입니다.
+    - 기하 평균: $n$ 개 값을 모두 곱한 뒤 $n$ 제곱근을 취한 값 $\left(\prod_t p_t\right)^{1/n}$ 입니다.
+    - $V$: 어휘 크기입니다.
+
+    **단계별 전개**:
+
+    1. 로그의 합은 곱의 로그입니다. 앞의 계수 $-\frac{1}{n}$ 은 로그 안의 지수로 들어갑니다.
+
+    $$
+    -\frac{1}{n}\sum_{t=1}^{n} \log p_t = -\frac{1}{n}\log \prod_{t=1}^{n} p_t = \log \Big(\prod_{t=1}^{n} p_t\Big)^{-1/n}
+    $$
+
+    2. 지수 함수와 로그가 서로 지워집니다.
+
+    $$
+    \text{PPL} = \Big(\prod_{t=1}^{n} p_t\Big)^{-1/n} = \frac{1}{\left(\prod_t p_t\right)^{1/n}}
+    $$
+
+    3. 균등 분포는 모든 $p_t = 1/V$ 입니다. 곱은 $V^{-n}$ 이므로 PPL은 어휘 크기입니다.
+
+    $$
+    \text{PPL} = \left(V^{-n}\right)^{-1/n} = V
+    $$
+
+    4. 아래 모델 A로 확인합니다. 확률의 곱은 $0.5 \cdot 0.25 \cdot 0.125 \cdot 0.5 = 2^{-7}$ 입니다.
+
+    $$
+    \text{PPL} = \left(2^{-7}\right)^{-1/4} = 2^{7/4} \approx 3.36
+    $$
+
+    5. 지수 $7/4 = 1.75$ 는 비트 단위 평균 손실입니다. nat 단위로는 $1.75 \times \log 2 = 1.213$ 입니다. 즉 PPL은 $2$ 의 (비트 단위 교차 엔트로피) 제곱입니다.
+
+    **직관**: PPL이 $3.36$ 인 모델은 매 단계 후보 약 $3.36$ 개 가운데 하나를 균등하게 찍는 모델과 평균 손실이 같습니다.
+
+    - **관련 기초 문서**: [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [정보 이론과 머신러닝·LLM](../../math/information-theory/07-inference-learning.md)
+
 PPL은 정답 토큰에 준 확률의 기하 평균의 역수입니다. 따라서 "모델이 매 단계 평균 몇 개의 후보 사이에서 고민하는가"로 읽을 수 있습니다. 세 기준점이 있습니다.
 
 | 경우 | 정답 토큰의 확률 | PPL |
@@ -306,6 +345,41 @@ $$
 
 목적 함수 $f$ 가 상수 $L$ 로 **립시츠 연속(Lipschitz continuous)** 이면 $|f(\mathbf{x}) - f(\mathbf{y})| \le L\|\mathbf{x} - \mathbf{y}\|$ 입니다. 학습률 $\eta$ 로 한 번 갱신하면 파라미터가 $\eta\mathbf{g}$ 만큼 움직이므로 목적 함수의 변화는 $L\eta\|\mathbf{g}\|$ 이하입니다. 클리핑 후에는 이 상한이 $L\eta\theta$ 로 고정됩니다. 한 스텝이 할 수 있는 손상의 크기를 제한하는 셈입니다.
 
+??? note "수식 배경과 전개: 클리핑 뒤의 노름과 한 스텝의 변화 상한"
+    **기호와 배경**: 클리핑 식의 $\min$ 을 두 경우로 나누면 결과 노름이 바로 나옵니다. 여기에 립시츠 조건을 붙이면 한 스텝의 변화 상한이 됩니다.
+
+    - $\|\mathbf{g}\|$: 그래디언트 벡터의 길이입니다.
+    - $\mathbf{g}'$: 클리핑한 뒤의 그래디언트입니다.
+    - $\mathbf{x}' = \mathbf{x} - \eta\mathbf{g}'$: 한 번 갱신한 파라미터입니다.
+
+    **단계별 전개**:
+
+    1. $\|\mathbf{g}\| \le \theta$ 이면 $\theta/\|\mathbf{g}\| \ge 1$ 이므로 계수가 1입니다. $\mathbf{g}' = \mathbf{g}$ 입니다.
+
+    2. $\|\mathbf{g}\| > \theta$ 이면 계수가 $\theta/\|\mathbf{g}\|$ 입니다. 양의 상수를 곱하면 노름도 그만큼 곱해집니다.
+
+    $$
+    \|\mathbf{g}'\| = \frac{\theta}{\|\mathbf{g}\|}\,\|\mathbf{g}\| = \theta
+    $$
+
+    3. 두 경우를 합치면 다음과 같습니다.
+
+    $$
+    \|\mathbf{g}'\| = \min(\|\mathbf{g}\|,\ \theta) \le \theta
+    $$
+
+    4. 갱신으로 파라미터가 움직인 거리는 $\|\mathbf{x}' - \mathbf{x}\| = \eta\|\mathbf{g}'\|$ 입니다. 립시츠 조건에 넣습니다.
+
+    $$
+    |f(\mathbf{x}') - f(\mathbf{x})| \le L\,\|\mathbf{x}' - \mathbf{x}\| = L\,\eta\,\|\mathbf{g}'\| \le L\,\eta\,\theta
+    $$
+
+    5. $\mathbf{g} = (3, 4)$, $\theta = 1$, $\eta = 1$ 로 확인합니다. 클리핑이 없으면 파라미터가 거리 $5$ 만큼 움직입니다. 클리핑 뒤에는 $(0.6, 0.8)$ 이고 거리 $\sqrt{0.36 + 0.64} = 1$ 만큼 움직입니다.
+
+    **직관**: 클리핑은 학습률을 그래디언트 크기에 맞춰 자동으로 줄이는 장치입니다. 방향은 믿되 한 번에 움직이는 거리는 $\eta\theta$ 로 제한합니다.
+
+    - **관련 기초 문서**: [연속성과 립시츠 연속, 평활도](../../math/real-analysis/03-continuity-lipschitz.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
+
 수치 예시로 $\theta = 1$ 입니다. $\mathbf{g} = (3, 4)$ 는 노름이 5이므로 $1/5$ 배가 되어 $(0.6, 0.8)$ 이 됩니다. $\mathbf{g} = (0.3, 0.4)$ 는 노름이 0.5이므로 그대로 둡니다.
 
 <figure markdown>
@@ -359,6 +433,46 @@ $$
 \frac{\partial L}{\partial \mathbf{h}_t} = \sum_{i=t}^{T} \left(\mathbf{W}_{hh}^\top\right)^{T-i} \mathbf{W}_{qh}^\top \frac{\partial L}{\partial \mathbf{o}_{T+t-i}}
 $$
 
+??? note "수식 배경과 전개: 점화식을 풀어 거듭제곱의 합 얻기"
+    **기호와 배경**: 점화식을 마지막 시간 단계부터 차례로 대입합니다. 식이 길어지지 않도록 두 기호를 줄여 씁니다.
+
+    - $\mathbf{A} = \mathbf{W}_{hh}^\top$: 한 단계 거슬러 갈 때 곱해지는 행렬입니다. $\mathbf{h}_{t+1} = \mathbf{W}_{hx}\mathbf{x}_{t+1} + \mathbf{W}_{hh}\mathbf{h}_t$ 의 야코비안이 $\mathbf{W}_{hh}$ 이고, 역전파는 그 전치를 곱합니다.
+    - $\mathbf{b}_t = \mathbf{W}_{qh}^\top\,\partial L / \partial \mathbf{o}_t$: 시간 $t$ 의 출력에서 직접 오는 그래디언트입니다.
+    - $\mathbf{d}_t = \partial L / \partial \mathbf{h}_t$ 로 두면 점화식은 $\mathbf{d}_t = \mathbf{A}\,\mathbf{d}_{t+1} + \mathbf{b}_t$ 입니다.
+
+    **단계별 전개**:
+
+    1. 마지막 단계에는 다음 단계가 없습니다.
+
+    $$
+    \mathbf{d}_T = \mathbf{b}_T
+    $$
+
+    2. 한 단계 앞과 두 단계 앞을 차례로 대입합니다.
+
+    $$
+    \mathbf{d}_{T-1} = \mathbf{A}\,\mathbf{b}_T + \mathbf{b}_{T-1}, \qquad
+    \mathbf{d}_{T-2} = \mathbf{A}^2\,\mathbf{b}_T + \mathbf{A}\,\mathbf{b}_{T-1} + \mathbf{b}_{T-2}
+    $$
+
+    3. 규칙이 보입니다. $k$ 단계 뒤의 출력에서 온 그래디언트에는 $\mathbf{A}$ 가 $k$ 번 곱해집니다.
+
+    $$
+    \mathbf{d}_t = \sum_{k=0}^{T-t} \mathbf{A}^k\,\mathbf{b}_{t+k}
+    $$
+
+    4. 본문 식과 첨자를 맞춥니다. $i = T - k$ 로 두면 $k = T - i$ 이고 $i$ 는 $t$ 부터 $T$ 까지 움직입니다. $\mathbf{b}$ 의 첨자는 $t + k = T + t - i$ 입니다.
+
+    $$
+    \mathbf{d}_t = \sum_{i=t}^{T} \mathbf{A}^{T-i}\,\mathbf{b}_{T+t-i}
+    $$
+
+    5. $T = 3$, $t = 1$ 로 확인합니다. 3단계 식은 $\mathbf{b}_1 + \mathbf{A}\,\mathbf{b}_2 + \mathbf{A}^2\,\mathbf{b}_3$ 입니다. 4단계 식은 $i = 1, 2, 3$ 에서 $\mathbf{A}^2\,\mathbf{b}_3 + \mathbf{A}\,\mathbf{b}_2 + \mathbf{b}_1$ 입니다. 두 식이 같습니다.
+
+    **직관**: 먼 미래의 손실일수록 같은 행렬을 여러 번 통과해서 현재 은닉 상태에 닿습니다. 시퀀스 길이가 곧 이 곱의 최대 차수입니다.
+
+    - **관련 기초 문서**: [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md), [자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md)
+
 가중치의 그래디언트는 이 값을 시간 단계마다 모아 더합니다.
 
 $$
@@ -401,6 +515,41 @@ print(round(grad[0, 1], 6), round(num, 6))   # -0.42963 -0.42963
 ### 소실과 폭주
 
 $\mathbf{W}_{hh}$ 의 고윳값을 $\lambda_i$ 로 둡니다. $\mathbf{M}^k$ 의 고윳값은 $\lambda_i^k$ 입니다. $|\lambda_i| < 1$ 인 방향은 $k$ 가 커지면 0으로 사라지고, $|\lambda_i| > 1$ 인 방향은 무한히 커집니다. 따라서 먼 과거에서 오는 그래디언트는 **소실(vanishing)** 되거나 **폭주(exploding)** 합니다.
+
+??? note "수식 배경과 전개: 대각화로 본 행렬 거듭제곱"
+    **기호와 배경**: "$\mathbf{M}^k$ 의 고윳값은 $\lambda_i^k$" 라는 문장을 대각화로 확인합니다. $\mathbf{M}$ 이 대각화 가능하다고 가정합니다.
+
+    - $\mathbf{s}_i$: 고윳값 $\lambda_i$ 의 고유벡터입니다. $\mathbf{M}\mathbf{s}_i = \lambda_i\mathbf{s}_i$ 입니다.
+    - $\mathbf{S}$: 고유벡터를 열로 모은 행렬입니다. $\boldsymbol{\Lambda} = \mathrm{diag}(\lambda_1, \ldots, \lambda_h)$ 입니다.
+    - 대각화: $\mathbf{M} = \mathbf{S}\boldsymbol{\Lambda}\mathbf{S}^{-1}$
+
+    **단계별 전개**:
+
+    1. 두 번 곱하면 가운데의 $\mathbf{S}^{-1}\mathbf{S}$ 가 항등 행렬이 되어 사라집니다.
+
+    $$
+    \mathbf{M}^2 = \mathbf{S}\boldsymbol{\Lambda}\mathbf{S}^{-1}\,\mathbf{S}\boldsymbol{\Lambda}\mathbf{S}^{-1} = \mathbf{S}\boldsymbol{\Lambda}^2\mathbf{S}^{-1}
+    $$
+
+    2. $k$ 번 곱해도 같습니다. 대각 행렬의 거듭제곱은 대각 원소의 거듭제곱입니다.
+
+    $$
+    \mathbf{M}^k = \mathbf{S}\boldsymbol{\Lambda}^k\mathbf{S}^{-1}, \qquad \boldsymbol{\Lambda}^k = \mathrm{diag}(\lambda_1^k, \ldots, \lambda_h^k)
+    $$
+
+    3. 벡터 $\mathbf{v}$ 를 고유벡터의 합 $\mathbf{v} = \sum_i c_i\mathbf{s}_i$ 로 씁니다. 행렬을 곱할 때마다 각 성분에 자기 고윳값이 곱해집니다.
+
+    $$
+    \mathbf{M}^k\mathbf{v} = \sum_i c_i\,\lambda_i^k\,\mathbf{s}_i
+    $$
+
+    4. 본문의 예에서 고유벡터는 좌표축이고 $c_1 = c_2 = 1$ 입니다. 성분은 $1.1^{50} = 117.4$ 와 $0.5^{50} = 8.9 \times 10^{-16}$ 입니다.
+
+    5. 절댓값이 가장 큰 고윳값을 $\lambda_1$ 이라고 하면 다른 성분의 상대 크기는 $|\lambda_i/\lambda_1|^k$ 로 줄어듭니다. 위 예에서는 $(0.5/1.1)^{50} \approx 7.6 \times 10^{-18}$ 입니다. 그래서 결과가 첫 고유벡터 방향으로 정렬됩니다.
+
+    **직관**: 고유벡터 좌표에서는 행렬 곱이 좌표별 스칼라 곱으로 풀립니다. 그래디언트의 운명은 가장 큰 $|\lambda_i|$, 즉 스펙트럼 반경이 1보다 큰지 작은지로 정해집니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [선형 미분방정식 계와 고유모드](../../math/differential-equations/02-linear-ode-systems.md), [고윳값, SVD와 반복 직교화](../../math/numerical-analysis/05-eigen-svd-iterative.md)
 
 | $\lvert\lambda\rvert$ | $k = 10$ | $k = 50$ | $k = 100$ |
 | --- | --- | --- | --- |

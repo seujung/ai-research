@@ -30,6 +30,39 @@ $$
 \mathcal{L}_{\text{NTP}} = -\frac{1}{T}\sum_{i=1}^{T} \log p_\theta(t_{i+1} \mid t_{\le i})
 $$
 
+??? note "수식 배경과 전개: 교차 엔트로피가 $-\log p$ 한 항으로 줄어드는 과정"
+    **기호와 배경**: 교차 엔트로피는 정답 분포와 모델 분포를 비교하는 값입니다. 언어 모델에서는 정답이 토큰 하나이므로 식이 짧아집니다.
+
+    - $p_\theta(v \mid t_{\le i})$: 앞의 토큰 $t_1, \ldots, t_i$ 를 본 모델이 어휘의 토큰 $v$ 에 준 확률입니다.
+    - $y_v$: 정답 분포입니다. $v = t_{i+1}$ 이면 1, 나머지는 0입니다(원-핫).
+    - $\log$: 자연로그입니다. 확률이 1이면 0, 0에 가까우면 큰 음수가 됩니다.
+
+    **단계별 전개**:
+
+    1. 위치 $i$ 의 교차 엔트로피를 어휘 전체의 합으로 적습니다.
+
+    $$
+    H(y, p_\theta) = -\sum_{v} y_v \log p_\theta(v \mid t_{\le i})
+    $$
+
+    2. $y_v$ 는 정답 토큰에서만 1입니다. 합에서 항 하나만 남습니다.
+
+    $$
+    H(y, p_\theta) = -\log p_\theta(t_{i+1} \mid t_{\le i})
+    $$
+
+    3. 이 값을 모든 위치에서 평균하면 $\mathcal{L}_{\text{NTP}}$ 입니다. 정답에 준 확률별로 한 항의 크기를 계산합니다.
+
+    $$
+    -\log 0.9 = 0.105,\qquad -\log 0.5 = 0.693,\qquad -\log 0.01 = 4.605
+    $$
+
+    4. MTP의 $\mathcal{L}^{(k)}$ 도 같은 식입니다. 정답만 $k$ 칸 뒤의 토큰 $t_{i+k}$ 로 바뀝니다.
+
+    **직관**: 손실은 정답 토큰에 준 확률의 로그입니다. 정답에 낮은 확률을 줄수록 손실이 급하게 커집니다.
+
+    - **관련 기초 문서**: [교차 엔트로피와 KL 발산](../../math/information-theory/03-cross-entropy-kl.md), [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [우도 추론](../../math/probability/07-likelihood-inference.md)
+
 MTP는 위치 $i$ 에서 $t_{i+1}, \ldots, t_{i+n}$ 을 함께 예측합니다. $k$ 칸 뒤를 예측하는 손실을 $\mathcal{L}^{(k)}$ 라 두면 다음과 같습니다.
 
 $$
@@ -162,6 +195,51 @@ $$
 
 결과가 본 모델 분포 $p$ 와 정확히 같습니다. 초안 모델이 틀려도 **출력 분포는 바뀌지 않고 속도만 달라집니다.**
 
+??? note "수식 배경과 전개: 어떤 $p$, $q$ 에서도 출력 분포가 $p$ 가 되는 이유"
+    **기호와 배경**: 위 손계산은 한 가지 예입니다. 같은 결과가 모든 분포 쌍에서 성립함을 보입니다. 토큰 $x$ 가 최종 출력이 되는 경로는 두 가지입니다. 초안으로 뽑혀 수용되는 경로와, 초안이 거절된 뒤 잔차 분포에서 뽑히는 경로입니다.
+
+    - $p(x)$, $q(x)$: 본 모델과 초안 모델이 토큰 $x$ 에 준 확률입니다. 각각 합이 1입니다.
+    - $\min(a, b)$, $\max(a, b)$: 두 수 중 작은 값과 큰 값입니다.
+    - $\rho$: 초안이 거절될 전체 확률입니다.
+
+    **단계별 전개**:
+
+    1. 초안으로 $x$ 가 뽑히고 수용될 확률을 구합니다. $q(x)$ 를 괄호 안에 곱해 넣습니다.
+
+    $$
+    q(x)\cdot\min\!\left(1,\ \frac{p(x)}{q(x)}\right) = \min\big(q(x),\ p(x)\big)
+    $$
+
+    2. 거절 확률은 1에서 수용 확률의 합을 뺀 값입니다. $\sum_x p(x) = 1$ 을 써서 합 하나로 묶습니다.
+
+    $$
+    \rho = 1 - \sum_x \min\big(p(x), q(x)\big) = \sum_x \Big(p(x) - \min\big(p(x), q(x)\big)\Big)
+    $$
+
+    3. $p - \min(p, q)$ 는 $p > q$ 이면 $p - q$, 아니면 0입니다. 즉 $\max(0, p - q)$ 입니다. 따라서 $\rho$ 는 잔차의 합과 같습니다.
+
+    $$
+    \rho = \sum_x \max\big(0,\ p(x) - q(x)\big)
+    $$
+
+    4. 거절된 뒤 $x$ 가 뽑힐 확률은 $\rho$ 에 정규화한 잔차를 곱한 값입니다. 정규화 상수가 $\rho$ 이므로 약분됩니다.
+
+    $$
+    \rho\cdot\frac{\max\big(0,\ p(x) - q(x)\big)}{\rho} = \max\big(0,\ p(x) - q(x)\big)
+    $$
+
+    5. 두 경로를 더합니다. $p \le q$ 이면 $p + 0$, $p > q$ 이면 $q + (p - q)$ 이므로 어느 경우에도 $p$ 입니다.
+
+    $$
+    P(x) = \min\big(p(x), q(x)\big) + \max\big(0,\ p(x) - q(x)\big) = p(x)
+    $$
+
+    6. 손계산 예제로 3단계를 확인합니다. 거절 확률 0.2는 잔차 $(0, 0.1, 0.1)$ 의 합과 같습니다.
+
+    **직관**: 수용 단계는 $p$ 와 $q$ 가 겹치는 몫 $\min(p, q)$ 를 채웁니다. 거절 뒤의 재표본은 $q$ 가 모자랐던 몫 $p - q$ 를 정확히 채웁니다.
+
+    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [확률 변수와 분포](../../math/probability/02-random-variables.md)
+
 <figure markdown>
 ![수용·거절 규칙이 본 모델 분포를 복원하는 과정](images/t06-accept-rule.png)
 <figcaption markdown>
@@ -195,6 +273,49 @@ print(counts / counts.sum())   # 약 [0.500 0.301 0.199]
 $$
 \mathbb{E}[\text{확정 토큰}] = 1 + \alpha + \alpha^2 + \cdots + \alpha^{\gamma} = \frac{1 - \alpha^{\gamma+1}}{1 - \alpha}
 $$
+
+??? note "수식 배경과 전개: 확정 토큰 수의 기댓값과 등비수열의 합"
+    **기호와 배경**: 초안은 앞에서부터 수용되다가 처음 거절된 곳에서 끊깁니다. 수용된 초안 수에 교정(또는 추가) 토큰 1개를 더한 값이 확정 토큰 수입니다.
+
+    - $\alpha$: 초안 토큰 하나가 수용될 확률입니다. $\gamma$: 초안 길이입니다.
+    - $A$: 앞에서부터 연속으로 수용된 초안 토큰 수입니다. $0 \le A \le \gamma$ 입니다.
+    - $\mathbb{1}(\cdot)$: 괄호 안이 참이면 1, 거짓이면 0입니다.
+
+    **단계별 전개**:
+
+    1. "$j$ 개 이상 수용"은 처음 $j$ 개가 모두 수용된다는 뜻입니다. 독립이므로 확률을 곱합니다.
+
+    $$
+    P(A \ge j) = \alpha^{j},\qquad j = 1, \ldots, \gamma
+    $$
+
+    2. $A$ 는 "$A \ge j$ 인 $j$ 의 개수"와 같습니다. 양변의 기댓값을 취합니다.
+
+    $$
+    A = \sum_{j=1}^{\gamma}\mathbb{1}(A \ge j) \quad\Longrightarrow\quad \mathbb{E}[A] = \sum_{j=1}^{\gamma} P(A \ge j) = \alpha + \alpha^2 + \cdots + \alpha^{\gamma}
+    $$
+
+    3. 거절되면 교정 토큰 1개, 모두 수용되면 추가 토큰 1개가 확정됩니다. 어느 경우에도 1을 더합니다. 이 합을 $S$ 라 둡니다.
+
+    $$
+    S = 1 + \alpha + \alpha^2 + \cdots + \alpha^{\gamma}
+    $$
+
+    4. $S$ 에 $\alpha$ 를 곱해 빼면 가운데 항이 모두 지워집니다.
+
+    $$
+    S - \alpha S = 1 - \alpha^{\gamma+1} \quad\Longrightarrow\quad S = \frac{1 - \alpha^{\gamma+1}}{1 - \alpha}
+    $$
+
+    5. $\alpha = 0.8$ 로 계산합니다. 초안을 아무리 늘려도 $1/(1 - \alpha) = 5$ 를 넘지 못합니다.
+
+    $$
+    \gamma = 4:\ \frac{1 - 0.8^5}{0.2} = \frac{0.672}{0.2} = 3.36,\qquad \gamma \to \infty:\ \frac{1}{1 - 0.8} = 5
+    $$
+
+    **직관**: $j$ 번째 초안이 쓰이려면 앞의 $j$ 개가 모두 맞아야 합니다. 뒤쪽 초안일수록 쓰일 확률이 등비로 줄어들므로 긴 초안의 이득은 포화합니다.
+
+    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [기댓값](../../math/probability/03-expectation.md)
 
 초안 토큰 하나의 비용이 본 모델 한 단계의 $c$ 배이면, 한 회의 비용은 $\gamma c + 1$ 입니다. 속도 향상은 두 값의 비입니다.
 

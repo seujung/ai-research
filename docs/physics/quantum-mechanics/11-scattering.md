@@ -152,6 +152,46 @@ f(\theta) = \sum_{l=0}^{\infty}(2l+1)\,a_l\,P_l(\cos\theta), \qquad
 \sigma = 4\pi\sum_{l=0}^{\infty}(2l+1)\,|a_l|^2
 $$
 
+??? note "수식 배경과 전개: 르장드르 다항식의 직교성으로 전체 단면적 구하기"
+    **기호와 배경**: 전체 단면적은 $|f(\theta)|^2$ 을 모든 방향으로 적분한 값입니다. 본문이 말한 "교차항이 사라진다"를 식으로 확인합니다.
+
+    - $d\Omega = \sin\theta\,d\theta\,d\phi$: 입체각 요소입니다.
+    - $l, l'$: 이중 합의 두 첨자입니다.
+
+    **단계별 전개**:
+
+    1. 단면적의 정의에서 출발합니다.
+
+    $$
+    \sigma = \int|f(\theta)|^2\,d\Omega
+    $$
+
+    2. $f$ 의 급수를 넣으면 이중 합이 됩니다.
+
+    $$
+    |f(\theta)|^2 = \sum_{l}\sum_{l'}(2l+1)(2l'+1)\,a_l^*\,a_{l'}\,P_l(\cos\theta)\,P_{l'}(\cos\theta)
+    $$
+
+    3. 항별로 적분하고 직교성 $\int P_lP_{l'}\,d\Omega = 4\pi\delta_{ll'}/(2l+1)$ 을 씁니다. $l' = l$ 인 항만 남습니다.
+
+    $$
+    \sigma = \sum_l (2l+1)^2\,|a_l|^2\cdot\frac{4\pi}{2l+1} = 4\pi\sum_l(2l+1)\,|a_l|^2
+    $$
+
+    4. 직교성을 낮은 차수에서 직접 확인합니다. $P_0 = 1$, $P_1 = \cos\theta$ 이고 $u = \cos\theta$ 로 치환합니다.
+
+    $$
+    \int P_0P_1\,d\Omega = 2\pi\int_{-1}^{1}u\,du = 0,
+    \qquad
+    \int P_1^2\,d\Omega = 2\pi\int_{-1}^{1}u^2\,du = \frac{4\pi}{3}
+    $$
+
+    5. 둘째 값은 $l = 1$ 에서의 $4\pi/(2l+1)$ 과 같습니다.
+
+    **직관**: 르장드르 다항식은 구 위에서 서로 수직인 기저 함수입니다. 수직인 성분의 길이 제곱은 그대로 더해집니다. 그래서 각운동량이 다른 부분파는 전체 단면적에서 서로 간섭하지 않습니다. 각 분포 $|f(\theta)|^2$ 에서는 간섭합니다.
+
+    - **관련 기초 문서**: [주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+
 입사 평면파도 같은 언어로 적어야 경계 조건을 맞출 수 있습니다. **레일리 공식**(Rayleigh's formula)이 그 전개입니다.
 
 $$
@@ -328,6 +368,48 @@ $$
 - **저에너지**($kR \ll 1$): 지수 함수를 1로 놓으면 $f \approx -\dfrac{m}{2\pi\hbar^2}\displaystyle\int V\,d^3 r$ 입니다. 퍼텐셜의 부피 적분이 산란 진폭입니다.
 - **구면 대칭**: $\boldsymbol\kappa$ 를 극축으로 잡고 각 적분을 하면 $f(\theta) \approx -\dfrac{2m}{\hbar^2\kappa}\displaystyle\int_0^\infty r\,V(r)\sin(\kappa r)\,dr$ 입니다.
 
+??? note "수식 배경과 전개: 구면 대칭 퍼텐셜의 3차원 푸리에 변환"
+    **기호와 배경**: 보른 진폭은 퍼텐셜의 3차원 푸리에 변환입니다. 퍼텐셜이 $r$ 에만 의존하면 각도 적분을 먼저 할 수 있고, 남는 것은 1차원 적분입니다.
+
+    - $\boldsymbol\kappa$ 를 $z$ 축으로 잡습니다. 그러면 $\boldsymbol\kappa\cdot\mathbf{r} = \kappa r\cos\theta'$ 입니다.
+    - $u = \cos\theta'$: 극각 적분의 치환 변수입니다. $\sin\theta'\,d\theta' = -du$ 입니다.
+
+    **단계별 전개**:
+
+    1. 부피 요소 $r^2\sin\theta'\,dr\,d\theta'\,d\phi'$ 로 적분을 세 겹으로 씁니다.
+
+    $$
+    \int e^{i\boldsymbol\kappa\cdot\mathbf{r}}\,V(r)\,d^3r = \int_0^\infty r^2V(r)\,dr\int_0^{2\pi}d\phi'\int_{-1}^{1}e^{i\kappa ru}\,du
+    $$
+
+    2. $u$ 적분은 지수 함수의 적분입니다.
+
+    $$
+    \int_{-1}^{1}e^{i\kappa ru}\,du = \frac{e^{i\kappa r} - e^{-i\kappa r}}{i\kappa r} = \frac{2\sin\kappa r}{\kappa r}
+    $$
+
+    3. $\phi'$ 적분은 $2\pi$ 입니다. 모으면 1차원 적분이 됩니다.
+
+    $$
+    \int e^{i\boldsymbol\kappa\cdot\mathbf{r}}\,V(r)\,d^3r = \frac{4\pi}{\kappa}\int_0^\infty r\,V(r)\sin(\kappa r)\,dr
+    $$
+
+    4. 앞의 상수 $-m/2\pi\hbar^2$ 을 곱하면 본문의 식입니다.
+
+    $$
+    f(\theta) \approx -\frac{m}{2\pi\hbar^2}\cdot\frac{4\pi}{\kappa}\int_0^\infty r\,V(r)\sin(\kappa r)\,dr = -\frac{2m}{\hbar^2\kappa}\int_0^\infty r\,V(r)\sin(\kappa r)\,dr
+    $$
+
+    5. $\kappa \to 0$ 에서 $\sin\kappa r \approx \kappa r$ 을 넣으면 저에너지 공식으로 돌아갑니다. $4\pi r^2dr$ 이 부피 요소입니다.
+
+    $$
+    f \approx -\frac{2m}{\hbar^2}\int_0^\infty r^2V(r)\,dr = -\frac{m}{2\pi\hbar^2}\int V\,d^3r
+    $$
+
+    **직관**: 산란각이 클수록 $\kappa$ 가 크고, 큰 $\kappa$ 는 퍼텐셜의 짧은 파장 성분을 봅니다. 넓고 매끄러운 퍼텐셜은 푸리에 변환이 좁으므로 산란이 앞쪽으로 몰립니다.
+
+    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md)
+
 ### 수치 예: 부드러운 공과 정확한 답의 비교
 
 $r < a$ 에서 $V = V_0$, 바깥에서 0인 **부드러운 공**(soft sphere)을 생각합니다. 구면 대칭 공식에 넣어 적분하면
@@ -401,6 +483,46 @@ $$
 f(\theta) \approx -\frac{2m\beta}{\hbar^2\left(\mu^2 + \kappa^2\right)}
 $$
 
+??? note "수식 배경과 전개: 유카와 적분을 복소 지수로 계산하기"
+    **기호와 배경**: 유카와 퍼텐셜에서는 $rV(r) = \beta e^{-\mu r}$ 이어서 적분할 함수가 지수와 사인의 곱입니다. 사인을 복소 지수의 허수부로 쓰면 지수 함수 하나의 적분이 됩니다.
+
+    - $\mathrm{Im}\,z$: 복소수 $z$ 의 허수부입니다.
+    - $\mu > 0$: 적분이 수렴하게 하는 감쇠 상수입니다.
+
+    **단계별 전개**:
+
+    1. 오일러 공식에서 $\sin\kappa r = \mathrm{Im}\,e^{i\kappa r}$ 입니다. $e^{-\mu r}$ 는 실수이므로 허수부 기호를 적분 밖으로 꺼냅니다.
+
+    $$
+    \int_0^\infty e^{-\mu r}\sin(\kappa r)\,dr = \mathrm{Im}\int_0^\infty e^{-(\mu - i\kappa)r}\,dr
+    $$
+
+    2. $\mu > 0$ 이면 위끝에서 피적분 함수가 0으로 갑니다.
+
+    $$
+    \int_0^\infty e^{-(\mu - i\kappa)r}\,dr = \frac{1}{\mu - i\kappa}
+    $$
+
+    3. 분모와 분자에 켤레 $\mu + i\kappa$ 를 곱해 허수부를 읽습니다.
+
+    $$
+    \frac{1}{\mu - i\kappa} = \frac{\mu + i\kappa}{\mu^2 + \kappa^2}
+    \quad\Longrightarrow\quad
+    \mathrm{Im}\,\frac{1}{\mu - i\kappa} = \frac{\kappa}{\mu^2 + \kappa^2}
+    $$
+
+    4. 구면 대칭 보른 공식에 넣으면 앞의 $1/\kappa$ 와 분자의 $\kappa$ 가 약분됩니다.
+
+    $$
+    f(\theta) \approx -\frac{2m}{\hbar^2\kappa}\cdot\beta\cdot\frac{\kappa}{\mu^2 + \kappa^2} = -\frac{2m\beta}{\hbar^2\left(\mu^2 + \kappa^2\right)}
+    $$
+
+    5. $\mu = 0$ 을 처음부터 넣으면 1단계의 적분이 수렴하지 않습니다. 쿨롱 결과는 $\mu > 0$ 에서 계산한 뒤 $\mu \to 0$ 으로 보낸 극한입니다.
+
+    **직관**: 지수로 감쇠하는 함수의 푸리에 변환은 $1/(\mu^2 + \kappa^2)$ 꼴입니다. 퍼텐셜의 범위 $1/\mu$ 가 길수록 진폭은 작은 $\kappa$, 곧 작은 각도에 몰립니다. 범위가 무한한 쿨롱 퍼텐셜에서는 전방 산란이 발산합니다.
+
+    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 $\mu \to 0$ 으로 보내면 쿨롱 퍼텐셜입니다. $\beta = q_1 q_2 / 4\pi\epsilon_0$ 이고 $\kappa^2 = 4k^2\sin^2(\theta/2) = (8mE/\hbar^2)\sin^2(\theta/2)$ 이므로
 
 $$
@@ -451,6 +573,45 @@ $$
 
 0차 항은 산란이 없는 입사파, 1차 항은 퍼텐셜과 한 번 상호작용한 파동, 2차 항은 두 번 상호작용한 파동입니다. 1차 보른 근사는 이 급수를 첫 항에서 끊은 결과입니다.
 Figure 5의 강한 퍼텐셜에서 1차 항이 틀린 이유는 입자가 공 안에서 여러 번 "다시 산란"되는 고차 항이 크기 때문입니다. 이 급수를 항별로 그린 그림이 파인만 도형의 출발점입니다.
+
+??? note "수식 배경과 전개: 보른 급수와 기하급수의 같은 구조"
+    **기호와 배경**: 적분 방정식 $\psi = \psi_0 + \int gV\psi$ 는 "미지수가 우변에도 있는 선형 방정식"입니다. 미지수가 수 하나인 경우를 먼저 풀면 급수의 뜻과 수렴 조건이 보입니다.
+
+    - $x = x_0 + qx$: 수 하나짜리 닮은꼴 방정식입니다.
+    - $K$: 함수 $\psi$ 를 $\int gV\psi$ 로 보내는 선형 연산입니다.
+
+    **단계별 전개**:
+
+    1. 닮은꼴 방정식의 우변 $x$ 에 방정식 자신을 되풀이해 넣습니다.
+
+    $$
+    x = x_0 + q\,(x_0 + qx) = x_0 + qx_0 + q^2x_0 + q^3x_0 + \cdots
+    $$
+
+    2. 이 방정식은 직접 풀 수도 있습니다.
+
+    $$
+    x = \frac{x_0}{1 - q}
+    $$
+
+    3. 두 답이 같으려면 기하급수가 수렴해야 합니다. 조건은 $|q| < 1$ 입니다.
+
+    $$
+    1 + q + q^2 + \cdots = \frac{1}{1 - q}
+    \qquad (|q| < 1)
+    $$
+
+    4. 적분 방정식 $\psi = \psi_0 + K\psi$ 에 같은 대입을 하면 본문의 보른 급수입니다.
+
+    $$
+    \psi = \psi_0 + K\psi_0 + K^2\psi_0 + K^3\psi_0 + \cdots
+    $$
+
+    5. $q = 0.1$ 이면 첫 두 항 $1 + 0.1 = 1.1$ 이 정확한 값 $1/0.9 = 1.111$ 에 가깝습니다. $q = 2$ 이면 급수는 발산하고, 정확한 값 $-1$ 과 아무 관계가 없습니다.
+
+    **직관**: $K$ 를 한 번 적용할 때마다 파동의 크기가 일정한 비율로 줄어들면 급수가 수렴합니다. 퍼텐셜이 약하거나 에너지가 높을 때 그렇습니다. 강한 퍼텐셜에서 1차 보른 근사가 틀리는 것은 $q$ 가 1보다 큰 기하급수를 첫 항에서 끊은 것과 같습니다.
+
+    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
 
 ## 4. 정리
 

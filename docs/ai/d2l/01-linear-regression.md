@@ -92,6 +92,39 @@ $$
 \mathbf{w}^* = (\mathbf{X}^\top \mathbf{X})^{-1}\mathbf{X}^\top \mathbf{y}
 $$
 
+??? note "수식 배경과 전개: 손실을 미분해 정규 방정식 얻기"
+    **기호와 배경**: 손실 $\frac{1}{2n}\|\mathbf{y} - \mathbf{X}\mathbf{w}\|^2$ 은 $\mathbf{w}$ 의 이차식입니다. 이차식은 기울기가 $\mathbf{0}$ 인 점에서 최소가 됩니다.
+
+    - $\|\mathbf{v}\|^2 = \mathbf{v}^\top\mathbf{v}$: 벡터 성분을 제곱해 모두 더한 값입니다.
+    - $\nabla_{\mathbf{w}}$: 각 성분 $w_j$ 로 편미분한 값을 모은 벡터입니다.
+    - 미분 공식 두 개를 씁니다. $\nabla_{\mathbf{w}}(\mathbf{a}^\top\mathbf{w}) = \mathbf{a}$ 이고, 대칭 행렬 $\mathbf{A}$ 에서 $\nabla_{\mathbf{w}}(\mathbf{w}^\top\mathbf{A}\mathbf{w}) = 2\mathbf{A}\mathbf{w}$ 입니다.
+
+    **단계별 전개**:
+
+    1. 노름의 제곱을 내적으로 풀어 씁니다. $\mathbf{w}^\top\mathbf{X}^\top\mathbf{y}$ 는 스칼라이므로 전치한 $\mathbf{y}^\top\mathbf{X}\mathbf{w}$ 와 같습니다.
+
+    $$
+    \|\mathbf{y} - \mathbf{X}\mathbf{w}\|^2 = \mathbf{y}^\top\mathbf{y} - 2\,\mathbf{y}^\top\mathbf{X}\mathbf{w} + \mathbf{w}^\top\mathbf{X}^\top\mathbf{X}\mathbf{w}
+    $$
+
+    2. 항마다 미분합니다. 첫 항은 $\mathbf{w}$ 가 없어 0입니다. 둘째 항에는 첫 공식을, 셋째 항에는 둘째 공식을 씁니다.
+
+    $$
+    \nabla_{\mathbf{w}} \frac{1}{2n}\|\mathbf{y} - \mathbf{X}\mathbf{w}\|^2 = \frac{1}{2n}\left(-2\,\mathbf{X}^\top\mathbf{y} + 2\,\mathbf{X}^\top\mathbf{X}\mathbf{w}\right) = \frac{1}{n}\mathbf{X}^\top(\mathbf{X}\mathbf{w} - \mathbf{y})
+    $$
+
+    3. 기울기를 $\mathbf{0}$ 으로 두고 정리하면 정규 방정식이 됩니다.
+
+    $$
+    \mathbf{X}^\top(\mathbf{X}\mathbf{w} - \mathbf{y}) = \mathbf{0} \quad\Longrightarrow\quad \mathbf{X}^\top\mathbf{X}\mathbf{w} = \mathbf{X}^\top\mathbf{y}
+    $$
+
+    4. 아래 수치 예시의 연립방정식은 $14w + 6b = 32$, $6w + 4b = 15$ 입니다. 첫 식에 2를, 둘째 식에 3을 곱해 빼면 $10w = 19$ 입니다. 따라서 $w = 1.9$ 이고 $b = (15 - 6 \cdot 1.9)/4 = 0.9$ 입니다.
+
+    **직관**: 기울기 $\mathbf{X}^\top(\mathbf{X}\mathbf{w} - \mathbf{y})$ 의 각 성분은 잔차와 $\mathbf{X}$ 의 한 열의 내적입니다. 이 내적이 모두 0이면 잔차를 더 줄일 방향이 없습니다.
+
+    - **관련 기초 문서**: [행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [직교성](../../math/linear-algebra/03-orthogonality.md), [선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md)
+
 해는 $\mathbf{X}$ 의 열들이 선형 독립일 때, 즉 $\mathbf{X}^\top\mathbf{X}$ 가 역행렬을 가질 때 하나로 정해집니다.
 
 정규 방정식은 $\mathbf{X}^\top(\mathbf{X}\mathbf{w} - \mathbf{y}) = \mathbf{0}$ 과 같습니다.
@@ -144,6 +177,44 @@ $$
 b &\leftarrow b - \frac{\eta}{|\mathcal{B}|}\sum_{i \in \mathcal{B}_t} \left(\mathbf{w}^\top\mathbf{x}^{(i)} + b - y^{(i)}\right)
 \end{aligned}
 $$
+
+??? note "수식 배경과 전개: 제곱 손실의 기울기가 잔차 곱하기 특성이 되는 과정"
+    **기호와 배경**: 예제 하나의 손실은 $l = \frac{1}{2}(\hat{y} - y)^2$ 이고 $\hat{y} = \mathbf{w}^\top\mathbf{x} + b$ 입니다. 손실이 매개변수에 닿기까지 두 단계를 거치므로 연쇄 법칙을 씁니다.
+
+    - $r = \mathbf{w}^\top\mathbf{x} + b - y$: 잔차입니다. 예제 번호 $(i)$ 는 잠시 생략합니다.
+    - $\partial l / \partial w_j$: 다른 매개변수를 고정하고 $w_j$ 만 움직일 때 손실의 변화율입니다.
+
+    **단계별 전개**:
+
+    1. 손실을 잔차로 쓰고 잔차로 미분합니다.
+
+    $$
+    l = \frac{1}{2}r^2, \qquad \frac{\partial l}{\partial r} = r
+    $$
+
+    2. 잔차를 매개변수로 미분합니다. $\mathbf{w}^\top\mathbf{x} = \sum_j w_j x_j$ 에서 $w_j$ 가 들어간 항은 $w_j x_j$ 하나뿐입니다.
+
+    $$
+    \frac{\partial r}{\partial w_j} = x_j, \qquad \frac{\partial r}{\partial b} = 1
+    $$
+
+    3. 연쇄 법칙으로 두 결과를 곱합니다.
+
+    $$
+    \frac{\partial l}{\partial w_j} = r\,x_j, \qquad \frac{\partial l}{\partial b} = r
+    $$
+
+    4. $j = 1, \dots, d$ 를 모으면 벡터 식이 됩니다. 이 식을 미니배치에서 평균하면 본문의 갱신식입니다.
+
+    $$
+    \partial_{\mathbf{w}}\, l = \mathbf{x}\left(\mathbf{w}^\top\mathbf{x} + b - y\right)
+    $$
+
+    5. 1절과 2절의 첫 예제로 확인합니다. $\mathbf{x} = (1, 2)$ 이고 잔차는 $-0.6 - (-0.5) = -0.1$ 입니다. 기울기는 $\mathbf{w}$ 쪽이 $(-0.1, -0.2)$, $b$ 쪽이 $-0.1$ 입니다.
+
+    **직관**: 잔차는 "얼마나 틀렸는가"이고 특성 $\mathbf{x}$ 는 "어느 가중치가 그 예측에 관여했는가"입니다. 값이 큰 특성에 걸린 가중치가 더 많이 고쳐집니다.
+
+    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
 
 $\eta$ 와 $|\mathcal{B}|$ 는 학습으로 정해지지 않고 사람이 고르는 **하이퍼파라미터(hyperparameter)** 입니다.
 
@@ -220,6 +291,45 @@ $$
 $$
 -\log P(\mathbf{y} \mid \mathbf{X}) = \sum_{i=1}^{n} \left[\frac{1}{2}\log(2\pi\sigma^2) + \frac{1}{2\sigma^2}\left(y^{(i)} - \mathbf{w}^\top\mathbf{x}^{(i)} - b\right)^2\right]
 $$
+
+??? note "수식 배경과 전개: 밀도의 곱에서 음의 로그 우도까지"
+    **기호와 배경**: 우도는 밀도 $n$ 개의 곱입니다. 로그는 곱을 합으로 바꾸고 지수 함수를 없앱니다.
+
+    - $r_i = y^{(i)} - \mathbf{w}^\top\mathbf{x}^{(i)} - b$: $i$ 번째 예제의 잔차입니다.
+    - $S = \sum_i r_i^2$: 잔차 제곱합입니다.
+    - $\log$: 자연로그입니다. $\log(ab) = \log a + \log b$ 이고 $\log e^{c} = c$ 입니다.
+
+    **단계별 전개**:
+
+    1. 예제가 독립이므로 우도는 곱이고, 로그를 취하면 합이 됩니다.
+
+    $$
+    -\log P(\mathbf{y} \mid \mathbf{X}) = -\log \prod_{i=1}^{n} P(y^{(i)} \mid \mathbf{x}^{(i)}) = -\sum_{i=1}^{n} \log P(y^{(i)} \mid \mathbf{x}^{(i)})
+    $$
+
+    2. 밀도 하나의 로그를 계산합니다. 앞의 계수와 지수 부분이 두 항으로 나뉩니다.
+
+    $$
+    \log P(y^{(i)} \mid \mathbf{x}^{(i)}) = -\frac{1}{2}\log(2\pi\sigma^2) - \frac{r_i^2}{2\sigma^2}
+    $$
+
+    3. 부호를 바꿔 $n$ 개를 더하면 본문 식입니다.
+
+    $$
+    -\log P(\mathbf{y} \mid \mathbf{X}) = \frac{n}{2}\log(2\pi\sigma^2) + \frac{S}{2\sigma^2}
+    $$
+
+    4. 아래 표의 $\sigma = 1$ 행으로 확인합니다. $n = 4$, $S = 0.7$ 이므로 $2\log(2\pi) = 3.676$ 이고 $0.7/2 = 0.350$ 입니다. 합은 $4.026$ 입니다.
+
+    5. $\sigma$ 도 추정하려면 위 식을 $\sigma$ 로 미분해 0으로 둡니다.
+
+    $$
+    \frac{n}{\sigma} - \frac{S}{\sigma^3} = 0 \quad\Longrightarrow\quad \hat{\sigma}^2 = \frac{S}{n} = \frac{0.7}{4} = 0.175, \quad \hat{\sigma} \approx 0.418
+    $$
+
+    **직관**: $\mathbf{w}, b$ 는 둘째 항 $S/(2\sigma^2)$ 에만 들어 있습니다. $\sigma$ 가 무엇이든 $S$ 를 최소로 하는 $\mathbf{w}, b$ 가 우도를 최대로 합니다.
+
+    - **관련 기초 문서**: [우도 추론](../../math/probability/07-likelihood-inference.md), [피셔 추론과 최대 우도 추정](../../math/statistical-inference/04-fisherian-mle.md), [통계적 추정](../../math/convex-optimization/07-statistical-estimation.md)
 
 $\sigma$ 를 고정하면 첫째 항은 상수입니다. 둘째 항은 제곱 손실에 양의 상수 $1/\sigma^2$ 를 곱한 값입니다.
 따라서 음의 로그 우도를 최소로 하는 $\mathbf{w}, b$ 는 제곱 손실을 최소로 하는 $\mathbf{w}, b$ 와 같습니다.
@@ -398,6 +508,38 @@ $\lambda = 0$ 이면 원래 손실과 같습니다. 노름을 제곱하면 제�
 $$
 \mathbf{w} \leftarrow (1 - \eta\lambda)\,\mathbf{w} - \frac{\eta}{|\mathcal{B}|}\sum_{i \in \mathcal{B}} \mathbf{x}^{(i)}\left(\mathbf{w}^\top\mathbf{x}^{(i)} + b - y^{(i)}\right)
 $$
+
+??? note "수식 배경과 전개: L2 벌점이 감쇠 계수 $(1 - \eta\lambda)$ 가 되는 과정"
+    **기호와 배경**: 벌점을 더한 목적 함수에 4절의 경사 하강법을 그대로 적용합니다. 달라지는 부분은 벌점 항의 기울기 하나입니다.
+
+    - $\mathbf{g} = \frac{1}{|\mathcal{B}|}\sum_{i \in \mathcal{B}} \mathbf{x}^{(i)}\left(\mathbf{w}^\top\mathbf{x}^{(i)} + b - y^{(i)}\right)$: 벌점이 없을 때의 미니배치 기울기입니다.
+    - $\|\mathbf{w}\|^2 = \sum_j w_j^2$: 가중치 성분의 제곱합입니다.
+
+    **단계별 전개**:
+
+    1. 벌점 항을 $w_j$ 로 미분합니다. 계수 $\frac{1}{2}$ 이 지수 2와 상쇄됩니다.
+
+    $$
+    \frac{\partial}{\partial w_j}\,\frac{\lambda}{2}\sum_k w_k^2 = \lambda w_j \quad\Longrightarrow\quad \nabla_{\mathbf{w}}\,\frac{\lambda}{2}\|\mathbf{w}\|^2 = \lambda\mathbf{w}
+    $$
+
+    2. 전체 기울기는 $\mathbf{g} + \lambda\mathbf{w}$ 입니다. 이 값으로 갱신하고 $\mathbf{w}$ 항끼리 묶습니다.
+
+    $$
+    \mathbf{w} \leftarrow \mathbf{w} - \eta(\mathbf{g} + \lambda\mathbf{w}) = (1 - \eta\lambda)\,\mathbf{w} - \eta\,\mathbf{g}
+    $$
+
+    3. $\mathbf{g} = \mathbf{0}$ 인 상태가 $t$ 단계 이어지면 가중치는 등비수열로 줄어듭니다.
+
+    $$
+    \mathbf{w}_t = (1 - \eta\lambda)^t\,\mathbf{w}_0
+    $$
+
+    4. $\eta = 0.1$, $\lambda = 0.5$ 이면 계수는 $0.95$ 입니다. 10단계 뒤에는 $0.95^{10} \approx 0.599$ 배가 됩니다.
+
+    **직관**: 손실이 붙잡아 주지 않는 가중치는 매 단계 같은 비율로 줄어듭니다. 손실을 줄이는 데 필요한 가중치만 $-\eta\mathbf{g}$ 항으로 크기를 유지합니다.
+
+    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [제임스–스타인 추정과 리지 회귀](../../math/statistical-inference/07-james-stein-ridge.md), [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
 
 갱신식의 첫 항은 매 단계에서 가중치를 $(1 - \eta\lambda)$ 배로 줄입니다. "감쇠"라는 이름은 여기서 나왔습니다.
 손실의 기울기가 가중치를 키우려 해도 감쇠 항이 계속 0 쪽으로 당깁니다. 따라서 손실을 크게 줄이는 방향의 가중치만 큰 값을 유지합니다.

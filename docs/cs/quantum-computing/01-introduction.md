@@ -105,6 +105,39 @@ $$
 = \begin{pmatrix} p_0 q_0 \\ p_0 q_1 \\ p_1 q_0 \\ p_1 q_1 \end{pmatrix}
 $$
 
+??? note "수식 배경과 전개: 독립인 두 비트의 텐서 곱이 결합 확률 분포가 되는 이유"
+    **기호와 배경**: 두 비트가 독립이면 결합 확률은 각 확률의 곱입니다. 텐서 곱은 이 곱 네 개를 한 벡터에 차례로 담는 연산입니다.
+
+    - $p_i$: 첫째 비트가 $i$ 일 확률입니다. $q_j$ 는 둘째 비트가 $j$ 일 확률입니다.
+    - $\otimes$ (텐서 곱): 왼쪽 벡터의 각 성분에 오른쪽 벡터 전체를 곱한 뒤 세로로 이어 붙입니다.
+
+    **단계별 전개**:
+
+    1. 독립의 정의에 따라 첫째 비트가 $i$ 이고 둘째 비트가 $j$ 일 확률은 곱 $p_i q_j$ 입니다.
+
+    $$
+    P(\text{첫째}=i,\ \text{둘째}=j) = p_i\, q_j
+    $$
+
+    2. 텐서 곱은 $p_0$ 에 $(q_0, q_1)$ 을, $p_1$ 에 $(q_0, q_1)$ 을 곱해 차례로 쌓습니다. 성분 순서는 $00, 01, 10, 11$ 입니다.
+
+    3. 네 성분을 더하면 인수분해되어 $1$ 이 됩니다. 따라서 결과 벡터도 확률 분포입니다.
+
+    $$
+    p_0 q_0 + p_0 q_1 + p_1 q_0 + p_1 q_1 = (p_0 + p_1)(q_0 + q_1) = 1 \cdot 1 = 1
+    $$
+
+    4. 수치로 확인합니다. $(p_0, p_1) = (0.7, 0.3)$, $(q_0, q_1) = (0.6, 0.4)$ 이면 다음과 같습니다.
+
+    $$
+    \begin{pmatrix} 0.7 \\ 0.3 \end{pmatrix} \otimes \begin{pmatrix} 0.6 \\ 0.4 \end{pmatrix}
+    = \begin{pmatrix} 0.42 \\ 0.28 \\ 0.18 \\ 0.12 \end{pmatrix}, \qquad 0.42 + 0.28 + 0.18 + 0.12 = 1
+    $$
+
+    **직관**: 텐서 곱으로 쓸 수 있는 4차원 확률 벡터는 독립인 두 비트를 나타냅니다. 텐서 곱으로 쓸 수 없는 벡터는 두 비트가 상관되어 있다는 뜻입니다.
+
+    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [확률 변수와 분포](../../math/probability/02-random-variables.md), [부록: 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md)
+
 2비트 가역 게이트인 **CNOT**(controlled-NOT)은 제어 비트 $c$ 가 $1$ 일 때만 표적 비트 $t$ 를 뒤집어 $(c, t) \mapsto (c, t \oplus c)$ 로 보냅니다. 기저 $\{00, 01, 10, 11\}$ 에서의 행렬은 다음과 같습니다.
 
 $$
@@ -233,6 +266,40 @@ $$
 U_{\mathrm{BS}} = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & i \\ i & 1 \end{pmatrix}
 $$
 
+??? note "수식 배경과 전개: $U_{\mathrm{BS}}$ 가 유니터리 행렬임을 확인하기"
+    **기호와 배경**: 유니터리 행렬은 $U^\dagger U = I$ 를 만족하는 행렬입니다. 이 조건이 성립하면 진폭 제곱의 합이 변환 뒤에도 $1$ 로 유지됩니다.
+
+    - $U^\dagger$ (전치 켤레): 행과 열을 바꾼 뒤 각 성분의 $i$ 를 $-i$ 로 바꾼 행렬입니다.
+    - $i$: $i^2 = -1$ 인 허수 단위입니다. 따라서 $(-i)(i) = -i^2 = 1$ 입니다.
+
+    **단계별 전개**:
+
+    1. $U_{\mathrm{BS}}$ 는 대칭 행렬이므로 전치해도 그대로입니다. 켤레만 취하면 $i$ 가 $-i$ 로 바뀝니다.
+
+    $$
+    U_{\mathrm{BS}}^\dagger = \frac{1}{\sqrt{2}} \begin{pmatrix} 1 & -i \\ -i & 1 \end{pmatrix}
+    $$
+
+    2. 두 행렬을 곱합니다. 앞의 계수는 $\frac{1}{\sqrt{2}} \cdot \frac{1}{\sqrt{2}} = \frac{1}{2}$ 입니다.
+
+    $$
+    U_{\mathrm{BS}}^\dagger U_{\mathrm{BS}}
+    = \frac{1}{2} \begin{pmatrix} 1 \cdot 1 + (-i)(i) & 1 \cdot i + (-i) \cdot 1 \\ (-i) \cdot 1 + 1 \cdot i & (-i)(i) + 1 \cdot 1 \end{pmatrix}
+    = \frac{1}{2} \begin{pmatrix} 2 & 0 \\ 0 & 2 \end{pmatrix} = I
+    $$
+
+    3. 출력 진폭을 $\begin{pmatrix} \beta_0 \\ \beta_1 \end{pmatrix} = U_{\mathrm{BS}} \begin{pmatrix} \alpha_0 \\ \alpha_1 \end{pmatrix}$ 라 둡니다. 직접 전개하면 교차항이 지워져 확률의 합이 보존됩니다.
+
+    $$
+    \lvert\beta_0\rvert^2 + \lvert\beta_1\rvert^2
+    = \frac{\lvert \alpha_0 + i\alpha_1 \rvert^2 + \lvert i\alpha_0 + \alpha_1 \rvert^2}{2}
+    = \lvert\alpha_0\rvert^2 + \lvert\alpha_1\rvert^2
+    $$
+
+    **직관**: 고전 전이 행렬 $M$ 은 각 열의 합이 $1$ 이어서 확률의 합을 보존합니다. 유니터리 행렬은 각 열의 길이가 $1$ 이고 열끼리 직교해서 진폭 제곱의 합을 보존합니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [직교성](../../math/linear-algebra/03-orthogonality.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 경로 $0$ 에서 출발한 광자가 첫 번째 빔 분할기를 지나면 상태가 다음과 같이 바뀝니다.
 
 $$
@@ -281,6 +348,42 @@ print("2차 후 확률:", np.abs(after_2) ** 2)   # [0. 1.]
 ```
 
 고전 확률은 음수나 복소수가 될 수 없어 두 경로의 확률이 만나면 항상 커지기만 합니다. 양자 진폭은 복소수이므로 서로 지워지는 **상쇄 간섭**(destructive interference)을 일으킬 수 있습니다. 양자 알고리즘은 오답 경로의 진폭을 상쇄하고 정답 경로의 진폭을 보강하도록 설계합니다.
+
+??? note "수식 배경과 전개: 두 경로 진폭의 합에서 간섭 항이 나오는 과정"
+    **기호와 배경**: 한 출력에 두 경로가 도달할 때 양자역학은 진폭 $a$ 와 $b$ 를 먼저 더합니다. 그 뒤에 절댓값 제곱을 취해 확률을 얻습니다.
+
+    - $z^*$ (켤레 복소수): $z = x + iy$ 의 허수부 부호를 바꾼 $x - iy$ 입니다. $\lvert z \rvert^2 = z^* z$ 입니다.
+    - $\mathrm{Re}(z)$: 복소수 $z$ 의 실수부입니다. $z + z^* = 2\,\mathrm{Re}(z)$ 입니다.
+
+    **단계별 전개**:
+
+    1. 절댓값 제곱을 켤레와의 곱으로 쓰고 전개합니다.
+
+    $$
+    \lvert a + b \rvert^2 = (a + b)^*(a + b) = a^* a + b^* b + a^* b + b^* a
+    $$
+
+    2. 뒤의 두 항은 서로 켤레이므로 합이 실수부의 두 배입니다. 이 항이 간섭 항입니다.
+
+    $$
+    \lvert a + b \rvert^2 = \lvert a \rvert^2 + \lvert b \rvert^2 + 2\,\mathrm{Re}(a^* b)
+    $$
+
+    3. 경로 $0$ 출력에는 $a = \frac{1}{2}$, $b = -\frac{1}{2}$ 이 도달합니다. 간섭 항이 $-\frac{1}{2}$ 이어서 확률이 $0$ 이 됩니다.
+
+    $$
+    \frac{1}{4} + \frac{1}{4} + 2 \cdot \left(-\frac{1}{4}\right) = 0
+    $$
+
+    4. 경로 $1$ 출력에는 $a = b = \frac{i}{2}$ 가 도달합니다. $a^* b = \left(-\frac{i}{2}\right)\left(\frac{i}{2}\right) = \frac{1}{4}$ 이므로 간섭 항이 $+\frac{1}{2}$ 입니다.
+
+    $$
+    \frac{1}{4} + \frac{1}{4} + 2 \cdot \frac{1}{4} = 1
+    $$
+
+    **직관**: 고전 확률 모델은 앞의 두 항 $\lvert a \rvert^2 + \lvert b \rvert^2 = \frac{1}{2}$ 만 계산합니다. 양자 모델은 여기에 부호가 있는 간섭 항을 더하므로 확률이 $0$ 이 되기도 하고 $1$ 이 되기도 합니다.
+
+    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [확률 모형](../../math/probability/01-probability-models.md)
 
 ## 6. 이 장의 요약
 

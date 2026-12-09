@@ -31,6 +31,44 @@ $$
 
 $3p^2 - 2p^3 < p$ 를 풀면 $p < 1/2$ 일 때 부호화로 오류가 줄어듭니다(예: $p = 0.01 \implies p_{\text{enc}} \approx 0.000298$).
 
+??? note "수식 배경과 전개: $p_{\text{enc}} = 3p^2 - 2p^3$ 의 유도와 $p < 1/2$ 조건"
+    **기호와 배경**: 세 비트가 각각 독립으로 확률 $p$ 로 뒤집힙니다. 다수결이 틀리는 경우는 두 비트 이상이 뒤집힐 때입니다.
+
+    - $p$: 비트 하나가 뒤집힐 확률입니다. $1 - p$ 는 뒤집히지 않을 확률입니다.
+    - 독립인 사건의 확률은 곱하고, 동시에 일어날 수 없는 사건의 확률은 더합니다.
+
+    **단계별 전개**:
+
+    1. 정확히 두 비트가 뒤집히는 배치는 뒤집히지 않는 비트를 고르는 방법만큼 있으므로 $3$ 가지입니다. 각 배치의 확률은 $p \cdot p \cdot (1-p)$ 입니다.
+
+    $$
+    P(\text{오류 2개}) = 3p^2(1-p)
+    $$
+
+    2. 세 비트가 모두 뒤집히는 배치는 $1$ 가지이고 확률은 $p^3$ 입니다. 두 경우를 더해 전개합니다.
+
+    $$
+    p_{\text{enc}} = 3p^2(1-p) + p^3 = 3p^2 - 3p^3 + p^3 = 3p^2 - 2p^3
+    $$
+
+    3. 부호화가 이득인 조건 $p_{\text{enc}} < p$ 를 한쪽으로 모아 인수분해합니다.
+
+    $$
+    3p^2 - 2p^3 - p = -p\left(2p^2 - 3p + 1\right) = -p(2p - 1)(p - 1) < 0
+    $$
+
+    4. $0 < p < 1$ 에서 $-p < 0$ 이고 $p - 1 < 0$ 입니다. 전체가 음수이려면 $2p - 1 < 0$ 이어야 합니다.
+
+    $$
+    2p - 1 < 0 \iff p < \frac{1}{2}
+    $$
+
+    5. $p = 0.01$ 을 넣으면 $3(0.0001) - 2(0.000001) = 0.000298$ 입니다. 오류 확률이 약 $34$ 분의 $1$ 로 줄어듭니다.
+
+    **직관**: 부호화하지 않으면 오류 확률이 $p$ 에 비례합니다. 부호화하면 오류 두 개가 겹쳐야 하므로 $p^2$ 에 비례합니다. $p$ 가 작을수록 $p^2$ 은 훨씬 더 작습니다.
+
+    - **관련 기초 문서**: [잡음 채널 부호화 정리](../../math/information-theory/05-noisy-channel.md), [확률 변수와 분포](../../math/probability/02-random-variables.md)
+
 오류를 고칠 때 세 비트를 다 읽어 다수결을 내거나 원래 비트로 복호화(decoding)할 필요는 없습니다.
 첫째 비트와 둘째 비트의 패리티($b_1 \oplus b_2$), 첫째 비트와 셋째 비트의 패리티($b_1 \oplus b_3$)만 보조 비트(신드롬)에 기록하면 비트 값 자체를 모르고도 어느 비트가 뒤집혔는지 찾아 고칠 수 있습니다. 계산 내내 부호화된 상태로 연산하고 복구하는 설계를 **결함 허용**(fault-tolerant)이라고 부릅니다.
 
@@ -56,6 +94,45 @@ $$
 + \frac{1}{2}XZ\lvert \psi \rangle\left(\beta_2\lvert E_2 \rangle - \beta_4\lvert E_4 \rangle\right)
 \end{aligned}
 $$
+
+??? note "수식 배경과 전개: 오류 뒤 상태를 파울리 기저로 다시 모으는 과정"
+    **기호와 배경**: 진화 뒤의 식에는 $\alpha_0\lvert 0 \rangle$, $\alpha_1\lvert 1 \rangle$ 같은 조각이 따로 나옵니다. 이 조각을 $\lvert \psi \rangle$ 에 파울리 연산자를 건 상태들의 합과 차로 바꿉니다.
+
+    - $Z\lvert \psi \rangle = \alpha_0\lvert 0 \rangle - \alpha_1\lvert 1 \rangle$: $\lvert 1 \rangle$ 의 부호를 뒤집습니다.
+    - $X\lvert \psi \rangle = \alpha_0\lvert 1 \rangle + \alpha_1\lvert 0 \rangle$: 두 기저 상태를 맞바꿉니다.
+    - $XZ\lvert \psi \rangle = \alpha_0\lvert 1 \rangle - \alpha_1\lvert 0 \rangle$: $Z$ 를 건 뒤 $X$ 를 겁니다.
+
+    **단계별 전개**:
+
+    1. 선형성으로 $\lvert \psi \rangle\lvert E \rangle = \alpha_0\lvert 0 \rangle\lvert E \rangle + \alpha_1\lvert 1 \rangle\lvert E \rangle$ 의 진화를 씁니다.
+
+    $$
+    \lvert \psi \rangle\lvert E \rangle \longrightarrow
+    \alpha_0\lvert 0 \rangle\,\beta_1\lvert E_1 \rangle + \alpha_0\lvert 1 \rangle\,\beta_2\lvert E_2 \rangle
+    + \alpha_1\lvert 1 \rangle\,\beta_3\lvert E_3 \rangle + \alpha_1\lvert 0 \rangle\,\beta_4\lvert E_4 \rangle
+    $$
+
+    2. $\lvert \psi \rangle$ 와 $Z\lvert \psi \rangle$ 를 더하고 빼면 비트가 뒤집히지 않은 조각 두 개가 나옵니다.
+
+    $$
+    \alpha_0\lvert 0 \rangle = \frac{\lvert \psi \rangle + Z\lvert \psi \rangle}{2}, \qquad
+    \alpha_1\lvert 1 \rangle = \frac{\lvert \psi \rangle - Z\lvert \psi \rangle}{2}
+    $$
+
+    3. $X\lvert \psi \rangle$ 와 $XZ\lvert \psi \rangle$ 를 더하고 빼면 비트가 뒤집힌 조각 두 개가 나옵니다.
+
+    $$
+    \alpha_0\lvert 1 \rangle = \frac{X\lvert \psi \rangle + XZ\lvert \psi \rangle}{2}, \qquad
+    \alpha_1\lvert 0 \rangle = \frac{X\lvert \psi \rangle - XZ\lvert \psi \rangle}{2}
+    $$
+
+    4. 네 조각을 1번 식에 넣습니다. $\lvert \psi \rangle$ 의 계수는 첫째 항과 셋째 항에서 $\frac{1}{2}\left(\beta_1\lvert E_1 \rangle + \beta_3\lvert E_3 \rangle\right)$ 로 모입니다. $Z\lvert \psi \rangle$ 는 셋째 항의 부호가 $-$ 여서 $\frac{1}{2}\left(\beta_1\lvert E_1 \rangle - \beta_3\lvert E_3 \rangle\right)$ 가 됩니다.
+
+    5. 같은 방법으로 둘째 항과 넷째 항에서 $X\lvert \psi \rangle$ 와 $XZ\lvert \psi \rangle$ 의 계수가 모입니다. 결과가 본문의 식입니다.
+
+    **직관**: $2 \times 2$ 행렬은 성분이 네 개이므로 기저 행렬 네 개로 모두 표현됩니다. $\{I, X, Z, XZ\}$ 가 그 기저이고, 어떤 1큐비트 오류도 이 네 가지의 조합입니다.
+
+    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [벡터 공간](../../math/linear-algebra/02-vector-spaces.md)
 
 놀라운 결론이 여기서 나옵니다. 연속적인 미소 회전 오류(예: $R_x(\theta) = \cos\frac{\theta}{2}I - i\sin\frac{\theta}{2}X$)를 포함한 **모든** 1큐비트 오류는 이산적인 네 파울리 연산자 $\{I, X, Z, XZ(=-iY)\}$ 의 선형 결합입니다!
 양자 오류 정정 조건(Knill–Laflamme 조건, Equation 10.4.29)은 부호어 $\lvert 0_{\text{enc}} \rangle, \lvert 1_{\text{enc}} \rangle$ 와 정정 가능한 오류 집합 $\{\hat{E}_j^Q\}$ 에 대해 다음과 같습니다.
@@ -100,6 +177,45 @@ $$
 | $I \otimes I \otimes X$ | $\alpha\lvert 001 \rangle + \beta\lvert 110 \rangle$ | $+1$ (`0`) | $-1$ (`1`) | $X_3$ |
 
 오류 $E$ 가 안정자 생성원 $S$ 와 교환($ES = SE$)하면 신드롬은 $+1$, 반교환($ES = -SE$)하면 $-1$ 이 됩니다. 예를 들어 $X_2$ 는 $Z_1 Z_2$ 와 반교환하므로 첫째 신드롬이 $-1$ 이고, $Z_1 Z_3$ 와는 교환하므로 둘째 신드롬이 $+1$ 입니다. 이 과정에서 논리 계수 $\alpha, \beta$ 의 정보는 전혀 새어 나가지 않습니다.
+
+??? note "수식 배경과 전개: 교환하면 $+1$, 반교환하면 $-1$ 이 되는 이유"
+    **기호와 배경**: 부호 상태는 모든 안정자 생성원 $S$ 의 고유값 $+1$ 고유상태입니다. 오류 $E$ 가 걸린 상태에서 $S$ 를 측정한 값은 $E$ 와 $S$ 의 순서를 바꿀 때 생기는 부호로 정해집니다.
+
+    - $S\lvert \psi_{\text{enc}} \rangle = \lvert \psi_{\text{enc}} \rangle$: 부호 상태의 조건입니다. 예를 들어 $Z_1 Z_2$ 는 $\lvert 000 \rangle$ 에 $(+1)(+1)$, $\lvert 111 \rangle$ 에 $(-1)(-1)$ 을 곱합니다.
+    - $ZX = -XZ$: 같은 큐비트에 걸리는 $X$ 와 $Z$ 는 순서를 바꾸면 부호가 바뀝니다.
+
+    **단계별 전개**:
+
+    1. $ZX = -XZ$ 를 행렬로 확인합니다.
+
+    $$
+    ZX = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix} = \begin{pmatrix} 0 & 1 \\ -1 & 0 \end{pmatrix}, \qquad
+    XZ = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix} = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}
+    $$
+
+    2. 서로 다른 큐비트에 걸리는 연산자는 교환합니다. $X_2$ 를 $Z_1 Z_2$ 앞으로 옮기면 $Z_2$ 를 지날 때만 부호가 바뀝니다.
+
+    $$
+    (Z_1 Z_2)\,X_2 = Z_1 (Z_2 X_2) = -Z_1 (X_2 Z_2) = -X_2\,(Z_1 Z_2)
+    $$
+
+    3. 오류가 걸린 상태 $X_2\lvert \psi_{\text{enc}} \rangle$ 에 $Z_1 Z_2$ 를 겁니다. 2번 식으로 순서를 바꾼 뒤 부호 상태 조건을 씁니다.
+
+    $$
+    (Z_1 Z_2)\,X_2\lvert \psi_{\text{enc}} \rangle = -X_2\,(Z_1 Z_2)\lvert \psi_{\text{enc}} \rangle = -X_2\lvert \psi_{\text{enc}} \rangle
+    $$
+
+    4. 따라서 오류 상태는 $Z_1 Z_2$ 의 고유값 $-1$ 고유상태입니다. 측정값은 확률 $1$ 로 $-1$ 입니다.
+
+    5. $Z_1 Z_3$ 에는 2번 큐비트에 걸리는 연산자가 없어 $X_2$ 와 교환합니다. 같은 계산에서 부호가 생기지 않으므로 측정값은 $+1$ 입니다.
+
+    $$
+    (Z_1 Z_3)\,X_2\lvert \psi_{\text{enc}} \rangle = X_2\,(Z_1 Z_3)\lvert \psi_{\text{enc}} \rangle = +X_2\lvert \psi_{\text{enc}} \rangle
+    $$
+
+    **직관**: 오류 상태가 이미 안정자의 고유상태이므로 신드롬 측정은 상태를 바꾸지 않습니다. 측정값은 $\alpha, \beta$ 와 무관하고 오류의 종류에만 의존합니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [잡음 채널 부호화 정리](../../math/information-theory/05-noisy-channel.md)
 
 <figure markdown>
 ![3큐비트 비트 반전 부호의 부호화 및 비복호 신드롬 측정 회로](images/10-bitflip-code-circuit.png)
@@ -185,6 +301,52 @@ $p < 1/c$ 이면 $2^k \ge \frac{\log(cS/\varepsilon)}{\log(1/(cp))}$ 만 만족�
 $$
 d^k = \left(2^k\right)^{\log_2 d} = O\left(\log^m \frac{S}{\varepsilon}\right) \qquad (m = \log_2 d)
 $$
+
+??? note "수식 배경과 전개: 점화식 $p_k = c\,p_{k-1}^2$ 에서 $p_k = \frac{1}{c}(cp)^{2^k}$ 을 얻고 연접 단계 수 구하기"
+    **기호와 배경**: 연접을 한 단계 올릴 때마다 아래 단계의 논리 오류율이 새 물리 오류율 역할을 합니다. 그래서 같은 식 $p \mapsto cp^2$ 가 반복됩니다.
+
+    - $p_0 = p$: 물리 게이트 오류율입니다. $p_k$ 는 $k$ 단계 연접 뒤의 논리 오류율입니다.
+    - $q_k = c\,p_k$: 임계값 $\frac{1}{c}$ 에 대한 비율입니다. $q_k < 1$ 이면 임계값 아래입니다.
+
+    **단계별 전개**:
+
+    1. 점화식 $p_k = c\,p_{k-1}^2$ 의 양변에 $c$ 를 곱합니다. $q_k$ 로 쓰면 단순한 제곱이 됩니다.
+
+    $$
+    c\,p_k = \left(c\,p_{k-1}\right)^2 \implies q_k = q_{k-1}^2
+    $$
+
+    2. 제곱을 $k$ 번 반복하면 지수가 $2$ 배씩 늘어납니다.
+
+    $$
+    q_k = q_{k-1}^2 = q_{k-2}^4 = \cdots = q_0^{2^k} = (cp)^{2^k} \implies p_k = \frac{1}{c}(cp)^{2^k}
+    $$
+
+    3. 아래 그림의 값을 확인합니다. $c = 100$, $p = 0.005$ 이면 $cp = 0.5$ 입니다.
+
+    $$
+    p_3 = \frac{1}{100}(0.5)^{8} = \frac{0.00390625}{100} \approx 3.9 \times 10^{-5}
+    $$
+
+    4. 조건 $p_k \le \frac{\varepsilon}{S}$ 를 $2^k$ 에 대해 풉니다. 로그를 취한 뒤 음수인 $\log(cp)$ 로 나누면 부등호 방향이 바뀝니다.
+
+    $$
+    (cp)^{2^k} \le \frac{c\varepsilon}{S} \implies 2^k \ge \frac{\log\left(S/(c\varepsilon)\right)}{\log\left(1/(cp)\right)}
+    $$
+
+    5. $c \ge 1$ 이면 $\frac{S}{c\varepsilon} \le \frac{cS}{\varepsilon}$ 입니다. 따라서 본문의 조건 $2^k \ge \frac{\log(cS/\varepsilon)}{\log(1/(cp))}$ 을 만족하면 4번 조건도 만족합니다.
+
+    6. 게이트 수의 증가를 $2^k$ 으로 씁니다. $d = 2^{\log_2 d}$ 이므로 다음과 같습니다.
+
+    $$
+    d^k = \left(2^{\log_2 d}\right)^k = \left(2^k\right)^{\log_2 d}
+    $$
+
+    7. $2^k$ 은 $\log(S/\varepsilon)$ 에 비례하는 크기로 잡으면 충분합니다. 따라서 $d^k$ 는 $\log(S/\varepsilon)$ 의 $\log_2 d$ 제곱에 비례합니다.
+
+    **직관**: 오류율은 단계마다 제곱되어 이중 지수적으로 줄어듭니다. 뉴턴법의 2차 수렴과 같은 꼴입니다. 비용은 단계마다 $d$ 배가 되어 지수적으로만 늘어납니다. 이 차이 때문에 필요한 단계 수가 적고 비용이 다항 로그에 그칩니다.
+
+    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [비선형 방정식과 뉴턴법](../../math/numerical-analysis/06-nonlinear-roots-newton.md)
 
 따라서 **임계값 정리**(Threshold Theorem, **Theorem 10.6.2**)가 성립합니다. 물리 게이트 오류율 $p$ 가 일정 임계값 $p_{\text{th}}$ 아래에 있기만 하면, $S$ 게이트 양자 회로를 오류 $\varepsilon$ 이하로 시뮬레이션하는 데 드는 총 게이트 수는 $O\left(S \log^m \frac{S}{\varepsilon}\right)$ 으로 **다항 로그 오버헤드**만 듭니다.
 

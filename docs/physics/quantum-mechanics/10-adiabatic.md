@@ -160,6 +160,48 @@ $$
 \langle \psi_m | \dot{H} | \psi_n \rangle = (E_n - E_m)\, \langle \psi_m | \dot{\psi}_n \rangle
 $$
 
+??? note "수식 배경과 전개: 고유값 방정식을 시간으로 미분하기"
+    **기호와 배경**: 본문은 "고유값 방정식을 미분하고 $\psi_m$ 과 내적한다"고만 적었습니다. $H$, $\psi_n$, $E_n$ 이 모두 시간에 의존하므로 곱의 미분 규칙을 양변에 씁니다.
+
+    - $\dot{H}$, $\dot{\psi}_n$, $\dot{E}_n$: 각각의 시간 미분입니다.
+    - $\delta_{mn}$: $\langle\psi_m|\psi_n\rangle$ 의 값입니다.
+
+    **단계별 전개**:
+
+    1. $H\psi_n = E_n\psi_n$ 의 양변을 시간으로 미분합니다.
+
+    $$
+    \dot{H}\psi_n + H\dot{\psi}_n = \dot{E}_n\psi_n + E_n\dot{\psi}_n
+    $$
+
+    2. 양변에 $\psi_m$ 을 내적합니다.
+
+    $$
+    \langle\psi_m|\dot{H}|\psi_n\rangle + \langle\psi_m|H|\dot{\psi}_n\rangle = \dot{E}_n\,\delta_{mn} + E_n\,\langle\psi_m|\dot{\psi}_n\rangle
+    $$
+
+    3. $H$ 가 에르미트이므로 왼쪽 벡터로 옮길 수 있습니다. $H\psi_m = E_m\psi_m$ 이고 $E_m$ 은 실수입니다.
+
+    $$
+    \langle\psi_m|H|\dot{\psi}_n\rangle = \langle H\psi_m|\dot{\psi}_n\rangle = E_m\,\langle\psi_m|\dot{\psi}_n\rangle
+    $$
+
+    4. $m \ne n$ 이면 $\delta_{mn} = 0$ 입니다. 3단계를 넣고 정리하면 본문의 식입니다.
+
+    $$
+    \langle\psi_m|\dot{H}|\psi_n\rangle = (E_n - E_m)\,\langle\psi_m|\dot{\psi}_n\rangle
+    $$
+
+    5. $m = n$ 이면 $\langle\psi_n|\dot{\psi}_n\rangle$ 항이 양변에서 상쇄되고 에너지의 변화율이 남습니다.
+
+    $$
+    \dot{E}_n = \langle\psi_n|\dot{H}|\psi_n\rangle
+    $$
+
+    **직관**: 5단계의 식은 6장의 1차 섭동 공식과 같은 꼴입니다. 짧은 시간 동안 해밀토니안이 바뀐 양을 섭동으로 보면, 에너지 변화는 그 섭동의 기댓값입니다. 4단계의 식은 6장의 1차 파동 함수 공식과 같은 꼴이고, 분모의 에너지 차도 같은 곳에서 나옵니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+
 따라서 계수 방정식은 다음과 같이 나뉩니다.
 
 $$
@@ -174,6 +216,48 @@ $$
 c_m(t) = c_m(0)\, e^{i\gamma_m(t)}, \qquad
 \gamma_m(t) \equiv i \int_0^t \langle \psi_m(t') | \dot{\psi}_m(t') \rangle\, dt'
 $$
+
+??? note "수식 배경과 전개: 남은 1계 방정식의 풀이와 위상이 실수인 이유"
+    **기호와 배경**: 둘째 항을 버린 방정식은 $\dot{c}_m = -a(t)\,c_m$ 꼴입니다. 계수가 시간에 의존하는 1계 선형 방정식이고, 적분 인자로 풉니다.
+
+    - $a(t) \equiv \langle\psi_m(t)|\dot{\psi}_m(t)\rangle$: 시간에 의존하는 복소수 계수입니다.
+    - $\mathrm{Re}\,a$: $a$ 의 실수부입니다.
+
+    **단계별 전개**:
+
+    1. 양변에 적분 인자 $\exp\!\left(\int_0^t a\,dt'\right)$ 를 곱하면 좌변이 곱의 미분이 됩니다.
+
+    $$
+    \frac{d}{dt}\left[c_m(t)\,\exp\!\left(\int_0^t a(t')\,dt'\right)\right] = 0
+    $$
+
+    2. 대괄호 안이 상수이므로 $t = 0$ 의 값 $c_m(0)$ 과 같습니다.
+
+    $$
+    c_m(t) = c_m(0)\,\exp\!\left(-\int_0^t a(t')\,dt'\right)
+    $$
+
+    3. $a$ 의 성질을 알기 위해 $\langle\psi_m|\psi_m\rangle = 1$ 을 시간으로 미분합니다.
+
+    $$
+    \langle\dot{\psi}_m|\psi_m\rangle + \langle\psi_m|\dot{\psi}_m\rangle = a^* + a = 2\,\mathrm{Re}\,a = 0
+    $$
+
+    4. 실수부가 0이므로 $a$ 는 순허수입니다. $\gamma_m \equiv i\int_0^t a\,dt'$ 로 두면 $\gamma_m$ 은 실수이고 지수가 $i\gamma_m$ 이 됩니다.
+
+    $$
+    -\int_0^t a(t')\,dt' = i\cdot i\int_0^t a(t')\,dt' = i\gamma_m(t)
+    $$
+
+    5. 지수가 순허수이므로 계수의 크기는 변하지 않습니다.
+
+    $$
+    |c_m(t)| = |c_m(0)|
+    $$
+
+    **직관**: 계수가 실수이면 해가 커지거나 줄어들고, 순허수이면 위상만 돕니다. 규격화 조건이 계수를 순허수로 묶어 두기 때문에 단열 과정에서는 점유 확률이 바뀌지 않습니다.
+
+    - **관련 기초 문서**: [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
 
 $\gamma_m$ 은 실수입니다. 규격화 $\langle \psi_m | \psi_m \rangle = 1$ 을 미분하면 $\langle \psi_m | \dot{\psi}_m \rangle$ 이 순허수임을 알 수 있기 때문입니다.
 처음에 $c_n(0) = 1$ 이고 나머지가 0이었으면 다음이 결론입니다.
@@ -375,6 +459,48 @@ $$
 
 고유 상태의 위상을 다시 고르면($\psi_n \to e^{i\phi(\mathbf{R})} \psi_n$) 열린 경로의 $\gamma_n$ 은 바뀝니다. 하지만 닫힌 경로의 $\gamma_n$ 은 $\phi$ 가 한 바퀴 돌아 제자리로 오므로 바뀌지 않습니다.
 따라서 닫힌 경로의 베리 위상은 측정할 수 있는 양입니다. 경로를 돈 입자와 돌지 않은 입자를 간섭시키면 위상차로 나타납니다.
+
+??? note "수식 배경과 전개: 위상을 다시 골라도 닫힌 경로의 값이 같은 이유"
+    **기호와 배경**: 고유 상태에는 크기 1인 위상 인자를 마음대로 붙일 수 있습니다. 본문이 말로 설명한 내용을 선적분으로 계산합니다.
+
+    - $\phi(\mathbf{R})$: 매개변수 공간의 각 점에 값 하나가 정해진 실수 함수입니다.
+    - $\psi_n' = e^{i\phi(\mathbf{R})}\psi_n$: 위상을 다시 고른 고유 상태입니다.
+
+    **단계별 전개**:
+
+    1. 곱의 미분 규칙으로 새 고유 상태의 그래디언트를 구합니다.
+
+    $$
+    \nabla_{\mathbf{R}}\psi_n' = e^{i\phi}\left(i\,\nabla_{\mathbf{R}}\phi\;\psi_n + \nabla_{\mathbf{R}}\psi_n\right)
+    $$
+
+    2. $\psi_n'$ 과 내적합니다. 위상 인자는 켤레와 만나 사라지고 $\langle\psi_n|\psi_n\rangle = 1$ 입니다.
+
+    $$
+    \langle\psi_n'|\nabla_{\mathbf{R}}\psi_n'\rangle = i\,\nabla_{\mathbf{R}}\phi + \langle\psi_n|\nabla_{\mathbf{R}}\psi_n\rangle
+    $$
+
+    3. 기하학적 위상의 공식에 넣습니다. $i \cdot i = -1$ 입니다.
+
+    $$
+    \gamma_n' = \gamma_n - \int_{\mathbf{R}_i}^{\mathbf{R}_f}\nabla_{\mathbf{R}}\phi\cdot d\mathbf{R}
+    $$
+
+    4. 그래디언트의 선적분은 경로와 무관하게 양 끝 값의 차입니다.
+
+    $$
+    \int_{\mathbf{R}_i}^{\mathbf{R}_f}\nabla_{\mathbf{R}}\phi\cdot d\mathbf{R} = \phi(\mathbf{R}_f) - \phi(\mathbf{R}_i)
+    $$
+
+    5. 닫힌 경로에서는 $\mathbf{R}_f = \mathbf{R}_i$ 이므로 이 차가 0입니다.
+
+    $$
+    \gamma_n'(T) = \gamma_n(T)
+    $$
+
+    **직관**: 열린 경로의 위상은 양 끝에서 고유 상태의 위상을 어떻게 골랐는지에 따라 달라집니다. 닫힌 경로에서는 그 선택이 상쇄됩니다. 전자기학에서 벡터 퍼텐셜은 게이지에 따라 달라도 닫힌 경로를 지나는 선속은 같은 것과 같은 구조입니다.
+
+    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
 
 ### 예: 스핀 ½ 의 베리 위상
 

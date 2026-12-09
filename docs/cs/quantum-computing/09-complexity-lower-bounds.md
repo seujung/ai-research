@@ -78,6 +78,50 @@ $$
 
 여기서 $\varepsilon = \max(\varepsilon_X, \varepsilon_Y)$ 입니다. 이 식을 $\varepsilon$ 에 대해 풀면 $\varepsilon \ge \frac{1}{2} - \frac{1}{2}\sqrt{1 - \delta^2}$ 이므로, 최대 성공 확률은 정확히 $1 - \varepsilon \le \frac{1}{2} + \frac{1}{2}\sqrt{1 - \delta^2}$ 입니다.
 
+??? note "수식 배경과 전개: 부등식 $\delta \le 2\sqrt{\varepsilon(1-\varepsilon)}$ 의 두 단계와 $\varepsilon$ 에 대해 풀기"
+    **기호와 배경**: 오류 확률을 각도로 바꾸면 두 제곱근의 합이 사인의 덧셈정리가 됩니다. 그 뒤 이차 부등식을 풀어 $\varepsilon$ 의 하한을 얻습니다.
+
+    - $\varepsilon_X = \sin^2 x$, $\varepsilon_Y = \sin^2 y$: 오류 확률을 각도 $x, y$ 로 쓴 것입니다. $\varepsilon \le \frac{1}{2}$ 인 경우만 보면 되므로 $0 \le x, y \le \frac{\pi}{4}$ 입니다.
+    - $\varepsilon = \sin^2 t$: 두 오류 가운데 큰 쪽입니다. $t = \max(x, y)$ 입니다.
+
+    **단계별 전개**:
+
+    1. $\sqrt{1 - \varepsilon_X} = \cos x$, $\sqrt{\varepsilon_Y} = \sin y$ 를 넣으면 두 제곱근의 합이 덧셈정리 꼴이 됩니다.
+
+    $$
+    \sqrt{(1-\varepsilon_X)\varepsilon_Y} + \sqrt{(1-\varepsilon_Y)\varepsilon_X} = \cos x\sin y + \cos y\sin x = \sin(x + y)
+    $$
+
+    2. $x + y \le 2t \le \frac{\pi}{2}$ 이고 사인은 이 구간에서 증가합니다. 배각 공식 $\sin 2t = 2\sin t\cos t$ 를 씁니다.
+
+    $$
+    \sin(x + y) \le \sin(2t) = 2\sin t\cos t = 2\sqrt{\varepsilon(1-\varepsilon)}
+    $$
+
+    3. $\delta \le 2\sqrt{\varepsilon(1-\varepsilon)}$ 의 양변을 제곱하고 한쪽으로 모읍니다.
+
+    $$
+    \delta^2 \le 4\varepsilon - 4\varepsilon^2 \implies 4\varepsilon^2 - 4\varepsilon + \delta^2 \le 0
+    $$
+
+    4. 좌변이 $0$ 이 되는 두 근을 근의 공식으로 구합니다.
+
+    $$
+    \varepsilon_\pm = \frac{4 \pm \sqrt{16 - 16\delta^2}}{8} = \frac{1}{2} \pm \frac{1}{2}\sqrt{1 - \delta^2}
+    $$
+
+    5. 위로 열린 이차식이 $0$ 이하인 곳은 두 근 사이입니다. 따라서 $\varepsilon$ 은 작은 근보다 작을 수 없습니다.
+
+    $$
+    \varepsilon \ge \frac{1}{2} - \frac{1}{2}\sqrt{1 - \delta^2}
+    $$
+
+    6. 두 극단을 확인합니다. $\delta = 0$ (직교)이면 하한이 $0$ 이어서 오류 없이 구별됩니다. $\delta = 1$ (같은 상태)이면 하한이 $\frac{1}{2}$ 이어서 무작위 추측보다 나을 수 없습니다.
+
+    **직관**: 두 상태의 내적이 클수록 두 벡터가 가까이 놓입니다. 가까운 두 벡터는 어떤 측정으로도 일정 확률 이상으로 구별되지 않습니다.
+
+    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+
 <figure markdown>
 ![두 비직교 순수 상태의 최적 구별 측정 기하 도해](images/09-helstrom-geometry.png)
 <figcaption markdown>
@@ -122,6 +166,47 @@ $$
 $$
 \frac{N}{6} \le T\sqrt{N} \implies T \ge \frac{\sqrt{N}}{6} = \Omega(\sqrt{N})
 $$
+
+??? note "수식 배경과 전개: 내적 한계에서 거리 하한으로, 그리고 코시-슈바르츠 단계"
+    **기호와 배경**: 위 증명은 두 단계를 건너뛰었습니다. 내적이 작다는 조건을 두 상태가 멀다는 조건으로 바꾸는 단계와, 절댓값의 합을 $\sqrt{N}$ 으로 묶는 단계입니다.
+
+    - $\lvert a \rangle, \lvert b \rangle$: 두 단위 벡터입니다. 여기서는 $\lvert \psi_T^{\mathbf{0}} \rangle$ 과 $\lvert \psi_T^{x} \rangle$ 입니다.
+    - $\mathrm{Re}(z) \le \lvert z \rvert$: 복소수의 실수부는 크기를 넘지 않습니다.
+    - 코시-슈바르츠 부등식: $\left(\sum_x u_x v_x\right)^2 \le \left(\sum_x u_x^2\right)\left(\sum_x v_x^2\right)$ 입니다.
+
+    **단계별 전개**:
+
+    1. 차 벡터의 노름 제곱을 전개합니다. $\langle a \mid a \rangle = \langle b \mid b \rangle = 1$ 이고 $\langle a \mid b \rangle + \langle b \mid a \rangle = 2\,\mathrm{Re}\langle a \mid b \rangle$ 입니다.
+
+    $$
+    \lVert \lvert a \rangle - \lvert b \rangle \rVert^2 = 2 - 2\,\mathrm{Re}\langle a \mid b \rangle \ge 2 - 2\lvert \langle a \mid b \rangle \rvert
+    $$
+
+    2. 내적의 크기가 $\frac{2\sqrt{2}}{3} \approx 0.9428$ 이하라는 조건을 넣습니다.
+
+    $$
+    \lVert \lvert a \rangle - \lvert b \rangle \rVert \ge \sqrt{2\left(1 - 0.9428\right)} = \sqrt{0.1144} \approx 0.338 > \frac{1}{3}
+    $$
+
+    3. 이 하한을 누적 차이의 상한과 잇습니다. 양변을 $2$ 로 나누면 본문의 $\frac{1}{6}$ 이 나옵니다.
+
+    $$
+    \frac{1}{3} < \lVert \lvert \psi_T^{\mathbf{0}} \rangle - \lvert \psi_T^{x} \rangle \rVert \le 2\sum_{k=0}^{T-1} \lvert \alpha_{x,k} \rvert
+    $$
+
+    4. 코시-슈바르츠 부등식에 $u_x = 1$, $v_x = \lvert \alpha_{x,k} \rvert$ 를 넣습니다. $\sum_x 1^2 = N$ 이고 $\sum_x \lvert \alpha_{x,k} \rvert^2 = 1$ 입니다.
+
+    $$
+    \left(\sum_{x=1}^N \lvert \alpha_{x,k} \rvert\right)^2 \le N \cdot 1 \implies \sum_{x=1}^N \lvert \alpha_{x,k} \rvert \le \sqrt{N}
+    $$
+
+    5. 등호는 모든 진폭의 크기가 같은 $\lvert \alpha_{x,k} \rvert = \frac{1}{\sqrt{N}}$ 일 때 성립합니다. 이때 합은 $N \cdot \frac{1}{\sqrt{N}} = \sqrt{N}$ 입니다.
+
+    6. $k = 0, \dots, T-1$ 의 $T$ 개 항이 각각 $\sqrt{N}$ 이하이므로 전체 합은 $T\sqrt{N}$ 이하입니다.
+
+    **직관**: 쿼리 한 번은 진폭 제곱의 합 $1$ 을 $N$ 개 위치에 나누어 씁니다. 모든 위치를 고르게 살피면 위치 하나에 돌아가는 진폭은 $\frac{1}{\sqrt{N}}$ 뿐이어서, 구별에 필요한 양을 쌓으려면 $\sqrt{N}$ 에 비례하는 횟수가 필요합니다.
+
+    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
 
 따라서 어떤 양자 탐색 알고리즘도 $\Omega(\sqrt{N})$ 미만의 쿼리로는 해를 찾을 수 없습니다(**Theorem 9.3.2**). 또한 3-SAT 에도 $S \cup \{\mathbf{0}\}$ 이 포함되므로 블랙박스 3-SAT 은 $\Omega(\sqrt{2^n}) = \Omega(2^{n/2})$ 쿼리가 필요합니다(**Corollary 9.3.5**).
 
@@ -194,6 +279,49 @@ $$
 $$
 Q_2(F) = \Omega\left(\sqrt{\frac{m m'}{b b'}}\right)
 $$
+
+??? note "수식 배경과 전개: 부록 A.5 부등식의 증명과 세 한계를 이어 하한을 얻는 과정"
+    **기호와 배경**: 적대자 방법은 세 한계를 차례로 잇습니다. 시작값 $W_0$ 의 하한, 종료값 $W_t$ 의 상한, 쿼리 한 번의 변화량 상한입니다.
+
+    - $x, y$: 음이 아닌 실수입니다. 여기서는 진폭의 크기에 해당합니다.
+    - $c^2 = \sqrt{b'/b}$: 두 항의 가중치를 맞추는 양수입니다. $\frac{1}{c^2} = \sqrt{b/b'}$ 입니다.
+    - $T$: 쿼리 횟수입니다. 본문의 $t$ 와 같습니다.
+
+    **단계별 전개**:
+
+    1. 실수의 제곱은 음이 아닙니다. $cx - \frac{y}{c}$ 의 제곱을 전개합니다.
+
+    $$
+    \left(cx - \frac{y}{c}\right)^2 = c^2 x^2 - 2xy + \frac{y^2}{c^2} \ge 0
+    $$
+
+    2. $2xy$ 를 넘기고 $c^2$ 의 값을 넣으면 부록 A.5 의 부등식입니다. $b = b'$ 이면 익숙한 $2xy \le x^2 + y^2$ 이 됩니다.
+
+    $$
+    2xy \le c^2 x^2 + \frac{y^2}{c^2} = \sqrt{\frac{b'}{b}}\,x^2 + \sqrt{\frac{b}{b'}}\,y^2
+    $$
+
+    3. 관계 $R$ 의 크기를 두 방법으로 셉니다. 각 $X$ 가 짝을 $m$ 개 이상 가지므로 $\lvert R \rvert \ge m\lvert \mathcal{X} \rvert$ 입니다. 각 $Y$ 가 짝을 $m'$ 개 이상 가지므로 $\lvert R \rvert \ge m'\lvert \mathcal{Y} \rvert$ 입니다. 두 식을 곱합니다.
+
+    $$
+    \lvert R \rvert^2 \ge m m' \lvert \mathcal{X} \rvert \lvert \mathcal{Y} \rvert \implies W_0 = \frac{\lvert R \rvert}{\sqrt{\lvert \mathcal{X} \rvert \lvert \mathcal{Y} \rvert}} \ge \sqrt{m m'}
+    $$
+
+    4. $W$ 는 $W_0$ 에서 $W_T$ 까지 줄어야 합니다. 쿼리 한 번에 최대 $\sqrt{bb'}$ 만 변하므로 $T$ 번의 변화량은 $T\sqrt{bb'}$ 이하입니다.
+
+    $$
+    T\sqrt{bb'} \ge W_0 - W_T \ge \left(1 - 2\sqrt{\varepsilon(1-\varepsilon)}\right)W_0
+    $$
+
+    5. 3번의 하한을 넣고 $\sqrt{bb'}$ 로 나눕니다. $\varepsilon = \frac{1}{3}$ 이면 앞의 상수는 $1 - \frac{2\sqrt{2}}{3} \approx 0.057$ 입니다.
+
+    $$
+    T \ge \left(1 - 2\sqrt{\varepsilon(1-\varepsilon)}\right)\sqrt{\frac{m m'}{b b'}}
+    $$
+
+    **직관**: 구별하기 어려운 쌍이 많을수록($m, m'$ 이 클수록) 줄여야 할 양이 큽니다. 쿼리 한 번이 건드리는 쌍이 적을수록($b, b'$ 이 작을수록) 한 번에 줄이는 양이 작습니다.
+
+    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
 
 ### 손계산 예: 2단 $\mathrm{AND\text{-}OR}$ 트리의 $\Omega(\sqrt{N})$ 하한
 

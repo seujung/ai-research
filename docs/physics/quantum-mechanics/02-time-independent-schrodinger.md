@@ -39,6 +39,51 @@ $$
 -\frac{\hbar^2}{2m} \frac{d^2 \psi}{dx^2} + V \psi = E \psi
 $$
 
+??? note "수식 배경과 전개: 변수 분리가 만드는 두 상미분방정식"
+    **기호와 배경**: 편미분방정식에 곱 꼴 해를 넣으면 변수마다 상미분방정식 하나씩으로 갈라집니다. 본문이 말로 설명한 과정을 식으로 적습니다.
+
+    - $\psi(x)$: 위치만의 함수입니다.
+    - $\varphi(t)$: 시간만의 함수입니다.
+    - $E$: 두 변을 잇는 분리 상수입니다.
+
+    **단계별 전개**:
+
+    1. $\Psi = \psi\varphi$ 를 넣습니다. 시간 미분은 $\varphi$ 에만, 공간 미분은 $\psi$ 에만 걸립니다.
+
+    $$
+    i\hbar\,\psi\,\frac{d\varphi}{dt} = -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}\,\varphi + V\psi\varphi
+    $$
+
+    2. 양변을 $\psi\varphi$ 로 나눕니다.
+
+    $$
+    i\hbar\,\frac{1}{\varphi}\frac{d\varphi}{dt} = -\frac{\hbar^2}{2m}\frac{1}{\psi}\frac{d^2\psi}{dx^2} + V(x)
+    $$
+
+    3. $x$ 를 고정하고 $t$ 만 바꾸면 우변은 변하지 않습니다. 따라서 좌변도 변하지 않는 상수이고, 이 상수가 $E$ 입니다. 시간 쪽 방정식은 1계입니다.
+
+    $$
+    \frac{d\varphi}{dt} = -\frac{iE}{\hbar}\,\varphi
+    $$
+
+    4. 이 식은 $d\varphi/dt = (\text{상수}) \times \varphi$ 꼴이므로 해는 지수 함수입니다. 미분해서 확인합니다.
+
+    $$
+    \varphi(t) = C\,e^{-iEt/\hbar},
+    \qquad
+    \frac{d\varphi}{dt} = -\frac{iE}{\hbar}\,C\,e^{-iEt/\hbar} = -\frac{iE}{\hbar}\,\varphi
+    $$
+
+    5. 상수 $C$ 는 $\psi$ 에 흡수합니다. 공간 쪽은 2단계의 우변을 $E$ 로 두고 $\psi$ 를 곱한 식입니다.
+
+    $$
+    -\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2} + V\psi = E\psi
+    $$
+
+    **직관**: 변수 분리는 편미분방정식 하나를 상미분방정식 둘로 바꿉니다. 시간 쪽은 어느 퍼텐셜에서나 같은 지수 함수이고, 문제마다 달라지는 부분은 공간 쪽 고유값 문제입니다.
+
+    - **관련 기초 문서**: [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+
 두 번째 식이 **시간에 무관한 슈뢰딩거 방정식**(time-independent Schrödinger equation)입니다.
 연산자 $\hat H = -\frac{\hbar^2}{2m} \partial_x^2 + V$ 를 **해밀토니안**(Hamiltonian)이라고 부르면 $\hat H \psi = E \psi$ 로 짧게 씁니다.
 이 식은 고유값 문제입니다. $E$ 는 고유값, $\psi$ 는 고유함수입니다. 행렬의 고유값 문제와 같은 구조는 [선형대수 5장](../../math/linear-algebra/05-eigenvalues.md)에 있습니다.
@@ -87,6 +132,58 @@ $$
 $n = 0$ 은 $\psi = 0$ 이므로 버립니다. 음수 $n$ 은 부호만 다른 같은 상태입니다. 규격화 상수 $\sqrt{2/a}$ 는 $\int_0^a |\psi|^2 dx = 1$ 에서 나옵니다.
 에너지가 **양자화**(quantization)된 이유는 경계 조건입니다. 줄의 양 끝을 고정하면 특정 파장만 들어가는 것과 같습니다.
 
+??? note "수식 배경과 전개: 2계 방정식의 일반해와 규격화 상수"
+    **기호와 배경**: 본문은 $\psi'' = -k^2\psi$ 의 일반해와 규격화 상수 $\sqrt{2/a}$ 를 결과만 적었습니다. 상수 계수 2계 방정식은 지수 함수를 넣어 풉니다.
+
+    - $k = \sqrt{2mE}/\hbar$: 양의 실수입니다.
+    - $C_1, C_2, A, B$: 경계 조건으로 정할 상수입니다.
+
+    **단계별 전개**:
+
+    1. $\psi = e^{rx}$ 를 넣으면 $r$ 에 대한 대수 방정식이 나옵니다.
+
+    $$
+    r^2 e^{rx} = -k^2 e^{rx}
+    \quad\Longrightarrow\quad
+    r = \pm ik
+    $$
+
+    2. 두 해의 선형 결합이 일반해입니다. 오일러 공식 $e^{\pm ikx} = \cos kx \pm i\sin kx$ 로 사인과 코사인으로 고칩니다.
+
+    $$
+    \psi = C_1 e^{ikx} + C_2 e^{-ikx}
+    = A\sin kx + B\cos kx,
+    \qquad
+    A = i(C_1 - C_2), \quad B = C_1 + C_2
+    $$
+
+    3. 경계 조건 두 개를 차례로 넣습니다. $A = 0$ 이면 $\psi = 0$ 이므로 $\sin ka = 0$ 이어야 합니다.
+
+    $$
+    \psi(0) = B = 0,
+    \qquad
+    \psi(a) = A\sin ka = 0
+    \quad\Longrightarrow\quad
+    ka = n\pi
+    $$
+
+    4. $E = \hbar^2k^2/2m$ 에 $k = n\pi/a$ 를 넣으면 본문의 $E_n$ 입니다. 규격화에는 $\sin^2\theta = (1 - \cos 2\theta)/2$ 를 씁니다.
+
+    $$
+    \int_0^a \sin^2\!\left(\frac{n\pi x}{a}\right)dx
+    = \frac{a}{2} - \frac{a}{4n\pi}\sin(2n\pi) = \frac{a}{2}
+    $$
+
+    5. $|A|^2 \cdot a/2 = 1$ 에서 규격화 상수가 정해집니다.
+
+    $$
+    A = \sqrt{\frac{2}{a}}
+    $$
+
+    **직관**: 2계 방정식의 일반해에는 상수가 $A$, $B$ 둘뿐입니다. 그런데 조건은 경계 조건 둘과 규격화 하나로 셋입니다. 남는 조건 하나가 $k$ 를 제한하고, 그 결과가 양자화입니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 <figure markdown>
 ![무한 우물의 처음 세 정상 상태와 확률 밀도](images/02-well-states.png)
 <figcaption markdown>
@@ -112,6 +209,49 @@ c_n = \int_0^a \psi_n(x)^*\, \Psi(x, 0)\, dx
 $$
 
 이 요령을 책은 **푸리에의 묘수**(Fourier's trick)라고 부릅니다. 벡터를 정규 직교 기저에 투영하는 것과 같은 계산입니다. [선형대수 3장](../../math/linear-algebra/03-orthogonality.md)을 참고합니다.
+
+??? note "수식 배경과 전개: 사인 함수의 직교성 적분"
+    **기호와 배경**: 푸리에의 묘수는 $\int \psi_m^*\psi_n\,dx = \delta_{mn}$ 에 기댑니다. 무한 우물에서는 이 식을 삼각함수 공식으로 직접 확인할 수 있습니다.
+
+    - $m, n$: 양의 정수입니다.
+    - $\delta_{mn}$: $m = n$ 이면 1, 다르면 0인 크로네커 델타입니다.
+
+    **단계별 전개**:
+
+    1. 사인의 곱을 코사인의 차로 바꿉니다.
+
+    $$
+    \sin A\,\sin B = \frac{1}{2}\left[\cos(A - B) - \cos(A + B)\right]
+    $$
+
+    2. $A = m\pi x/a$, $B = n\pi x/a$ 로 두고 적분합니다.
+
+    $$
+    \int_0^a \sin\frac{m\pi x}{a}\sin\frac{n\pi x}{a}\,dx
+    = \frac{1}{2}\int_0^a\left[\cos\frac{(m-n)\pi x}{a} - \cos\frac{(m+n)\pi x}{a}\right]dx
+    $$
+
+    3. $m \ne n$ 이면 두 코사인 모두 구간 안에서 반주기의 정수배를 지납니다. 적분값은 $\sin$ 의 정수배 $\pi$ 값이므로 0입니다.
+
+    $$
+    \int_0^a \cos\frac{(m \mp n)\pi x}{a}\,dx = \frac{a}{(m \mp n)\pi}\sin\!\left[(m \mp n)\pi\right] = 0
+    $$
+
+    4. $m = n$ 이면 첫 코사인이 $\cos 0 = 1$ 이 되어 $a$ 를 주고, 둘째 코사인은 여전히 0입니다. 앞의 $\frac12$ 과 규격화 상수의 제곱 $2/a$ 를 곱합니다.
+
+    $$
+    \int_0^a \psi_m\,\psi_n\,dx = \frac{2}{a}\cdot\frac{a}{2}\,\delta_{mn} = \delta_{mn}
+    $$
+
+    5. $\Psi(x, 0) = \sum_n c_n\psi_n$ 의 양변에 $\psi_m$ 을 곱해 적분하면 합에서 한 항만 남습니다.
+
+    $$
+    \int_0^a \psi_m\,\Psi(x, 0)\,dx = \sum_n c_n\,\delta_{mn} = c_m
+    $$
+
+    **직관**: 서로 다른 사인 함수는 곱해서 적분하면 양과 음이 정확히 상쇄됩니다. 이 성질 때문에 계수 하나를 구할 때 다른 계수를 몰라도 됩니다.
+
+    - **관련 기초 문서**: [주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
 
 ### 수치 예 1: 폭 1 nm 우물 속 전자
 
@@ -452,6 +592,51 @@ $$
 $$
 
 $\phi(k)$ 는 초기 상태의 푸리에 변환입니다. 이렇게 만든 국소화된 덩어리를 **파동 묶음**(wave packet)이라고 부릅니다.
+
+??? note "수식 배경과 전개: 푸리에 변환 쌍과 규격화 보존"
+    **기호와 배경**: 무한 우물에서는 계수 $c_n$ 을 직교성으로 구했습니다. 자유 입자에서는 $n$ 이 연속 변수 $k$ 로, 크로네커 델타가 디랙 델타로 바뀝니다.
+
+    - $\phi(k)$: 파수 $k$ 인 평면파가 섞인 정도입니다.
+    - $\delta(k - k')$: $\int f(k)\,\delta(k - k')\,dk = f(k')$ 를 만족하는 디랙 델타입니다.
+
+    **단계별 전개**:
+
+    1. $t = 0$ 을 넣으면 첫 식은 $\Psi(x, 0)$ 를 평면파로 전개한 식입니다.
+
+    $$
+    \Psi(x, 0) = \frac{1}{\sqrt{2\pi}}\int_{-\infty}^{\infty}\phi(k)\,e^{ikx}\,dk
+    $$
+
+    2. 평면파의 직교성은 다음 식입니다. 무한 우물의 $\delta_{mn}$ 에 대응합니다.
+
+    $$
+    \int_{-\infty}^{\infty} e^{i(k - k')x}\,dx = 2\pi\,\delta(k - k')
+    $$
+
+    3. 1단계 식의 양변에 $e^{-ik'x}/\sqrt{2\pi}$ 를 곱해 $x$ 로 적분합니다. 2단계 식이 한 성분만 골라냅니다.
+
+    $$
+    \frac{1}{\sqrt{2\pi}}\int\Psi(x, 0)\,e^{-ik'x}\,dx
+    = \frac{1}{2\pi}\int\phi(k)\left[\int e^{i(k - k')x}\,dx\right]dk
+    = \phi(k')
+    $$
+
+    4. 같은 직교성에서 플랑슈렐 정리가 나옵니다. $\Psi$ 가 규격화되어 있으면 $\phi$ 도 규격화되어 있습니다.
+
+    $$
+    \int_{-\infty}^{\infty}|\Psi(x, 0)|^2\,dx = \int_{-\infty}^{\infty}|\phi(k)|^2\,dk = 1
+    $$
+
+    5. 시간이 흐르면 각 성분에 크기 1인 인자 $e^{-i\hbar k^2 t/2m}$ 가 곱해집니다. $|\phi(k)|^2$ 은 그대로이므로 전체 확률도 그대로입니다.
+
+    $$
+    \int_{-\infty}^{\infty}|\Psi(x, t)|^2\,dx
+    = \int_{-\infty}^{\infty}\left|\phi(k)\,e^{-i\hbar k^2 t/2m}\right|^2 dk = 1
+    $$
+
+    **직관**: 푸리에 변환은 연속 기저에서 쓰는 푸리에의 묘수입니다. $|\phi(k)|^2\,dk$ 는 파수가 $k$ 근처일 확률이고, 자유 입자에서는 이 분포가 시간에 따라 변하지 않습니다. 묶음이 퍼지는 원인은 성분마다 다른 위상입니다.
+
+    - **관련 기초 문서**: [푸리에 변환과 성질](../../math/fourier-analysis/03-fourier-transform.md), [주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md)
 
 ### 위상 속도와 군속도
 

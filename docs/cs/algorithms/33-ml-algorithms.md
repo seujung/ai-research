@@ -57,6 +57,41 @@ $$
 1. **중심은 무리의 평균입니다.** 무리를 고정하면 $\sum_{\mathbf{x} \in S^{(\ell)}} \lVert \mathbf{x} - \mathbf{c} \rVert^2$ 는 $\mathbf{c}$ 의 이차 함수입니다. 미분해서 0으로 두면 $\mathbf{c} = \frac{1}{|S^{(\ell)}|} \sum_{\mathbf{x} \in S^{(\ell)}} \mathbf{x}$ 를 얻습니다(원문 정리 33.1).
 2. **각 점은 가장 가까운 중심의 무리에 속합니다.** 중심을 고정하면, 점을 더 가까운 중심으로 옮길 때마다 $f$ 가 줄어듭니다(원문 정리 33.2).
 
+??? note "수식 배경과 전개: 무리의 평균이 거리 제곱 합을 최소로 만드는 이유"
+    **기호와 배경**: 무리 하나를 고정하고 중심 $\mathbf{c}$ 만 움직입니다.
+
+    - $g(\mathbf{c}) = \sum_{\mathbf{x} \in S^{(\ell)}} \lVert \mathbf{x} - \mathbf{c} \rVert^2$ 는 그 무리의 거리 제곱 합입니다.
+    - $x_j$, $c_j$ 는 벡터의 $j$ 번째 성분입니다. $\lVert \mathbf{x} - \mathbf{c} \rVert^2 = \sum_j (x_j - c_j)^2$ 입니다.
+    - $\mathbf{m}$ 는 무리의 평균입니다.
+
+    **단계별 전개**:
+
+    1. $g$ 를 $c_j$ 로 편미분합니다. $(x_j - c_j)^2$ 을 $c_j$ 로 미분하면 $-2(x_j - c_j)$ 입니다.
+
+    $$
+    \frac{\partial g}{\partial c_j} = -2 \sum_{\mathbf{x} \in S^{(\ell)}} (x_j - c_j)
+    $$
+
+    2. 편미분을 0으로 둡니다. $c_j$ 는 합 안에서 무리의 점 수만큼 더해집니다.
+
+    $$
+    \sum_{\mathbf{x} \in S^{(\ell)}} x_j = |S^{(\ell)}|\, c_j \quad\Longrightarrow\quad c_j = \frac{1}{|S^{(\ell)}|} \sum_{\mathbf{x} \in S^{(\ell)}} x_j
+    $$
+
+    3. 한 번 더 미분하면 $2|S^{(\ell)}| > 0$ 입니다. 따라서 이 점은 최대가 아니라 최소입니다.
+
+    4. 평균에서 벗어난 만큼 값이 얼마나 커지는지도 식으로 쓸 수 있습니다. 평균에서는 $\sum (\mathbf{x} - \mathbf{m}) = \mathbf{0}$ 이므로 교차항이 사라집니다.
+
+    $$
+    g(\mathbf{c}) = g(\mathbf{m}) + |S^{(\ell)}|\, \lVert \mathbf{c} - \mathbf{m} \rVert^2
+    $$
+
+    5. 아래 예의 무리 $\{2, 6, 7, 11\}$ 로 확인합니다. 평균은 $6.5$ 이고 $g(6.5) = 41$ 입니다. 중심이 2이면 $41 + 4 \cdot (2 - 6.5)^2 = 41 + 81 = 122$ 입니다. 표의 배정 1과 갱신 1의 값과 같습니다.
+
+    **직관**: 거리 제곱 합은 중심에 대해 위로 열린 포물면입니다. 바닥이 평균이고, 평균에서 멀어진 거리의 제곱만큼 값이 올라갑니다.
+
+    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md)
+
 ### Lloyd 절차
 
 Lloyd 절차는 두 성질을 번갈아 강제합니다.
@@ -110,6 +145,32 @@ def lloyd(X, C):
 원문은 같은 절차를 이미지 압축에 씁니다. 각 화소의 RGB 값을 3차원 점으로 보고 $k$ 개 중심으로 군집화합니다.
 그러면 화소마다 24비트 색 대신 $\lceil \lg k \rceil$ 비트의 중심 번호만 저장하면 됩니다. $k = 16$ 이면 화소당 4비트입니다.
 
+??? note "수식 배경과 전개: 중심 번호에 $\lceil \lg k \rceil$ 비트가 드는 이유"
+    **기호와 배경**: 화소마다 $k$ 개 중심 가운데 하나를 가리키는 번호를 저장합니다.
+
+    - $\lg k = \log_2 k$ 입니다. $\lceil x \rceil$ 는 $x$ 이상인 가장 작은 정수입니다.
+    - 비트 $b$ 개로 적을 수 있는 서로 다른 값은 $2^b$ 가지입니다.
+
+    **단계별 전개**:
+
+    1. 번호 $k$ 가지를 서로 구분하려면 적을 수 있는 값이 $k$ 가지 이상이어야 합니다.
+
+    $$
+    2^b \ge k \quad\Longleftrightarrow\quad b \ge \lg k
+    $$
+
+    2. $b$ 는 정수이므로 가장 작은 값은 $b = \lceil \lg k \rceil$ 입니다. $k = 16$ 이면 $b = 4$ 입니다.
+
+    3. 화소당 비트 수가 24에서 4로 줄어듭니다. 압축 비율은 $24/4 = 6$ 배입니다.
+
+    4. 중심 $k$ 개의 색 자체도 저장해야 합니다. 이 표는 $16 \times 24 = 384$ 비트입니다. 화소가 100만 개이면 전체는 $4 \times 10^6 + 384$ 비트이고 표의 몫은 무시할 만합니다.
+
+    5. $\lg k$ 는 모든 중심이 같은 빈도로 쓰일 때의 정보량입니다. 자주 쓰이는 중심에 짧은 부호를 주면 평균 비트 수를 엔트로피 가까이로 더 줄일 수 있습니다.
+
+    **직관**: 비트 하나는 후보를 절반으로 줄입니다. 후보가 $k$ 개이면 절반으로 줄이는 일을 $\lg k$ 번 해야 하나가 남습니다.
+
+    - **관련 기초 문서**: [정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md), [소스 부호화 정리와 데이터 압축](../../math/information-theory/02-source-coding.md)
+
 ## 2. 곱셈 가중치 알고리즘
 
 ### 전문가 문제
@@ -160,6 +221,40 @@ m_i \ln(1 - \gamma) \le \ln n + m \ln\!\left(1 - \frac{\gamma}{2}\right)
 $$
 
 $\ln(1 - x) \le -x$ 와 $\ln(1-x) \ge -x - x^2$ ($0 < x \le 1/2$)를 대입하면 $-m_i(\gamma + \gamma^2) \le \ln n - m\gamma/2$ 입니다. 정리하면 위 상한이 나옵니다.
+
+??? note "수식 배경과 전개: 가중치 총합에서 오답 상한까지"
+    **기호와 배경**: 가중치 총합 $W$ 를 위와 아래에서 묶어 $m$ 과 $m_i$ 의 관계를 얻습니다.
+
+    - $m$ 은 알고리즘의 오답 수, $m_i$ 는 전문가 $E_i$ 의 오답 수입니다.
+    - $\ln$ 은 자연로그입니다. 양수끼리의 부등식은 로그를 취해도 방향이 유지됩니다.
+
+    **단계별 전개**:
+
+    1. 알고리즘이 틀린 사건을 봅니다. 틀린 쪽 전문가의 가중치 합을 $W_{\text{틀림}}$ 이라고 두면 $W_{\text{틀림}} \ge W/2$ 입니다. 이 가중치만 $1 - \gamma$ 배가 되므로 총합은 $\gamma W_{\text{틀림}}$ 만큼 줄어듭니다.
+
+    $$
+    W_{\text{새}} = W - \gamma\, W_{\text{틀림}} \le W - \gamma\,\frac{W}{2} = \left(1 - \frac{\gamma}{2}\right) W
+    $$
+
+    2. 이런 사건이 $m$ 번 있으므로 $W^{(T)} \le n(1 - \gamma/2)^m$ 입니다. 총합은 한 전문가의 가중치 이상이므로 $(1 - \gamma)^{m_i} \le W^{(T)}$ 입니다. 두 식을 잇고 로그를 취하면 본문의 식입니다.
+
+    3. 좌변에는 아래쪽 부등식 $\ln(1 - \gamma) \ge -\gamma - \gamma^2$ 을, 우변에는 위쪽 부등식 $\ln(1 - \gamma/2) \le -\gamma/2$ 를 씁니다. 좌변은 더 작게, 우변은 더 크게 바뀌므로 부등호가 유지됩니다.
+
+    $$
+    -m_i(\gamma + \gamma^2) \le m_i \ln(1 - \gamma) \le \ln n + m \ln\!\left(1 - \frac{\gamma}{2}\right) \le \ln n - \frac{m\gamma}{2}
+    $$
+
+    4. $m$ 이 든 항을 왼쪽으로 옮기고 양변에 $2/\gamma$ 를 곱합니다.
+
+    $$
+    \frac{m\gamma}{2} \le \ln n + m_i\,\gamma(1 + \gamma) \quad\Longrightarrow\quad m \le 2(1 + \gamma)\,m_i + \frac{2 \ln n}{\gamma}
+    $$
+
+    5. 본문의 수치로 확인합니다. $\gamma = 1/4$, $m_i = 50$, $n = 20$ 이면 $2 \cdot 1.25 \cdot 50 = 125$ 이고 $8 \ln 20 \approx 23.97$ 입니다. 합은 약 149입니다.
+
+    **직관**: 알고리즘이 틀릴 때마다 총합이 일정 비율로 줄어듭니다. 좋은 전문가의 가중치가 바닥을 받치고 있으므로 총합이 줄어들 수 있는 횟수에 한계가 있습니다.
+
+    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
 
 상한의 뜻은 다음과 같습니다. 가장 좋은 전문가보다 약 두 배 많이 틀리고, 전문가 수에는 $\ln n$ 으로만 의존합니다.
 예를 들어 $n = 20$, $T = 1000$ 이고 최고 전문가가 50번 틀리면, $\gamma = 1/4$ 에서 상한은 $2 \cdot 1.25 \cdot 50 + 8 \ln 20 \approx 149$ 입니다.
@@ -262,6 +357,50 @@ f(\bar{\mathbf{x}}) - f(\mathbf{x}^*) \le \frac{1}{T}\sum_{t=0}^{T-1}\big(f(\mat
 $$
 
 첫 항은 $\gamma$ 에 비례하고 둘째 항은 반비례합니다. 두 항을 같게 만드는 $\gamma = R/(L\sqrt{T})$ 를 넣으면 $RL/\sqrt{T}$ 가 됩니다.
+
+??? note "수식 배경과 전개: 망원 합, 옌센 부등식, 보폭 선택"
+    **기호와 배경**: 한 반복의 부등식 $p(t) \le \gamma L^2/2$ 를 $T$ 번 더한 뒤 보폭을 고릅니다.
+
+    - $f^* = f(\mathbf{x}^*)$ 로 줄여 씁니다.
+    - $\Phi(0) = \frac{1}{2\gamma}\lVert \mathbf{x}^{(0)} - \mathbf{x}^* \rVert^2 = \frac{R^2}{2\gamma}$ 입니다.
+
+    **단계별 전개**:
+
+    1. $p(t)$ 의 정의를 $t = 0, \ldots, T-1$ 에 걸쳐 더합니다. $\Phi(t+1) - \Phi(t)$ 의 합은 이웃 항이 상쇄되어 양 끝만 남습니다.
+
+    $$
+    \sum_{t=0}^{T-1} p(t) = \sum_{t=0}^{T-1} \big(f(\mathbf{x}^{(t)}) - f^*\big) + \Phi(T) - \Phi(0) \le \frac{T\gamma L^2}{2}
+    $$
+
+    2. $\Phi(T) \ge 0$ 을 버리고 $\Phi(0)$ 을 오른쪽으로 옮깁니다. 그다음 $T$ 로 나눕니다.
+
+    $$
+    \frac{1}{T}\sum_{t=0}^{T-1} \big(f(\mathbf{x}^{(t)}) - f^*\big) \le \frac{\gamma L^2}{2} + \frac{R^2}{2\gamma T}
+    $$
+
+    3. 볼록 함수에서는 평균점의 함숫값이 함숫값의 평균 이하입니다. 이것이 옌센 부등식입니다.
+
+    $$
+    f(\bar{\mathbf{x}}) = f\Big(\frac{1}{T}\sum_{t=0}^{T-1} \mathbf{x}^{(t)}\Big) \le \frac{1}{T}\sum_{t=0}^{T-1} f(\mathbf{x}^{(t)})
+    $$
+
+    4. 상한 $g(\gamma) = \frac{\gamma L^2}{2} + \frac{R^2}{2\gamma T}$ 을 가장 작게 만드는 $\gamma$ 를 찾습니다. $\gamma$ 로 미분해 0으로 둡니다.
+
+    $$
+    g'(\gamma) = \frac{L^2}{2} - \frac{R^2}{2\gamma^2 T} = 0 \quad\Longrightarrow\quad \gamma = \frac{R}{L\sqrt{T}}
+    $$
+
+    5. 이 값을 넣으면 두 항이 같아집니다.
+
+    $$
+    \frac{L^2}{2} \cdot \frac{R}{L\sqrt{T}} + \frac{R^2}{2T} \cdot \frac{L\sqrt{T}}{R} = \frac{RL}{2\sqrt{T}} + \frac{RL}{2\sqrt{T}} = \frac{RL}{\sqrt{T}}
+    $$
+
+    6. 목표 오차 $\epsilon$ 에서 $RL/\sqrt{T} \le \epsilon$ 을 풀면 $T \ge R^2L^2/\epsilon^2$ 입니다. $R = 1$, $L = 2$, $\epsilon = 0.02$ 이면 $4/0.0004 = 10{,}000$ 입니다.
+
+    **직관**: 보폭이 크면 기울기 항이 커지고, 작으면 출발점에서 멀리 가지 못합니다. 두 손해가 같아지는 보폭이 가장 좋은 상한을 줍니다.
+
+    - **관련 기초 문서**: [제약 없는 최소화](../../math/convex-optimization/09-unconstrained.md), [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
 
 ### 수치로 읽는 상한
 

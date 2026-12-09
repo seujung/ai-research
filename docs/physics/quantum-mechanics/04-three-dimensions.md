@@ -188,31 +188,79 @@ $$
 1. **멀리서의 거동.** $\rho \to \infty$ 이면 $u'' \approx u$ 이므로 $u \sim e^{-\rho}$ 입니다. 지수 증가 해는 규격화가 안 되므로 버립니다.
 2. **원점 근처의 거동.** $\rho \to 0$ 이면 원심 항이 지배하고 $u \sim \rho^{l+1}$ 입니다.
 3. **가운데 부분.** 두 거동을 뽑아내고 $u = \rho^{l+1} e^{-\rho} v(\rho)$ 로 놓습니다. 앞의 $\rho^{l+1}$ 이 $\rho \to 0$ 에서의 거동을, $e^{-\rho}$ 가 $\rho \to \infty$ 에서의 거동을 담당합니다.
-   이것을 지름 방정식에 넣고 정리하면 $v$ 에 대한 방정식이 나옵니다.
+    이것을 지름 방정식에 넣고 정리하면 $v$ 에 대한 방정식이 나옵니다.
 
-   $$
-   \rho\, v'' + (2l + 2 - 2\rho)\, v' + (\rho_0 - 2l - 2)\, v = 0
-   $$
+    $$
+    \rho\, v'' + (2l + 2 - 2\rho)\, v' + (\rho_0 - 2l - 2)\, v = 0
+    $$
 
-   $v$ 를 거듭제곱 급수로 씁니다. $v = \sum_{j} c_j \rho^j$ 입니다.
+    $v$ 를 거듭제곱 급수로 씁니다. $v = \sum_{j} c_j \rho^j$ 입니다.
 
-   $$
-   v' = \sum_j j c_j \rho^{j-1}, \qquad v'' = \sum_j j(j-1)c_j\rho^{j-2}
-   $$
+    $$
+    v' = \sum_j j c_j \rho^{j-1}, \qquad v'' = \sum_j j(j-1)c_j\rho^{j-2}
+    $$
 
-   방정식에 넣고 $\rho^{j}$ 의 계수를 모으면 다음이 남습니다.
+    방정식에 넣고 $\rho^{j}$ 의 계수를 모으면 다음이 남습니다.
 
-   $$
-   (j+1)(j + 2l + 2)\,c_{j+1} = \left[2(j + l + 1) - \rho_0\right] c_j
-   $$
+    $$
+    (j+1)(j + 2l + 2)\,c_{j+1} = \left[2(j + l + 1) - \rho_0\right] c_j
+    $$
 
-   계수 사이에 점화식이 나옵니다.
+    계수 사이에 점화식이 나옵니다.
 
-   $$
-   c_{j+1} = \frac{2(j + l + 1) - \rho_0}{(j+1)(j + 2l + 2)}\, c_j
-   $$
+    $$
+    c_{j+1} = \frac{2(j + l + 1) - \rho_0}{(j+1)(j + 2l + 2)}\, c_j
+    $$
 
 4. **급수의 종결.** $j$ 가 크면 $c_{j+1}/c_j \approx 2/j$ 이고, 이것은 $e^{2\rho}$ 의 계수 비율입니다. 급수가 끝나지 않으면 $u \sim e^{+\rho}$ 가 되어 1단계에서 버린 해로 돌아갑니다. 그러므로 어떤 $j_{\max}$ 에서 분자가 0이 되어야 합니다. $n \equiv j_{\max} + l + 1$ 로 두면 조건은 $\rho_0 = 2n$ 입니다.
+
+??? note "수식 배경과 전개: 점화식의 큰 j 거동과 급수의 종결"
+    **기호와 배경**: 4단계는 "계수 비율이 $2/j$ 이면 $e^{2\rho}$ 처럼 자란다"는 사실을 씁니다. 두 급수의 계수 비율을 직접 비교해 확인합니다.
+
+    - $c_j$: $v(\rho) = \sum_j c_j\rho^j$ 의 계수입니다.
+    - $j_{\max}$: 0이 아닌 마지막 계수의 번호입니다.
+
+    **단계별 전개**:
+
+    1. $j$ 가 크면 점화식의 분자는 $2j$ 에, 분모는 $j^2$ 에 가깝습니다.
+
+    $$
+    \frac{c_{j+1}}{c_j} = \frac{2(j + l + 1) - \rho_0}{(j+1)(j + 2l + 2)} \approx \frac{2j}{j^2} = \frac{2}{j}
+    $$
+
+    2. 지수 함수 $e^{2\rho}$ 의 급수에서 이웃한 계수의 비율을 구합니다. 큰 $j$ 에서 같은 값입니다.
+
+    $$
+    e^{2\rho} = \sum_{j=0}^{\infty}\frac{2^j}{j!}\,\rho^j,
+    \qquad
+    \frac{2^{j+1}/(j+1)!}{2^j/j!} = \frac{2}{j+1} \approx \frac{2}{j}
+    $$
+
+    3. 따라서 급수가 끝나지 않으면 큰 $\rho$ 에서 $v \sim e^{2\rho}$ 입니다. 앞에 붙은 $e^{-\rho}$ 로는 막지 못합니다.
+
+    $$
+    u = \rho^{l+1}e^{-\rho}\,v(\rho) \sim \rho^{l+1}e^{+\rho}
+    $$
+
+    4. 급수가 $j_{\max}$ 에서 끝나려면 $c_{j_{\max}+1} = 0$ 이어야 합니다. 점화식의 분자가 0입니다.
+
+    $$
+    2(j_{\max} + l + 1) - \rho_0 = 0
+    \quad\Longrightarrow\quad
+    \rho_0 = 2n
+    $$
+
+    5. 가장 단순한 두 경우를 적어 봅니다. $n = 1$, $l = 0$ 이면 $j_{\max} = 0$ 이고 $v$ 는 상수입니다. $n = 2$, $l = 0$ 이면 $j_{\max} = 1$ 이고 점화식에서 $c_1 = \frac{2 - 4}{1 \cdot 2}c_0 = -c_0$ 입니다.
+
+    $$
+    n = 1:\ u = c_0\,\rho\,e^{-\rho},
+    \qquad
+    n = 2:\ u = c_0\,\rho\,(1 - \rho)\,e^{-\rho}
+    $$
+
+    **직관**: 계수 비율이 0으로 가므로 이 급수는 모든 $\rho$ 에서 수렴합니다. 문제는 수렴 여부가 아니라 합이 자라는 속도입니다. 다항식으로 끝나는 경우에만 $e^{-\rho}$ 가 이겨서 규격화할 수 있습니다.
+
+    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
 
 마지막 조건이 에너지를 양자화합니다. $\rho_0 = 2n$ 을 $\kappa$ 에 대해 풀고 $E = -\hbar^2\kappa^2/2m_e$ 에 넣으면 **보어 공식**(Bohr formula)이 나옵니다.
 
@@ -297,6 +345,50 @@ $$
 $$
 
 분포가 오른쪽으로 긴 꼬리를 가져서 평균이 최빈값보다 큽니다.
+
+??? note "수식 배경과 전개: 적분 공식의 유도와 지름 분포의 표준 편차"
+    **기호와 배경**: 본문은 $\int_0^\infty r^k e^{-2r/a}dr = k!\,(a/2)^{k+1}$ 을 결과만 썼습니다. 부분 적분을 한 번 하면 $k$ 가 하나 줄어드는 점화식이 나옵니다.
+
+    - $\lambda = 2/a$: 지수의 계수입니다.
+    - $I_k = \int_0^\infty r^k e^{-\lambda r}dr$: 구하려는 적분입니다.
+
+    **단계별 전개**:
+
+    1. $k = 0$ 은 지수 함수의 적분입니다.
+
+    $$
+    I_0 = \int_0^\infty e^{-\lambda r}\,dr = \frac{1}{\lambda}
+    $$
+
+    2. $k \ge 1$ 이면 $u = r^k$, $dv = e^{-\lambda r}dr$ 로 부분 적분합니다. 경계항은 양 끝에서 0입니다.
+
+    $$
+    I_k = \left[-\frac{r^k e^{-\lambda r}}{\lambda}\right]_0^\infty + \frac{k}{\lambda}\int_0^\infty r^{k-1}e^{-\lambda r}\,dr = \frac{k}{\lambda}\,I_{k-1}
+    $$
+
+    3. 점화식을 $I_0$ 까지 되풀이합니다.
+
+    $$
+    I_k = \frac{k}{\lambda}\cdot\frac{k-1}{\lambda}\cdots\frac{1}{\lambda}\cdot I_0 = \frac{k!}{\lambda^{k+1}} = k!\left(\frac{a}{2}\right)^{k+1}
+    $$
+
+    4. $P(r)$ 의 전체 넓이가 1인지 확인합니다.
+
+    $$
+    \int_0^\infty P(r)\,dr = \frac{4}{a^3}\,I_2 = \frac{4}{a^3}\cdot 2\cdot\frac{a^3}{8} = 1
+    $$
+
+    5. 같은 공식으로 $\langle r^2 \rangle$ 과 표준 편차도 나옵니다.
+
+    $$
+    \langle r^2 \rangle = \frac{4}{a^3}\,I_4 = \frac{4}{a^3}\cdot 24\cdot\frac{a^5}{32} = 3a^2,
+    \qquad
+    \sigma_r = \sqrt{3a^2 - \tfrac{9}{4}a^2} = \frac{\sqrt{3}}{2}\,a \approx 0.866\,a
+    $$
+
+    **직관**: $P(r)$ 은 거리 $r$ 이라는 연속 확률 변수의 확률 밀도입니다. 최빈값 $a$, 평균 $1.5a$, 표준 편차 $0.866a$ 는 모두 이 밀도 하나에서 나온 요약값입니다. 폭이 평균의 절반을 넘으므로 전자의 거리는 넓게 퍼져 있습니다.
+
+    - **관련 기초 문서**: [확률 변수와 분포](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
 
 **$r < a$ 일 확률.** 부분 적분을 두 번 합니다. $u = r^2$, $dv = e^{-2r/a}dr$ 로 두면 $v = -\frac{a}{2}e^{-2r/a}$ 입니다.
 
@@ -474,6 +566,56 @@ $L_x L_y$ 의 (1,1) 성분을 손으로 계산하면 $\tfrac{1}{2}(0 \cdot 0 + 1
 $L^2 = L_x^2 + L_y^2 + L_z^2$ 을 계산하면 $2 I$ 가 나옵니다. $l(l+1) = 2$ 와 일치합니다.
 $L_x$ 의 고유값은 $1, 0, -1$ 로 $L_z$ 와 같습니다. 어느 축을 재든 결과는 같은 세 값 가운데 하나입니다.
 
+??? note "수식 배경과 전개: 특성 방정식으로 구하는 고유값과 고유벡터"
+    **기호와 배경**: 본문은 $L_x$ 의 고유값을 결과만 적었습니다. $\det(L_x - \lambda I) = 0$ 을 손으로 풀어 확인합니다. $\hbar = 1$ 입니다.
+
+    - $\lambda$: 구하려는 고유값입니다.
+    - $I$: 3×3 단위 행렬입니다.
+
+    **단계별 전개**:
+
+    1. $L_x - \lambda I$ 를 적습니다.
+
+    $$
+    L_x - \lambda I = \begin{pmatrix} -\lambda & \tfrac{1}{\sqrt2} & 0 \\ \tfrac{1}{\sqrt2} & -\lambda & \tfrac{1}{\sqrt2} \\ 0 & \tfrac{1}{\sqrt2} & -\lambda \end{pmatrix}
+    $$
+
+    2. 첫 행을 따라 행렬식을 전개합니다.
+
+    $$
+    \det(L_x - \lambda I)
+    = -\lambda\left(\lambda^2 - \tfrac12\right) - \tfrac{1}{\sqrt2}\left(-\tfrac{\lambda}{\sqrt2} - 0\right)
+    = -\lambda^3 + \lambda
+    $$
+
+    3. 인수 분해하면 세 근이 나옵니다.
+
+    $$
+    -\lambda(\lambda - 1)(\lambda + 1) = 0
+    \quad\Longrightarrow\quad
+    \lambda = 1,\ 0,\ -1
+    $$
+
+    4. 각 고유값의 규격화된 고유벡터는 다음과 같습니다. $\lambda = 1$ 을 검산하면 $L_x v_{+1} = \frac{1}{\sqrt2}\cdot\frac12\,(\sqrt2,\ 2,\ \sqrt2) = v_{+1}$ 입니다.
+
+    $$
+    v_{+1} = \frac12\begin{pmatrix} 1 \\ \sqrt2 \\ 1 \end{pmatrix},
+    \qquad
+    v_{0} = \frac{1}{\sqrt2}\begin{pmatrix} 1 \\ 0 \\ -1 \end{pmatrix},
+    \qquad
+    v_{-1} = \frac12\begin{pmatrix} 1 \\ -\sqrt2 \\ 1 \end{pmatrix}
+    $$
+
+    5. $L_z = 1$ 인 상태 $(1, 0, 0)$ 에서 $L_x$ 를 재는 확률은 각 고유벡터의 첫 성분을 제곱한 값입니다.
+
+    $$
+    P(+1) = \tfrac14, \qquad P(0) = \tfrac12, \qquad P(-1) = \tfrac14
+    $$
+
+    **직관**: 세 고유벡터는 서로 수직이고 길이가 1입니다. $L_z$ 의 고유벡터와는 다른 정규 직교 기저입니다. 측정 축을 바꾸는 일은 같은 상태를 다른 기저로 다시 전개하는 일입니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [행렬식](../../math/linear-algebra/04-determinants.md)
+
 ```python
 import numpy as np
 s2 = np.sqrt(2)
@@ -600,6 +742,52 @@ $H$ 가 $S_z$ 에 비례하므로 고유 상태는 $\chi_\pm$ 그대로이고 �
 $$
 \chi(t) = \begin{pmatrix} \cos(\alpha/2)\, e^{i\gamma Bt/2} \\ \sin(\alpha/2)\, e^{-i\gamma Bt/2} \end{pmatrix}
 $$
+
+??? note "수식 배경과 전개: 대각 해밀토니안의 시간 변화와 행렬 지수"
+    **기호와 배경**: 본문은 "각 성분에 $e^{-iE_\pm t/\hbar}$ 를 곱한다"고 적었습니다. 이 규칙은 스피너의 슈뢰딩거 방정식 $i\hbar\,d\chi/dt = H\chi$ 를 성분별로 푼 결과입니다.
+
+    - $\chi(t) = (a(t),\ b(t))$: 스피너의 두 성분입니다.
+    - $H = -\gamma B S_z$: 대각 성분이 $\mp\gamma B\hbar/2$ 인 대각 행렬입니다.
+
+    **단계별 전개**:
+
+    1. $H$ 가 대각 행렬이므로 두 성분의 방정식이 서로 섞이지 않습니다.
+
+    $$
+    i\hbar\,\frac{da}{dt} = -\frac{\gamma B\hbar}{2}\,a,
+    \qquad
+    i\hbar\,\frac{db}{dt} = +\frac{\gamma B\hbar}{2}\,b
+    $$
+
+    2. 양변을 $i\hbar$ 로 나눕니다. $1/i = -i$ 입니다.
+
+    $$
+    \frac{da}{dt} = \frac{i\gamma B}{2}\,a,
+    \qquad
+    \frac{db}{dt} = -\frac{i\gamma B}{2}\,b
+    $$
+
+    3. 각각 1계 방정식이고 해는 지수 함수입니다.
+
+    $$
+    a(t) = a(0)\,e^{i\gamma Bt/2},
+    \qquad
+    b(t) = b(0)\,e^{-i\gamma Bt/2}
+    $$
+
+    4. 두 식을 행렬 하나로 묶으면 행렬 지수 $e^{-iHt/\hbar}$ 가 됩니다. 대각 행렬의 지수는 대각 성분마다 지수를 취한 행렬입니다.
+
+    $$
+    \chi(t) = e^{-iHt/\hbar}\,\chi(0),
+    \qquad
+    e^{-iHt/\hbar} = \begin{pmatrix} e^{i\gamma Bt/2} & 0 \\ 0 & e^{-i\gamma Bt/2} \end{pmatrix}
+    $$
+
+    5. $a(0) = \cos\frac{\alpha}{2}$, $b(0) = \sin\frac{\alpha}{2}$ 를 넣으면 본문의 $\chi(t)$ 입니다.
+
+    **직관**: 해밀토니안이 대각 행렬이면 연립 미분방정식이 독립된 방정식 여러 개로 풀립니다. 대각이 아니면 먼저 고유벡터 기저로 옮겨 대각으로 만든 뒤 같은 계산을 합니다. 2장의 "정상 상태로 전개하고 위상 인자를 붙인다"는 처방이 이 절차입니다.
+
+    - **관련 기초 문서**: [선형 미분방정식 계와 고유모드](../../math/differential-equations/02-linear-ode-systems.md), [행렬 지수와 상태 천이 행렬](../../math/differential-equations/03-matrix-exponential.md)
 
 기댓값을 계산합니다. $\langle S_x\rangle = \chi^\dagger \frac{\hbar}{2}\sigma_x\chi$ 입니다. $\sigma_x$ 를 곱하면 두 성분의 순서가 바뀝니다.
 

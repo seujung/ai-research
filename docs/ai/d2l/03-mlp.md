@@ -122,6 +122,50 @@ print(H @ W2)   # [0. 1. 1. 0.]
 ReLU는 $x=0$ 에서 미분할 수 없습니다. 실제 구현에서는 이 점의 도함수를 0으로 둡니다.
 입력이 정확히 0이 되는 경우는 드물므로 이 선택은 학습에 영향을 주지 않습니다.
 
+??? note "수식 배경과 전개: 시그모이드 도함수와 최댓값 0.25"
+    **기호와 배경**: 표의 도함수 열은 결과만 적었습니다. 시그모이드를 직접 미분하면 자기 자신으로 표현됩니다.
+
+    - $s = \text{sigmoid}(x) = (1 + \exp(-x))^{-1}$ 로 줄여 씁니다.
+    - 연쇄 법칙: 바깥 함수의 도함수에 안쪽 함수의 도함수를 곱합니다.
+
+    **단계별 전개**:
+
+    1. 바깥 함수 $u^{-1}$ 의 도함수는 $-u^{-2}$ 이고, 안쪽 $u = 1 + \exp(-x)$ 의 도함수는 $-\exp(-x)$ 입니다.
+
+    $$
+    \frac{ds}{dx} = -\left(1 + \exp(-x)\right)^{-2}\cdot\left(-\exp(-x)\right) = \frac{\exp(-x)}{\left(1 + \exp(-x)\right)^2}
+    $$
+
+    2. $1 - s$ 를 계산합니다.
+
+    $$
+    1 - s = \frac{\exp(-x)}{1 + \exp(-x)}
+    $$
+
+    3. 1단계의 결과는 $s$ 와 $1 - s$ 의 곱입니다.
+
+    $$
+    \frac{ds}{dx} = \frac{1}{1 + \exp(-x)}\cdot\frac{\exp(-x)}{1 + \exp(-x)} = s\,(1 - s)
+    $$
+
+    4. 최댓값을 구합니다. $s$ 는 0과 1 사이의 값입니다. 완전제곱으로 쓰면 $s = \frac{1}{2}$, 즉 $x = 0$ 에서 최대 $\frac{1}{4}$ 입니다.
+
+    $$
+    s\,(1 - s) = \frac{1}{4} - \left(s - \frac{1}{2}\right)^2 \le \frac{1}{4}
+    $$
+
+    5. tanh 는 시그모이드를 늘리고 옮긴 함수입니다. 표의 정의에서 $\tanh(x) = 2\,\text{sigmoid}(2x) - 1$ 입니다. $t = \tanh(x)$ 로 두면 $\text{sigmoid}(2x) = (1 + t)/2$ 입니다.
+
+    $$
+    \frac{dt}{dx} = 4\,\text{sigmoid}(2x)\left(1 - \text{sigmoid}(2x)\right) = 4\cdot\frac{1 + t}{2}\cdot\frac{1 - t}{2} = 1 - t^2
+    $$
+
+    6. $x = 2$ 에서 $s = 0.881$ 이고 $s(1 - s) = 0.105$ 입니다. 아래 포화 표의 값과 같습니다.
+
+    **직관**: 도함수 $s(1 - s)$ 는 출력이 0이나 1에 붙을수록 0에 가까워집니다. 가장 좋은 경우에도 $\frac{1}{4}$ 이므로 층을 지날 때마다 기울기가 4분의 1 이하로 줄어듭니다.
+
+    - **관련 기초 문서**: [스칼라와 편미분, 그래디언트](../../math/matrix-calculus/01-scalar-partial-derivatives.md), [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
+
 <figure markdown>
 ![활성화 함수와 도함수](images/03-activations.png)
 <figcaption markdown>
@@ -165,6 +209,42 @@ $$
 
 여기서 $t_k$ 는 꺾이는 점이고 $s_k$ 는 $k$ 번째 구간의 기울기입니다. 각 ReLU 항은 꺾이는 점에서 기울기를 바꾸는 역할을 합니다.
 연속 함수는 구간을 잘게 나눈 꺾은선으로 얼마든지 가깝게 근사할 수 있습니다. 따라서 ReLU 은닉층 하나로 근사할 수 있습니다.
+
+??? note "수식 배경과 전개: ReLU 합이 원하는 기울기의 꺾은선이 되는 이유"
+    **기호와 배경**: 식의 계수가 왜 기울기의 차 $s_k - s_{k-1}$ 인지 확인합니다. ReLU 하나는 꺾이는 점을 지난 뒤에만 기울기 1을 더합니다.
+
+    - $t_1 < t_2 < \dots < t_{K-1}$: 꺾이는 점입니다.
+    - $s_k$: $t_k$ 와 $t_{k+1}$ 사이 구간의 기울기입니다. $s_0$ 은 첫 구간의 기울기입니다.
+
+    **단계별 전개**:
+
+    1. 항 하나 $\max(0, x - t_i)$ 의 기울기는 $x < t_i$ 에서 0, $x > t_i$ 에서 1입니다.
+
+    2. $x$ 가 $t_k$ 와 $t_{k+1}$ 사이에 있으면 $i \le k$ 인 항만 켜져 있습니다. 이 구간에서 $g$ 의 기울기는 다음 합입니다.
+
+    $$
+    s_0 + \sum_{i=1}^{k} (s_i - s_{i-1})
+    $$
+
+    3. 합을 풀어 쓰면 이웃한 항이 서로 지워집니다.
+
+    $$
+    s_0 + (s_1 - s_0) + (s_2 - s_1) + \dots + (s_k - s_{k-1}) = s_k
+    $$
+
+    4. 각 항이 연속 함수이므로 합 $g$ 도 연속입니다. 따라서 $g$ 는 구간마다 기울기 $s_k$ 를 갖고 끊어지지 않는 꺾은선입니다.
+
+    5. 구간 $[-1, 1]$ 의 $|x|$ 로 확인합니다. 꺾이는 점은 $t_1 = 0$ 하나이고 $s_0 = -1$, $s_1 = 1$, $c_0 = 0$ 입니다.
+
+    $$
+    g(x) = -x + 2\max(0, x)
+    $$
+
+    $x = -0.5$ 에서 $0.5 + 0 = 0.5$ 이고, $x = 0.5$ 에서 $-0.5 + 1 = 0.5$ 입니다. 두 값 모두 $|x|$ 와 같습니다.
+
+    **직관**: 은닉 유닛 하나가 꺾임 하나를 담당합니다. 유닛을 늘리면 꺾이는 점이 촘촘해지고, 꺾은선은 연속 함수에 더 가까이 붙습니다.
+
+    - **관련 기초 문서**: [연속성과 립시츠 연속, 평활도](../../math/real-analysis/03-continuity-lipschitz.md), [함수열의 수렴과 해석학의 AI 연결](../../math/real-analysis/07-function-sequences-convergence.md)
 
 <figure markdown>
 ![ReLU 합으로 만든 꺾은선 근사](images/03-universal-approx.png)
@@ -220,6 +300,47 @@ $$
 \frac{\partial J}{\partial \mathbf{z}} = \frac{\partial J}{\partial \mathbf{h}} \odot \phi'(\mathbf{z}), \qquad
 \frac{\partial J}{\partial \mathbf{W}^{(1)}} = \frac{\partial J}{\partial \mathbf{z}}\,\mathbf{x}^\top + \lambda \mathbf{W}^{(1)}
 $$
+
+??? note "수식 배경과 전개: 역전파 식을 성분으로 풀어 확인하기"
+    **기호와 배경**: 본문은 전치와 곱의 순서를 $\text{prod}$ 에 맡겼습니다. 성분 하나씩 미분하면 전치가 어디서 나오는지 보입니다.
+
+    - $W^{(2)}_{ij}$: $\mathbf{W}^{(2)}$ 의 $i$ 행 $j$ 열 원소입니다. 은닉 유닛 $j$ 를 출력 $i$ 로 잇는 가중치입니다.
+    - $\delta_i = \partial J / \partial o_i$: 출력 $i$ 가 받는 기울기입니다.
+    - $\odot$: 같은 자리 성분끼리 곱하는 연산입니다.
+
+    **단계별 전개**:
+
+    1. 출력을 성분으로 씁니다.
+
+    $$
+    o_i = \sum_j W^{(2)}_{ij}\,h_j
+    $$
+
+    2. $W^{(2)}_{ij}$ 는 $o_i$ 에만 들어 있고 계수는 $h_j$ 입니다. 정규화 항 $\frac{\lambda}{2}\sum_{i,j} (W^{(2)}_{ij})^2$ 의 도함수는 $\lambda W^{(2)}_{ij}$ 입니다.
+
+    $$
+    \frac{\partial J}{\partial W^{(2)}_{ij}} = \delta_i\,h_j + \lambda W^{(2)}_{ij}
+    $$
+
+    3. $(i, j)$ 원소가 $\delta_i h_j$ 인 행렬은 열벡터와 행벡터의 곱 $\boldsymbol{\delta}\,\mathbf{h}^\top$ 입니다. 이것이 본문의 $\frac{\partial J}{\partial \mathbf{o}}\,\mathbf{h}^\top$ 입니다.
+
+    4. $h_j$ 는 모든 출력 $o_i$ 에 계수 $W^{(2)}_{ij}$ 로 들어갑니다. 경로가 여러 개이므로 모두 더합니다. 합의 첨자가 행 번호 $i$ 이므로 전치 행렬의 곱입니다.
+
+    $$
+    \frac{\partial J}{\partial h_j} = \sum_i \delta_i\,W^{(2)}_{ij} = \left({\mathbf{W}^{(2)}}^\top \boldsymbol{\delta}\right)_j
+    $$
+
+    5. $h_j = \phi(z_j)$ 는 $z_j$ 하나에만 의존합니다. 따라서 성분별 곱이 됩니다.
+
+    $$
+    \frac{\partial J}{\partial z_j} = \frac{\partial J}{\partial h_j}\,\phi'(z_j)
+    $$
+
+    6. $\mathbf{z} = \mathbf{W}^{(1)}\mathbf{x}$ 는 1단계와 같은 꼴입니다. 2단계와 3단계를 되풀이하면 $\frac{\partial J}{\partial \mathbf{z}}\,\mathbf{x}^\top + \lambda\mathbf{W}^{(1)}$ 을 얻습니다.
+
+    **직관**: 순전파에서 $\mathbf{W}$ 를 곱한 자리에 역전파는 $\mathbf{W}^\top$ 을 곱합니다. 가중치의 기울기는 항상 "위에서 온 기울기"와 "아래에서 온 입력"의 곱입니다.
+
+    - **관련 기초 문서**: [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [행렬 미분과 아다마르 곱](../../math/matrix-calculus/04-matrix-derivatives.md), [자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md)
 
 각 단계는 위층에서 받은 기울기에 지역 도함수를 곱해 아래층으로 넘깁니다.
 $\partial J / \partial \mathbf{z}$ 를 계산하려면 순전파에서 구한 $\mathbf{z}$ 가 필요합니다. 따라서 학습 중에는 순전파의 중간값을 역전파가 끝날 때까지 메모리에 보관해야 합니다.
@@ -278,6 +399,40 @@ $$
 기울기가 0에 가까워지는 현상을 **기울기 소실(vanishing gradient)** 이라고 부릅니다.
 기울기가 매우 커지는 현상을 **기울기 폭주(exploding gradient)** 라고 부릅니다.
 
+??? note "수식 배경과 전개: 행렬을 여러 번 곱하면 크기가 지수적으로 변하는 이유"
+    **기호와 배경**: 행렬이 벡터를 얼마나 늘리는지를 숫자 하나로 재면 곱의 크기를 추정할 수 있습니다.
+
+    - $\|\mathbf{v}\|$: 벡터의 길이입니다.
+    - $\|\mathbf{M}\|$: 행렬 노름입니다. $\mathbf{M}$ 이 벡터의 길이를 늘리는 최대 배율입니다. 따라서 모든 $\mathbf{v}$ 에서 $\|\mathbf{M}\mathbf{v}\| \le \|\mathbf{M}\|\,\|\mathbf{v}\|$ 입니다.
+
+    **단계별 전개**:
+
+    1. 행렬을 하나 곱할 때마다 길이는 그 행렬의 노름 배 이하로 변합니다. 이 부등식을 $L - l$ 번 되풀이합니다.
+
+    $$
+    \left\|\mathbf{M}^{(L)} \cdots \mathbf{M}^{(l+1)}\,\mathbf{v}^{(l)}\right\| \le \|\mathbf{M}^{(L)}\| \cdots \|\mathbf{M}^{(l+1)}\|\;\|\mathbf{v}^{(l)}\|
+    $$
+
+    2. 모든 층의 노름이 $c$ 이하이면 상한은 등비수열입니다.
+
+    $$
+    \left\|\mathbf{M}^{(L)} \cdots \mathbf{M}^{(l+1)}\,\mathbf{v}^{(l)}\right\| \le c^{\,L-l}\,\|\mathbf{v}^{(l)}\|
+    $$
+
+    3. $c < 1$ 이면 깊이에 따라 0으로 줄어듭니다. $c = 0.25$, $L - l = 10$ 이면 $0.25^{10} \approx 9.5 \times 10^{-7}$ 입니다.
+
+    4. 폭주는 반대 방향의 예로 봅니다. 모든 층이 같은 행렬 $\mathbf{M}$ 이고 $\mathbf{v}$ 가 고윳값 $\lambda$ 의 고유벡터이면 $\mathbf{M}\mathbf{v} = \lambda\mathbf{v}$ 입니다.
+
+    $$
+    \mathbf{M}^{n}\mathbf{v} = \lambda^{n}\mathbf{v}
+    $$
+
+    $\lambda = 2$, $n = 10$ 이면 길이가 $1024$ 배가 됩니다.
+
+    **직관**: 층마다 배율이 1에서 조금만 벗어나도 깊이만큼 거듭제곱됩니다. 초기화와 정규화의 목표는 이 배율을 1 근처에 묶어 두는 일입니다.
+
+    - **관련 기초 문서**: [벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [조건수와 수치적 안정성](../../math/numerical-analysis/03-condition-number.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md)
+
 ### 기울기 소실
 
 시그모이드 도함수는 최대 0.25입니다. 각 층의 야코비안에 이 인수가 곱해집니다.
@@ -317,6 +472,45 @@ $$
 $$
 E[o_i] = \sum_j E[w_{ij}]\,E[x_j] = 0, \qquad \text{Var}[o_i] = E[o_i^2] = \sum_{j=1}^{n_\text{in}} E[w_{ij}^2]\,E[x_j^2] = n_\text{in}\,\sigma^2 \gamma^2
 $$
+
+??? note "수식 배경과 전개: 출력 분산 $n_\text{in}\sigma^2\gamma^2$ 의 유도"
+    **기호와 배경**: 본문 식은 합의 제곱을 전개하는 단계를 생략했습니다. 독립과 평균 0이라는 두 가정이 교차항을 모두 없앱니다.
+
+    - $E[\cdot]$: 기댓값입니다. $\text{Var}[X] = E[X^2] - (E[X])^2$ 입니다.
+    - 독립인 두 변수는 $E[XY] = E[X]\,E[Y]$ 를 만족합니다.
+    - 평균이 0이면 $E[X^2] = \text{Var}[X]$ 입니다. 따라서 $E[w_{ij}^2] = \sigma^2$, $E[x_j^2] = \gamma^2$ 입니다.
+
+    **단계별 전개**:
+
+    1. $E[o_i] = 0$ 이므로 분산은 제곱의 기댓값입니다. 합의 제곱은 이중 합으로 전개합니다.
+
+    $$
+    \text{Var}[o_i] = E\left[\Big(\sum_j w_{ij} x_j\Big)^2\right] = \sum_j \sum_k E\left[w_{ij}\,w_{ik}\,x_j\,x_k\right]
+    $$
+
+    2. $j \ne k$ 인 교차항을 봅니다. $w_{ij}$ 는 나머지 변수와 독립이고 평균이 0입니다.
+
+    $$
+    E\left[w_{ij}\,w_{ik}\,x_j\,x_k\right] = E[w_{ij}]\;E\left[w_{ik}\,x_j\,x_k\right] = 0
+    $$
+
+    3. $j = k$ 인 항만 남습니다. 가중치와 입력이 독립이므로 기댓값이 나뉩니다.
+
+    $$
+    E\left[w_{ij}^2\,x_j^2\right] = E[w_{ij}^2]\,E[x_j^2] = \sigma^2\gamma^2
+    $$
+
+    4. 이런 항이 $n_\text{in}$ 개 있습니다.
+
+    $$
+    \text{Var}[o_i] = n_\text{in}\,\sigma^2\gamma^2
+    $$
+
+    5. 층 하나를 지날 때마다 분산이 $n_\text{in}\sigma^2$ 배가 됩니다. $n_\text{in} = 256$, $\sigma = 1$ 이면 256배입니다. 아래 코드의 측정값 $254.9$ 가 이 값입니다. $\sigma^2 = 1/256$ 이면 배율이 1입니다.
+
+    **직관**: 독립인 항 $n_\text{in}$ 개를 더하면 분산도 $n_\text{in}$ 배로 쌓입니다. 가중치의 분산을 $1/n_\text{in}$ 로 줄여야 이 증가가 상쇄됩니다.
+
+    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md)
 
 출력 분산을 입력 분산과 같게 유지하려면 $n_\text{in}\sigma^2 = 1$ 이어야 합니다.
 역전파에서는 기울기가 $\mathbf{W}^\top$ 을 곱하며 거꾸로 흐릅니다. 같은 논리로 $n_\text{out}\sigma^2 = 1$ 이어야 기울기 분산이 유지됩니다.

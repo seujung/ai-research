@@ -177,6 +177,48 @@ $$
 \bigl| P(a, b) - P(a, c) \bigr| \le \int \rho \bigl[1 - A(b, \lambda) A(c, \lambda)\bigr] d\lambda = 1 + P(b, c)
 $$
 
+??? note "수식 배경과 전개: 절댓값을 적분 안으로 넣는 단계"
+    **기호와 배경**: $\rho(\lambda)$ 는 숨은 변수의 확률 밀도입니다. 음수가 아니고 전체 적분이 1입니다. 따라서 $\int\rho\,X\,d\lambda$ 는 $X$ 의 기댓값이고, 기댓값의 부등식을 쓸 수 있습니다.
+
+    - $X(\lambda) = A(a,\lambda)A(b,\lambda)\left[1 - A(b,\lambda)A(c,\lambda)\right]$: 적분 안의 함수입니다.
+    - $A(\cdot,\lambda) = \pm 1$: 측정 결과입니다.
+
+    **단계별 전개**:
+
+    1. 평균의 절댓값은 절댓값의 평균보다 클 수 없습니다. 적분에 쓰는 삼각 부등식입니다.
+
+    $$
+    \left|\int\rho\,X\,d\lambda\right| \le \int\rho\,|X|\,d\lambda
+    $$
+
+    2. $|X|$ 를 계산합니다. $|A(a)A(b)| = 1$ 이고 대괄호 안은 0 또는 2여서 절댓값 기호가 필요 없습니다.
+
+    $$
+    |X| = |A(a)A(b)|\cdot\left|1 - A(b)A(c)\right| = 1 - A(b)A(c)
+    $$
+
+    3. 1단계에 넣습니다.
+
+    $$
+    \bigl|P(a,b) - P(a,c)\bigr| \le \int\rho\left[1 - A(b)A(c)\right]d\lambda
+    $$
+
+    4. 적분을 둘로 나눕니다. 첫 적분은 전체 확률 1입니다.
+
+    $$
+    \int\rho\,d\lambda - \int\rho\,A(b)A(c)\,d\lambda = 1 - \int\rho\,A(b)A(c)\,d\lambda
+    $$
+
+    5. 본문의 $P(b,c) = -\int\rho\,A(b)A(c)\,d\lambda$ 를 넣으면 부등식의 우변입니다.
+
+    $$
+    1 - \int\rho\,A(b)A(c)\,d\lambda = 1 + P(b,c)
+    $$
+
+    **직관**: 유도에 쓴 것은 확률 밀도의 두 성질과 결과가 $\pm 1$ 이라는 사실뿐입니다. 물리 법칙은 하나도 들어가지 않았습니다. 그래서 이 부등식이 깨지면 가정, 곧 국소 숨은 변수 자체가 틀린 것입니다.
+
+    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [기댓값](../../math/probability/03-expectation.md)
+
 이것이 **벨 부등식**(Bell inequality)입니다. 어떤 숨은 변수든, 어떤 분포 $\rho$ 든, 국소적이기만 하면 이 부등식을 지켜야 합니다.
 
 ### 수치 예: 세 각도로 부등식 깨뜨리기
@@ -260,6 +302,50 @@ S = -\cos 45° + \cos 135° - \cos 45° - \cos 45° = -4 \times 0.7071 = -2.828
 $$
 
 $|S| = 2\sqrt{2} \approx 2.828 > 2$ 입니다. 축 간격을 $\theta$ 로 두고 $a = 0$, $b = \theta$, $a' = 2\theta$, $b' = 3\theta$ 로 잡으면 $|S(\theta)| = |3\cos\theta - \cos 3\theta|$ 입니다. $\theta = 45°$ 에서 최대입니다.
+
+??? note "수식 배경과 전개: 고전 상한 2와 양자 최댓값 구하기"
+    **기호와 배경**: 본문은 고전 상한의 이유와 양자 최댓값의 위치를 한 줄씩 적었습니다. 두 값을 차례로 계산합니다.
+
+    - $s(\lambda) = A(a)\left[B(b) - B(b')\right] + A(a')\left[B(b) + B(b')\right]$: 숨은 변수 하나에 대한 값입니다.
+    - $h(\theta) = 3\cos\theta - \cos 3\theta$: 양자역학의 $|S(\theta)|$ 에서 절댓값 안의 함수입니다.
+
+    **단계별 전개**:
+
+    1. $B(b)$ 와 $B(b')$ 가 같으면 차는 0이고 합은 $\pm 2$ 입니다. 다르면 차가 $\pm 2$ 이고 합이 0입니다. $A = \pm 1$ 을 곱해도 크기는 같습니다.
+
+    $$
+    s(\lambda) = \pm 2
+    $$
+
+    2. $S$ 는 $s(\lambda)$ 의 기댓값입니다. 평균의 절댓값은 절댓값의 평균을 넘지 않습니다.
+
+    $$
+    |S| = \left|\int\rho\,s\,d\lambda\right| \le \int\rho\,|s|\,d\lambda = 2
+    $$
+
+    3. 양자역학에서는 $P = -\cos(\text{두 축 사이의 각})$ 입니다. 축을 $0, \theta, 2\theta, 3\theta$ 로 잡으면 각이 $3\theta$ 인 쌍은 $(a, b')$ 하나뿐입니다.
+
+    $$
+    S(\theta) = -\cos\theta + \cos 3\theta - \cos\theta - \cos\theta = -\left(3\cos\theta - \cos 3\theta\right)
+    $$
+
+    4. $h(\theta)$ 를 미분해 0으로 둡니다. $0 < \theta < \pi/2$ 에서 $\sin 3\theta = \sin\theta$ 의 해는 $3\theta = \pi - \theta$ 입니다.
+
+    $$
+    h'(\theta) = -3\sin\theta + 3\sin 3\theta = 0
+    \quad\Longrightarrow\quad
+    \theta = \frac{\pi}{4}
+    $$
+
+    5. 이 각에서 $\cos 3\theta = \cos 135° = -1/\sqrt2$ 입니다.
+
+    $$
+    h\!\left(\tfrac{\pi}{4}\right) = \frac{3}{\sqrt2} + \frac{1}{\sqrt2} = \frac{4}{\sqrt2} = 2\sqrt2
+    $$
+
+    **직관**: 고전 모형에서는 네 결과가 모두 미리 정해져 있어서 한 묶음이 $\pm 2$ 를 넘지 못합니다. 양자역학에서는 네 값을 한꺼번에 가진 $\lambda$ 가 없습니다. 네 상관 함수가 서로 다른 측정에서 나오므로 합이 $2$ 를 넘을 수 있습니다.
+
+    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md)
 
 <figure markdown>
 ![축 간격에 따른 CHSH 값](images/12-chsh.png)
@@ -424,6 +510,44 @@ $$
 
 $n \to \infty$ 에서 생존 확률은 1로 갑니다. 측정을 멈추지 않으면 전이가 일어나지 않습니다.
 근사식은 $n$ 이 커서 $\alpha T/n \ll 1$ 일 때만 쓸 수 있습니다. $n$ 이 작으면 $1-x$ 가 음수가 되어 의미가 없으므로, 아래 표는 정확한 식으로 계산했습니다.
+
+??? note "수식 배경과 전개: 극한의 확인과 지수 감쇠와의 비교"
+    **기호와 배경**: 본문은 $(1 - x)^n \approx 1 - nx$ 로 극한을 보였습니다. 로그를 취하면 같은 극한을 더 넓은 범위에서 확인할 수 있습니다. 그리고 왜 "$t^2$" 이 핵심인지가 드러납니다.
+
+    - $P_{\text{생존}}(n)$: $n$ 번 측정한 뒤 처음 상태에 남아 있을 확률입니다.
+    - $\Gamma$: 비교를 위한 지수 감쇠의 감쇠율입니다.
+
+    **단계별 전개**:
+
+    1. 생존 확률의 로그를 취하면 거듭제곱이 곱으로 바뀝니다.
+
+    $$
+    \ln P_{\text{생존}}(n) = n\,\ln\cos^2\!\left(\frac{\alpha T}{n}\right)
+    $$
+
+    2. 작은 $x$ 에서 $\cos^2 x \approx 1 - x^2$ 이고 $\ln(1 - x^2) \approx -x^2$ 입니다. $x = \alpha T/n$ 을 넣습니다.
+
+    $$
+    \ln P_{\text{생존}}(n) \approx -n\left(\frac{\alpha T}{n}\right)^2 = -\frac{(\alpha T)^2}{n}
+    $$
+
+    3. $n \to \infty$ 에서 우변이 0으로 가므로 생존 확률은 1로 갑니다.
+
+    $$
+    P_{\text{생존}}(n) \approx e^{-(\alpha T)^2/n} \to 1
+    $$
+
+    4. 아래 수치 예의 $\alpha T = \pi/2$ 를 넣으면 $(\alpha T)^2 = 2.467$ 입니다. $n = 10, 100, 1000$ 에서 $e^{-2.467/n}$ 은 $0.781$, $0.976$, $0.998$ 로, 정확한 식으로 계산한 표의 값과 같습니다.
+
+    5. 생존 확률이 처음부터 지수 함수 $e^{-\Gamma t}$ 이면 결과가 달라집니다. 구간을 아무리 잘게 나누어도 값이 같습니다.
+
+    $$
+    \left[e^{-\Gamma T/n}\right]^n = e^{-\Gamma T}
+    $$
+
+    **직관**: 한 구간에서 떠날 확률이 $(T/n)^2$ 에 비례하면 $n$ 구간의 합은 $1/n$ 로 줄어듭니다. $T/n$ 에 비례하면 합이 $n$ 과 무관합니다. 제논 효과는 양자 전이가 짧은 시간에 $t^2$ 으로 시작한다는 사실에서 나옵니다.
+
+    - **관련 기초 문서**: [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md), [1계 상미분방정식과 적분 인자](../../math/differential-equations/01-first-order-ode.md)
 
 ### 수치 예
 

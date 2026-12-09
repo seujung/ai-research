@@ -61,6 +61,42 @@ $$
 
 벡터 $\lvert \psi \rangle$ 의 유클리드 노름(길이)은 $\lVert \lvert \psi \rangle \rVert = \sqrt{\langle \psi \mid \psi \rangle}$ 이고, 노름이 $1$ 인 벡터를 **단위 벡터**라고 부릅니다.
 
+??? note "수식 배경과 전개: 자기 내적이 성분 크기 제곱의 합이 되는 이유와 정규화"
+    **기호와 배경**: 브라는 켓의 성분에 켤레를 취한 행 벡터입니다. 켤레 덕분에 자기 내적이 항상 음이 아닌 실수가 됩니다.
+
+    - $\psi_i$: 켓 $\lvert \psi \rangle$ 의 $i$ 번째 복소 성분입니다.
+    - $\psi_i^*$: $\psi_i$ 의 켤레 복소수입니다. $\psi_i = x + iy$ 이면 $\psi_i^* = x - iy$ 입니다.
+
+    **단계별 전개**:
+
+    1. 복소수 하나에 켤레를 곱하면 크기의 제곱이 나옵니다.
+
+    $$
+    \psi_i^* \psi_i = (x - iy)(x + iy) = x^2 + y^2 = \lvert \psi_i \rvert^2 \ge 0
+    $$
+
+    2. 내적 공식 $\langle \chi \mid \psi \rangle = \sum_i \chi_i^* \psi_i$ 에 $\chi = \psi$ 를 넣습니다.
+
+    $$
+    \langle \psi \mid \psi \rangle = \sum_i \psi_i^* \psi_i = \sum_i \lvert \psi_i \rvert^2
+    $$
+
+    3. 앞의 예 $\lvert \psi \rangle = \frac{2}{3}\lvert 01 \rangle + \frac{i}{\sqrt{3}}\lvert 11 \rangle$ 에 적용합니다. $\left\lvert \frac{i}{\sqrt{3}} \right\rvert^2 = \frac{1}{3}$ 입니다.
+
+    $$
+    \langle \psi \mid \psi \rangle = \frac{4}{9} + \frac{1}{3} = \frac{7}{9}, \qquad \lVert \lvert \psi \rangle \rVert = \frac{\sqrt{7}}{3} \approx 0.882
+    $$
+
+    4. 이 벡터의 노름은 $1$ 이 아닙니다. 노름으로 나누면 방향이 같은 단위 벡터를 얻습니다.
+
+    $$
+    \frac{3}{\sqrt{7}}\lvert \psi \rangle = \frac{2}{\sqrt{7}}\lvert 01 \rangle + \frac{i\sqrt{3}}{\sqrt{7}}\lvert 11 \rangle, \qquad \frac{4}{7} + \frac{3}{7} = 1
+    $$
+
+    **직관**: 켤레 없이 성분을 그대로 제곱하면 $i^2 = -1$ 때문에 길이의 제곱이 음수가 될 수 있습니다. 켤레를 취하는 규칙이 복소 벡터에 길이를 부여합니다.
+
+    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 ### 손계산 예: 디랙 표기와 행렬 표기의 내적
 
 $\lvert \psi \rangle = \frac{2}{3}\lvert 01 \rangle + \frac{i}{\sqrt{3}}\lvert 11 \rangle$ 와 $\lvert \phi \rangle = \frac{1}{\sqrt{2}}\lvert 10 \rangle + \frac{1}{\sqrt{2}}\lvert 11 \rangle$ 의 내적 $\langle \psi \mid \phi \rangle$ 를 두 방식으로 계산합니다.
@@ -178,6 +214,38 @@ $$
 
 $\langle \psi \mid \psi \rangle > 0$ 이므로 $\lambda^* = \lambda$, 즉 $\lambda \in \mathbb{R}$ 입니다.
 
+??? note "수식 배경과 전개: 유니터리 연산자가 내적을 보존하고 고유값의 크기가 $1$ 인 이유"
+    **기호와 배경**: 표는 유니터리 연산자가 내적과 노름을 보존한다고만 적었습니다. 정의 $U^\dagger U = I$ 한 줄에서 이 성질이 나옵니다.
+
+    - $\lvert \psi' \rangle = U\lvert \psi \rangle$, $\lvert \phi' \rangle = U\lvert \phi \rangle$: 변환 뒤의 두 켓입니다.
+    - $\langle \phi' \rvert = \langle \phi \rvert U^\dagger$: 켓 $U\lvert \phi \rangle$ 에 대응하는 브라입니다. 곱의 전치 켤레는 순서가 뒤집힙니다.
+
+    **단계별 전개**:
+
+    1. 변환 뒤의 내적을 쓰고 가운데의 $U^\dagger U$ 를 $I$ 로 바꿉니다.
+
+    $$
+    \langle \phi' \mid \psi' \rangle = \langle \phi \rvert U^\dagger U \lvert \psi \rangle = \langle \phi \rvert I \lvert \psi \rangle = \langle \phi \mid \psi \rangle
+    $$
+
+    2. $\phi = \psi$ 로 두면 노름이 보존됩니다.
+
+    $$
+    \lVert U\lvert \psi \rangle \rVert^2 = \langle \psi \rvert U^\dagger U \lvert \psi \rangle = \langle \psi \mid \psi \rangle = \lVert \lvert \psi \rangle \rVert^2
+    $$
+
+    3. $U\lvert \psi \rangle = \lambda\lvert \psi \rangle$ 인 고유벡터에 2번 식을 적용합니다. 왼쪽은 $\lVert \lambda \lvert \psi \rangle \rVert^2 = \lvert \lambda \rvert^2 \langle \psi \mid \psi \rangle$ 입니다.
+
+    $$
+    \lvert \lambda \rvert^2 \langle \psi \mid \psi \rangle = \langle \psi \mid \psi \rangle \implies \lvert \lambda \rvert = 1
+    $$
+
+    4. 크기가 $1$ 인 복소수는 $\lambda = e^{i\theta}$ 로 쓸 수 있습니다. 예를 들어 파울리 $Z$ 의 고유값 $+1, -1$ 은 $e^{i0}, e^{i\pi}$ 입니다.
+
+    **직관**: 에르미트 연산자의 고유값은 실수 직선 위에 놓이고, 유니터리 연산자의 고유값은 복소평면의 단위원 위에 놓입니다. 7장의 위상 추정은 이 각도 $\theta$ 를 읽어 내는 알고리즘입니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [직교성](../../math/linear-algebra/03-orthogonality.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 ### 대각합 (Trace)
 
 연산자 $A$ 의 **대각합**(trace)은 임의의 직교 정규 기저 $\{\lvert b_n \rangle\}$ 에 대해 대각 원소를 더한 값입니다.
@@ -245,6 +313,44 @@ $$
 $$
 T^m = \left(\sum_i \lambda_i \lvert T_i \rangle\langle T_i \rvert\right)^m = \sum_i \lambda_i^m \lvert T_i \rangle\langle T_i \rvert
 $$
+
+??? note "수식 배경과 전개: $T^2$ 에서 교차항이 사라지는 과정"
+    **기호와 배경**: 스펙트럼 분해를 제곱하면 항이 $i, j$ 쌍마다 하나씩 생깁니다. 고유벡터의 직교 정규성이 $i \neq j$ 인 항을 모두 지웁니다.
+
+    - $P_i = \lvert T_i \rangle\langle T_i \rvert$: 고유벡터 $\lvert T_i \rangle$ 방향으로의 사영 연산자입니다.
+    - $\delta_{i,j}$ (크로네커 델타): $i = j$ 이면 $1$, 아니면 $0$ 입니다. 직교 정규성은 $\langle T_i \mid T_j \rangle = \delta_{i,j}$ 로 씁니다.
+
+    **단계별 전개**:
+
+    1. 두 사영 연산자의 곱에서 가운데 브라와 켓이 만나 내적이 됩니다.
+
+    $$
+    P_i P_j = \lvert T_i \rangle\langle T_i \mid T_j \rangle\langle T_j \rvert = \delta_{i,j}\,\lvert T_i \rangle\langle T_j \rvert = \delta_{i,j}\, P_i
+    $$
+
+    2. $T^2$ 를 이중 합으로 전개합니다.
+
+    $$
+    T^2 = \left(\sum_i \lambda_i P_i\right)\left(\sum_j \lambda_j P_j\right) = \sum_{i,j} \lambda_i \lambda_j\, P_i P_j
+    $$
+
+    3. 1번 결과를 넣으면 $j = i$ 인 항만 남습니다.
+
+    $$
+    T^2 = \sum_{i,j} \lambda_i \lambda_j\, \delta_{i,j}\, P_i = \sum_i \lambda_i^2\, P_i
+    $$
+
+    4. $T^m = \sum_i \lambda_i^m P_i$ 가 성립한다고 두고 $T$ 를 한 번 더 곱합니다. 같은 계산으로 지수가 $1$ 늘어납니다.
+
+    $$
+    T^{m+1} = \left(\sum_i \lambda_i^m P_i\right)\left(\sum_j \lambda_j P_j\right) = \sum_i \lambda_i^{m+1} P_i
+    $$
+
+    5. 파울리 $X$ 로 확인합니다. 고유값이 $\pm 1$ 이므로 $X^2 = (+1)^2 \lvert + \rangle\langle + \rvert + (-1)^2 \lvert - \rangle\langle - \rvert = I$ 입니다.
+
+    **직관**: 고유벡터 기저에서 $T$ 는 각 축을 $\lambda_i$ 배 늘이기만 합니다. $m$ 번 적용하면 각 축이 $\lambda_i^m$ 배 늘어날 뿐 축끼리 섞이지 않습니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
 
 이를 테일러 급수에 넣고 합의 순서를 바꿉니다.
 
@@ -342,6 +448,40 @@ $$
 $$
 
 따라서 슈미트 계수 $\sqrt{p_k}$ 는 계수 행렬 $M$ 의 특이값 $\sigma_k$ 이며, $p_k$ 는 축소 밀도 행렬 $M M^\dagger$ 의 고유값입니다(부록 A.7).
+
+??? note "수식 배경과 전개: $p_k$ 가 $M M^\dagger$ 의 고유값인 이유"
+    **기호와 배경**: 슈미트 계수는 $M$ 의 특이값 $\sigma_k$ 입니다. 특이값을 직접 구하는 대신 $M M^\dagger$ 를 대각화해도 같은 값을 얻습니다.
+
+    - $M = U \Sigma V^\dagger$: 특이값 분해입니다. $U$ 와 $V$ 는 유니터리이고 $\Sigma$ 는 대각선에 $\sigma_k \ge 0$ 을 둔 행렬입니다.
+    - $(ABC)^\dagger = C^\dagger B^\dagger A^\dagger$: 곱의 전치 켤레는 순서가 뒤집힙니다.
+
+    **단계별 전개**:
+
+    1. $M^\dagger$ 를 구합니다. $(V^\dagger)^\dagger = V$ 입니다.
+
+    $$
+    M^\dagger = \left(U \Sigma V^\dagger\right)^\dagger = V \Sigma^\dagger U^\dagger
+    $$
+
+    2. 두 행렬을 곱하면 가운데의 $V^\dagger V$ 가 $I$ 로 사라집니다.
+
+    $$
+    M M^\dagger = U \Sigma V^\dagger V \Sigma^\dagger U^\dagger = U \left(\Sigma \Sigma^\dagger\right) U^\dagger
+    $$
+
+    3. $\Sigma \Sigma^\dagger$ 는 대각선에 $\sigma_k^2$ 을 둔 대각 행렬입니다. 따라서 위 식은 $M M^\dagger$ 의 스펙트럼 분해입니다.
+
+    $$
+    M M^\dagger = \sum_k \sigma_k^2\, u_k u_k^\dagger, \qquad p_k = \sigma_k^2
+    $$
+
+    4. 고유벡터 $u_k$ 는 $U$ 의 열이므로 계 $A$ 의 슈미트 기저 $\lvert \phi_k^A \rangle = \sum_i U_{ik}\lvert i \rangle$ 와 같습니다.
+
+    5. 아래 손계산 예로 확인합니다. $M M^\dagger$ 의 고유값은 $\frac{3}{4}, \frac{1}{4}$ 이고 제곱근은 $\frac{\sqrt{3}}{2}, \frac{1}{2}$ 입니다. 코드가 출력하는 특이값 $0.866025, 0.5$ 와 같습니다.
+
+    **직관**: $M M^\dagger$ 는 에르미트 행렬이어서 고유값 문제로 풀 수 있습니다. 손으로 계산할 때는 특이값 분해보다 $2 \times 2$ 에르미트 행렬의 대각화가 쉽습니다.
+
+    - **관련 기초 문서**: [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md), [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [부록: 공간의 연산과 행렬 분해](../../math/linear-algebra/09-appendix.md)
 
 ### 손계산 예: 축소 행렬 대각화로 슈미트 분해 구하기 (부록 A.7)
 

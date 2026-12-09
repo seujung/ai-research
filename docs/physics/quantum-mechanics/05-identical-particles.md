@@ -102,6 +102,49 @@ $$
 이 겉보기 힘을 **교환력**이라고 부릅니다. 실제 힘은 아닙니다. 파동 함수의 대칭성이 만드는 기하학적 효과입니다.
 교환 항 $\langle x \rangle_{ab}$ 는 두 파동 함수가 겹치는 영역에서만 값을 가집니다. 두 입자가 멀리 떨어져 있으면 교환력은 사라집니다.
 
+??? note "수식 배경과 전개: 곱 꼴 결합 밀도와 교차항 적분"
+    **기호와 배경**: $|\psi(x_1, x_2)|^2$ 은 두 위치의 결합 확률 밀도입니다. 본문이 결과만 적은 $\langle x_1 x_2 \rangle_\pm$ 를 이중 적분으로 계산합니다.
+
+    - $\langle x \rangle_a = \int x\,|\psi_a|^2 dx$: 상태 $a$ 의 위치 기댓값입니다.
+    - $\langle x \rangle_{ab} = \int x\,\psi_a^*\psi_b\,dx$: 두 상태가 겹치는 정도를 재는 적분입니다.
+
+    **단계별 전개**:
+
+    1. 구별 가능한 입자의 결합 밀도는 $|\psi_a(x_1)|^2\,|\psi_b(x_2)|^2$ 으로 곱 꼴입니다. 이중 적분이 두 적분의 곱으로 갈라집니다.
+
+    $$
+    \langle x_1 x_2 \rangle = \int x_1|\psi_a(x_1)|^2 dx_1 \int x_2|\psi_b(x_2)|^2 dx_2 = \langle x \rangle_a\,\langle x \rangle_b
+    $$
+
+    2. $|\psi_\pm|^2$ 의 앞 두 항도 곱 꼴입니다. 각각 $\langle x \rangle_a\langle x \rangle_b$ 를 주고, 계수 $\frac12$ 과 합쳐 다음이 됩니다.
+
+    $$
+    \frac12\left[\langle x \rangle_a\langle x \rangle_b + \langle x \rangle_b\langle x \rangle_a\right] = \langle x \rangle_a\,\langle x \rangle_b
+    $$
+
+    3. 교차항에 $x_1 x_2$ 를 곱해 적분합니다. $x_1$ 적분과 $x_2$ 적분이 갈라지고, 둘은 서로 켤레입니다.
+
+    $$
+    \int x_1\psi_a^*(x_1)\psi_b(x_1)\,dx_1 \int x_2\psi_b^*(x_2)\psi_a(x_2)\,dx_2
+    = \langle x \rangle_{ab}\,\langle x \rangle_{ab}^* = |\langle x \rangle_{ab}|^2
+    $$
+
+    4. 이 값은 실수이므로 실수부를 취해도 그대로입니다. 교차항의 계수 $\frac12 \cdot (\pm 2) = \pm 1$ 을 곱해 더합니다.
+
+    $$
+    \langle x_1 x_2 \rangle_\pm = \langle x \rangle_a\,\langle x \rangle_b \pm |\langle x \rangle_{ab}|^2
+    $$
+
+    5. $\langle (x_1 - x_2)^2 \rangle = \langle x_1^2 + x_2^2 \rangle - 2\langle x_1 x_2 \rangle$ 에 넣으면 본문 표의 세 줄이 나옵니다.
+
+    $$
+    \langle (x_1 - x_2)^2 \rangle_\pm = \langle x^2 \rangle_a + \langle x^2 \rangle_b - 2\langle x \rangle_a\langle x \rangle_b \mp 2|\langle x \rangle_{ab}|^2
+    $$
+
+    **직관**: 결합 밀도가 곱 꼴이면 두 위치는 독립인 확률 변수입니다. 대칭화한 결합 밀도는 교차항 때문에 곱 꼴이 아닙니다. 그래서 힘이 없어도 두 위치 사이에 상관이 생깁니다.
+
+    - **관련 기초 문서**: [확률 변수와 분포](../../math/probability/02-random-variables.md), [기댓값](../../math/probability/03-expectation.md)
+
 #### 수치 예: 무한 우물 속 두 입자
 
 폭 $a$ 인 무한 사각 우물의 $n = 1$ 과 $n = 2$ 상태에 입자 하나씩을 넣습니다. [2장](02-time-independent-schrodinger.md)의 $\psi_n(x) = \sqrt{2/a}\sin(n\pi x/a)$ 를 씁니다. 필요한 적분은 셋입니다.
@@ -557,6 +600,46 @@ $$
 \frac{\partial F}{\partial N_n} = -\ln N_n + \ln(d_n - N_n) - \alpha - \beta E_n = 0
 $$
 
+??? note "수식 배경과 전개: 스털링 근사 뒤의 미분과 라그랑주 승수"
+    **기호와 배경**: 본문은 $\partial F/\partial N_n$ 의 결과만 적었습니다. 로그를 취하는 이유, 미분의 중간 단계, 정류점이 최대인 이유를 차례로 확인합니다.
+
+    - $W$: 배치 $(N_1, N_2, \ldots)$ 를 만드는 방법의 수입니다.
+    - $\alpha, \beta$: 두 제약에 하나씩 붙인 라그랑주 승수입니다.
+
+    **단계별 전개**:
+
+    1. 로그는 단조 증가 함수입니다. 따라서 $W$ 가 최대인 배치와 $\ln W$ 가 최대인 배치는 같습니다. 로그를 취하면 곱이 합으로 바뀌어 미분하기 쉽습니다.
+
+    2. 스털링 근사를 쓴 뒤에는 $\ln M!$ 의 미분이 $\ln M$ 입니다.
+
+    $$
+    \frac{d}{dM}\left(M\ln M - M\right) = \ln M + 1 - 1 = \ln M
+    $$
+
+    3. $\ln W$ 에서 $N_n$ 이 들어 있는 두 항을 곱의 미분으로 계산합니다. 둘째 항은 안쪽 미분 $-1$ 이 한 번 더 곱해집니다.
+
+    $$
+    \frac{\partial}{\partial N_n}\left[-N_n\ln N_n\right] = -\ln N_n - 1,
+    \qquad
+    \frac{\partial}{\partial N_n}\left[-(d_n - N_n)\ln(d_n - N_n)\right] = \ln(d_n - N_n) + 1
+    $$
+
+    4. 두 결과를 더하면 $\mp 1$ 이 상쇄됩니다. 제약 항의 미분 $-\alpha - \beta E_n$ 을 더하면 본문의 식입니다.
+
+    $$
+    \frac{\partial \ln W}{\partial N_n} = -\ln N_n + \ln(d_n - N_n)
+    $$
+
+    5. 한 번 더 미분하면 항상 음수입니다. $\ln W$ 는 오목 함수이므로 미분이 0인 점이 최대입니다.
+
+    $$
+    \frac{\partial^2 \ln W}{\partial N_n^2} = -\frac{1}{N_n} - \frac{1}{d_n - N_n} < 0
+    $$
+
+    **직관**: 제약이 있는 최대화는 제약마다 승수 하나를 붙여 제약 없는 문제로 바꿉니다. 승수의 값은 마지막에 $\sum N_n = N$, $\sum N_n E_n = E$ 를 만족하도록 정합니다. 그 값이 온도와 화학 퍼텐셜입니다.
+
+    - **관련 기초 문서**: [쌍대성](../../math/convex-optimization/05-duality.md), [볼록 함수](../../math/convex-optimization/03-convex-functions.md)
+
 로그를 묶습니다.
 
 $$
@@ -639,6 +722,50 @@ $$
 #### 수치 예: 전구와 태양
 
 $\rho(\omega)$ 가 최대인 곳은 $\hbar\omega_{\max} = 2.821\,k_BT$ 입니다. 파장으로 바꾸면 $\lambda_{\max}T = 2.898 \times 10^{-3}\,\mathrm{m\cdot K}$ 입니다(**빈의 변위 법칙**, Wien's displacement law).
+
+??? note "수식 배경과 전개: 빈의 변위 법칙에 나오는 수 2.821 구하기"
+    **기호와 배경**: 플랑크 공식을 $\omega$ 로 미분해 0으로 두면 닫힌 꼴로 풀리지 않는 방정식이 나옵니다. 고정점 반복으로 풉니다.
+
+    - $x = \hbar\omega/k_BT$: 무차원 진동수입니다.
+    - $g(x) = x^3/(e^x - 1)$: $\rho(\omega)$ 에서 상수를 뺀 모양입니다.
+
+    **단계별 전개**:
+
+    1. 로그를 취해 미분합니다. 로그는 단조 증가이므로 최대인 위치가 같습니다.
+
+    $$
+    \frac{d}{dx}\ln g(x) = \frac{3}{x} - \frac{e^x}{e^x - 1} = 0
+    $$
+
+    2. 분모를 없애고 $e^x$ 로 나눕니다.
+
+    $$
+    3(e^x - 1) = x\,e^x
+    \quad\Longrightarrow\quad
+    x = 3\left(1 - e^{-x}\right)
+    $$
+
+    3. 우변을 $T(x) = 3(1 - e^{-x})$ 라 하고 $x_{k+1} = T(x_k)$ 를 반복합니다. $x_0 = 3$ 에서 시작합니다.
+
+    $$
+    3 \to 2.8506 \to 2.8266 \to 2.8224 \to 2.8216 \to 2.8215 \to 2.8214
+    $$
+
+    4. 반복이 수렴하는 이유는 해 근처에서 $T$ 의 기울기가 1보다 작기 때문입니다.
+
+    $$
+    |T'(x)| = 3e^{-x} \approx 3e^{-2.82} \approx 0.18 < 1
+    $$
+
+    5. 한 번 반복할 때마다 오차가 약 $0.18$ 배로 줄어듭니다. 여섯 번이면 넷째 자리까지 맞습니다.
+
+    $$
+    \hbar\omega_{\max} = 2.821\,k_BT
+    $$
+
+    **직관**: $e^{-x}$ 항이 없으면 답은 $x = 3$ 입니다. 보손 분포의 분모에 있는 $-1$ 이 봉우리를 조금 낮은 진동수로 옮깁니다. 기울기가 1보다 작은 사상을 반복하면 한 점으로 모인다는 사실이 수렴을 보장합니다.
+
+    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md), [비선형 방정식과 뉴턴법](../../math/numerical-analysis/06-nonlinear-roots-newton.md)
 
 | 광원 | 온도 | $\lambda_{\max}$ | 영역 |
 | --- | --- | --- | --- |

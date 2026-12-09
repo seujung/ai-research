@@ -45,6 +45,46 @@ $$
 \end{aligned}
 $$
 
+??? note "수식 배경과 전개: $n = 2$ 로 따라가는 곱 상태 인수분해"
+    **기호와 배경**: 위 전개의 첫 줄에서 둘째 줄로 넘어가는 단계는 "곱의 합"을 "합의 곱"으로 바꾸는 인수분해입니다. $n = 2$ 에서 네 항을 모두 써서 확인합니다.
+
+    - $y = 2y_1 + y_2$: 두 비트 정수의 이진 전개입니다. $y_1$ 이 윗자리입니다.
+    - $e^{a + b} = e^a e^b$: 지수의 합은 곱으로 갈라집니다.
+
+    **단계별 전개**:
+
+    1. 위상 인자에 이진 전개를 넣으면 비트마다 인자 하나씩으로 갈라집니다.
+
+    $$
+    e^{2\pi i \omega y} = e^{2\pi i \omega (2y_1 + y_2)} = e^{2\pi i (2\omega) y_1} \cdot e^{2\pi i \omega y_2}
+    $$
+
+    2. 두 큐비트의 곱 상태를 전개합니다. 첫째 큐비트가 $y_1$, 둘째 큐비트가 $y_2$ 를 담당합니다.
+
+    $$
+    \left(\lvert 0 \rangle + e^{2\pi i (2\omega)}\lvert 1 \rangle\right) \otimes \left(\lvert 0 \rangle + e^{2\pi i \omega}\lvert 1 \rangle\right)
+    = \lvert 00 \rangle + e^{2\pi i \omega}\lvert 01 \rangle + e^{2\pi i (2\omega)}\lvert 10 \rangle + e^{2\pi i (3\omega)}\lvert 11 \rangle
+    $$
+
+    3. $\lvert 00 \rangle, \lvert 01 \rangle, \lvert 10 \rangle, \lvert 11 \rangle$ 은 $y = 0, 1, 2, 3$ 입니다. 각 항의 위상이 $e^{2\pi i \omega y}$ 와 같습니다. 양변에 $\frac{1}{\sqrt{2}} \cdot \frac{1}{\sqrt{2}} = \frac{1}{\sqrt{2^2}}$ 을 곱하면 본문 식이 됩니다.
+
+    $$
+    \frac{1}{\sqrt{2^2}}\sum_{y=0}^{3} e^{2\pi i \omega y}\lvert y \rangle
+    = \frac{\lvert 0 \rangle + e^{2\pi i (2\omega)}\lvert 1 \rangle}{\sqrt{2}} \otimes \frac{\lvert 0 \rangle + e^{2\pi i \omega}\lvert 1 \rangle}{\sqrt{2}}
+    $$
+
+    4. $\omega = 0.x_1 x_2 = \frac{x_1}{2} + \frac{x_2}{4}$ 이면 $2\omega = x_1 + \frac{x_2}{2}$ 입니다. 정수 $x_1$ 은 $e^{2\pi i x_1} = 1$ 로 사라집니다.
+
+    $$
+    e^{2\pi i (2\omega)} = e^{2\pi i x_1}\, e^{2\pi i (x_2/2)} = e^{2\pi i (0.x_2)}
+    $$
+
+    5. $x = 3$ ($x_1 x_2 = 11$, $\omega = \frac{3}{4}$)이면 첫째 큐비트의 위상은 $e^{2\pi i (1/2)} = -1$ 이고 둘째 큐비트의 위상은 $e^{2\pi i (3/4)} = -i$ 입니다.
+
+    **직관**: 각 큐비트는 $\omega$ 의 이진 소수 자리를 한 칸씩 밀어 읽은 값을 위상으로 가집니다. 얽힘이 없으므로 큐비트마다 따로 회로를 짤 수 있습니다.
+
+    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
+
 이 곱 분해가 QFT 와 QPE 회로의 출발점입니다.
 
 ### QFT 정의와 $O(n^2)$ 게이트 회로
@@ -88,6 +128,50 @@ $$
 p(y) = \lvert \alpha_y(\omega) \rvert^2 = \frac{1}{2^{2n}} \cdot \frac{\sin^2(\pi(2^n\omega - y))}{\sin^2(\pi(\omega - y/2^n))}
 $$
 
+??? note "수식 배경과 전개: 진폭 $\alpha_y(\omega)$ 의 등비수열 합과 절댓값 계산"
+    **기호와 배경**: 역 QFT 뒤의 진폭은 크기가 $1$ 인 복소수 $M = 2^n$ 개의 평균입니다. 이 복소수들이 등비수열을 이루므로 합 공식을 씁니다.
+
+    - $q = e^{2\pi i (\omega - y/M)}$: 등비수열의 공비입니다. $\lvert q \rvert = 1$ 입니다.
+    - $\sum_{k=0}^{M-1} q^k = \frac{1 - q^M}{1 - q}$ ($q \neq 1$): 유한 등비수열의 합 공식입니다.
+
+    **단계별 전개**:
+
+    1. 역 QFT 는 $\lvert k \rangle$ 를 $\frac{1}{\sqrt{M}}\sum_y e^{-2\pi i k y/M}\lvert y \rangle$ 로 보냅니다. $\lvert \psi_\omega \rangle$ 의 계수 $\frac{1}{\sqrt{M}} e^{2\pi i \omega k}$ 와 곱해 $\lvert y \rangle$ 의 진폭을 모읍니다.
+
+    $$
+    \alpha_y(\omega) = \sum_{k=0}^{M-1} \frac{e^{2\pi i \omega k}}{\sqrt{M}} \cdot \frac{e^{-2\pi i k y/M}}{\sqrt{M}} = \frac{1}{M}\sum_{k=0}^{M-1} q^k
+    $$
+
+    2. 합 공식을 적용합니다. $q^M = e^{2\pi i (M\omega - y)}$ 입니다.
+
+    $$
+    \alpha_y(\omega) = \frac{1}{M} \cdot \frac{1 - e^{2\pi i (M\omega - y)}}{1 - e^{2\pi i (\omega - y/M)}}
+    $$
+
+    3. 분자와 분모는 모두 $1 - e^{2i\theta}$ 꼴입니다. $e^{i\theta}$ 를 묶어 내고 $e^{i\theta} - e^{-i\theta} = 2i\sin\theta$ 를 씁니다.
+
+    $$
+    1 - e^{2i\theta} = e^{i\theta}\left(e^{-i\theta} - e^{i\theta}\right) = -2i\,e^{i\theta}\sin\theta
+    $$
+
+    4. $\lvert -2i \rvert = 2$ 이고 $\lvert e^{i\theta} \rvert = 1$ 이므로 절댓값은 $2\lvert \sin\theta \rvert$ 입니다. 분자에는 $\theta = \pi(M\omega - y)$, 분모에는 $\theta = \pi(\omega - y/M)$ 를 넣습니다.
+
+    $$
+    \lvert \alpha_y(\omega) \rvert = \frac{1}{M} \cdot \frac{2\lvert \sin(\pi(M\omega - y)) \rvert}{2\lvert \sin(\pi(\omega - y/M)) \rvert}
+    $$
+
+    5. 수치로 확인합니다. $M = 16$, $M\omega = 5.3$, $y = 5$ 이면 다음과 같습니다. 아래 그림의 값과 같습니다.
+
+    $$
+    p(5) = \frac{\sin^2(0.3\pi)}{16^2 \sin^2(0.3\pi/16)} \approx \frac{0.6545}{256 \times 0.003466} \approx 0.7377
+    $$
+
+    6. $\omega = x/M$ 이고 $y = x$ 이면 $q = 1$ 이어서 합 공식을 쓸 수 없습니다. 이때는 $M$ 개 항이 모두 $1$ 이므로 $\alpha_x = \frac{M}{M} = 1$ 입니다.
+
+    **직관**: 단위원 위의 점 $M$ 개를 더할 때 모두 같은 방향이면 합이 $M$ 이 됩니다. 조금씩 돌아가면 합이 줄고, 한 바퀴를 고르게 돌면 $0$ 이 됩니다.
+
+    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [수열의 극한과 급수 수렴](../../math/real-analysis/02-sequences-series.md)
+
 $\omega$ 에 가장 가까운 격자점 $\hat{x}/2^n$ 을 잡으면 원주상 거리 $\lvert \omega - \hat{x}/2^n \rvert \le \frac{1}{2^{n+1}}$ 이므로 $\theta = \pi(\omega - \hat{x}/2^n)$ 는 $\lvert \theta \rvert \le \frac{\pi}{2^{n+1}}$ 를 만족합니다.
 $\lvert \phi \rvert \le \pi/2$ 일 때 오목성으로 $\lvert \sin\phi \rvert \ge \frac{2}{\pi}\lvert \phi \rvert$ 이고, 모든 실수에서 $\lvert \sin\theta \rvert \le \lvert \theta \rvert$ 이므로 **Lemma 7.1.3** 이 성립합니다 ($M = 2^n$).
 
@@ -96,6 +180,48 @@ p(\hat{x}) = \frac{1}{M^2}\frac{\sin^2(M\theta)}{\sin^2(\theta)}
 \ge \frac{1}{M^2}\frac{\left(\frac{2}{\pi}M\lvert\theta\rvert\right)^2}{\lvert\theta\rvert^2}
 = \frac{4}{\pi^2} \approx 0.4053
 $$
+
+??? note "수식 배경과 전개: 하한 $4/\pi^2$ 를 만드는 두 사인 부등식"
+    **기호와 배경**: 분수의 하한을 얻으려면 분자는 작게, 분모는 크게 잡습니다. 분자와 분모에 서로 다른 사인 부등식을 씁니다.
+
+    - $\lvert \sin\phi \rvert \ge \frac{2}{\pi}\lvert \phi \rvert$ ($\lvert \phi \rvert \le \frac{\pi}{2}$): 사인 곡선은 $0$ 과 $\frac{\pi}{2}$ 사이에서 오목합니다. 그래서 두 끝점 $(0, 0)$ 과 $(\frac{\pi}{2}, 1)$ 을 잇는 직선보다 위에 있습니다.
+    - $\lvert \sin\theta \rvert \le \lvert \theta \rvert$: 사인 곡선은 원점에서의 접선 $y = \theta$ 보다 위로 올라가지 않습니다.
+
+    **단계별 전개**:
+
+    1. 분자의 각도 $M\theta$ 가 첫째 부등식의 범위 안에 있는지 확인합니다. $\lvert \theta \rvert \le \frac{\pi}{2M}$ 이므로 성립합니다.
+
+    $$
+    \lvert M\theta \rvert \le M \cdot \frac{\pi}{2M} = \frac{\pi}{2}
+    $$
+
+    2. 분자에 첫째 부등식을 씁니다.
+
+    $$
+    \sin^2(M\theta) \ge \left(\frac{2}{\pi} M \lvert \theta \rvert\right)^2 = \frac{4M^2\theta^2}{\pi^2}
+    $$
+
+    3. 분모에 둘째 부등식을 씁니다. 분모가 커지면 분수는 작아집니다.
+
+    $$
+    \sin^2\theta \le \theta^2 \implies \frac{1}{\sin^2\theta} \ge \frac{1}{\theta^2}
+    $$
+
+    4. 두 결과를 곱하면 $M^2$ 과 $\theta^2$ 이 약분됩니다.
+
+    $$
+    p(\hat{x}) \ge \frac{1}{M^2} \cdot \frac{4M^2\theta^2}{\pi^2} \cdot \frac{1}{\theta^2} = \frac{4}{\pi^2}
+    $$
+
+    5. 가장 불리한 경우는 $\omega$ 가 두 격자점의 한가운데에 있을 때입니다. 이때 $\theta = \frac{\pi}{2M}$ 이고 $\sin^2(M\theta) = 1$ 입니다.
+
+    $$
+    p(\hat{x}) = \frac{1}{M^2\sin^2\left(\frac{\pi}{2M}\right)}: \qquad M = 4 \to 0.4268, \quad M = 16 \to 0.4066, \quad M = 256 \to 0.4053
+    $$
+
+    **직관**: $M$ 이 커질수록 가장 불리한 경우의 확률이 $\frac{4}{\pi^2} \approx 0.4053$ 에 다가갑니다. 큐비트를 늘려도 이 하한은 내려가지 않습니다.
+
+    - **관련 기초 문서**: [볼록 함수](../../math/convex-optimization/03-convex-functions.md), [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md)
 
 즉, 가장 가까운 격자점 $\hat{x}$ 하나만 나올 확률이 최소 $4/\pi^2$ ($\approx 40.5\%$)이고, $\omega$ 양옆의 두 점 합계 확률은 최소 $8/\pi^2$ ($\approx 81.1\%$)입니다(**Theorem 7.1.5**).
 정밀도 $r$ 비트 ($\lvert \tilde{\omega} - \omega \rvert \le 2^{-r}$)와 실패 확률 $2^{-m}$ 이하를 동시에 보장하려면 여분 큐비트를 붙여 총 $n = r + m + 1$ 큐비트를 쓰면 됩니다.
@@ -162,6 +288,43 @@ $$
 $$
 
 $s=0$ 일 때만 괄호 안 합이 $r$ 이고, $1 \le s < r$ 에서는 단위근의 합이 $0$ 이 되어 지워지기 때문입니다.
+
+??? note "수식 배경과 전개: 단위근의 합이 $0$ 이 되는 이유"
+    **기호와 배경**: 괄호 안의 합 $\sum_{k=0}^{r-1} e^{-2\pi i \frac{k}{r}s}$ 은 공비가 $q = e^{-2\pi i s/r}$ 인 등비수열의 합입니다.
+
+    - $q^r = e^{-2\pi i s} = 1$: $s$ 가 정수이므로 $q$ 를 $r$ 번 곱하면 단위원을 정수 바퀴 돌아 $1$ 로 돌아옵니다.
+    - $1 \le s < r$ 이면 $q \neq 1$ 입니다. $s/r$ 이 정수가 아니기 때문입니다.
+
+    **단계별 전개**:
+
+    1. $s = 0$ 이면 모든 항이 $e^0 = 1$ 입니다.
+
+    $$
+    \sum_{k=0}^{r-1} 1 = r
+    $$
+
+    2. $1 \le s < r$ 이면 등비수열의 합 공식을 씁니다. 분자가 $0$ 이고 분모는 $0$ 이 아닙니다.
+
+    $$
+    \sum_{k=0}^{r-1} q^k = \frac{1 - q^r}{1 - q} = \frac{1 - 1}{1 - q} = 0
+    $$
+
+    3. $r = 4$, $s = 1$ 로 확인합니다. $q = e^{-2\pi i/4} = -i$ 입니다.
+
+    $$
+    1 + (-i) + (-i)^2 + (-i)^3 = 1 - i - 1 + i = 0
+    $$
+
+    4. 두 경우를 본문 식에 넣습니다. $s = 0$ 항만 계수 $\frac{1}{r} \cdot r = 1$ 로 남습니다.
+
+    $$
+    \frac{1}{r}\sum_{s=0}^{r-1}\left(\sum_{k=0}^{r-1} q^k\right)\lvert a^s \bmod N \rangle = \frac{1}{r} \cdot r\,\lvert a^0 \bmod N \rangle = \lvert 1 \rangle
+    $$
+
+    **직관**: 단위원 위에 고르게 놓인 점들은 무게중심이 원점입니다. 이 성질이 이산 푸리에 변환의 직교성이고, 여기서는 고유상태들의 합에서 $\lvert 1 \rangle$ 만 남깁니다.
+
+    - **관련 기초 문서**: [이산 푸리에 변환(DFT)과 FFT](../../math/fourier-analysis/06-dft-fft.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 따라서 둘째 레지스터에 단순한 $\lvert 1 \rangle = \lvert 0\dots 01 \rangle$ 만 넣고 $c\text{-}U_a^x$ ($a^{2^j} \bmod N$ 을 반복 제곱으로 고전 사전 계산해 $O((\log N)^2 \log\log N \log\log\log N)$ 게이트로 구현)와 $\mathrm{QFT}_{2^n}^{-1}$ 을 적용하면, 확률 $1/r$ 로 임의의 $k \in \{0,\dots,r-1\}$ 에 해당하는 $k/r$ 추정치를 얻습니다(**Theorem 7.3.2**: 전체 위수 찾기 성공 확률 $\ge 384/\pi^6 > 0.399$).
 
 쇼어(Shor)의 1994년 원논문은 둘째 레지스터를 $\lvert a^x \bmod N \rangle$ 계산 기저에서 보아, 측정으로 주기 상태 $\lvert \phi_{r,b} \rangle$ 를 만든 뒤 $\mathrm{QFT}_{2^n}^{-1}$ 을 거는 방식으로 서술했습니다(7.3.4절). 두 설명은 같은 회로를 서로 다른 기저(고유벡터 기저 대 계산 기저)에서 본 것뿐이며 수학적으로 완전히 동치입니다.

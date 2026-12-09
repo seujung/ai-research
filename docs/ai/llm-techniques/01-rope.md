@@ -65,6 +65,45 @@ $$
 
 오른쪽은 $n - m$ 에만 의존합니다. 회전은 노름도 바꾸지 않으므로 $\|\mathbf{R}_m\mathbf{q}\| = \|\mathbf{q}\|$ 입니다. 위치를 넣어도 벡터의 크기가 변하지 않습니다.
 
+??? note "수식 배경과 전개: 회전 행렬의 두 성질을 성분으로 확인하기"
+    **기호와 배경**: 증명은 $\mathbf{R}_m^\top = \mathbf{R}_{-m}$ 과 $\mathbf{R}_{-m}\mathbf{R}_n = \mathbf{R}_{n-m}$ 두 성질을 씁니다. 두 성질을 행렬 성분으로 직접 계산합니다.
+
+    - $\mathbf{R}_m$: 벡터를 반시계 방향으로 $m\theta$ 라디안 돌리는 $2 \times 2$ 행렬입니다.
+    - $\top$ (전치): 행과 열을 맞바꿉니다. $2 \times 2$ 행렬에서는 대각선 밖의 두 성분이 자리를 바꿉니다.
+    - 삼각함수의 대칭: $\cos(-x) = \cos x$, $\sin(-x) = -\sin x$ 입니다.
+
+    **단계별 전개**:
+
+    1. 전치하면 $\sin$ 의 부호 위치가 바뀝니다. 이 행렬은 각도 $-m\theta$ 의 회전 행렬과 같습니다.
+
+    $$
+    \mathbf{R}_m^\top = \begin{pmatrix} \cos m\theta & \sin m\theta \\ -\sin m\theta & \cos m\theta \end{pmatrix}
+    = \begin{pmatrix} \cos(-m\theta) & -\sin(-m\theta) \\ \sin(-m\theta) & \cos(-m\theta) \end{pmatrix} = \mathbf{R}_{-m}
+    $$
+
+    2. $\mathbf{R}_{-m}\mathbf{R}_n$ 의 첫 행을 곱합니다. 삼각함수의 덧셈 정리를 적용합니다.
+
+    $$
+    \cos m\theta\cos n\theta + \sin m\theta\sin n\theta = \cos\big((n-m)\theta\big),\qquad
+    -\cos m\theta\sin n\theta + \sin m\theta\cos n\theta = -\sin\big((n-m)\theta\big)
+    $$
+
+    3. 둘째 행도 같은 방법으로 $\sin((n-m)\theta)$, $\cos((n-m)\theta)$ 가 됩니다. 네 성분을 모으면 각도 $(n-m)\theta$ 의 회전 행렬입니다.
+
+    $$
+    \mathbf{R}_{-m}\mathbf{R}_n = \begin{pmatrix} \cos (n-m)\theta & -\sin (n-m)\theta \\ \sin (n-m)\theta & \cos (n-m)\theta \end{pmatrix} = \mathbf{R}_{n-m}
+    $$
+
+    4. $n = m$ 을 넣으면 $\mathbf{R}_m^\top\mathbf{R}_m = \mathbf{R}_0 = \mathbf{I}$ 입니다. 이 식에서 노름 보존이 나옵니다.
+
+    $$
+    \|\mathbf{R}_m\mathbf{q}\|^2 = (\mathbf{R}_m\mathbf{q})^\top(\mathbf{R}_m\mathbf{q}) = \mathbf{q}^\top\mathbf{R}_m^\top\mathbf{R}_m\mathbf{q} = \mathbf{q}^\top\mathbf{q} = \|\mathbf{q}\|^2
+    $$
+
+    **직관**: 쿼리를 $m\theta$, 키를 $n\theta$ 만큼 돌리면 두 벡터의 사잇각은 $(n-m)\theta$ 만큼만 바뀝니다. 절대 각도는 내적에서 서로 지워집니다.
+
+    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
+
 ### 손계산 예제
 
 $\theta = 1$, $\mathbf{q} = \mathbf{k} = (1, 0)$ 으로 둡니다.
@@ -107,6 +146,37 @@ $$
 (\mathbf{R}_m\mathbf{q})^\top(\mathbf{R}_n\mathbf{k}) = \sum_{i=0}^{d/2-1} \mathbf{q}_{[i]}^\top\,\mathbf{R}_{n-m}^{(\theta_i)}\,\mathbf{k}_{[i]}
 $$
 
+??? note "수식 배경과 전개: 블록 하나의 내적을 코사인과 사인으로 풀기"
+    **기호와 배경**: 블록 대각 행렬은 차원 쌍마다 따로 작용합니다. 따라서 전체 내적은 쌍별 내적의 합입니다. 쌍 하나의 항을 성분으로 풀어 씁니다.
+
+    - $\mathbf{q}_{[i]} = (q_1, q_2)$, $\mathbf{k}_{[i]} = (k_1, k_2)$: 쌍 $i$ 에 속한 두 성분입니다.
+    - $\Delta = n - m$: 키 위치에서 쿼리 위치를 뺀 상대 거리입니다.
+    - $\mathbf{R}_{\Delta}^{(\theta_i)}$: 각도 $\Delta\theta_i$ 의 $2 \times 2$ 회전 행렬입니다.
+
+    **단계별 전개**:
+
+    1. 먼저 키 쪽 두 성분을 $\Delta\theta_i$ 만큼 회전합니다.
+
+    $$
+    \mathbf{R}_{\Delta}^{(\theta_i)}\mathbf{k}_{[i]} = \big(k_1\cos\Delta\theta_i - k_2\sin\Delta\theta_i,\ \ k_1\sin\Delta\theta_i + k_2\cos\Delta\theta_i\big)
+    $$
+
+    2. 이 벡터와 $(q_1, q_2)$ 의 내적을 구하고, $\cos$ 항과 $\sin$ 항으로 묶습니다.
+
+    $$
+    \mathbf{q}_{[i]}^\top\mathbf{R}_{\Delta}^{(\theta_i)}\mathbf{k}_{[i]} = (q_1k_1 + q_2k_2)\cos\Delta\theta_i + (q_2k_1 - q_1k_2)\sin\Delta\theta_i
+    $$
+
+    3. 아래 4차원 예제는 두 쌍 모두 $(q_1, q_2) = (k_1, k_2) = (1, 0)$ 입니다. $\cos$ 의 계수는 1, $\sin$ 의 계수는 0입니다. $\theta_0 = 1$, $\theta_1 = 0.1$ 을 넣어 두 쌍을 더합니다.
+
+    $$
+    (\mathbf{R}_m\mathbf{q})^\top(\mathbf{R}_n\mathbf{k}) = \cos\Delta + \cos 0.1\Delta
+    $$
+
+    **직관**: 쌍마다 점수는 진폭이 내용($\mathbf{q}$, $\mathbf{k}$)으로 정해지고 위상이 거리($\Delta\theta_i$)로 정해지는 파동입니다. 전체 점수는 주파수가 다른 파동 $d/2$ 개의 합입니다.
+
+    - **관련 기초 문서**: [AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 **4차원 예제.** $d = 4$, $b = 100$ 이면 $\theta_0 = 1$, $\theta_1 = 100^{-1/2} = 0.1$ 입니다. $\mathbf{q} = \mathbf{k} = (1, 0, 1, 0)$ 이면 점수는 $\cos(\Delta) + \cos(0.1\Delta)$ 입니다($\Delta = n - m$).
 
 | $\Delta$ | 빠른 쌍 $\cos\Delta$ | 느린 쌍 $\cos 0.1\Delta$ | 점수 |
@@ -130,6 +200,40 @@ $$
 
 LLaMA 원본 구현은 이 복소수 형태(`torch.polar`)로 RoPE를 계산합니다.
 
+??? note "수식 배경과 전개: 복소수 곱이 회전 내적과 같은 이유"
+    **기호와 배경**: 2차원 벡터 $(a, b)$ 를 복소수 $a + \mathrm{i}\,b$ 로 적으면 회전을 곱셈 한 번으로 쓸 수 있습니다.
+
+    - $e^{\mathrm{i}\varphi} = \cos\varphi + \mathrm{i}\sin\varphi$: 오일러 공식입니다. 이 수를 곱하면 복소수가 $\varphi$ 만큼 회전합니다.
+    - $\overline{z}$ (켤레): 허수부의 부호를 뒤집습니다. $\overline{e^{\mathrm{i}\varphi}} = e^{-\mathrm{i}\varphi}$ 입니다.
+    - $\operatorname{Re}[\cdot]$: 복소수의 실수부입니다.
+    - $q = q_1 + \mathrm{i}\,q_2$, $k = k_1 + \mathrm{i}\,k_2$: 쌍 $i$ 의 쿼리와 키입니다. 첨자 $i$ 는 생략합니다.
+
+    **단계별 전개**:
+
+    1. 회전하지 않은 두 복소수로 $q\,\overline{k}$ 를 계산합니다. 실수부가 2차원 내적입니다.
+
+    $$
+    q\,\overline{k} = (q_1 + \mathrm{i}\,q_2)(k_1 - \mathrm{i}\,k_2) = (q_1k_1 + q_2k_2) + \mathrm{i}\,(q_2k_1 - q_1k_2)
+    $$
+
+    2. 쿼리는 위치 $m$, 키는 위치 $n$ 으로 회전합니다. 켤레를 취하면 키 쪽 지수의 부호가 바뀌고, 지수끼리 더해집니다.
+
+    $$
+    \tilde{q}\,\overline{\tilde{k}} = q\,e^{\mathrm{i}m\theta}\cdot\overline{k}\,e^{-\mathrm{i}n\theta} = q\,\overline{k}\,e^{\mathrm{i}(m-n)\theta}
+    $$
+
+    3. $\Delta = n - m$ 으로 두면 $e^{\mathrm{i}(m-n)\theta} = \cos\Delta\theta - \mathrm{i}\sin\Delta\theta$ 입니다. 1단계 결과에 곱하고 실수부만 모읍니다.
+
+    $$
+    \operatorname{Re}\!\big[\tilde{q}\,\overline{\tilde{k}}\big] = (q_1k_1 + q_2k_2)\cos\Delta\theta + (q_2k_1 - q_1k_2)\sin\Delta\theta
+    $$
+
+    4. 이 식은 회전 행렬로 구한 블록 내적 $\mathbf{q}_{[i]}^\top\mathbf{R}_{\Delta}^{(\theta_i)}\mathbf{k}_{[i]}$ 와 같습니다. 절대 위치 $m$, $n$ 은 차이 $\Delta$ 로만 남습니다.
+
+    **직관**: 행렬 곱 대신 복소수 곱 한 번으로 회전합니다. 켤레 곱에서 두 위상이 빼지므로 상대 거리만 남습니다.
+
+    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md)
+
 ## 4. 장거리 감쇠와 파장
 
 ### 감쇠
@@ -152,6 +256,42 @@ $d = 128$ 에서 차원 쌍별 파장과 거리별 점수입니다. 거리가 �
 
 쌍 $i$ 가 한 바퀴 도는 데 필요한 토큰 수(파장)는 $\lambda_i = 2\pi/\theta_i = 2\pi\,b^{2i/d}$ 입니다.
 가장 빠른 쌍($i = 0$)은 언제나 $2\pi \approx 6.3$ 토큰입니다. 가장 느린 쌍($i = d/2 - 1$)은 $b$ 에 따라 달라집니다.
+
+??? note "수식 배경과 전개: 파장 공식과 가장 느린 쌍의 값"
+    **기호와 배경**: 쌍 $i$ 는 토큰 한 칸마다 $\theta_i$ 라디안 회전합니다. 한 바퀴는 $2\pi$ 라디안입니다.
+
+    - $\theta_i = b^{-2i/d}$: 쌍 $i$ 의 각속도(라디안/토큰)입니다.
+    - $\lambda_i$: 쌍 $i$ 가 한 바퀴 도는 데 필요한 토큰 수(파장)입니다.
+
+    **단계별 전개**:
+
+    1. $\lambda_i$ 칸을 가면 회전각이 $2\pi$ 가 되어야 합니다. 이 조건을 $\lambda_i$ 로 풉니다.
+
+    $$
+    \lambda_i\,\theta_i = 2\pi \quad\Longrightarrow\quad \lambda_i = \frac{2\pi}{\theta_i} = 2\pi\,b^{2i/d}
+    $$
+
+    2. 이웃한 두 쌍의 파장 비는 $i$ 와 무관한 상수입니다. 따라서 파장은 등비수열입니다.
+
+    $$
+    \frac{\lambda_{i+1}}{\lambda_i} = \frac{b^{2(i+1)/d}}{b^{2i/d}} = b^{2/d}
+    $$
+
+    3. 가장 느린 쌍은 $i = d/2 - 1$ 입니다. 지수는 $2i/d = (d-2)/d$ 입니다.
+
+    $$
+    \lambda_{d/2-1} = 2\pi\,b^{(d-2)/d}
+    $$
+
+    4. $d = 128$, $b = 10^4$ 을 넣습니다. 지수는 $4 \times 126/128 = 3.9375$ 입니다.
+
+    $$
+    \lambda_{63} = 2\pi \times 10^{3.9375} \approx 6.283 \times 8{,}660 \approx 54{,}400
+    $$
+
+    **직관**: 파장은 $2\pi$ 에서 약 $2\pi b$ 까지 같은 비율로 늘어납니다. 기저 $b$ 는 가장 긴 파장을 정하는 값입니다.
+
+    - **관련 기초 문서**: [AI의 회전 위치 인코딩과 주파수 기저](../../math/fourier-analysis/07-rope-frequency-ai.md), [주기 함수와 푸리에 급수](../../math/fourier-analysis/02-fourier-series.md)
 
 | 기저 $b$ ($d = 128$) | 가장 느린 쌍의 파장 | 쓰는 모델 |
 | --- | --- | --- |

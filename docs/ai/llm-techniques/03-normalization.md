@@ -50,6 +50,39 @@ LayerNorm 결과는 평균이 0이고 표준편차가 1입니다. RMSNorm 결과
 RMSNorm은 평균 계산과 이동 매개변수가 없어 조금 더 쌉니다. 성능 차이는 거의 없다고 보고되어, 최근 LLM은 대부분 RMSNorm을 씁니다.
 이 교재에서 다루는 Gemma, DeepSeek, Qwen, GLM 계열은 모두 RMSNorm을 씁니다.
 
+??? note "수식 배경과 전개: RMS, 평균, 표준편차의 관계"
+    **기호와 배경**: LayerNorm은 표준편차 $\sigma$ 로, RMSNorm은 $\operatorname{RMS}$ 로 나눕니다. 두 값은 평균 $\mu$ 를 사이에 두고 연결됩니다. 아래에서는 $\epsilon$ 을 0으로 둡니다.
+
+    - $\mu = \frac{1}{d}\sum_l x_l$: 성분의 평균입니다.
+    - $\sigma^2 = \frac{1}{d}\sum_l (x_l - \mu)^2$: 평균에서 벗어난 정도의 제곱 평균(분산)입니다.
+    - $\operatorname{RMS}(\mathbf{x})^2 = \frac{1}{d}\sum_l x_l^2$: 성분 제곱의 평균입니다.
+
+    **단계별 전개**:
+
+    1. 분산 식 안의 제곱을 전개합니다.
+
+    $$
+    \sigma^2 = \frac{1}{d}\sum_l (x_l - \mu)^2 = \frac{1}{d}\sum_l x_l^2 - 2\mu\cdot\frac{1}{d}\sum_l x_l + \mu^2
+    $$
+
+    2. 가운데 항의 $\frac{1}{d}\sum_l x_l$ 은 $\mu$ 입니다. 정리하면 다음 관계가 나옵니다.
+
+    $$
+    \sigma^2 = \operatorname{RMS}(\mathbf{x})^2 - \mu^2 \quad\Longleftrightarrow\quad \operatorname{RMS}(\mathbf{x})^2 = \mu^2 + \sigma^2
+    $$
+
+    3. 손계산 예제 $\mathbf{x} = (1, 2, 3, 6)$ 으로 확인합니다. $\mu^2 = 9$, $\sigma^2 = 14/4 = 3.5$ 입니다.
+
+    $$
+    \operatorname{RMS}(\mathbf{x})^2 = \frac{1 + 4 + 9 + 36}{4} = 12.5 = 9 + 3.5
+    $$
+
+    4. $\mu = 0$ 이면 $\operatorname{RMS} = \sigma$ 입니다. 이때 $\boldsymbol{\beta} = \mathbf{0}$ 인 LayerNorm과 RMSNorm은 같은 값을 냅니다.
+
+    **직관**: RMS는 평균의 크기와 흩어진 정도를 함께 잰 값입니다. RMSNorm은 평균을 빼는 단계를 생략하고 전체 크기만 1로 맞춥니다.
+
+    - **관련 기초 문서**: [기댓값](../../math/probability/03-expectation.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
+
 ## 2. 정규화의 위치
 
 ### Post-Norm과 Pre-Norm
@@ -91,6 +124,44 @@ Gemma 4 구현도 같은 구조입니다. 어텐션 앞뒤(`input_layernorm`, `p
 소프트맥스의 기울기 $\partial a_i/\partial s_j = a_i(\delta_{ij} - a_j)$ 는 $a$ 가 원-핫이면 모두 0에 가까워집니다. 따라서 학습이 멈춥니다.
 반대로 일부 헤드의 점수가 갑자기 커지면 손실이 튀는 **손실 스파이크**가 생깁니다.
 
+??? note "수식 배경과 전개: 소프트맥스 기울기 $a_i(\delta_{ij} - a_j)$ 의 유도"
+    **기호와 배경**: 소프트맥스 출력 $a_i$ 는 모든 점수에 의존합니다. 점수 $s_j$ 하나를 조금 바꿀 때 $a_i$ 가 얼마나 변하는지 구합니다.
+
+    - $a_i = e^{s_i}/Z$, $Z = \sum_l e^{s_l}$: 소프트맥스와 그 분모입니다.
+    - $\partial a_i/\partial s_j$: 다른 점수를 고정하고 $s_j$ 만 바꿀 때 $a_i$ 의 변화율입니다.
+    - $\delta_{ij}$ (크로네커 델타): $i = j$ 이면 1, 아니면 0입니다.
+
+    **단계별 전개**:
+
+    1. 분자와 분모를 각각 $s_j$ 로 미분합니다. 분자 $e^{s_i}$ 는 $i = j$ 일 때만 $s_j$ 에 의존합니다.
+
+    $$
+    \frac{\partial e^{s_i}}{\partial s_j} = \delta_{ij}\,e^{s_i},\qquad \frac{\partial Z}{\partial s_j} = e^{s_j}
+    $$
+
+    2. 몫의 미분법을 적용합니다.
+
+    $$
+    \frac{\partial a_i}{\partial s_j} = \frac{\delta_{ij}\,e^{s_i}\,Z - e^{s_i}\,e^{s_j}}{Z^2}
+    = \delta_{ij}\,\frac{e^{s_i}}{Z} - \frac{e^{s_i}}{Z}\cdot\frac{e^{s_j}}{Z}
+    $$
+
+    3. $e^{s_i}/Z = a_i$, $e^{s_j}/Z = a_j$ 를 넣고 $a_i$ 로 묶습니다.
+
+    $$
+    \frac{\partial a_i}{\partial s_j} = a_i\,(\delta_{ij} - a_j)
+    $$
+
+    4. 위 표의 최대 가중치로 대각 성분 $a_1(1 - a_1)$ 을 계산합니다. 배율이 커질수록 0에 가까워집니다.
+
+    $$
+    \times 1:\ 0.506 \times 0.494 = 0.250,\qquad \times 4:\ 0.867 \times 0.133 = 0.115,\qquad \times 16:\ 0.9997 \times 0.0003 = 0.0003
+    $$
+
+    **직관**: 기울기는 $a_i$ 와 $1 - a_i$ 의 곱 모양입니다. 가중치가 0이나 1에 붙으면 둘 중 하나가 0이 되어 기울기가 사라집니다.
+
+    - **관련 기초 문서**: [로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [벡터 함수와 야코비안 행렬](../../math/matrix-calculus/02-vector-jacobian.md)
+
 점수 $s = \mathbf{q}^\top\mathbf{k}/\sqrt{d_h}$ 는 $\|\mathbf{q}\|\,\|\mathbf{k}\|$ 에 비례합니다. 학습 중 $\mathbf{W}_Q, \mathbf{W}_K$ 의 노름이 커지면 점수가 제한 없이 커질 수 있습니다.
 
 <figure markdown>
@@ -111,6 +182,39 @@ s \leftarrow c\cdot\tanh\!\left(\frac{s}{c}\right),\qquad \frac{d}{ds}\Big[c\tan
 $$
 
 $|s| \ll c$ 이면 $\tanh(x) \approx x$ 이므로 값과 기울기가 거의 그대로입니다. $|s|$ 가 $c$ 에 다가가면 값은 $\pm c$ 에 묶이고 기울기는 0에 가까워집니다.
+
+??? note "수식 배경과 전개: 소프트 캡핑의 기울기와 상한"
+    **기호와 배경**: 소프트 캡핑은 점수를 $c$ 로 나누고, $\tanh$ 를 적용하고, 다시 $c$ 를 곱합니다. 기울기는 연쇄 법칙으로 구합니다.
+
+    - $\tanh(x) = \frac{e^x - e^{-x}}{e^x + e^{-x}}$: 값이 $-1$ 과 $1$ 사이에 있는 S자 함수입니다.
+    - $\tanh$ 의 도함수는 $1 - \tanh^2(x)$ 입니다.
+    - $c$: 캡 값입니다. Gemma 2의 어텐션 점수에서는 $c = 50$ 입니다.
+
+    **단계별 전개**:
+
+    1. 안쪽 함수를 $x = s/c$ 로 둡니다. $dx/ds = 1/c$ 입니다. 연쇄 법칙을 적용하면 $c$ 가 약분됩니다.
+
+    $$
+    \frac{d}{ds}\Big[c\tanh(s/c)\Big] = c\cdot\big(1 - \tanh^2(s/c)\big)\cdot\frac{1}{c} = 1 - \tanh^2(s/c)
+    $$
+
+    2. $|\tanh(x)| < 1$ 이므로 캡을 거친 점수의 크기는 $c$ 보다 작습니다.
+
+    $$
+    \big|c\tanh(s/c)\big| < c
+    $$
+
+    3. $s = 0$ 에서는 $\tanh(0) = 0$ 이므로 기울기가 1입니다. 작은 점수는 그대로 통과합니다.
+
+    4. $s = 50$, $c = 50$ 을 넣어 아래 표의 값을 확인합니다. $\tanh(1) = 0.7616$ 입니다.
+
+    $$
+    50 \times 0.7616 = 38.08,\qquad 1 - 0.7616^2 = 0.42
+    $$
+
+    **직관**: 캡은 0 근처에서 항등 함수이고, 큰 점수에서는 $\pm c$ 로 수렴하는 부드러운 클리핑입니다. 값이 묶이는 구간에서는 기울기도 함께 줄어듭니다.
+
+    - **관련 기초 문서**: [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [연속성과 립시츠 연속, 평활도](../../math/real-analysis/03-continuity-lipschitz.md)
 
 | 원래 점수 $s$ | 10 | 50 | 100 | 200 |
 | --- | --- | --- | --- | --- |
@@ -156,6 +260,43 @@ $$
 $\boldsymbol{\gamma} = \mathbf{1}$, $d_h = 128$ 이면 상한은 약 11.3입니다. 이 값이면 소프트맥스가 충분히 날카로울 수 있으면서도 무한히 커지지는 않습니다.
 $\boldsymbol{\gamma}$ 는 학습되므로 모델이 필요한 만큼 상한을 넓힙니다. 하지만 $\mathbf{W}_Q, \mathbf{W}_K$ 의 노름이 커지는 것만으로는 점수가 커지지 않습니다.
 소프트 캡핑과 달리 QK-Norm은 점수 계산 **전에** 적용하므로, FlashAttention 커널을 그대로 쓸 수 있습니다.
+
+??? note "수식 배경과 전개: QK-Norm 점수 상한 $\sqrt{d_h}$ 의 유도"
+    **기호와 배경**: 상한은 세 단계로 나옵니다. RMS로 나눈 벡터의 노름을 구하고, 배율의 영향을 묶고, 코시-슈바르츠 부등식을 적용합니다. $\epsilon$ 은 0으로 둡니다.
+
+    - $\|\mathbf{x}\| = \sqrt{\sum_l x_l^2}$: 벡터의 길이($L_2$ 노름)입니다.
+    - $\operatorname{RMS}(\mathbf{x})^2 = \frac{1}{d_h}\sum_l x_l^2 = \|\mathbf{x}\|^2/d_h$ 입니다.
+    - 코시-슈바르츠 부등식: $|\mathbf{a}^\top\mathbf{b}| \le \|\mathbf{a}\|\,\|\mathbf{b}\|$ 입니다.
+
+    **단계별 전개**:
+
+    1. RMS로 나눈 벡터의 노름 제곱을 계산합니다. $\|\mathbf{x}\|^2$ 이 약분되어 입력과 무관한 값이 됩니다.
+
+    $$
+    \left\|\frac{\mathbf{x}}{\operatorname{RMS}(\mathbf{x})}\right\|^2 = \frac{\|\mathbf{x}\|^2}{\operatorname{RMS}(\mathbf{x})^2} = \frac{\|\mathbf{x}\|^2}{\|\mathbf{x}\|^2/d_h} = d_h
+    $$
+
+    2. $\mathbf{y} = \mathbf{x}/\operatorname{RMS}(\mathbf{x})$ 에 배율을 성분별로 곱합니다. 각 $\gamma_l^2$ 을 가장 큰 값으로 바꾸면 상한이 됩니다.
+
+    $$
+    \|\boldsymbol{\gamma}\odot\mathbf{y}\|^2 = \sum_l \gamma_l^2\,y_l^2 \le \max_l \gamma_l^2\sum_l y_l^2 = \max_l \gamma_l^2\cdot d_h
+    $$
+
+    3. RoPE는 회전이므로 노름을 바꾸지 않습니다. 회전한 두 벡터에 코시-슈바르츠 부등식을 적용합니다.
+
+    $$
+    \big|\operatorname{RoPE}(\hat{\mathbf{q}})^\top\operatorname{RoPE}(\hat{\mathbf{k}})\big| \le \|\hat{\mathbf{q}}\|\,\|\hat{\mathbf{k}}\| \le \max|\gamma_q|\sqrt{d_h}\cdot\max|\gamma_k|\sqrt{d_h}
+    $$
+
+    4. 양변을 $\sqrt{d_h}$ 로 나눕니다. $\boldsymbol{\gamma} = \mathbf{1}$, $d_h = 128$ 이면 $\sqrt{128} = 11.3$ 입니다.
+
+    $$
+    |s| \le \max|\gamma_q|\cdot\max|\gamma_k|\cdot\frac{d_h}{\sqrt{d_h}} = \max|\gamma_q|\cdot\max|\gamma_k|\cdot\sqrt{d_h}
+    $$
+
+    **직관**: 정규화한 쿼리와 키는 반지름 $\sqrt{d_h}$ 인 구면 위에 있습니다. 점수는 두 벡터의 방향이 얼마나 같은지만 반영하고, 길이로는 커질 수 없습니다.
+
+    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
 
 ### 모델별 사용
 

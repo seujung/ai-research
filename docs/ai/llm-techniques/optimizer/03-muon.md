@@ -52,6 +52,45 @@ $\mathbf{G} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$ 이면 $\operatornam
 Muon은 "스펙트럴 노름 아래에서의 최급강하"에 모멘텀을 더한 방법으로 볼 수 있습니다. Keller Jordan의 글은 이 해석을 Jeremy Bernstein의 논의와 연결합니다.
 비교하면, 원소별 크기를 제한하는(무한 노름) 최급강하는 sign SGD이고, 이것이 첫 스텝의 Adam과 같습니다([4.1 Adam 2절](01-adam.md)).
 
+??? note "수식 배경과 전개: 대각합 전개와 각 항의 하한 $-\eta$"
+    **기호와 배경**: 위 논증은 두 단계를 건너뛰었습니다. 대각합을 특잇 방향별 합으로 바꾸는 단계와, 각 항이 $-\eta$ 이상임을 보이는 단계입니다.
+
+    - $\operatorname{tr}(\cdot)$ (대각합): 정사각 행렬의 대각 원소를 모두 더한 값입니다. $\operatorname{tr}(\mathbf{A}\mathbf{B}) = \operatorname{tr}(\mathbf{B}\mathbf{A})$ 가 성립합니다.
+    - $\mathbf{u}_i$, $\mathbf{v}_i$: 길이가 1인 특잇벡터입니다. 서로 다른 $i$ 끼리는 직교합니다.
+    - $\|\Delta\mathbf{W}\|_2$ (스펙트럴 노름): 길이 1인 벡터 $\mathbf{x}$ 에 대한 $\|\Delta\mathbf{W}\mathbf{x}\|$ 의 최댓값입니다.
+
+    **단계별 전개**:
+
+    1. $\mathbf{G}^\top = \sum_i \sigma_i\,\mathbf{v}_i\mathbf{u}_i^\top$ 를 넣습니다. 대각합 안에서 곱의 순서를 돌리면 스칼라가 됩니다.
+
+    $$
+    \operatorname{tr}(\mathbf{G}^\top\Delta\mathbf{W}) = \sum_i \sigma_i\operatorname{tr}\big(\mathbf{v}_i\mathbf{u}_i^\top\Delta\mathbf{W}\big) = \sum_i \sigma_i\,\mathbf{u}_i^\top\Delta\mathbf{W}\mathbf{v}_i
+    $$
+
+    2. 각 항의 크기를 묶습니다. 코시-슈바르츠 부등식과 스펙트럴 노름의 정의를 차례로 씁니다.
+
+    $$
+    \big|\mathbf{u}_i^\top\Delta\mathbf{W}\mathbf{v}_i\big| \le \|\mathbf{u}_i\|\,\|\Delta\mathbf{W}\mathbf{v}_i\| \le \|\Delta\mathbf{W}\|_2 \le \eta
+    $$
+
+    3. 따라서 각 항은 $-\eta$ 이상입니다. $\sigma_i \ge 0$ 이므로 합의 하한이 나옵니다.
+
+    $$
+    \operatorname{tr}(\mathbf{G}^\top\Delta\mathbf{W}) \ge -\eta\sum_i \sigma_i
+    $$
+
+    4. $\Delta\mathbf{W} = -\eta\,\mathbf{U}\mathbf{V}^\top = -\eta\sum_j \mathbf{u}_j\mathbf{v}_j^\top$ 를 넣습니다. 직교성 때문에 $j = i$ 인 항만 남아 하한에 도달합니다.
+
+    $$
+    \mathbf{u}_i^\top\Delta\mathbf{W}\mathbf{v}_i = -\eta\sum_j (\mathbf{u}_i^\top\mathbf{u}_j)(\mathbf{v}_j^\top\mathbf{v}_i) = -\eta
+    $$
+
+    5. $\mathbf{U}\mathbf{V}^\top$ 의 특잇값은 모두 1이므로 $\|\Delta\mathbf{W}\|_2 = \eta$ 입니다. 제약도 만족합니다.
+
+    **직관**: 스펙트럴 노름 제약은 "어느 방향으로도 $\eta$ 넘게 늘리지 않는다"는 뜻입니다. 이 예산을 모든 특잇 방향에 끝까지 쓰는 갱신이 $-\eta\,\mathbf{U}\mathbf{V}^\top$ 입니다.
+
+    - **관련 기초 문서**: [조건수와 수치적 안정성](../../../math/numerical-analysis/03-condition-number.md), [양의 정부호 행렬](../../../math/linear-algebra/06-positive-definite.md), [제약 없는 최소화](../../../math/convex-optimization/09-unconstrained.md)
+
 ### 손계산
 
 $\mathbf{M} = \begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix}$ 의 특잇값은 $(2.288,\ 0.874)$ 입니다. 직교화 결과는 다음과 같습니다.
@@ -61,6 +100,45 @@ $$
 $$
 
 결과는 회전 행렬입니다(특잇값이 모두 1). 원래 행렬에서 두 번째 방향은 첫 번째의 0.38배였지만, 직교화 후에는 같은 크기입니다.
+
+??? note "수식 배경과 전개: 특잇값 계산과 직교화 결과 검산"
+    **기호와 배경**: 특잇값은 $\mathbf{M}^\top\mathbf{M}$ 의 고윳값의 제곱근입니다. 직교화 결과는 두 조건으로 검산합니다. 결과가 직교 행렬이어야 하고, $\mathbf{M}$ 을 "직교 행렬 × 대칭 행렬"로 나눌 수 있어야 합니다(극분해).
+
+    - $\mathbf{O} = \operatorname{Orth}(\mathbf{M}) = \mathbf{U}\mathbf{V}^\top$: 직교화 결과입니다.
+    - $\mathbf{H} = \mathbf{V}\boldsymbol{\Sigma}\mathbf{V}^\top$: 고윳값이 $\mathbf{M}$ 의 특잇값인 대칭 행렬입니다.
+    - $\mathbf{O}\mathbf{H} = \mathbf{U}\mathbf{V}^\top\mathbf{V}\boldsymbol{\Sigma}\mathbf{V}^\top = \mathbf{M}$ 이므로 $\mathbf{O}^\top\mathbf{M} = \mathbf{H}$ 입니다.
+
+    **단계별 전개**:
+
+    1. $\mathbf{M}^\top\mathbf{M}$ 을 계산합니다.
+
+    $$
+    \mathbf{M}^\top\mathbf{M} = \begin{pmatrix} 2 & 0 \\ 1 & 1 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix} = \begin{pmatrix} 4 & 2 \\ 2 & 2 \end{pmatrix}
+    $$
+
+    2. 고윳값을 구합니다. 대각합이 6, 행렬식이 4이므로 특성 방정식은 $\lambda^2 - 6\lambda + 4 = 0$ 입니다.
+
+    $$
+    \lambda = 3 \pm \sqrt{5} = 5.236,\ 0.764 \quad\Longrightarrow\quad \sigma = \sqrt{\lambda} = 2.288,\ 0.874
+    $$
+
+    3. 직교화 결과는 정확히 다음 행렬입니다. $3/\sqrt{10} = 0.949$, $1/\sqrt{10} = 0.316$ 입니다. 두 열의 길이가 1이고 내적이 0입니다.
+
+    $$
+    \mathbf{O} = \frac{1}{\sqrt{10}}\begin{pmatrix} 3 & 1 \\ -1 & 3 \end{pmatrix},\qquad \frac{3^2 + (-1)^2}{10} = 1,\qquad \frac{3 \times 1 + (-1) \times 3}{10} = 0
+    $$
+
+    4. $\mathbf{O}^\top\mathbf{M}$ 을 계산합니다. 결과가 대칭 행렬입니다.
+
+    $$
+    \mathbf{O}^\top\mathbf{M} = \frac{1}{\sqrt{10}}\begin{pmatrix} 3 & -1 \\ 1 & 3 \end{pmatrix}\begin{pmatrix} 2 & 1 \\ 0 & 1 \end{pmatrix} = \frac{1}{\sqrt{10}}\begin{pmatrix} 6 & 2 \\ 2 & 4 \end{pmatrix}
+    $$
+
+    5. 이 대칭 행렬의 고윳값은 $(5 \pm \sqrt{5})/\sqrt{10} = 2.288,\ 0.874$ 입니다. $\mathbf{M}$ 의 특잇값과 같으므로 이 행렬이 $\mathbf{H}$ 입니다.
+
+    **직관**: $\mathbf{M}$ 은 "방향마다 늘리기($\mathbf{H}$)"와 "회전($\mathbf{O}$)"의 곱입니다. 직교화는 늘리기를 버리고 회전만 남깁니다.
+
+    - **관련 기초 문서**: [양의 정부호 행렬](../../../math/linear-algebra/06-positive-definite.md), [고유값과 고유벡터](../../../math/linear-algebra/05-eigenvalues.md), [고윳값, SVD와 반복 직교화](../../../math/numerical-analysis/05-eigen-svd-iterative.md)
 
 ### 큰 행렬에서 보기
 
@@ -118,6 +196,51 @@ $$
 
 Muon 기본 구현은 튜닝 계수로 5회 반복합니다. 정확히 1이 아니어도 대략 같은 크기면 충분하고, 반복 횟수를 줄이는 것이 더 중요하기 때문입니다. bfloat16으로 계산해도 안정적입니다.
 
+??? note "수식 배경과 전개: 행렬 반복이 특잇값의 다항식이 되는 이유"
+    **기호와 배경**: 반복식은 행렬 곱으로 적혀 있지만 실제로는 특잇값 하나하나에 같은 다항식을 적용합니다. SVD를 넣어 이를 확인하고, 두 계수 조합의 차이를 $\sigma = 1$ 에서의 값과 기울기로 설명합니다.
+
+    - $\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top$: 특잇값 분해입니다. $\mathbf{U}^\top\mathbf{U} = \mathbf{I}$, $\mathbf{V}^\top\mathbf{V} = \mathbf{I}$ 입니다.
+    - $\boldsymbol{\Sigma}$: 특잇값 $\sigma_i$ 를 대각선에 둔 행렬입니다. 거듭제곱은 대각 원소를 각각 거듭제곱합니다.
+    - $\varphi'(\sigma)$: 다항식 $\varphi$ 의 도함수입니다.
+
+    **단계별 전개**:
+
+    1. $\mathbf{A} = \mathbf{X}\mathbf{X}^\top$ 에 SVD를 넣습니다. 가운데의 $\mathbf{V}^\top\mathbf{V}$ 가 단위 행렬이 됩니다.
+
+    $$
+    \mathbf{A} = \mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top\mathbf{V}\boldsymbol{\Sigma}\mathbf{U}^\top = \mathbf{U}\boldsymbol{\Sigma}^2\mathbf{U}^\top
+    $$
+
+    2. $\mathbf{A}\mathbf{X}$ 와 $\mathbf{A}^2\mathbf{X}$ 를 계산합니다. 이번에는 $\mathbf{U}^\top\mathbf{U}$ 가 단위 행렬이 됩니다.
+
+    $$
+    \mathbf{A}\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}^2\mathbf{U}^\top\mathbf{U}\boldsymbol{\Sigma}\mathbf{V}^\top = \mathbf{U}\boldsymbol{\Sigma}^3\mathbf{V}^\top,\qquad \mathbf{A}^2\mathbf{X} = \mathbf{U}\boldsymbol{\Sigma}^5\mathbf{V}^\top
+    $$
+
+    3. 세 항을 더합니다. $\mathbf{U}$ 와 $\mathbf{V}^\top$ 는 공통이므로 밖으로 묶입니다.
+
+    $$
+    a\mathbf{X} + b\mathbf{A}\mathbf{X} + c\mathbf{A}^2\mathbf{X} = \mathbf{U}\big(a\boldsymbol{\Sigma} + b\boldsymbol{\Sigma}^3 + c\boldsymbol{\Sigma}^5\big)\mathbf{V}^\top
+    $$
+
+    4. 기본 계수는 $\sigma = 1$ 을 1로 보내고, 그 점에서 기울기가 0입니다. 1 근처의 값은 반복할수록 1에 빠르게 붙습니다.
+
+    $$
+    \varphi(1) = 2 - 1.5 + 0.5 = 1,\qquad \varphi'(1) = a + 3b + 5c = 2 - 4.5 + 2.5 = 0
+    $$
+
+    5. 튜닝 계수는 $\sigma = 1$ 을 1로 보내지 않습니다. 따라서 1에 머물지 못하고 그 주변을 오갑니다.
+
+    $$
+    \varphi(1) = 3.4445 - 4.7750 + 2.0315 = 0.701
+    $$
+
+    6. $\sigma$ 가 작으면 $\sigma^3$, $\sigma^5$ 항을 무시할 수 있어 $\varphi(\sigma) \approx a\sigma$ 입니다. $0.05$ 는 기본 계수에서 $0.10$, 튜닝 계수에서 $0.17$ 이 됩니다.
+
+    **직관**: 반복은 방향($\mathbf{U}$, $\mathbf{V}$)을 건드리지 않고 크기($\sigma$)만 바꿉니다. 계수 $a$ 는 작은 특잇값을 키우는 속도를, $\sigma = 1$ 근처의 모양은 마지막 정확도를 정합니다.
+
+    - **관련 기초 문서**: [고윳값, SVD와 반복 직교화](../../../math/numerical-analysis/05-eigen-svd-iterative.md), [비선형 방정식과 뉴턴법](../../../math/numerical-analysis/06-nonlinear-roots-newton.md), [축약 사상과 바나흐 고정점 정리](../../../math/real-analysis/05-contraction-banach.md)
+
 **손계산.** 2절의 $\mathbf{M}$ 을 $\|\mathbf{M}\|_F = \sqrt{6} = 2.449$ 로 나누면 특잇값이 $(0.934,\ 0.357)$ 입니다.
 
 | 반복 | 튜닝 계수 5회 | 기본 계수 5회 |
@@ -151,6 +274,49 @@ Muon 기본 구현은 튜닝 계수로 5회 반복합니다. 정확히 1이 아�
 
 $A \times B$ 직교 행렬의 RMS(원소 제곱 평균의 제곱근)는 $\sqrt{\min(A,B)/(AB)} = 1/\sqrt{\max(A, B)}$ 입니다. 행렬이 크면 갱신이 매우 작아지고, 모양마다 크기가 다릅니다.
 Muon is Scalable 논문은 갱신에 $0.2\sqrt{\max(A, B)}$ 를 곱해 RMS를 0.2로 맞췄습니다. AdamW 갱신의 RMS가 보통 0.2~0.4라는 관찰에서 나온 값이고, 부록 실험에서 0.2와 0.4가 비슷하게 가장 좋았습니다.
+
+??? note "수식 배경과 전개: 직교 행렬의 RMS가 $1/\sqrt{\max(A, B)}$ 인 이유"
+    **기호와 배경**: RMS는 원소 제곱의 평균에 제곱근을 취한 값입니다. 원소 제곱의 합은 특잇값 제곱의 합과 같다는 성질을 씁니다.
+
+    - $\mathbf{O} \in \mathbb{R}^{A \times B}$: 직교화 결과입니다. 0이 아닌 특잇값은 $\min(A, B)$ 개이고 모두 1입니다.
+    - $\|\mathbf{O}\|_F^2 = \sum_{i,j} O_{ij}^2$: 프로베니우스 노름의 제곱입니다. $\sum_i \sigma_i^2$ 와 같습니다.
+    - 원소 수는 $AB$ 개입니다.
+
+    **단계별 전개**:
+
+    1. 원소 제곱의 합을 특잇값으로 계산합니다. 1을 $\min(A, B)$ 번 더합니다.
+
+    $$
+    \sum_{i,j} O_{ij}^2 = \sum_{i=1}^{\min(A,B)} \sigma_i^2 = \min(A, B)
+    $$
+
+    2. 원소 수로 나누고 제곱근을 취합니다.
+
+    $$
+    \operatorname{RMS}(\mathbf{O}) = \sqrt{\frac{\min(A, B)}{AB}}
+    $$
+
+    3. $AB = \min(A, B)\cdot\max(A, B)$ 이므로 $\min$ 이 약분됩니다.
+
+    $$
+    \operatorname{RMS}(\mathbf{O}) = \sqrt{\frac{\min(A, B)}{\min(A, B)\cdot\max(A, B)}} = \frac{1}{\sqrt{\max(A, B)}}
+    $$
+
+    4. 배율 $0.2\sqrt{\max(A, B)}$ 를 곱하면 모양과 무관하게 0.2가 됩니다.
+
+    $$
+    0.2\sqrt{\max(A, B)}\cdot\frac{1}{\sqrt{\max(A, B)}} = 0.2
+    $$
+
+    5. $7168 \times 2048$ 행렬로 확인합니다. $\sqrt{7168} = 84.66$ 입니다.
+
+    $$
+    \operatorname{RMS} = \frac{1}{84.66} = 0.0118,\qquad 0.2 \times 84.66 = 16.93
+    $$
+
+    **직관**: 직교 행렬은 전체 "에너지"가 $\min(A, B)$ 로 고정되어 있습니다. 행렬이 클수록 이 에너지가 더 많은 원소에 나뉘어 원소 하나의 크기가 작아집니다.
+
+    - **관련 기초 문서**: [양의 정부호 행렬](../../../math/linear-algebra/06-positive-definite.md), [조건수와 수치적 안정성](../../../math/numerical-analysis/03-condition-number.md)
 
 $$
 \mathbf{W}_t = \mathbf{W}_{t-1} - \eta_t\left(0.2\sqrt{\max(A, B)}\cdot\mathbf{O}_t + \lambda\mathbf{W}_{t-1}\right)

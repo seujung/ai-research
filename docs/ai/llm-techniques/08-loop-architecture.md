@@ -73,6 +73,41 @@ L_{\text{uniq}} = L_{\text{pre}} + L_{\text{loop}} + L_{\text{coda}},\qquad
 L_{\text{eff}} = L_{\text{pre}} + K \cdot L_{\text{loop}} + L_{\text{coda}}
 $$
 
+??? note "수식 배경과 전개: 반복을 펼쳐서 층 수 세기"
+    **기호와 배경**: 점화식 $\mathbf{h}^{(r)} = \mathcal{R}(\mathbf{h}^{(r-1)})$ 은 같은 함수를 거듭 적용한다는 뜻입니다. 이 반복을 펼치면 두 가지 층 수가 왜 다른지 보입니다.
+
+    - $\mathcal{R}$: 층 $L_{\text{loop}}$ 개로 이루어진 공유 블록입니다. 가중치 $\theta_{\text{loop}}$ 는 한 벌뿐입니다.
+    - $K$: 반복 횟수입니다.
+    - $L_{\text{uniq}}$: 저장하는 가중치의 층 수입니다. $L_{\text{eff}}$: 토큰 하나가 실제로 통과하는 층 수입니다.
+
+    **단계별 전개**:
+
+    1. $K = 2$ 로 점화식을 펼칩니다. $\mathcal{R}$ 이 두 번 적용됩니다.
+
+    $$
+    \mathbf{h}^{(1)} = \mathcal{R}\big(\mathbf{h}^{(0)}\big),\qquad \mathbf{h}^{(2)} = \mathcal{R}\big(\mathbf{h}^{(1)}\big) = \mathcal{R}\Big(\mathcal{R}\big(\mathbf{h}^{(0)}\big)\Big)
+    $$
+
+    2. 전체 모델은 Prelude, $\mathcal{R}$ 두 번, Coda의 합성입니다.
+
+    $$
+    \mathbf{y} = \mathcal{C}\Big(\mathcal{R}\big(\mathcal{R}(\mathcal{P}(\mathbf{x}))\big)\Big)
+    $$
+
+    3. 통과하는 층은 $\mathcal{R}$ 을 지날 때마다 $L_{\text{loop}}$ 개씩 늘어납니다. 저장하는 가중치는 $\mathcal{R}$ 한 벌이므로 늘지 않습니다.
+
+    4. GLM-5.4의 구성(26 + 28 + 24, $K = 2$)을 넣습니다.
+
+    $$
+    L_{\text{uniq}} = 26 + 28 + 24 = 78,\qquad L_{\text{eff}} = 26 + 2 \times 28 + 24 = 106
+    $$
+
+    5. 반복을 한 번 더 하면 통과 층은 28개 늘고 매개변수는 그대로입니다. 통과 깊이는 $106/78 \approx 1.36$ 배입니다.
+
+    **직관**: 루프는 같은 사상을 은닉 상태에 거듭 적용하는 반복법입니다. 깊이는 반복 횟수로, 매개변수는 블록 크기로 따로 정합니다.
+
+    - **관련 기초 문서**: [축약 사상과 바나흐 고정점 정리](../../math/real-analysis/05-contraction-banach.md)
+
 Huginn처럼 매 반복마다 Prelude 출력 $\mathbf{e} = \mathcal{P}(\mathbf{x})$ 를 Loop Block에 함께 넣는 변형도 있습니다.
 
 $$
@@ -131,6 +166,46 @@ Z.ai의 GLM-5.4 분석에 따르면 학습된 게이트는 회차별 역할 분�
 1회차 게이트는 전체적으로 작은 값으로 보수적인 갱신을 수행해 전역 문맥을 안정적으로 잡습니다.
 반면 예측이 어려운 토큰에서는 1회차 게이트가 더 크게 열립니다.
 2회차에서는 게이트가 넓게 열려 1회차가 세운 문맥 위에서 논리를 정교하게 다듬습니다.
+
+??? note "수식 배경과 전개: 게이트가 노름 증가를 묶는 과정"
+    **기호와 배경**: 게이트는 시그모이드의 출력이므로 성분마다 0과 1 사이입니다. 후보 갱신에 이 값을 곱하면 한 회차에 더해지는 양이 줄어듭니다. 삼각 부등식으로 그 양의 상한을 구합니다.
+
+    - $\sigma(x) = 1/(1 + e^{-x})$: 시그모이드입니다. 항상 $0 < \sigma(x) < 1$ 입니다.
+    - $\odot$: 같은 자리 성분끼리 곱하는 연산입니다.
+    - $\|\cdot\|$: $L_2$ 노름입니다. 삼각 부등식은 $\|\mathbf{a} + \mathbf{b}\| \le \|\mathbf{a}\| + \|\mathbf{b}\|$ 입니다.
+    - $g_{\max}^{(r)}$: 게이트 $\mathbf{g}^{(r)}$ 의 성분 가운데 가장 큰 값입니다.
+
+    **단계별 전개**:
+
+    1. 갱신식을 $r = 1$ 부터 $K$ 까지 차례로 대입합니다. 마지막 상태는 처음 상태에 게이트를 곱한 후보 갱신을 모두 더한 값입니다.
+
+    $$
+    \mathbf{h}^{(K)} = \mathbf{h}^{(0)} + \sum_{r=1}^{K}\mathbf{g}^{(r)}\odot F\big(\mathbf{h}^{(r-1)}\big)
+    $$
+
+    2. 한 회차의 갱신식에 삼각 부등식을 적용합니다.
+
+    $$
+    \big\|\mathbf{h}^{(r)}\big\| \le \big\|\mathbf{h}^{(r-1)}\big\| + \big\|\mathbf{g}^{(r)}\odot F\big(\mathbf{h}^{(r-1)}\big)\big\|
+    $$
+
+    3. 성분마다 $g_l \le g_{\max}^{(r)}$ 이므로 게이트를 곱한 벡터의 노름은 $g_{\max}^{(r)}$ 배 이하입니다.
+
+    $$
+    \big\|\mathbf{g}^{(r)}\odot F\big\| = \sqrt{\sum_l g_l^2 F_l^2} \le g_{\max}^{(r)}\,\|F\|
+    $$
+
+    4. 아래 손계산 예시의 1회차 값을 넣습니다. $\|\mathbf{h}^{(0)}\| = 1.187$, $\|F(\mathbf{h}^{(0)})\| = 1.546$, $g_{\max}^{(1)} = 0.165$ 입니다. 실제 노름 $1.407$ 은 상한 안에 있습니다.
+
+    $$
+    \big\|\mathbf{h}^{(1)}\big\| \le 1.187 + 0.165 \times 1.546 = 1.442
+    $$
+
+    5. 게이트가 없으면 $g_{\max} = 1$ 인 경우와 같습니다. 상한은 $1.187 + 1.546 = 2.733$ 이고, 실제 노름은 $2.698$ 입니다.
+
+    **직관**: 갱신식은 미분방정식 $d\mathbf{h}/d\tau = F(\mathbf{h})$ 를 걸음 크기 $\mathbf{g}^{(r)}$ 로 한 칸 전진시킨 전진 오일러 식과 모양이 같습니다. 게이트는 회차마다, 성분마다 걸음 크기를 따로 정합니다.
+
+    - **관련 기초 문서**: [AI와 강화 학습의 핵심 부등식](../../math/real-analysis/06-key-inequalities.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md), [연속 시스템의 이산화: ZOH와 쌍선형 변환](../../math/differential-equations/04-discretization-zoh.md)
 
 다른 안정화 기법으로 **층별 LoRA 완화(Layer-wise LoRA)**도 있습니다.
 Relaxed Recursive Transformers는 공유 가중치 $\mathbf{W}_{\text{shared}}$ 에 반복별 저랭크 행렬 $\Delta\mathbf{W}^{(r)} = \mathbf{A}^{(r)}\mathbf{B}^{(r)}$ 를 더해, 적은 추가 매개변수로 반복 회차마다 미세한 역할 분화를 허용합니다.

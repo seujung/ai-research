@@ -95,6 +95,39 @@ $$
 
 여기서 $q_{\max} = 2^{b-1}-1$이며, 4비트이면 $q_{\max}=7$입니다.
 
+??? note "수식 배경과 전개: 대칭 양자화의 오차 상한 $s/2$"
+    **기호와 배경**: 양자화는 $x$ 를 격자 간격 $s$ 로 나누고, 가장 가까운 정수로 반올림하고, 다시 $s$ 를 곱합니다. 오차는 반올림 단계에서만 생깁니다.
+
+    - $s$: 이웃한 두 격자점 사이의 간격(스케일)입니다.
+    - $\text{round}(u)$: $u$ 에 가장 가까운 정수입니다. $|\text{round}(u) - u| \le 1/2$ 입니다.
+    - $\text{clamp}(u, -q_{\max}, q_{\max})$: $u$ 를 구간 $[-q_{\max}, q_{\max}]$ 안으로 자릅니다.
+
+    **단계별 전개**:
+
+    1. 크기가 가장 큰 원소를 $s$ 로 나누면 정확히 $q_{\max}$ 입니다. 따라서 블록 안의 어떤 값도 clamp에 잘리지 않습니다.
+
+    $$
+    \frac{\max|x|}{s} = \max|x|\cdot\frac{2^{b-1} - 1}{\max|x|} = q_{\max}
+    $$
+
+    2. clamp가 작동하지 않으므로 $\hat{x} = s\cdot\text{round}(x/s)$ 입니다. 원래 값과의 차이에서 $s$ 를 묶어 냅니다.
+
+    $$
+    |\hat{x} - x| = s\left|\text{round}\!\left(\frac{x}{s}\right) - \frac{x}{s}\right| \le \frac{s}{2}
+    $$
+
+    3. 아래 수치 예시의 정상 벡터($s = 0.13$)에서 $x = -0.45$ 를 따라갑니다. 오차 $0.06$ 은 상한 $0.065$ 안에 있습니다.
+
+    $$
+    \frac{-0.45}{0.13} = -3.46 \ \to\ q = -3 \ \to\ \hat{x} = 0.13 \times (-3) = -0.39
+    $$
+
+    4. 상한 $s/2$ 는 $\max|x|$ 에 비례합니다. 이상치가 $\max|x|$ 를 $6.30$ 으로 키우면 $s = 0.9$ 가 되고 상한은 $0.45$ 로 커집니다.
+
+    **직관**: 오차의 크기는 격자 간격의 절반으로 묶입니다. 격자 간격은 가장 큰 값 하나가 정하므로, 이상치가 있으면 모든 원소의 오차 상한이 함께 커집니다.
+
+    - **관련 기초 문서**: [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md)
+
 **비대칭 양자화(asymmetric quantization)**는 영점(zero-point) $z$를 더해 분포가 한쪽으로 치우친 구간(예: ReLU 출력 $[0, 6]$)도 낭비 없이 채웁니다.
 
 $$
@@ -103,6 +136,45 @@ z = -\text{round}\!\left(\frac{x_{\min}}{s}\right), \qquad
 q = \text{clamp}\!\left(\text{round}\!\left(\frac{x}{s}\right) + z,\, 0,\, 2^{b}-1\right), \qquad
 \hat{x} = s \cdot (q - z)
 $$
+
+??? note "수식 배경과 전개: 영점 $z$ 가 치우친 구간을 격자에 맞추는 과정"
+    **기호와 배경**: 비대칭 양자화는 구간 $[x_{\min}, x_{\max}]$ 를 부호 없는 정수 $0, 1, \ldots, 2^b - 1$ 에 사상합니다. 영점 $z$ 는 실수 0이 대응하는 정수입니다. 구간 $[-1, 3]$ 을 4비트로 양자화해 봅니다.
+
+    - $s$: 격자 간격입니다. 구간 길이를 간격 수 $2^b - 1$ 로 나눕니다.
+    - $z$: 영점입니다. $x = 0$ 을 넣으면 $q = z$ 가 나옵니다.
+    - 4비트이면 정수 범위는 $0 \sim 15$ 입니다.
+
+    **단계별 전개**:
+
+    1. 스케일을 구합니다. 구간 길이 4를 15칸으로 나눕니다.
+
+    $$
+    s = \frac{3 - (-1)}{2^4 - 1} = \frac{4}{15} = 0.2667
+    $$
+
+    2. 영점을 구합니다. $x_{\min}/s = -3.75$ 를 반올림하면 $-4$ 입니다.
+
+    $$
+    z = -\text{round}\!\left(\frac{-1}{0.2667}\right) = -(-4) = 4
+    $$
+
+    3. 구간의 두 끝을 양자화합니다. 가장 작은 값은 0, 가장 큰 값은 15가 되어 16개 수준을 모두 씁니다.
+
+    $$
+    x = -1:\ \text{round}(-3.75) + 4 = 0,\qquad x = 3:\ \text{round}(11.25) + 4 = 15
+    $$
+
+    4. 중간값 $x = 0.5$ 를 양자화하고 복원합니다. 오차 $0.033$ 은 $s/2 = 0.133$ 보다 작습니다.
+
+    $$
+    q = \text{round}(1.875) + 4 = 6,\qquad \hat{x} = 0.2667 \times (6 - 4) = 0.533
+    $$
+
+    5. 같은 구간을 대칭 양자화하면 $s = 3/7 = 0.4286$ 입니다. $x = -1$ 은 $q = -2$ 가 되므로 $-7 \sim -3$ 의 다섯 수준은 쓰이지 않습니다.
+
+    **직관**: 영점은 정수 격자를 옆으로 밀어 데이터 구간에 맞춥니다. 버리는 수준이 없으므로 같은 비트 수에서 격자 간격이 더 좁습니다.
+
+    - **관련 기초 문서**: [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md)
 
 ### 수치 예시: 이상치 하나가 4비트 격자를 망가뜨리는 과정
 
@@ -183,6 +255,45 @@ $$
 \frac{\partial \mathcal{L}}{\partial w} \approx \frac{\partial \mathcal{L}}{\partial \hat{w}} \cdot \mathbf{1}_{\left|\frac{w}{s}\right| \le q_{\max}}
 $$
 
+??? note "수식 배경과 전개: 직통 추정기(STE)의 기울기 식이 나오는 과정"
+    **기호와 배경**: 손실 $\mathcal{L}$ 은 양자화된 가중치 $\hat{w}$ 로 계산합니다. 학습은 원래 가중치 $w$ 를 갱신해야 하므로, $\hat{w}$ 에서 $w$ 로 기울기를 넘겨야 합니다. 여기서는 스케일 $s$ 를 상수로 둡니다.
+
+    - $\partial\mathcal{L}/\partial\hat{w}$: 역전파로 구한, 양자화된 가중치의 기울기입니다.
+    - $\mathbf{1}_{A}$: 조건 $A$ 가 참이면 1, 거짓이면 0인 지시 함수입니다.
+    - $u = w/s$: 격자 간격 단위로 잰 가중치입니다.
+
+    **단계별 전개**:
+
+    1. 연쇄 법칙으로 기울기를 두 인자의 곱으로 씁니다.
+
+    $$
+    \frac{\partial\mathcal{L}}{\partial w} = \frac{\partial\mathcal{L}}{\partial\hat{w}}\cdot\frac{\partial\hat{w}}{\partial w}
+    $$
+
+    2. $\text{round}(u)$ 는 계단 함수입니다. $u$ 를 조금 바꿔도 값이 그대로이므로 도함수가 0입니다. 그대로 계산하면 기울기가 모두 0이 됩니다.
+
+    $$
+    \frac{d}{du}\,\text{round}(u) = 0 \quad(\text{거의 모든 } u)
+    $$
+
+    3. STE는 역전파에서만 $\text{round}(u)$ 를 $u$ 로 바꿔 계산합니다. 도함수를 1로 두는 것과 같습니다.
+
+    $$
+    \hat{w} \approx s\cdot\text{clamp}\!\left(\frac{w}{s},\ -q_{\max},\ q_{\max}\right)
+    $$
+
+    4. 이 근사식을 $w$ 로 미분합니다. 범위 안에서는 $s \cdot (1/s) = 1$ 이고, 범위 밖에서는 clamp가 상수이므로 0입니다.
+
+    $$
+    \frac{\partial\hat{w}}{\partial w} \approx \mathbf{1}_{\left|\frac{w}{s}\right| \le q_{\max}}
+    $$
+
+    5. 1단계 식에 넣으면 본문의 식이 됩니다.
+
+    **직관**: 순전파는 반올림한 값을 쓰고, 역전파는 반올림이 없었던 것처럼 기울기를 그대로 통과시킵니다. 범위를 벗어나 잘린 가중치만 기울기를 받지 않습니다.
+
+    - **관련 기초 문서**: [다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md), [자동 미분과 딥러닝 적용](../../math/matrix-calculus/07-autodiff-deep-learning.md), [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
+
 QAT는 한 번의 학습 비용이 듭니다.
 하지만 PTQ로 품질이 크게 떨어지는 3비트 이하 초저비트나 네이티브 저정밀도 모델에서 높은 정확도를 유지합니다.
 
@@ -251,6 +362,52 @@ $$
 \delta_F = -\frac{w_q - \text{quant}(w_q)}{[H^{-1}]_{qq}} \cdot H^{-1}_{:, q}
 $$
 
+??? note "수식 배경과 전개: 헤시안 $2XX^T$ 와 보상 벡터 $\delta_F$ 읽는 법"
+    **기호와 배경**: GPTQ는 가중치 행렬의 행 하나씩을 따로 다룹니다. 행 $w$ 를 $w + \delta$ 로 바꿀 때 출력 오차가 $\delta$ 의 어떤 함수인지 먼저 구합니다.
+
+    - $w$: 가중치 행렬의 한 행(가로 벡터)입니다. $\delta$: 그 행에 더하는 변화량입니다.
+    - $X$: 보정 데이터의 입력 활성값을 모은 행렬입니다.
+    - $w_q$: 지금 양자화하는 $q$ 번째 가중치입니다. $\text{quant}(w_q)$: 가장 가까운 격자점입니다.
+    - $[H^{-1}]_{qq}$, $H^{-1}_{:,q}$: 역헤시안의 $q$ 번째 대각 원소와 $q$ 번째 열입니다.
+
+    **단계별 전개**:
+
+    1. 행 하나의 출력 오차를 $\delta$ 로 씁니다. 원래 출력 $wX$ 가 지워집니다.
+
+    $$
+    \|wX - (w + \delta)X\|_2^2 = \|\delta X\|_2^2 = \delta\,XX^T\,\delta^T
+    $$
+
+    2. 이 식은 $\delta$ 의 2차식입니다. 두 번 미분하면 헤시안이 나옵니다.
+
+    $$
+    H = 2XX^T
+    $$
+
+    3. $\delta_F$ 의 $q$ 번째 성분을 봅니다. 열 $H^{-1}_{:,q}$ 의 $q$ 번째 원소는 $[H^{-1}]_{qq}$ 이므로 분모와 약분됩니다.
+
+    $$
+    [\delta_F]_q = -\frac{w_q - \text{quant}(w_q)}{[H^{-1}]_{qq}}\cdot[H^{-1}]_{qq} = \text{quant}(w_q) - w_q
+    $$
+
+    4. 따라서 갱신한 $q$ 번째 가중치는 정확히 격자점이 됩니다.
+
+    $$
+    w_q + [\delta_F]_q = \text{quant}(w_q)
+    $$
+
+    5. 다른 성분 $j \ne q$ 는 $[H^{-1}]_{jq}$ 에 비례해 움직입니다. 이 이동이 $q$ 번째 열의 반올림 오차를 상쇄하는 보상입니다.
+
+    $$
+    [\delta_F]_j = -\big(w_q - \text{quant}(w_q)\big)\cdot\frac{[H^{-1}]_{jq}}{[H^{-1}]_{qq}}
+    $$
+
+    6. $H$ 가 대각 행렬이면 $[H^{-1}]_{jq} = 0$ 입니다. 보상이 없으므로 단순 반올림과 같아집니다.
+
+    **직관**: 입력 채널끼리 상관이 있으면, 한 가중치의 반올림 오차를 상관된 다른 가중치를 조금 움직여 메울 수 있습니다. 역헤시안의 비대각 원소가 그 비율을 알려 줍니다.
+
+    - **관련 기초 문서**: [헤시안 행렬과 2차 테일러 근사](../../math/matrix-calculus/05-hessian-taylor.md), [선형 연립방정식: LU와 QR 분해](../../math/numerical-analysis/04-linear-systems-lu-qr.md), [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
+
 **AWQ**(Lin et al., 2023)는 일부 핵심 가중치만 출력 품질에 결정적이라는 관찰에서 출발합니다.
 입력 활성값이 큰 채널에 연결된 상위 약 1% 가중치(salient weights)의 양자화 오차를 줄이면 전체 품질을 크게 지킬 수 있습니다.
 AWQ는 중요 가중치를 별도 FP16으로 분리하지 않습니다.
@@ -294,6 +451,43 @@ $$
 
 기본값 $\alpha = 0.5$를 쓰면 활성값과 가중치가 난이도를 절반씩 나누어 갖습니다.
 두 행렬 모두 순수 INT8 텐서 코어 커널로 빠르게 곱할 수 있습니다.
+
+??? note "수식 배경과 전개: 스케일을 옮겨도 출력이 같고, $\alpha = 0.5$ 에서 범위가 같아지는 이유"
+    **기호와 배경**: SmoothQuant는 채널 $j$ 의 활성값을 $s_j$ 로 나누고, 그 채널에 곱해지는 가중치에 $s_j$ 를 곱합니다. 출력이 그대로인지와, 두 쪽의 최댓값이 어떻게 바뀌는지 확인합니다.
+
+    - $X_j$: 활성값 행렬의 $j$ 번째 열(입력 채널 $j$)입니다. $W_j$: 가중치 행렬의 $j$ 번째 행입니다.
+    - $\operatorname{diag}(s)$: 대각선에 $s_1, s_2, \ldots$ 를 둔 대각 행렬입니다.
+    - $\max(|X_j|)$, $\max(|W_j|)$: 채널 $j$ 에서 크기가 가장 큰 원소입니다. 양자화 스케일을 정하는 값입니다.
+
+    **단계별 전개**:
+
+    1. 변환한 두 행렬을 곱합니다. 가운데의 $\operatorname{diag}(s)^{-1}\operatorname{diag}(s)$ 가 단위 행렬이 됩니다.
+
+    $$
+    \hat{X}\hat{W} = X\operatorname{diag}(s)^{-1}\operatorname{diag}(s)\,W = XW
+    $$
+
+    2. 채널 $j$ 의 최댓값은 활성값 쪽에서 $s_j$ 로 나뉘고, 가중치 쪽에서 $s_j$ 배가 됩니다.
+
+    $$
+    \max(|\hat{X}_j|) = \frac{\max(|X_j|)}{s_j},\qquad \max(|\hat{W}_j|) = s_j\cdot\max(|W_j|)
+    $$
+
+    3. $\alpha = 0.5$ 이면 $s_j = \sqrt{\max(|X_j|)/\max(|W_j|)}$ 입니다. 2단계 식에 넣으면 두 최댓값이 같아집니다.
+
+    $$
+    \max(|\hat{X}_j|) = \max(|\hat{W}_j|) = \sqrt{\max(|X_j|)\cdot\max(|W_j|)}
+    $$
+
+    4. 이상치 채널을 $\max(|X_j|) = 16$, $\max(|W_j|) = 0.25$ 로 두고 계산합니다. 64배 차이 나던 두 범위가 모두 2가 됩니다.
+
+    $$
+    s_j = \frac{\sqrt{16}}{\sqrt{0.25}} = 8,\qquad \max(|\hat{X}_j|) = \frac{16}{8} = 2,\qquad \max(|\hat{W}_j|) = 8 \times 0.25 = 2
+    $$
+
+    **직관**: 곱은 그대로 두고 크기만 한쪽에서 다른 쪽으로 옮깁니다. AWQ의 식 $(X \oslash s)(s \odot W)$ 도 같은 항등식을 씁니다.
+
+    - **관련 기초 문서**: [딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md), [노름과 거리 공간, 완비성](../../math/real-analysis/04-norms-metric-spaces.md)
 
 ### 배포 형식과 최신 하드웨어 저정밀도 (GGUF, FP8, MXFP4, NVFP4)
 

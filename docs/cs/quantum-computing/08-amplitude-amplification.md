@@ -40,9 +40,11 @@ $$
 그로버 반복자(Grover iterate) $G$ 는 두 반사 연산자의 곱입니다.
 
 1. **오라클 반사 $U_f$**: 정답 상태 $\lvert w \rangle$ 의 부호만 뒤집고 $\lvert \psi_{\text{bad}} \rangle$ 은 그대로 둡니다.
-   $$
-   U_f = I - 2\lvert w \rangle\langle w \rvert
-   $$
+
+    $$
+    U_f = I - 2\lvert w \rangle\langle w \rvert
+    $$
+
 2. **평균에 대한 반전 $U_{\psi^\perp}$**: 초기 상태 $\lvert \psi \rangle$ 는 그대로 두고 $\lvert \psi \rangle$ 와 직교하는 성분 $V_\psi^\perp$ 의 부호를 뒤집습니다. $U_{0^\perp}\lvert 0 \rangle = \lvert 0 \rangle$, $U_{0^\perp}\lvert x \rangle = -\lvert x \rangle$ ($x \neq 0$)일 때 $U_{\psi^\perp} = H^{\otimes n} U_{0^\perp} H^{\otimes n} = 2\lvert \psi \rangle\langle \psi \rvert - I$ 입니다.
 
 $U_{\psi^\perp}$ 가 실제로 **진폭들의 평균에 대한 반전**임을 확인합니다(Exercise 8.1.4). 임의의 상태 $\lvert \varphi \rangle = \sum_x \alpha_x \lvert x \rangle$ 의 진폭 평균을 $\mu = \frac{1}{N}\sum_x \alpha_x$ 라 둡니다.
@@ -56,6 +58,45 @@ U_{\psi^\perp}\lvert \varphi \rangle
 $$
 
 각 진폭 $\alpha_x$ 가 평균 $\mu$ 를 기준으로 대칭 이동한 $\mu + (\mu - \alpha_x) = 2\mu - \alpha_x$ 로 바뀝니다. $U_f$ 가 정답 진폭을 음수로 만들어 평균 $\mu$ 를 살짝 끌어내린 뒤 $U_{\psi^\perp}$ 가 평균에 대칭 반전시키므로, 정답 진폭이 매 단계 약 $2/\sqrt{N}$ 씩 커집니다.
+
+??? note "수식 배경과 전개: $U_{\psi^\perp} = 2\lvert \psi \rangle\langle \psi \rvert - I$ 의 유도와 $N = 4$ 손계산"
+    **기호와 배경**: $U_{0^\perp}$ 는 $\lvert 0 \dots 0 \rangle$ 만 그대로 두고 나머지 기저 상태의 부호를 뒤집습니다. 양쪽에 $H^{\otimes n}$ 을 곱하면 기준 상태가 $\lvert \psi \rangle$ 로 바뀝니다.
+
+    - $\lvert \mathbf{0} \rangle = \lvert 0 \dots 0 \rangle$: 모든 큐비트가 $0$ 인 상태입니다. $H^{\otimes n}\lvert \mathbf{0} \rangle = \lvert \psi \rangle$ 입니다.
+    - $H^{\otimes n} H^{\otimes n} = I$: 아다마르 변환은 자기 자신의 역입니다.
+
+    **단계별 전개**:
+
+    1. $U_{0^\perp}$ 를 외적으로 씁니다. $\lvert \mathbf{0} \rangle$ 에는 $2 - 1 = +1$, 다른 기저 상태에는 $0 - 1 = -1$ 이 곱해집니다.
+
+    $$
+    U_{0^\perp} = 2\lvert \mathbf{0} \rangle\langle \mathbf{0} \rvert - I
+    $$
+
+    2. 양쪽에 $H^{\otimes n}$ 을 곱합니다. $\langle \mathbf{0} \rvert H^{\otimes n} = \langle \psi \rvert$ 입니다.
+
+    $$
+    H^{\otimes n}\left(2\lvert \mathbf{0} \rangle\langle \mathbf{0} \rvert - I\right)H^{\otimes n}
+    = 2\lvert \psi \rangle\langle \psi \rvert - H^{\otimes n} H^{\otimes n} = 2\lvert \psi \rangle\langle \psi \rvert - I
+    $$
+
+    3. $N = 4$ 에서 정답이 하나일 때를 따라갑니다. 처음에는 네 진폭이 모두 $\frac{1}{2}$ 입니다. $U_f$ 가 정답 진폭만 $-\frac{1}{2}$ 로 뒤집습니다.
+
+    $$
+    \mu = \frac{1}{4}\left(\frac{1}{2} + \frac{1}{2} + \frac{1}{2} - \frac{1}{2}\right) = \frac{1}{4}
+    $$
+
+    4. 각 진폭을 $2\mu - \alpha_x$ 로 바꿉니다.
+
+    $$
+    \text{오답: } 2 \cdot \frac{1}{4} - \frac{1}{2} = 0, \qquad \text{정답: } 2 \cdot \frac{1}{4} - \left(-\frac{1}{2}\right) = 1
+    $$
+
+    5. 오답 진폭이 모두 $0$ 이 되고 정답 진폭이 $1$ 이 됩니다. 반복 한 번으로 성공 확률이 $1$ 입니다.
+
+    **직관**: 평균보다 아래에 있는 진폭은 평균 위로 올라가고, 평균 근처의 진폭은 거의 그대로 남습니다. 정답만 음수로 내려가 있으므로 정답만 크게 올라갑니다.
+
+    - **관련 기초 문서**: [직교성](../../math/linear-algebra/03-orthogonality.md), [기댓값](../../math/probability/03-expectation.md)
 
 <figure markdown>
 ![N=8에서 그로버 반복 1회 동안의 진폭 변화](images/08-grover-inversion.png)
@@ -106,6 +147,46 @@ $$
 $$
 G^k\lvert \psi \rangle = \sin((2k+1)\theta)\lvert w \rangle + \cos((2k+1)\theta)\lvert \psi_{\text{bad}} \rangle
 $$
+
+??? note "수식 배경과 전개: 마지막 기저 변환 단계와 $2 \times 2$ 행렬로 보는 두 반사의 곱"
+    **기호와 배경**: 본문은 $\lvert \psi \rangle, \lvert \bar{\psi} \rangle$ 를 다시 $\lvert w \rangle, \lvert \psi_{\text{bad}} \rangle$ 로 푸는 단계를 말로만 적었습니다. 이 단계를 전개하고, 같은 결과를 행렬 곱으로 다시 확인합니다.
+
+    - $a = (2k+2)\theta$: $G\lvert \psi_k \rangle = \cos a\,\lvert \psi \rangle + \sin a\,\lvert \bar{\psi} \rangle$ 의 각도입니다.
+    - 덧셈정리: $\sin(a + \theta) = \sin a\cos\theta + \cos a\sin\theta$, $\cos(a + \theta) = \cos a\cos\theta - \sin a\sin\theta$ 입니다.
+
+    **단계별 전개**:
+
+    1. $\lvert \psi \rangle$ 와 $\lvert \bar{\psi} \rangle$ 의 정의를 대입하고 $\lvert w \rangle$ 와 $\lvert \psi_{\text{bad}} \rangle$ 별로 모읍니다.
+
+    $$
+    \cos a\,\lvert \psi \rangle + \sin a\,\lvert \bar{\psi} \rangle
+    = \left(\cos a\sin\theta + \sin a\cos\theta\right)\lvert w \rangle + \left(\cos a\cos\theta - \sin a\sin\theta\right)\lvert \psi_{\text{bad}} \rangle
+    $$
+
+    2. 덧셈정리로 묶습니다. $a + \theta = (2k+3)\theta = (2(k+1)+1)\theta$ 이므로 $k+1$ 번째 식이 됩니다.
+
+    $$
+    G\lvert \psi_k \rangle = \sin((2k+3)\theta)\,\lvert w \rangle + \cos((2k+3)\theta)\,\lvert \psi_{\text{bad}} \rangle = \lvert \psi_{k+1} \rangle
+    $$
+
+    3. 같은 내용을 행렬로 씁니다. 기저 순서를 $\{\lvert \psi_{\text{bad}} \rangle, \lvert w \rangle\}$ 로 잡으면 $\lvert \psi \rangle = \begin{pmatrix} \cos\theta \\ \sin\theta \end{pmatrix}$ 이고 $U_f$ 는 둘째 성분의 부호를 뒤집습니다.
+
+    $$
+    U_f = \begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}, \qquad
+    U_{\psi^\perp} = 2\lvert \psi \rangle\langle \psi \rvert - I
+    = \begin{pmatrix} 2\cos^2\theta - 1 & 2\sin\theta\cos\theta \\ 2\sin\theta\cos\theta & 2\sin^2\theta - 1 \end{pmatrix}
+    = \begin{pmatrix} \cos 2\theta & \sin 2\theta \\ \sin 2\theta & -\cos 2\theta \end{pmatrix}
+    $$
+
+    4. 두 행렬을 곱합니다. $U_f$ 를 오른쪽에 곱하면 둘째 열의 부호가 바뀝니다. 결과는 각도 $2\theta$ 의 회전 행렬입니다.
+
+    $$
+    G = U_{\psi^\perp} U_f = \begin{pmatrix} \cos 2\theta & -\sin 2\theta \\ \sin 2\theta & \cos 2\theta \end{pmatrix}
+    $$
+
+    **직관**: 반사 하나는 방향을 뒤집지만 반사 두 개를 이으면 회전이 됩니다. 회전각은 두 반사 축 사이 각도 $\theta$ 의 두 배입니다.
+
+    - **관련 기초 문서**: [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md), [직교성](../../math/linear-algebra/03-orthogonality.md)
 
 <figure markdown>
 ![2차원 평면에서 두 반사가 2theta 회전을 만드는 기하 도해](images/08-grover-2d-rotation.png)
@@ -176,6 +257,45 @@ $$
 \lvert \psi \rangle = \frac{e^{i\theta}}{\sqrt{2}}\lvert \psi_+ \rangle + \frac{e^{-i\theta}}{\sqrt{2}}\lvert \psi_- \rangle
 $$
 
+??? note "수식 배경과 전개: 회전 행렬의 고유값 $e^{\pm 2i\theta}$ 과 초기 상태의 고유상태 분해"
+    **기호와 배경**: 본문은 고유벡터를 주고 곱해서 확인했습니다. 여기서는 특성 방정식에서 고유값을 직접 구하고, 초기 상태의 분해식을 대입해 검증합니다.
+
+    - $\det(Q - \lambda I) = 0$: 고유값 $\lambda$ 를 정하는 특성 방정식입니다.
+    - $e^{i\theta} - e^{-i\theta} = 2i\sin\theta$, $e^{i\theta} + e^{-i\theta} = 2\cos\theta$: 오일러 공식에서 나오는 두 식입니다.
+
+    **단계별 전개**:
+
+    1. 특성 방정식을 씁니다. $\cos^2 2\theta + \sin^2 2\theta = 1$ 입니다.
+
+    $$
+    (\cos 2\theta - \lambda)^2 + \sin^2 2\theta = \lambda^2 - 2\cos 2\theta\,\lambda + 1 = 0
+    $$
+
+    2. 근의 공식을 씁니다. 근호 안이 $\cos^2 2\theta - 1 = -\sin^2 2\theta$ 로 음수이므로 고유값은 복소수입니다.
+
+    $$
+    \lambda = \cos 2\theta \pm \sqrt{\cos^2 2\theta - 1} = \cos 2\theta \pm i\sin 2\theta = e^{\pm 2i\theta}
+    $$
+
+    3. 초기 상태의 분해식 우변에 $\lvert \psi_\pm \rangle = \frac{1}{\sqrt{2}}\left(\lvert \psi_{\text{bad}} \rangle \mp i\lvert \psi_{\text{good}} \rangle\right)$ 를 대입합니다.
+
+    $$
+    \frac{e^{i\theta}}{\sqrt{2}}\lvert \psi_+ \rangle + \frac{e^{-i\theta}}{\sqrt{2}}\lvert \psi_- \rangle
+    = \frac{e^{i\theta} + e^{-i\theta}}{2}\lvert \psi_{\text{bad}} \rangle + \frac{-i\left(e^{i\theta} - e^{-i\theta}\right)}{2}\lvert \psi_{\text{good}} \rangle
+    $$
+
+    4. 두 계수를 계산합니다. $-i \cdot 2i\sin\theta = 2\sin\theta$ 입니다.
+
+    $$
+    \frac{e^{i\theta} + e^{-i\theta}}{2} = \cos\theta, \qquad \frac{-i \cdot 2i\sin\theta}{2} = \sin\theta
+    $$
+
+    5. 따라서 우변은 $\cos\theta\,\lvert \psi_{\text{bad}} \rangle + \sin\theta\,\lvert \psi_{\text{good}} \rangle = \lvert \psi \rangle$ 입니다. 두 계수의 크기는 모두 $\frac{1}{\sqrt{2}}$ 입니다.
+
+    **직관**: 실수 평면의 회전은 실수 고유벡터가 없습니다. 복소수로 넓히면 고유값이 $e^{\pm 2i\theta}$ 가 되고, 위상 추정으로 각도 $2\theta$ 를 읽을 수 있습니다.
+
+    - **관련 기초 문서**: [고유값과 고유벡터](../../math/linear-algebra/05-eigenvalues.md), [복소수, 오일러 공식과 회전 행렬](../../math/fourier-analysis/01-complex-rotation.md)
+
 따라서 7장의 **고유값 추정(QPE)** 회로에서 유니터리 $U$ 자리에 $Q$ 를 넣고, 둘째 레지스터를 $\lvert \psi \rangle = \mathcal{A}\lvert 0 \dots 0 \rangle$ 로 두며, 첫째 제어 레지스터 크기를 $M = 2^m$ 으로 잡으면, 측정 정수 $y \in \{0, \dots, M-1\}$ 가 $\frac{2\theta}{2\pi} = \frac{\theta}{\pi}$ 또는 $1 - \frac{\theta}{\pi}$ 를 근사합니다. 두 경우 모두 $\sin^2(\pi y / M)$ 값이 같으므로 추정치 $\tilde{p} = \sin^2(\pi y / M)$ 을 출력합니다.
 
 <figure markdown>
@@ -195,6 +315,45 @@ $$
 
 - **양자 계수** ($\mathcal{A} = H^{\otimes n}$, $p = t/N$): $M = \lceil \sqrt{N} \rceil$ 번만 쿼리하면 오차 $O(\sqrt{t})$ 이내로 해의 개수 $t$ 를 추정합니다(**Corollary 8.3.2**). 정확한 $t$ 를 확률 $\ge 2/3$ 로 구하려면 $O(\sqrt{(t+1)(N-t+1)})$ 번의 쿼리가 듭니다(**Theorem 8.3.4**).
 - **함수 평균 계산** (Example 8.3.5): $g: \{0,1\}^n \to [0, 1)$ 의 평균 $\frac{1}{2^n}\sum_x g(x)$ 는 보조 큐비트 회전 $\lvert x \rangle(\sqrt{1-g(x)}\lvert 0 \rangle + \sqrt{g(x)}\lvert 1 \rangle)$ 에 QAE 를 걸어 고전 몬테카를로($O(1/\varepsilon^2)$ 표본) 대비 이차 가속된 $O(1/\varepsilon)$ 쿼리로 추정합니다.
+
+??? note "수식 배경과 전개: 몬테카를로의 $O(1/\varepsilon^2)$ 와 진폭 추정의 $O(1/\varepsilon)$ 비교"
+    **기호와 배경**: 두 방법 모두 확률 $p$ 를 오차 $\varepsilon$ 이내로 추정합니다. 필요한 호출 횟수가 $\varepsilon$ 에 어떻게 의존하는지 비교합니다.
+
+    - $n$: 고전 몬테카를로의 표본 수입니다. 표본마다 성공이면 $1$, 실패면 $0$ 을 기록합니다.
+    - $M$: 진폭 추정에서 $Q$ 를 호출하는 횟수입니다.
+    - $\sqrt{p(1-p)} \le \frac{1}{2}$: $p(1-p)$ 는 $p = \frac{1}{2}$ 에서 최댓값 $\frac{1}{4}$ 을 가집니다.
+
+    **단계별 전개**:
+
+    1. 고전 추정값은 표본 평균 $\hat{p}$ 입니다. 독립 표본 $n$ 개를 평균하면 분산이 $\frac{1}{n}$ 배가 됩니다.
+
+    $$
+    \mathrm{Var}(\hat{p}) = \frac{p(1-p)}{n}, \qquad \text{표준편차} = \sqrt{\frac{p(1-p)}{n}} \le \frac{1}{2\sqrt{n}}
+    $$
+
+    2. 표준편차를 $\varepsilon$ 이하로 만들려면 표본 수가 $\varepsilon$ 의 제곱에 반비례해야 합니다.
+
+    $$
+    \frac{1}{2\sqrt{n}} \le \varepsilon \implies n \ge \frac{1}{4\varepsilon^2}
+    $$
+
+    3. 진폭 추정의 오차 한계에 $k = 1$ 과 $\sqrt{p(1-p)} \le \frac{1}{2}$ 을 넣습니다.
+
+    $$
+    \lvert \tilde{p} - p \rvert \le \frac{2\pi \cdot \frac{1}{2}}{M} + \frac{\pi^2}{M^2} = \frac{\pi}{M} + \frac{\pi^2}{M^2}
+    $$
+
+    4. $M \ge \frac{2\pi}{\varepsilon}$ 로 잡습니다. 첫째 항은 $\frac{\varepsilon}{2}$ 이하이고, 둘째 항은 $\frac{\varepsilon^2}{4}$ 이하입니다. $\varepsilon \le 1$ 이면 $\frac{\varepsilon^2}{4} \le \frac{\varepsilon}{2}$ 입니다.
+
+    $$
+    \lvert \tilde{p} - p \rvert \le \frac{\varepsilon}{2} + \frac{\varepsilon^2}{4} \le \varepsilon
+    $$
+
+    5. $\varepsilon = 0.01$ 이면 고전 표본은 $n \ge 2500$ 개가 필요합니다. 진폭 추정은 $M \ge 629$ 번이면 됩니다. $\varepsilon$ 을 $10$ 배 줄이면 고전은 $100$ 배, 양자는 $10$ 배 늘어납니다.
+
+    **직관**: 고전 표본 평균의 오차는 $\frac{1}{\sqrt{n}}$ 로 줄어듭니다. 진폭 추정은 위상 추정으로 각도를 직접 읽으므로 오차가 $\frac{1}{M}$ 로 줄어듭니다.
+
+    - **관련 기초 문서**: [표본 분포와 극한](../../math/probability/04-sampling-limits.md), [기댓값](../../math/probability/03-expectation.md)
 
 ## 4. 해의 개수를 모를 때의 탐색 (8.4절)
 
