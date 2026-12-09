@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 520" width="1080" height="520">
+  <defs>
+    <marker id="arr-s" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#475569"/>
+    </marker>
+    <style>
+      .f { font-family: Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="520" fill="#ffffff"/>
+
+  <!-- Left Panel: Server -> Client Primitives -->
+  <rect x="24" y="20" width="504" height="368" rx="12" fill="#F8FAFC" stroke="#1565C0" stroke-width="1.6"/>
+  <path d="M 24 32 Q 24 20 36 20 L 516 20 Q 528 20 528 32 L 528 64 L 24 64 Z" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.6"/>
+  <text x="276" y="48" text-anchor="middle" class="f" font-size="15" font-weight="700" fill="#1565C0">Server → Client 제공 프리미티브 (3종)</text>
+
+  <rect x="44" y="82" width="464" height="88" rx="8" fill="#ffffff" stroke="#1565C0" stroke-width="1.3"/>
+  <rect x="60" y="96" width="116" height="28" rx="6" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.2"/>
+  <text x="118" y="115" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1565C0">Resources</text>
+  <text x="190" y="115" class="f" font-size="12" font-weight="600" fill="#475569">resources/list · resources/read</text>
+  <text x="60" y="148" class="f" font-size="12.5" fill="#1E293B">모델이 참조할 파일, DB 스키마, 로그 등 <tspan font-weight="700">읽기 전용 문맥</tspan> 제공</text>
+
+  <rect x="44" y="182" width="464" height="88" rx="8" fill="#ffffff" stroke="#2E7D32" stroke-width="1.4"/>
+  <rect x="60" y="196" width="116" height="28" rx="6" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.2"/>
+  <text x="118" y="215" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">Tools</text>
+  <text x="190" y="215" class="f" font-size="12" font-weight="600" fill="#475569">tools/list · tools/call</text>
+  <text x="60" y="248" class="f" font-size="12.5" fill="#1E293B">API 호출, SQL 질의, 계산 등 <tspan font-weight="700" fill="#2E7D32">실행 가능한 동작</tspan>을 JSON Schema로 노출</text>
+
+  <rect x="44" y="282" width="464" height="88" rx="8" fill="#ffffff" stroke="#6A1B9A" stroke-width="1.3"/>
+  <rect x="60" y="296" width="116" height="28" rx="6" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.2"/>
+  <text x="118" y="315" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#6A1B9A">Prompts</text>
+  <text x="190" y="315" class="f" font-size="12" font-weight="600" fill="#475569">prompts/list · prompts/get</text>
+  <text x="60" y="348" class="f" font-size="12.5" fill="#1E293B">사용자가 슬래시 명령 등으로 불러 쓰는 <tspan font-weight="700">재사용 프롬프트 템플릿</tspan></text>
+
+  <!-- Right Panel: Client -> Server Reverse Primitives -->
+  <rect x="552" y="20" width="504" height="368" rx="12" fill="#F8FAFC" stroke="#D84315" stroke-width="1.6"/>
+  <path d="M 552 32 Q 552 20 564 20 L 1044 20 Q 1056 20 1056 32 L 1056 64 L 552 64 Z" fill="#FFF3E0" stroke="#D84315" stroke-width="1.6"/>
+  <text x="804" y="48" text-anchor="middle" class="f" font-size="15" font-weight="700" fill="#D84315">Client → Server 역방향 프리미티브 (2025 사양)</text>
+
+  <rect x="572" y="82" width="464" height="88" rx="8" fill="#ffffff" stroke="#D84315" stroke-width="1.3"/>
+  <rect x="588" y="96" width="116" height="28" rx="6" fill="#FFF3E0" stroke="#D84315" stroke-width="1.2"/>
+  <text x="646" y="115" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#D84315">Sampling</text>
+  <text x="718" y="115" class="f" font-size="12" font-weight="600" fill="#475569">서버의 LLM 생성 요청 → Host 응답</text>
+  <text x="588" y="148" class="f" font-size="12.5" fill="#1E293B">서버가 자체 LLM 키를 품지 않고 <tspan font-weight="700">Host의 모델 추론</tspan>을 역으로 빌려 씀</text>
+
+  <rect x="572" y="182" width="464" height="88" rx="8" fill="#ffffff" stroke="#64748B" stroke-width="1.3"/>
+  <rect x="588" y="196" width="116" height="28" rx="6" fill="#F1F5F9" stroke="#64748B" stroke-width="1.2"/>
+  <text x="646" y="215" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">Roots</text>
+  <text x="718" y="215" class="f" font-size="12" font-weight="600" fill="#475569">허용 URI · 작업 디렉터리 경계</text>
+  <text x="588" y="248" class="f" font-size="12.5" fill="#1E293B">서버가 접근할 수 있는 <tspan font-weight="700">파일시스템·경로 범위</tspan>를 클라이언트가 제한</text>
+
+  <rect x="572" y="282" width="464" height="88" rx="8" fill="#ffffff" stroke="#C62828" stroke-width="1.3"/>
+  <rect x="588" y="296" width="116" height="28" rx="6" fill="#FEF0EC" stroke="#C62828" stroke-width="1.2"/>
+  <text x="646" y="315" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#C62828">Elicitation</text>
+  <text x="718" y="315" class="f" font-size="12" font-weight="600" fill="#475569">Form(JSON Schema) / URL 모드</text>
+  <text x="588" y="348" class="f" font-size="12.5" fill="#1E293B">실행 중 <tspan font-weight="700">추가 사용자 입력·외부 OAuth 승인</tspan>을 안전하게 분리 요청</text>
+
+  <!-- Bottom Lifecycle Strip -->
+  <rect x="24" y="406" width="1032" height="94" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.4"/>
+  <text x="540" y="430" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#1E293B">세션 수명 주기 (JSON-RPC 2.0)</text>
+
+  <rect x="48" y="446" width="214" height="40" rx="8" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.3"/>
+  <text x="155" y="471" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#1565C0">① initialize (능력 협상)</text>
+  <line x1="264" y1="466" x2="298" y2="466" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-s)"/>
+
+  <rect x="304" y="446" width="214" height="40" rx="8" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.3"/>
+  <text x="411" y="471" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#1565C0">② notifications/initialized</text>
+  <line x1="520" y1="466" x2="554" y2="466" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-s)"/>
+
+  <rect x="560" y="446" width="214" height="40" rx="8" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.3"/>
+  <text x="667" y="471" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#2E7D32">③ tools/list (스키마 수집)</text>
+  <line x1="776" y1="466" x2="810" y2="466" stroke="#475569" stroke-width="1.6" marker-end="url(#arr-s)"/>
+
+  <rect x="816" y="446" width="216" height="40" rx="8" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.3"/>
+  <text x="924" y="471" text-anchor="middle" class="f" font-size="12" font-weight="700" fill="#6A1B9A">④ tools/call (승인 후 실행)</text>
+</svg>

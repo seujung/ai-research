@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 580" width="1080" height="580">
+  <defs>
+    <marker id="arr-b2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#1565C0"/>
+    </marker>
+    <marker id="arr-g2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="#2E7D32"/>
+    </marker>
+    <style>
+      .f { font-family: Inter, Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', -apple-system, sans-serif; }
+    </style>
+  </defs>
+
+  <rect width="1080" height="580" fill="#ffffff"/>
+
+  <!-- Left Column: MCP Host -->
+  <rect x="24" y="20" width="286" height="476" rx="12" fill="#F8FAFC" stroke="#1565C0" stroke-width="1.6"/>
+  <path d="M 24 32 Q 24 20 36 20 L 298 20 Q 310 20 310 32 L 310 64 L 24 64 Z" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.6"/>
+  <text x="167" y="48" text-anchor="middle" class="f" font-size="14.5" font-weight="700" fill="#1565C0">MCP Host (Claude · Cursor)</text>
+
+  <rect x="42" y="82" width="250" height="86" rx="8" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="167" y="108" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#1E293B">사용자 질의 &amp; LLM 추론</text>
+  <text x="167" y="130" text-anchor="middle" class="f" font-size="11.5" fill="#475569">"2024년 6월 기준 비거주자</text>
+  <text x="167" y="148" text-anchor="middle" class="f" font-size="11.5" fill="#475569">배당 원천징수 세율·예규 확인"</text>
+
+  <rect x="42" y="186" width="250" height="128" rx="8" fill="#EEF5FF" stroke="#1565C0" stroke-width="1.3"/>
+  <text x="167" y="212" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1565C0">.mcp.json 로컬 실행 설정</text>
+  <text x="58" y="236" class="f" font-size="11.5" font-weight="600" fill="#1E293B">command: uvx korean-tax-mcp</text>
+  <text x="58" y="258" class="f" font-size="11.5" fill="#475569">env (로컬 프로세스만 주입):</text>
+  <text x="58" y="278" class="f" font-size="11.5" font-weight="600" fill="#2E7D32">• LAW_OC (법제처 키, 선택)</text>
+  <text x="58" y="298" class="f" font-size="11.5" font-weight="600" fill="#6A1B9A">• UPSTAGE_API_KEY (선택)</text>
+
+  <rect x="42" y="332" width="250" height="146" rx="8" fill="#ffffff" stroke="#64748B" stroke-width="1.2"/>
+  <text x="167" y="358" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#1E293B">Client 세션 동작 순서</text>
+  <text x="58" y="384" class="f" font-size="11.5" fill="#475569">1. initialize 로 도구 목록 수신</text>
+  <text x="58" y="406" class="f" font-size="11.5" fill="#475569">2. LLM이 시점·예규 도구 선택</text>
+  <text x="58" y="428" class="f" font-size="11.5" fill="#475569">3. tools/call 연속 호출</text>
+  <text x="58" y="450" class="f" font-size="11.5" fill="#475569">4. 발췌 원문·조문 종합 답변</text>
+
+  <!-- Arrow Host <-> Server -->
+  <line x1="312" y1="250" x2="354" y2="250" stroke="#1565C0" stroke-width="2.2" marker-end="url(#arr-b2)" marker-start="url(#arr-b2)"/>
+  <text x="333" y="236" text-anchor="middle" class="f" font-size="10.5" font-weight="700" fill="#1565C0">stdio</text>
+
+  <!-- Center Column: korean-tax-mcp Server -->
+  <rect x="358" y="20" width="364" height="476" rx="12" fill="#F8FAFC" stroke="#2E7D32" stroke-width="1.6"/>
+  <path d="M 358 32 Q 358 20 370 20 L 710 20 Q 722 20 722 32 L 722 64 L 358 64 Z" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.6"/>
+  <text x="540" y="48" text-anchor="middle" class="f" font-size="14.5" font-weight="700" fill="#2E7D32">MCP Server: korean-tax-mcp (읽기 전용)</text>
+
+  <!-- Tool Group 1 -->
+  <rect x="376" y="80" width="328" height="90" rx="8" fill="#ffffff" stroke="#2E7D32" stroke-width="1.3"/>
+  <text x="392" y="104" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">① 법령 · 시점(Point-in-Time) 조회</text>
+  <text x="392" y="126" class="f" font-size="11.5" font-weight="600" fill="#1E293B">find_article · law_article(as_of="YYYYMMDD")</text>
+  <text x="392" y="146" class="f" font-size="11.5" fill="#475569">research_issue (법률→시행령→시행규칙 3단 묶음)</text>
+
+  <!-- Tool Group 2 -->
+  <rect x="376" y="182" width="328" height="90" rx="8" fill="#ffffff" stroke="#1565C0" stroke-width="1.3"/>
+  <text x="392" y="206" class="f" font-size="12.5" font-weight="700" fill="#1565C0">② 국세청 예규 · 심판례 검색/전문 조회</text>
+  <text x="392" y="228" class="f" font-size="11.5" font-weight="600" fill="#1E293B">search_tax_rulings → get_tax_ruling (2단계)</text>
+  <text x="392" y="248" class="f" font-size="11.5" fill="#475569">search_tribunal_decisions · compare_outcomes</text>
+
+  <!-- Tool Group 3 -->
+  <rect x="376" y="284" width="328" height="90" rx="8" fill="#ffffff" stroke="#6A1B9A" stroke-width="1.3"/>
+  <text x="392" y="308" class="f" font-size="12.5" font-weight="700" fill="#6A1B9A">③ 국제조세 · 안내서 · 로컬 PDF</text>
+  <text x="392" y="330" class="f" font-size="11.5" font-weight="600" fill="#1E293B">tax_treaty (96개국 조약·제한세율)</text>
+  <text x="392" y="350" class="f" font-size="11.5" fill="#475569">search_nts_publications · search_local_documents</text>
+
+  <!-- Tool Group 4 -->
+  <rect x="376" y="386" width="328" height="92" rx="8" fill="#FFF3E0" stroke="#D84315" stroke-width="1.3"/>
+  <text x="392" y="410" class="f" font-size="12.5" font-weight="700" fill="#D84315">④ 사실관계 대조 &amp; 요약 모드 분기</text>
+  <text x="392" y="432" class="f" font-size="11.5" font-weight="600" fill="#1E293B">compare_with_case (지지 · 반대 · 구별 판정)</text>
+  <text x="392" y="452" class="f" font-size="11.5" fill="#475569">build_tax_memo (검토 메모 텍스트 생성)</text>
+
+  <!-- Arrow Server <-> Data Sources -->
+  <line x1="724" y1="200" x2="766" y2="200" stroke="#2E7D32" stroke-width="2.2" marker-end="url(#arr-g2)" marker-start="url(#arr-g2)"/>
+
+  <!-- Right Column: External Data Sources & Mode Branch -->
+  <rect x="770" y="20" width="286" height="476" rx="12" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <path d="M 770 32 Q 770 20 782 20 L 1044 20 Q 1056 20 1056 32 L 1056 64 L 770 64 Z" fill="#F1F5F9" stroke="#64748B" stroke-width="1.5"/>
+  <text x="913" y="48" text-anchor="middle" class="f" font-size="14.5" font-weight="700" fill="#1E293B">데이터 소스 및 모델 분기</text>
+
+  <rect x="788" y="82" width="250" height="176" rx="8" fill="#ffffff" stroke="#CBD5E1" stroke-width="1.3"/>
+  <text x="913" y="108" text-anchor="middle" class="f" font-size="13" font-weight="700" fill="#1E293B">공공 세법 · 판례 저장소</text>
+  <text x="804" y="136" class="f" font-size="11.5" fill="#475569">• 국가법령정보센터 API (law.go.kr)</text>
+  <text x="804" y="160" class="f" font-size="11.5" fill="#475569">• 국세청 예규 · 질의회신 · 기본통칙</text>
+  <text x="804" y="184" class="f" font-size="11.5" fill="#475569">• 조세심판원 · 법원 판례</text>
+  <text x="804" y="208" class="f" font-size="11.5" fill="#475569">• 96개국 조세조약 DB</text>
+  <text x="804" y="232" class="f" font-size="11.5" fill="#475569">• 사용자 로컬 PDF (OECD 지침 등)</text>
+
+  <!-- Solar vs host_ai Branch -->
+  <rect x="788" y="276" width="250" height="96" rx="8" fill="#F4ECFB" stroke="#6A1B9A" stroke-width="1.3"/>
+  <text x="913" y="300" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#6A1B9A">UPSTAGE_API_KEY 있음</text>
+  <text x="913" y="322" text-anchor="middle" class="f" font-size="11.5" fill="#1E293B">Upstage Solar 요약 · 번역 · 대조</text>
+  <text x="913" y="342" text-anchor="middle" class="f" font-size="11" fill="#475569">(망분리 시 사내 SOLAR_BASE_URL 연동)</text>
+
+  <rect x="788" y="384" width="250" height="94" rx="8" fill="#EAF7EE" stroke="#2E7D32" stroke-width="1.4"/>
+  <text x="913" y="408" text-anchor="middle" class="f" font-size="12.5" font-weight="700" fill="#2E7D32">키 없음 → host_ai 모드</text>
+  <text x="913" y="430" text-anchor="middle" class="f" font-size="11.5" fill="#1E293B">원문 발췌만 Host LLM에 반환</text>
+  <text x="913" y="450" text-anchor="middle" class="f" font-size="11" fill="#2E7D32">외부 LLM API 호출 없이 직접 판정</text>
+
+  <!-- Footer Note -->
+  <rect x="24" y="512" width="1032" height="46" rx="10" fill="#F8FAFC" stroke="#64748B" stroke-width="1.3"/>
+  <text x="540" y="540" text-anchor="middle" class="f" font-size="12.5" font-weight="600" fill="#1E293B">역할 분리: 세액 계산 · 세무조정 · 법정서식 엑셀 생성은 짝 MCP 서버(korean-tax-calc-mcp)로 분리해 모듈화</text>
+</svg>
