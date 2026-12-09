@@ -46,6 +46,27 @@ $$
 
 목표는 $J(\theta) = \mathbb{E}_{x}\, \mathbb{E}_{y \sim \pi_\theta(\cdot \mid x)}[r(x, y)]$ 입니다. 0/1 보상이면 $J$ 는 평균 정답률입니다.
 
+??? note "수식 배경과 전개: 왜 확률의 곱이 로그 미분에서 덧셈이 되는가?"
+    언어 모델은 한 번에 응답 $y = (y_1, y_2, \ldots, y_{|y|})$ 전체를 내놓지 않고, 앞선 토큰 $y_{<t}$ 를 보고 다음 토큰 $y_t$ 를 하나씩 뽑습니다. 조건부 확률의 연쇄 법칙(chain rule)에 따라 전체 응답의 확률은 각 토큰 확률의 곱입니다.
+
+    $$
+    \pi_\theta(y \mid x) = \pi_\theta(y_1 \mid x)\,\pi_\theta(y_2 \mid x, y_1)\cdots \pi_\theta(y_{|y|} \mid x, y_{<|y|}) = \prod_{t=1}^{|y|} \pi_\theta(y_t \mid x, y_{<t})
+    $$
+
+    곱을 그대로 파라미터 $\theta$ 로 미분하면 곱의 미분법 때문에 항이 $|y|$ 개로 불어나 다루기 어렵습니다. 양변에 자연로그($\log$)를 취하면 곱셈이 덧셈으로 바뀝니다.
+
+    $$
+    \log \pi_\theta(y \mid x) = \log \left(\prod_{t=1}^{|y|} \pi_\theta(y_t \mid x, y_{<t})\right) = \sum_{t=1}^{|y|} \log \pi_\theta(y_t \mid x, y_{<t})
+    $$
+
+    미분 연산자 $\nabla_\theta$ 는 덧셈에 대해 선형이므로 합 기호 안으로 바로 들어갑니다.
+
+    $$
+    \nabla_\theta \log \pi_\theta(y \mid x) = \sum_{t=1}^{|y|} \nabla_\theta \log \pi_\theta(y_t \mid x, y_{<t})
+    $$
+
+    또한 보상이 $r(x, y) \in \{0, 1\}$ 인 경우 기댓값은 정의상 $1 \cdot P(r=1) + 0 \cdot P(r=0) = P(\text{정답})$ 이므로, $J(\theta)$ 를 최대화하는 것은 곧 프롬프트 분포에 대한 평균 정답률을 높이는 것과 같습니다.
+
 ### 보상 모델이 필요 없는 이유
 
 [14장](14-preference-rlhf.md)의 RLHF는 사람의 선호로 학습한 신경망 보상 모델을 씁니다. 보상 모델은 근사이므로 정책이 그 약점을 찾아냅니다. DeepSeek-R1 논문은 신경망 보상 모델을 쓰지 않은 이유를 둘로 듭니다. 대규모 RL에서 보상 해킹이 생길 수 있다는 점과 보상 모델을 다시 학습하는 비용입니다. 규칙 기반 검증기는 정답 여부를 직접 확인합니다. 정책이 검증기를 속이기는 훨씬 어렵습니다. 학습할 보상 망도, 그 망을 담을 메모리도 필요 없습니다.
@@ -77,6 +98,29 @@ $$
 
 기준선 $b(x)$ 는 응답 $y$ 에 의존하지 않으면 기댓값을 바꾸지 않습니다. 근거는 $\sum_y \nabla \pi_\theta(y \mid x) = \nabla 1 = 0$ 입니다. 11장에서 본 것처럼 분산을 최소로 만드는 기준선은 상태 가치 $v_\pi(x)$ 에 가깝습니다. 여기서 $v_\pi(x)$ 는 그 프롬프트의 정답률 $p(x)$ 입니다.
 
+??? note "수식 배경과 전개: 로그 미분 트릭과 기준선을 빼도 기댓값이 같은 이유"
+    **1단계: REINFORCE 식이 나오는 과정(로그 미분 트릭).**
+    고정된 프롬프트 $x$ 에서 목표 함수는 $J(\theta) = \sum_y \pi_\theta(y \mid x)\, r(x, y)$ 입니다. 보상 $r(x, y)$ 는 $\theta$ 에 직접 의존하지 않으므로 $\theta$ 로 미분하면 다음과 같습니다.
+
+    $$
+    \nabla_\theta J(\theta) = \sum_y \nabla_\theta \pi_\theta(y \mid x)\, r(x, y)
+    $$
+
+    여기에 항등식 $\nabla_\theta \log \pi_\theta = \frac{\nabla_\theta \pi_\theta}{\pi_\theta}$, 즉 $\nabla_\theta \pi_\theta = \pi_\theta\, \nabla_\theta \log \pi_\theta$ 를 대입하면 확률 분포 $\pi_\theta$ 로 가중한 합이 되므로 기댓값 $\mathbb{E}_{y \sim \pi_\theta}$ 로 다시 쓸 수 있습니다.
+
+    $$
+    \nabla_\theta J(\theta) = \sum_y \pi_\theta(y \mid x)\, r(x, y)\, \nabla_\theta \log \pi_\theta(y \mid x) = \mathbb{E}_{y \sim \pi_\theta}\big[ r(x, y)\, \nabla_\theta \log \pi_\theta(y \mid x) \big]
+    $$
+
+    **2단계: 기준선 $b(x)$ 를 빼도 기댓값이 바뀌지 않는 이유.**
+    $r(x, y)$ 대신 $r(x, y) - b(x)$ 를 넣으면 추가되는 항의 기댓값은 다음과 같습니다. $b(x)$ 는 $y$ 에 무관하므로 합 밖으로 나옵니다.
+
+    $$
+    \mathbb{E}_{y \sim \pi_\theta}\big[ b(x)\, \nabla_\theta \log \pi_\theta(y \mid x) \big] = b(x) \sum_y \pi_\theta(y \mid x)\, \frac{\nabla_\theta \pi_\theta(y \mid x)}{\pi_\theta(y \mid x)} = b(x)\, \nabla_\theta \left( \sum_y \pi_\theta(y \mid x) \right) = b(x)\, \nabla_\theta (1) = 0
+    $$
+
+    따라서 기준선을 빼도 평균 방향(기댓값)은 전혀 달라지지 않습니다. 대신 $r(x, y) - b(x)$ 의 절댓값이 작아지므로 샘플을 뽑아 추정할 때의 분산이 크게 줄어듭니다. 0/1 보상에서 $b(x)$ 를 프롬프트의 평균 정답률 $p(x)$ 에 가깝게 두면 정답일 때는 양수($1-p$), 오답일 때는 음수($-p$) 신호를 균형 있게 줍니다.
+
 PPO는 이 값을 가치 망(크리틱)으로 배웁니다. LLM에서는 가치 망도 정책과 비슷한 크기의 모델입니다. 메모리와 계산이 두 배 가까이 듭니다. 게다가 보상이 마지막에 한 번만 나오면 중간 토큰의 가치를 배우기도 어렵습니다. 따라서 가치 망 없이 $p(x)$ 를 추정하는 방법이 필요합니다.
 
 ### RLOO: leave-one-out 기준선
@@ -104,6 +148,30 @@ r_i - \bar r = r_i - \frac{r_i}{G} - \frac{1}{G}\sum_{j \ne i} r_j = \frac{G-1}{
 $$
 
 그룹 평균 기준선은 RLOO에 상수 $(G-1)/G$ 를 곱한 값과 정확히 같습니다. 방향은 같고 크기만 줄어듭니다. 따라서 기댓값이 $(G-1)/G$ 배로 편향되지만, 스텝 크기를 조정하면 RLOO와 같습니다. GRPO는 여기에 표준편차 정규화를 더합니다.
+
+??? note "수식 배경과 전개: RLOO 비편향성과 그룹 평균 항등식 유도"
+    **1단계: RLOO가 비편향인 이유.**
+    $G$ 개의 응답 $y_{(1)}, \ldots, y_{(G)}$ 를 서로 독립으로 뽑았을 때, $i$ 번째 응답의 기준선 $b_i = \frac{1}{G-1}\sum_{j \ne i} R(y_{(j)})$ 는 오직 $y_{(i)}$ 가 아닌 다른 샘플들로만 계산됩니다. 따라서 확률 변수 $b_i$ 와 $y_{(i)}$ 는 통계적으로 독립이므로 곱의 기댓값을 기댓값의 곱으로 쪼갤 수 있습니다.
+
+    $$
+    \mathbb{E}\big[ b_i\, \nabla \log \pi(y_{(i)}) \big] = \mathbb{E}[b_i] \cdot \mathbb{E}\big[ \nabla \log \pi(y_{(i)}) \big] = \mathbb{E}[b_i] \cdot 0 = 0
+    $$
+
+    반면 기준선에 자기 자신의 보상 $R(y_{(i)})$ 이 들어가면 $b_i$ 와 $\nabla \log \pi(y_{(i)})$ 가 같은 샘플을 공유하므로 독립성이 깨집니다.
+
+    **2단계: 그룹 평균 항등식의 한 줄씩 전개.**
+    자기 보상까지 포함한 그룹 평균 $\bar r = \frac{1}{G}\sum_{j=1}^G r_j$ 를 빼면 $r_i$ 에서 자기 자신의 몫 $r_i / G$ 이 상쇄됩니다.
+
+    $$
+    \begin{aligned}
+    r_i - \bar r &= r_i - \frac{1}{G}\left( r_i + \sum_{j \ne i} r_j \right) \\
+    &= \left(1 - \frac{1}{G}\right) r_i - \frac{1}{G} \sum_{j \ne i} r_j \\
+    &= \frac{G - 1}{G}\, r_i - \frac{G - 1}{G} \cdot \frac{1}{G - 1} \sum_{j \ne i} r_j \\
+    &= \frac{G - 1}{G} \left( r_i - \frac{1}{G - 1} \sum_{j \ne i} r_j \right)
+    \end{aligned}
+    $$
+
+    괄호 안이 정확히 RLOO의 어드밴티지이므로, 그룹 평균을 뺀 값은 RLOO 추정량에 상수 $\frac{G-1}{G}$ 를 곱한 것과 대수적으로 완전히 같습니다.
 
 <figure class="arch-diagram" markdown>
 ![RLOO와 그룹 평균 기준선 비교](images/15-rloo-baseline.svg)
@@ -167,6 +235,28 @@ $$
 
 구성 요소는 넷입니다. 그룹 정규화 어드밴티지, 토큰 수준 비와 클립, 응답 길이로 나누는 평균 $1/|y_i|$, 기준 정책 $\pi_{ref}$ (보통 SFT 모델)에 대한 KL 벌점입니다. PPO는 KL 벌점을 보상에 섞습니다. GRPO는 손실에 직접 더합니다. 따라서 어드밴티지 계산이 KL과 분리됩니다.
 
+??? note "수식 배경과 전개: 중요도 샘플링 비와 PPO 클립의 작동 원리"
+    **1단계: 왜 확률 비 $w_{i,t}$ 를 곱하는가(중요도 샘플링).**
+    응답 $y$ 를 한 번 뽑아 놓고 파라미터 $\theta$ 를 여러 번 갱신하려면, 샘플을 뽑은 옛 정책 $\pi_{\theta_{old}}$ 의 분포를 현재 정책 $\pi_\theta$ 의 분포로 보정해야 합니다. 임의의 함수 $f(y)$ 에 대해 다음 항등식이 성립합니다.
+
+    $$
+    \mathbb{E}_{y \sim \pi_\theta}[f(y)] = \sum_y \pi_\theta(y) f(y) = \sum_y \pi_{\theta_{old}}(y) \frac{\pi_\theta(y)}{\pi_{\theta_{old}}(y)} f(y) = \mathbb{E}_{y \sim \pi_{\theta_{old}}}\left[ \frac{\pi_\theta(y)}{\pi_{\theta_{old}}(y)} f(y) \right]
+    $$
+
+    특히 갱신 첫 스텝($\theta = \theta_{old}$)에서는 비 $w = 1$ 이고, 미분하면 $\nabla_\theta w \big|_{\theta=\theta_{old}} = \frac{\nabla_\theta \pi_\theta}{\pi_{\theta_{old}}}\big|_{\theta=\theta_{old}} = \nabla_\theta \log \pi_\theta$ 가 되어 원래의 REINFORCE 그래디언트와 정확히 일치합니다.
+
+    **2단계: $\min\big(w A,\ \operatorname{clip}(w, 1-\varepsilon, 1+\varepsilon) A\big)$ 가 갱신을 막는 원리.**
+    이 식을 최대화할 때, 어드밴티지 $A$ 의 부호에 따라 두 가지 경우로 나뉩니다.
+
+    - **$A > 0$ (정답이라 확률을 높여야 할 때):** $w$ 를 키울수록 목적 값이 커집니다. 하지만 $w > 1 + \varepsilon$ 이 되는 순간 $\operatorname{clip}(w, 1-\varepsilon, 1+\varepsilon) = 1 + \varepsilon$ 이 되고, $(1+\varepsilon)A < wA$ 이므로 $\min$ 이 상수 $(1+\varepsilon)A$ 를 선택합니다. 상수의 미분은 $0$ 이므로 더 이상 확률을 키우지 않습니다.
+    - **$A < 0$ (오답이라 확률을 낮춰야 할 때):** $w$ 를 줄일수록 손실이 줄어 목적 값이 커집니다. 하지만 $w < 1 - \varepsilon$ 이 되는 순간 $\operatorname{clip}(w) = 1 - \varepsilon > w$ 이고, 여기에 음수 $A$ 를 곱하면 부등호가 뒤집혀 $(1-\varepsilon)A < wA$ 가 됩니다. 따라서 $\min$ 이 상수 $(1-\varepsilon)A$ 를 선택해 그래디언트가 $0$ 이 됩니다.
+
+    **3단계: GRPO 전체 식의 4단 구조 요약.**
+
+    $$
+    \mathcal{J}_{\text{GRPO}}(\theta) = \underbrace{\frac{1}{G}\sum_{i=1}^G}_{\text{그룹 평균}} \underbrace{\frac{1}{|y_i|}\sum_{t=1}^{|y_i|}}_{\text{응답 길이 평균}} \Big\{ \underbrace{\min\big[w_{i,t}\hat A_{i,t},\ \operatorname{clip}(\cdot)\hat A_{i,t}\big]}_{\text{클립된 대리 목적}} - \underbrace{\beta\,\mathbb{D}_{KL}[\pi_\theta\|\pi_{ref}]}_{\text{기준 정책 이탈 벌점}} \Big\}
+    $$
+
 DeepSeekMath의 RL 설정은 질문당 출력 64개, $\beta = 0.04$, 정책 학습률 $10^{-6}$, 최대 길이 1024입니다. DeepSeek-R1 논문은 같은 목적을 응답 단위 비 $\pi_\theta(o_i \mid q)/\pi_{\theta_{old}}(o_i \mid q)$ 로 적고 $1/|o_i|$ 를 쓰지 않았습니다. 구현이 토큰 수준인지는 논문에 적혀 있지 않습니다.
 
 ### KL 추정량 $k_3$
@@ -188,6 +278,40 @@ $$
 $k_1$ 도 비편향입니다. $k_3$ 은 $k_1$ 에 기댓값이 0인 $r - 1$ 을 더한 값입니다. $r - 1$ 은 $-\log r$ 과 음의 상관을 가지므로 분산이 줄어듭니다. 이것은 제어 변량(control variate)입니다.
 
 **음이 아님.** $\log r \le r - 1$ 이 모든 $r > 0$ 에서 성립하므로 $k_3 \ge 0$ 입니다. $k_1$ 은 샘플마다 음수가 될 수 있습니다.
+
+??? note "수식 배경과 전개: $k_3$ 의 비편향성·비음수성과 미분 시 방향이 뒤집히는 이유"
+    여기서 $r$ 은 보상이 아니라 기준 정책과 현재 정책의 **확률 비** $r = \frac{\pi_{ref}(y)}{\pi_\theta(y)}$ 입니다.
+
+    **1단계: 비편향성 유도.**
+    샘플 $y$ 는 현재 정책 $\pi_\theta$ 에서 뽑으므로 $r$ 의 기댓값은 $1$ 입니다.
+
+    $$
+    \mathbb{E}_{y \sim \pi_\theta}[r] = \sum_y \pi_\theta(y)\,\frac{\pi_{ref}(y)}{\pi_\theta(y)} = \sum_y \pi_{ref}(y) = 1
+    $$
+
+    또한 $-\log r = -\log\frac{\pi_{ref}}{\pi_\theta} = \log\frac{\pi_\theta}{\pi_{ref}}$ 이므로, $k_3 = r - \log r - 1$ 에 기댓값을 취하면 다음과 같이 참 KL 발산과 정확히 같아집니다.
+
+    $$
+    \mathbb{E}_{\pi_\theta}[k_3] = \mathbb{E}_{\pi_\theta}[r] - \mathbb{E}_{\pi_\theta}[\log r] - 1 = 1 + \mathbb{E}_{\pi_\theta}\left[\log \frac{\pi_\theta}{\pi_{ref}}\right] - 1 = \mathbb{D}_{KL}[\pi_\theta \| \pi_{ref}]
+    $$
+
+    **2단계: 왜 항상 $k_3 \ge 0$ 인가(비음수성).**
+    함수 $g(r) = r - 1 - \log r$ ($r > 0$) 를 미분하면 $g'(r) = 1 - \frac{1}{r}$ 입니다. $r < 1$ 에서 감소하고 $r > 1$ 에서 증가하므로 $r = 1$ 에서 최솟값 $g(1) = 1 - 1 - 0 = 0$ 을 가집니다. 따라서 모든 샘플에서 $k_3 \ge 0$ 이며 분산이 작습니다.
+
+    **3단계: $k_3$ 를 자동 미분하면 반대 방향 KL의 그래디언트가 나오는 이유.**
+    $r = \pi_{ref} \cdot \pi_\theta^{-1}$ 를 $\theta$ 로 미분하면(기준 정책 $\pi_{ref}$ 는 고정), $\nabla_\theta r = -\frac{\pi_{ref}}{\pi_\theta^2}\nabla_\theta \pi_\theta = -r\,\nabla_\theta \log \pi_\theta$ 입니다. 따라서 $k_3$ 의 미분은 다음과 같습니다.
+
+    $$
+    \nabla_\theta k_3 = \nabla_\theta r - \frac{\nabla_\theta r}{r} = (1 - r)\,\nabla_\theta \log \pi_\theta
+    $$
+
+    이제 양변에 $\pi_\theta$ 에 대한 기댓값을 취하면 $\pi_\theta \cdot \nabla_\theta \log \pi_\theta = \nabla_\theta \pi_\theta$ 이고 $\sum_y \nabla_\theta \pi_\theta = 0$ 이므로 다음을 얻습니다.
+
+    $$
+    \mathbb{E}_{\pi_\theta}\big[(1 - r)\,\nabla_\theta \log \pi_\theta\big] = \underbrace{\sum_y \nabla_\theta \pi_\theta(y)}_{= 0} - \sum_y \pi_{ref}(y)\,\nabla_\theta \log \pi_\theta(y) = \nabla_\theta \mathbb{D}_{KL}\big[\pi_{ref} \,\|\, \pi_\theta\big]
+    $$
+
+    즉, 기댓값($\mathbb{D}_{KL}[\pi_\theta \| \pi_{ref}]$)은 정방향 KL이지만, 샘플에 의존하는 추정식을 그대로 미분하면 역방향 KL($\mathbb{D}_{KL}[\pi_{ref} \| \pi_\theta]$)의 그래디언트가 나옵니다.
 
 정규 분포로 확인합니다. $\pi_\theta = \mathcal{N}(0, 1)$ 에서 샘플을 뽑고 $\pi_{ref} = \mathcal{N}(\mu, 1)$ 로 둡니다. 참 KL은 $\mu^2/2$ 입니다. 샘플 2,000,000개로 계산했습니다.
 
@@ -248,6 +372,27 @@ $G = 8$ 이면 정답률 10%인 문제의 그룹 43%가 버려집니다. 학습�
 
 오른쪽 그림에서 기대 갱신 크기는 $p = 0.05$ 에서 평균만 빼면 0.085, 표준편차로 나누면 0.239입니다. $p = 0.5$ 에서는 각각 0.438, 0.928입니다. 상대 가중치로 보면 $p = 0.05$ 인 문제가 GRPO에서 1.33배 더 큰 몫을 받습니다. 이것이 해로운지는 과제에 따라 다릅니다. 하지만 목적 함수 $J$ 의 그래디언트와는 다른 가중을 쓴다는 점은 분명합니다.
 
+??? note "수식 배경과 전개: 난이도 편향 배율 $1/\sqrt{q(1-q)}$ 유도"
+    그룹 크기 $G$ 중 정답이 $k$ 개, 오답이 $G - k$ 개이고 정답 비율을 $q = k / G$ 라고 합시다. 보상은 $1$ 또는 $0$ 뿐이므로 그룹 평균과 분산은 베르누이 분포와 같습니다.
+
+    $$
+    \bar r = q, \qquad \operatorname{Var}(r) = q(1 - q)^2 + (1 - q)(0 - q)^2 = q(1 - q)(1 - q + q) = q(1 - q)
+    $$
+
+    따라서 그룹 표준편차는 $\sigma = \sqrt{q(1 - q)}$ 입니다. 이제 평균만 뺐을 때 그룹 전체 어드밴티지의 절댓값 합을 구해 봅시다. 정답 $k$ 개는 $1 - q$, 오답 $G - k$ 개는 $q$ 만큼의 크기를 가집니다.
+
+    $$
+    \sum_{i=1}^G |r_i - \bar r| = k(1 - q) + (G - k)q = Gq(1 - q) + G(1 - q)q = 2Gq(1 - q)
+    $$
+
+    GRPO처럼 여기에 표준편차 $\sigma = \sqrt{q(1 - q)}$ 를 나누면 절댓값 합이 다음과 같이 바뀝니다.
+
+    $$
+    \sum_{i=1}^G \left| \frac{r_i - \bar r}{\sigma} \right| = \frac{2Gq(1 - q)}{\sqrt{q(1 - q)}} = 2G\sqrt{q(1 - q)}
+    $$
+
+    두 값의 비가 바로 $\frac{1}{\sqrt{q(1-q)}}$ 입니다. 이 배율은 $q = 1/2$ 일 때 $\frac{1}{\sqrt{0.25}} = 2.00$ 이지만, 극단적인 $q = 1/8$ 일 때는 $\frac{1}{\sqrt{7/64}} \approx 3.02$ 로 약 1.5배 더 커집니다. 즉, 표준편차로 나누는 연산이 문제 난이도($q$)에 따라 그래디언트 크기를 불균등하게 키웁니다.
+
 ### 길이 정규화의 응답 수준 편향
 
 GRPO는 응답 $i$ 의 토큰 손실을 $|y_i|$ 로 나눠 평균합니다. 같은 어드밴티지라도 짧은 응답의 토큰은 큰 가중치를, 긴 응답의 토큰은 작은 가중치를 받습니다. 결과는 비대칭입니다. 정답($A > 0$)이면 짧을수록 더 크게 강화합니다. 오답($A < 0$)이면 길수록 벌점이 희석됩니다. Liu et al.(2025)은 이것을 **응답 수준 길이 편향(response-level length bias)** 이라고 부릅니다. 정책은 틀릴 때 길게 말하는 쪽으로 움직입니다.
@@ -259,6 +404,33 @@ $$
 $$
 
 $n$ 은 기하 분포이고 $\mathbb{E}[n] = 1/\sigma$ 이므로 $\mathbb{E}[1 - n\sigma] = 0$ 입니다. 보상이 길이와 무관하면 길이를 바꿀 이유가 없습니다. 그런데 $1/|y|$ 를 곱하면 기댓값이 0이 아닙니다. $\sigma = 0.0474$ 에서 $\mathbb{E}[(1 - n\sigma)/(1+n)] = 0.067$ 입니다. 짧은 응답에서 $1 - n\sigma > 0$ 이고 가중치 $1/(1+n)$ 도 크기 때문입니다. 이 값에 어드밴티지가 곱해집니다. 오답이면 $b$ 가 내려가서 응답이 길어집니다. 정답이면 $b$ 가 올라가서 짧아집니다.
+
+??? note "수식 배경과 전개: 기하 분포 toy 모델의 미분과 길이 편향 유도"
+    **1단계: 로그 확률 $\log \pi(y)$ 와 멈춤 로짓 $b$ 에 대한 미분.**
+    답 토큰 $a$ 를 고른 뒤, $n-1$ 번은 멈추지 않고(확률 $1-\sigma$), $n$ 번째에 멈춰야(확률 $\sigma$) 길이가 $|y| = 1 + n$ 이 됩니다.
+
+    $$
+    \pi(y) = \pi(a)\,(1 - \sigma)^{n-1}\,\sigma \quad \Longrightarrow \quad \log \pi(y) = \log \pi(a) + (n - 1)\log(1 - \sigma) + \log \sigma
+    $$
+
+    여기서 $\sigma = \operatorname{sigmoid}(b) = \frac{1}{1 + e^{-b}}$ 의 도함수는 $\frac{d\sigma}{db} = \sigma(1 - \sigma)$ 입니다. 연쇄 법칙을 적용하면 두 로그 항의 미분이 깔끔하게 정리됩니다.
+
+    $$
+    \frac{\partial \log \sigma}{\partial b} = \frac{1}{\sigma} \cdot \sigma(1 - \sigma) = 1 - \sigma, \qquad \frac{\partial \log(1 - \sigma)}{\partial b} = \frac{-1}{1 - \sigma} \cdot \sigma(1 - \sigma) = -\sigma
+    $$
+
+    따라서 전체 미분은 다음과 같습니다. ($\pi(a)$ 는 $b$ 와 무관하므로 미분하면 $0$ 입니다.)
+
+    $$
+    \frac{\partial \log \pi(y)}{\partial b} = (n - 1)(-\sigma) + (1 - \sigma) = -n\sigma + \sigma + 1 - \sigma = 1 - n\sigma
+    $$
+
+    **2단계: 왜 $1/|y| = 1/(1+n)$ 를 곱하면 편향이 생기는가.**
+    기하 분포에서 평균 길이는 $\mathbb{E}[n] = 1/\sigma$ 이므로 원래 미분의 기댓값은 $\mathbb{E}[1 - n\sigma] = 1 - \sigma(1/\sigma) = 0$ 입니다. 즉, 보상이 길이에 무관하면 멈출 확률 $\sigma$ 를 바꿀 이유가 없습니다.
+    그러나 $1/(1+n)$ 을 곱하면 $n$ 이 작을 때($n < 1/\sigma$, 즉 $1 - n\sigma > 0$)는 큰 가중치 $1/(1+n)$ 이 곱해지고, $n$ 이 클 때($n > 1/\sigma$, 즉 $1 - n\sigma < 0$)는 작은 가중치가 곱해집니다. 양수 쪽이 크게 가중되므로 전체 기댓값 $\mathbb{E}\big[\frac{1 - n\sigma}{1 + n}\big] > 0$ 이 됩니다. 여기에 어드밴티지 $A$ 를 곱해 경사 상승을 하면:
+
+    - **정답 ($A > 0$):** $b$ 의 기대 갱신량이 양수 → 멈춤 확률 $\sigma$ 상승 → **응답이 짧아짐**
+    - **오답 ($A < 0$):** $b$ 의 기대 갱신량이 음수 → 멈춤 확률 $\sigma$ 하락 → **응답이 길어짐**
 
 **실험.** 답은 4개이고 0번이 정답입니다. 답 로짓은 $(-0.5, 0, 0, 0)$ 이라 처음 정답률은 0.168입니다. 멈춤 로짓은 정답 갈래와 오답 갈래에 하나씩 두고 모두 $-3$ 에서 시작합니다. 처음 기대 길이는 22.1토큰입니다. 최대 길이는 200토큰입니다. $G = 8$, 스텝 크기 0.5로 300번 갱신하고 30번 반복해 평균했습니다. 세 정규화를 비교합니다. GRPO는 $1/|y_i|$ 로, DAPO는 그룹의 전체 토큰 수 $\sum_j |y_j|$ 로, Dr. GRPO는 상수 20으로 나눕니다. Dr. GRPO는 표준편차로도 나누지 않습니다.
 
@@ -369,6 +541,25 @@ $$
 
 GSPO의 식은 $\nabla s_i = s_i \nabla \log s_i = s_i \cdot \frac{1}{|y_i|}\sum_t \nabla \log \pi_{i,t}$ 에서 바로 나옵니다. 차이는 토큰 가중치입니다. GRPO는 토큰마다 자기 비 $w_{i,t}$ 로 가중합니다. 이 값은 토큰마다 제각각 흔들립니다. GSPO는 한 응답의 모든 토큰에 같은 가중치 $s_i$ 를 줍니다. 논문은 이것이 GRPO의 불안정 요인을 없앤다고 말합니다.
 
+??? note "수식 배경과 전개: 기하 평균 $s_i$ 의 분산 감소와 GSPO 그래디언트 유도"
+    **1단계: 왜 단순 곱이 아니라 $1/|y_i|$ 제곱근(기하 평균)을 취하는가.**
+    로그 토큰 비 $\log w_{i,t}$ 가 위치마다 대략 분산 $\sigma^2$ 를 갖는다고 합시다.
+    단순 시퀀스 로그 비 $\sum_{t=1}^{|y_i|} \log w_{i,t}$ 는 독립적인 항 $|y_i|$ 개를 더하므로 분산이 $|y_i|\sigma^2$ 로 커지고, 표준편차는 $\sqrt{|y_i|}\sigma$ 에 비례해 폭발합니다.
+    반면 $|y_i|$ 로 나눈 평균 $\frac{1}{|y_i|}\sum_{t=1}^{|y_i|} \log w_{i,t}$ 를 쓰면 분산이 $\frac{|y_i|\sigma^2}{|y_i|^2} = \frac{\sigma^2}{|y_i|}$ 로 오히려 줄어들고, 표준편차는 $\frac{\sigma}{\sqrt{|y_i|}}$ 에 비례해 길이가 길수록 $1$ 근처로 안정됩니다.
+
+    **2단계: GSPO 그래디언트 $\nabla_\theta s_i$ 유도.**
+    지수 함수와 로그 함수의 미분 항등식 $\nabla_\theta f(\theta) = f(\theta)\,\nabla_\theta \log f(\theta)$ 를 $s_i(\theta)$ 에 적용합니다. 이때 분모의 옛 정책 $\pi_{\theta_{old}}$ 는 $\theta$ 에 의존하지 않는 상수이므로 미분하면 $0$ 으로 사라집니다.
+
+    $$
+    \begin{aligned}
+    \nabla_\theta s_i(\theta) &= s_i(\theta)\, \nabla_\theta \log s_i(\theta) \\
+    &= s_i(\theta)\, \nabla_\theta \left( \frac{1}{|y_i|} \sum_{t=1}^{|y_i|} \big(\log \pi_\theta(y_{i,t} \mid x, y_{i,<t}) - \log \pi_{\theta_{old}}(y_{i,t} \mid x, y_{i,<t})\big) \right) \\
+    &= s_i(\theta) \cdot \frac{1}{|y_i|} \sum_{t=1}^{|y_i|} \nabla_\theta \log \pi_\theta(y_{i,t} \mid x, y_{i,<t})
+    \end{aligned}
+    $$
+
+    이 결과에 $\frac{1}{G}\sum_{i=1}^G \hat A_i$ 를 곱하면, 스칼라 가중치 $s_i(\theta)$ 가 토큰 합 $\sum_t$ 바깥으로 빠져나옵니다. 즉, GRPO가 $\sum_t w_{i,t}\nabla \log \pi_{i,t}$ 로 토큰마다 다른 잡음 가중치를 곱하는 것과 달리, GSPO는 응답 내 모든 토큰이 동일한 시퀀스 가중치 $s_i(\theta)$ 를 공유합니다.
+
 <figure class="arch-diagram" markdown>
 ![GRPO의 토큰 수준 비와 GSPO의 시퀀스 수준 비 비교](images/15-gspo-sequence-ratio.svg)
 <figcaption markdown>
@@ -387,6 +578,23 @@ s_{i,t}(\theta) = \operatorname{sg}\big[s_i(\theta)\big] \cdot \frac{\pi_\theta(
 $$
 
 값으로는 $s_{i,t} = s_i$ 입니다. 둘째 인자는 값이 1이고 그래디언트만 $\nabla \log \pi_{i,t}$ 를 줍니다. 따라서 그래디언트는 $\frac{1}{G}\sum_i s_i \cdot \frac{1}{|y_i|}\sum_t \hat A_{i,t} \nabla \log \pi_{i,t}$ 가 됩니다. 모든 토큰의 어드밴티지가 같으면 GSPO와 수치적으로 같습니다. TRL은 GSPO의 시퀀스 수준 비를 `importance_sampling_level="sequence"` 옵션으로 제공합니다.
+
+??? note "수식 배경과 전개: 정지 그래디언트($\operatorname{sg}$) 트릭의 순전파와 역전파"
+    PyTorch의 `.detach()` 에 해당하는 정지 그래디언트 연산자 $\operatorname{sg}[z]$ 는 **순전파(값 계산)** 때는 $z$ 값을 그대로 내보내지만, **역전파(미분)** 때는 $\theta$ 와 무관한 상수처럼 취급되어 미분값이 $0$ 이 됩니다.
+
+    - **순전파(값 확인):** $\operatorname{sg}[\cdot]$ 를 벗기면 분자·분모의 $\pi_\theta$ 가 약분되어 시퀀스 비 $s_i$ 와 정확히 같습니다.
+
+    $$
+    s_{i,t}(\theta) = \operatorname{sg}[s_i(\theta)] \cdot \frac{\pi_\theta(y_{i,t} \mid x, y_{i,<t})}{\operatorname{sg}[\pi_\theta(y_{i,t} \mid x, y_{i,<t})]} = s_i(\theta) \cdot \frac{\pi_\theta(y_{i,t} \mid \cdot)}{\pi_\theta(y_{i,t} \mid \cdot)} = s_i(\theta)
+    $$
+
+    - **역전파(그래디언트 계산):** $\operatorname{sg}[s_i(\theta)]$ 와 분모 $\operatorname{sg}[\pi_\theta]$ 는 상수 취급되므로 분자의 $\pi_\theta(y_{i,t} \mid \cdot)$ 만 미분됩니다.
+
+    $$
+    \nabla_\theta s_{i,t}(\theta) = \frac{\operatorname{sg}[s_i(\theta)]}{\operatorname{sg}[\pi_\theta(y_{i,t} \mid \cdot)]}\, \nabla_\theta \pi_\theta(y_{i,t} \mid \cdot) = s_i(\theta) \cdot \frac{\nabla_\theta \pi_\theta(y_{i,t} \mid \cdot)}{\pi_\theta(y_{i,t} \mid \cdot)} = s_i(\theta)\, \nabla_\theta \log \pi_\theta(y_{i,t} \mid \cdot)
+    $$
+
+    만약 $\operatorname{sg}$ 없이 $s_i$ 를 직접 미분하면 $t$ 번째 토큰의 손실에 다른 모든 토큰의 그래디언트까지 섞여 들어가므로 토큰별 어드밴티지 $\hat A_{i,t}$ 를 따로 줄 수 없습니다. 이 트릭 덕분에 가중치 크기($s_i$)는 시퀀스 단위로 안정화하면서도, 각 토큰 $t$ 가 자기 자신의 어드밴티지 $\hat A_{i,t}$ 와 로그 확률 그래디언트만 정확히 곱해 받게 됩니다.
 
 ### MoE 학습 안정성
 
