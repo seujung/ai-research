@@ -39,6 +39,38 @@ $$
 
 책은 이 조건을 정리 5A로 둡니다. **$\lambda$ 가 $A$ 의 고유값일 필요충분조건은 $A - \lambda I$ 가 특이한 것, 곧 $\det(A - \lambda I) = 0$ 입니다.** 이 식을 **특성 방정식**이라고 부릅니다.
 
+??? note "수식 배경과 전개: 왜 $Ax = \lambda x$ 에서 $\det(A - \lambda I) = 0$ 이 나올까?"
+
+    **기호와 배경**
+
+    - $\lambda$ (람다): 행렬 $A$ 가 고유벡터 $x$ 의 방향은 바꾸지 않고 길이만 늘이거나 줄이는 배율(**고유값, eigenvalue**)입니다. 음수면 방향이 정반대로 뒤집힙니다.
+    - $I$: 주대각선 성분만 $1$ 이고 나머지는 $0$ 인 **단위 행렬**로, 어떤 벡터에 곱해도 그 벡터를 그대로 돌려줍니다($Ix = x$).
+    - $\det(A - \lambda I)$: 행렬 $A - \lambda I$ 의 행렬식입니다. 이 값이 $0$ 이라는 것은 역행렬이 존재하지 않는 특이 행렬임을 뜻합니다.
+    - $\frac{du}{dt}$: 시간 $t$ 가 흐를 때 상태 벡터 $u$ 가 변하는 순간 속도(미분)입니다.
+    - 행렬 방정식 $Ax = \lambda x$ 는 미지수인 $\lambda$ 와 $x$ 가 서로 곱해져 있어 연립일차방정식처럼 바로 풀 수 없기 때문에, 먼저 $\lambda$ 만 분리해 내는 우회로로 특성 방정식을 만듭니다.
+
+    **단계별 전개**
+
+    1. $Ax = \lambda x$ 의 우변을 좌변으로 넘겨 $Ax - \lambda x = 0$ 을 만듭니다. 이때 행렬 $A$ 에서 숫자 $\lambda$ 를 곧바로 뺄 수 없으므로 $\lambda x = (\lambda I)x$ 로 고쳐 쓴 뒤 $x$ 로 묶습니다.
+
+    $$
+    Ax - \lambda I x = (A - \lambda I)x = 0
+    $$
+
+    2. 만약 $A - \lambda I$ 에 역행렬이 존재한다면, 양변 왼쪽에 $(A - \lambda I)^{-1}$ 을 곱했을 때 $x = (A - \lambda I)^{-1} 0 = 0$ 만 해가 됩니다. 영벡터 $x = 0$ 은 방향이 없으므로 고유벡터로 취급하지 않습니다.
+    3. 따라서 $0$ 이 아닌 해 $x \neq 0$ 이 존재하려면 $A - \lambda I$ 가 반드시 역행렬이 없는 **특이 행렬**이어야 하며, 그 조건이 바로 $\det(A - \lambda I) = 0$ 입니다.
+    4. 본문 예시 $A = \begin{bmatrix} 4 & -5 \\ 2 & -3 \end{bmatrix}$ 에 대해 직접 전개해 봅시다.
+
+    $$
+    \det(A - \lambda I) = \begin{vmatrix} 4 - \lambda & -5 \\ 2 & -3 - \lambda \end{vmatrix} = (4 - \lambda)(-3 - \lambda) - (-5)(2) = \lambda^2 - \lambda - 12 + 10 = \lambda^2 - \lambda - 2 = (\lambda + 1)(\lambda - 2) = 0
+    $$
+
+    5. 여기서 얻은 $\lambda_2 = 2$ 를 $(A - \lambda I)x = 0$ 에 대입하면 $\begin{bmatrix} 2 & -5 \\ 2 & -5 \end{bmatrix} \begin{bmatrix} x_1 \\ x_2 \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}$, 즉 $2x_1 - 5x_2 = 0$ 이므로 가장 간단한 정수 해 $x_2 = \begin{bmatrix} 5 \\ 2 \end{bmatrix}$ 를 얻습니다.
+
+    직관적으로, 행렬 $A - \lambda I$ 가 공간을 한 차원 이상 납작하게 찌그러뜨려야($\det = 0$) 영벡터가 아닌 벡터가 원점으로 무너지며, 바로 그 무너지는 방향이 $A$ 를 곱해도 회전하지 않는 고유벡터입니다.
+
+    - **관련 기초 문서**: [4. 행렬식](04-determinants.md), [2. 벡터 공간](02-vector-spaces.md)
+
 고유값은 $\lambda_1 = -1$, $\lambda_2 = 2$ 입니다. 각 고유값에 대해 영공간을 구하면 고유벡터가 나옵니다.
 
 $$
@@ -81,6 +113,36 @@ $2 \times 2$ 행렬은 대각합 $T$ 와 행렬식 $D$ 만으로 고유값이 �
 $$
 \det(A - \lambda I) = \lambda^2 - T\lambda + D, \qquad \lambda = \frac{T \pm \sqrt{T^2 - 4D}}{2}
 $$
+
+??? note "수식 배경과 전개: 고유값의 합이 대각합($\operatorname{tr} A$), 곱이 행렬식($\det A$)인 이유"
+
+    **기호와 배경**
+
+    - $\operatorname{tr} A$ (**대각합, trace**): 정사각 행렬의 왼쪽 위부터 오른쪽 아래로 이어지는 주대각선 원소들 $a_{11} + a_{22} + \cdots + a_{nn}$ 을 모두 더한 값입니다. 본문에서는 $2 \times 2$ 행렬의 대각합을 줄여 $T$ 로 표기합니다.
+    - $D$: 행렬식 $\det A$ 의 줄임 표기입니다.
+    - $\pm$: 근의 공식에서 덧셈($+$)인 경우와 뺄셈($-$)인 경우 두 개의 근을 한 줄에 함께 적는 기호입니다.
+    - 특성 다항식을 끝까지 풀어서 고유값을 하나씩 구한 뒤, 계산 실수가 없었는지 빠르게 검산하는 두 가지 불변량 공식입니다.
+
+    **단계별 전개**
+
+    1. 임의의 $2 \times 2$ 행렬 $A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$ 의 특성 다항식을 전개합니다. 여기서 $T = a + d$, $D = ad - bc$ 입니다.
+
+    $$
+    \det(A - \lambda I) = (a - \lambda)(d - \lambda) - bc = \lambda^2 - (a + d)\lambda + (ad - bc) = \lambda^2 - T\lambda + D
+    $$
+
+    2. 이 2차 방정식의 두 근이 $\lambda_1, \lambda_2$ 라면, 다항식은 $(\lambda - \lambda_1)(\lambda - \lambda_2)$ 로 인수분해되어야 합니다. 이를 전개해 위 식의 계수와 하나씩 비교합니다.
+
+    $$
+    (\lambda - \lambda_1)(\lambda - \lambda_2) = \lambda^2 - (\lambda_1 + \lambda_2)\lambda + \lambda_1 \lambda_2 \implies \lambda_1 + \lambda_2 = T = \operatorname{tr} A, \quad \lambda_1 \lambda_2 = D = \det A
+    $$
+
+    3. 2차 방정식 $\lambda^2 - T\lambda + D = 0$ 에 근의 공식을 적용하면 $\lambda = \frac{T \pm \sqrt{T^2 - 4D}}{2}$ 가 나옵니다. 판별식 $T^2 - 4D$ 가 음수이면 루트 안에 음수가 들어가 복소수 고유값이 생깁니다.
+    4. $n \times n$ 일반 행렬에서도 특성 다항식 $\det(A - \lambda I)$ 를 전개할 때 $\lambda^n$ 과 $\lambda^{n-1}$ 항은 오직 주대각선의 곱 $(a_{11}-\lambda)(a_{22}-\lambda)\cdots(a_{nn}-\lambda)$ 에서만 만들어지므로 $\lambda^{n-1}$ 의 계수가 합($\operatorname{tr} A$)을 결정하고, $\lambda = 0$ 을 대입한 상수항 $\det(A - 0I) = \det A$ 가 곱을 결정합니다.
+
+    직관적으로, 특성 다항식의 최고차항 바로 아래 계수는 대각 원소의 합으로, 상수항은 행렬식으로 고정되므로, 고유값을 직접 풀지 않고도 모든 고유값의 합과 곱을 곧바로 알 수 있습니다.
+
+    - **관련 기초 문서**: [4. 행렬식](04-determinants.md), [1. 가우스 소거](01-gaussian-elimination.md)
 
 ### 책의 대표 예시
 
@@ -137,6 +199,38 @@ $$
 $$
 A^k = (S \Lambda S^{-1})(S \Lambda S^{-1}) \cdots (S \Lambda S^{-1}) = S \Lambda^k S^{-1}
 $$
+
+??? note "수식 배경과 전개: 대각화 $A = S \Lambda S^{-1}$ 와 거듭제곱 $A^k = S \Lambda^k S^{-1}$ 유도"
+
+    **기호와 배경**
+
+    - $S$: 선형 독립인 $n$ 개의 고유벡터 $x_1, \dots, x_n$ 을 세로 열로 나란히 세워 만든 $n \times n$ **고유벡터 행렬**입니다.
+    - $\Lambda$ (대문자 람다): 주대각선에만 고유값 $\lambda_1, \dots, \lambda_n$ 이 놓이고 나머지 자리는 모두 $0$ 인 **대각 행렬**입니다.
+    - $S^{-1}$: $S$ 의 역행렬로, $S^{-1}S = S S^{-1} = I$ 를 만족합니다. 고유벡터 $n$ 개가 서로 독립이어야만 $S^{-1}$ 이 존재합니다.
+    - $A^k$: 행렬 $A$ 를 $k$ 번 반복해서 곱한 행렬입니다.
+    - 행렬을 $100$ 번 곱하는 일($A^{100}$)은 계산량이 매우 크지만, 대각화를 거치면 대각선의 숫자만 $100$ 제곱하면 되어 문제가 훨씬 단순해집니다.
+
+    **단계별 전개**
+
+    1. 행렬 곱 $AS$ 의 각 열은 $A$ 에 $S$ 의 각 열벡터 $x_i$ 를 곱한 것과 같습니다. 각 $x_i$ 가 고유벡터이므로 $A x_i = \lambda_i x_i$ 가 성립합니다.
+    2. 이제 $S \Lambda$ 를 직접 계산해 봅시다. $2 \times 2$ 예시로 보면 오른쪽에 대각 행렬을 곱할 때 각 **열**에 $\lambda_1, \lambda_2$ 가 곱해짐을 분명히 알 수 있습니다.
+
+    $$
+    S \Lambda = \begin{bmatrix} x_{11} & x_{12} \\ x_{21} & x_{22} \end{bmatrix} \begin{bmatrix} \lambda_1 & 0 \\ 0 & \lambda_2 \end{bmatrix} = \begin{bmatrix} \lambda_1 x_{11} & \lambda_2 x_{12} \\ \lambda_1 x_{21} & \lambda_2 x_{22} \end{bmatrix} = \begin{bmatrix} \lambda_1 x_1 & \lambda_2 x_2 \end{bmatrix} = AS
+    $$
+
+    3. (만약 순서를 바꾸어 $\Lambda S$ 를 곱하면 1행에 $\lambda_1$, 2행에 $\lambda_2$ 가 곱해져 전혀 다른 행렬이 됩니다.) 이제 $AS = S\Lambda$ 의 양변 오른쪽에 $S^{-1}$ 을 곱하면 $A = S \Lambda S^{-1}$ 이 되고, 왼쪽에 $S^{-1}$ 을 곱하면 $S^{-1} A S = \Lambda$ 가 됩니다.
+    4. $A^2$ 부터 계산해 보면 가운데에 맞닿은 $S^{-1} S$ 가 단위 행렬 $I$ 로 사라집니다.
+
+    $$
+    A^2 = (S \Lambda S^{-1})(S \Lambda S^{-1}) = S \Lambda (S^{-1} S) \Lambda S^{-1} = S \Lambda I \Lambda S^{-1} = S \Lambda^2 S^{-1}
+    $$
+
+    5. 같은 소거를 $k$ 번 반복하면 $A^k = S \Lambda^k S^{-1}$ 이 됩니다. 대각 행렬의 $k$ 제곱은 각 대각 성분을 $k$ 제곱하기만 하면 되므로 $\Lambda^k = \operatorname{diag}(\lambda_1^k, \dots, \lambda_n^k)$ 입니다.
+
+    직관적으로, 대각화는 좌표를 고유벡터 축으로 갈아탄 뒤($S^{-1}$), 각 축 방향에서 숫자 배율만 $k$ 번 적용하고($\Lambda^k$), 다시 원래 좌표계로 되돌리는($S$) 3단계 변환입니다.
+
+    - **관련 기초 문서**: [2. 벡터 공간](02-vector-spaces.md), [미분방정식 목차](../differential-equations/index.md)
 
 $A^k$ 의 고유벡터는 $A$ 와 같고, 고유값은 $\lambda_i^k$ 입니다(정리 5E). 따라서 $A^k \to 0$ 일 필요충분조건은 모든 $|\lambda_i| < 1$ 입니다.
 $k = -1$ 에도 성립합니다. $A$ 가 가역이면 $A^{-1}$ 의 고유값은 $1/\lambda_i$ 입니다. 예를 들어 $K$ 의 고유값 $\pm i$ 를 제곱하면 $K^2 = -I$ 의 고유값 $-1, -1$ 이 나옵니다.
@@ -300,6 +394,37 @@ $$
 u(t) = S e^{\Lambda t} S^{-1} u(0) = c_1 e^{\lambda_1 t} x_1 + \cdots + c_n e^{\lambda_n t} x_n, \qquad c = S^{-1}u(0)
 $$
 
+??? note "수식 배경과 전개: 행렬 지수 $e^{At}$ 급수에서 미분방정식의 해 $u(t) = \sum c_i e^{\lambda_i t} x_i$ 까지"
+
+    **기호와 배경**
+
+    - $e^{At}$: 자연상수 지수 함수의 테일러 급수 $e^x = 1 + x + \frac{x^2}{2!} + \frac{x^3}{3!} + \cdots$ 에서 스칼라 $x$ 자리에 행렬 $At$ 를 대입해 정의한 **행렬 지수 함수**입니다.
+    - $k!$: $1$ 부터 $k$ 까지의 자연수를 모두 곱한 **팩토리얼(계승)**입니다(예: $2! = 2$, $3! = 6$).
+    - $e^{\Lambda t}$: 대각선 자리에 각각 $e^{\lambda_1 t}, \dots, e^{\lambda_n t}$ 가 들어간 대각 행렬입니다.
+    - $c = S^{-1} u(0)$: 초기 벡터 $u(0)$ 을 고유벡터들의 합 $c_1 x_1 + \cdots + c_n x_n$ 으로 분해했을 때 각 고유벡터 앞에 붙는 가중치 벡터 $(c_1, \dots, c_n)$ 입니다.
+    - 여러 변수가 서로 얽혀 변하는 연립 미분방정식 $du/dt = Au$ 를 마치 스칼라 방정식 $du/dt = au$ 의 해 $e^{at}u(0)$ 처럼 한 번에 풀기 위해 행렬 지수를 도입합니다.
+
+    **단계별 전개**
+
+    1. 먼저 $e^{At}$ 급수를 시간 $t$ 에 대해 항별로 미분해 봅니다. $I$ 는 상수 행렬이므로 미분하면 $0$ 이 되고, $t^k$ 을 미분하면 $k t^{k-1}$ 이 되어 분모의 $k!$ 와 약분되어 $(k-1)!$ 이 남습니다.
+
+    $$
+    \frac{d}{dt} e^{At} = 0 + A + \frac{A^2 (2t)}{2!} + \frac{A^3 (3t^2)}{3!} + \cdots = A \left( I + At + \frac{(At)^2}{2!} + \cdots \right) = A e^{At}
+    $$
+
+    2. 따라서 $u(t) = e^{At} u(0)$ 는 $\frac{du}{dt} = A e^{At} u(0) = A u(t)$ 를 만족하는 정확한 해입니다.
+    3. 이제 $A$ 가 대각화 가능하다면 $I = S I S^{-1}$ 과 $A^k = S \Lambda^k S^{-1}$ 을 급수의 모든 항에 대입하고, 왼쪽의 $S$ 와 오른쪽의 $S^{-1}$ 을 바깥으로 묶어 냅니다.
+
+    $$
+    e^{At} = S \left( I + \Lambda t + \frac{(\Lambda t)^2}{2!} + \cdots \right) S^{-1} = S e^{\Lambda t} S^{-1}
+    $$
+
+    4. 괄호 안의 $i$ 번째 대각 성분에는 $1 + \lambda_i t + \frac{(\lambda_i t)^2}{2!} + \cdots = e^{\lambda_i t}$ 가 모입니다. 마지막으로 $S^{-1} u(0) = c$ 라 두면 $S (e^{\Lambda t} c)$ 는 $S$ 의 각 열벡터 $x_i$ 에 스칼라 $c_i e^{\lambda_i t}$ 를 곱해 모두 더한 식이 됩니다.
+
+    직관적으로, 복잡하게 얽힌 연립 미분방정식도 고유벡터 좌표계로 옮겨 적으면 각 성분이 서로 간섭 없이 혼자서 $e^{\lambda_i t}$ 의 속도로 자라거나 줄어드는 독립적인 지수 함수들의 합으로 풀립니다.
+
+    - **관련 기초 문서**: [미분방정식 목차](../differential-equations/index.md), [선형대수 목차](index.md)
+
 ### 책의 예시: 확산
 
 이 절의 대표 예시는 확산입니다. 파이프를 네 구간으로 나누고, 바깥 두 구간의 농도는 0으로 둡니다. 안쪽 두 구간의 농도를 $v$, $w$ 라고 하면, 이웃 구간 사이의 흐름은 농도 차이에 비례합니다.
@@ -434,6 +559,42 @@ $$
 $$
 \begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix} = 3 \cdot \frac{1}{2}\begin{bmatrix} 1 & -1 \\ -1 & 1 \end{bmatrix} + 1 \cdot \frac{1}{2}\begin{bmatrix} 1 & 1 \\ 1 & 1 \end{bmatrix}
 $$
+
+??? note "수식 배경과 전개: 대칭·에르미트 행렬의 고유값 실수성, 직교성, 그리고 스펙트럼 분해"
+
+    **기호와 배경**
+
+    - $A^H = \bar{A}^\top$: **켤레 전치(conjugate transpose)** 기호입니다. 행렬의 모든 원소 $a + bi$ 에서 허수부 부호를 뒤집은 켤레복소수 $\bar{A}$($a - bi$)를 취한 뒤 행과 열을 바꾼($\top$) 행렬입니다. 실수 행렬이라면 그냥 전치 행렬 $A^\top$ 과 같습니다.
+    - $\|x\|^2 = x^H x$: 복소 벡터 $x$ 의 길이 제곱($|x_1|^2 + \cdots + |x_n|^2$)으로, $x \neq 0$ 이면 항상 $0$ 보다 큰 **실수**입니다.
+    - $Q$: 서로 수직이고 길이가 $1$ 인(**정규 직교**) 고유벡터 $x_1, \dots, x_n$ 을 열로 모은 직교 행렬입니다($Q^\top Q = I$, 즉 $Q^{-1} = Q^\top$).
+    - $x_i x_i^\top$: 열벡터($n \times 1$)와 행벡터($1 \times n$)를 곱해 만든 $n \times n$ **외적 행렬**로, 벡터를 $x_i$ 방향 직선 위로 사영시키는 행렬입니다.
+    - 일반 행렬은 복소수 고유값이 나오거나 고유벡터가 비스듬히 기울어져 있지만, 대칭(에르미트) 행렬은 왜 항상 실수 고유값과 직교하는 축을 가지는지 보입니다.
+
+    **단계별 전개**
+
+    1. **모든 고유값이 실수인 이유**: $Ax = \lambda x$ ($x \neq 0$) 양변의 왼쪽에 $x^H$ 를 곱하면 $x^H A x = \lambda\, x^H x$ 입니다. 여기서 좌변 $x^H A x$ 는 $1 \times 1$ 스칼라이고, 여기에 켤레 전치 $H$ 를 취하면 $(AB)^H = B^H A^H$ 와 $A^H = A$ 에 의해 다음과 같습니다.
+
+    $$
+    (x^H A x)^H = x^H A^H (x^H)^H = x^H A x
+    $$
+
+    2. 켤레를 취해도 값이 자기 자신과 같으므로 $x^H A x$ 는 반드시 실수입니다. 분모 $x^H x = \|x\|^2 > 0$ 역시 실수이므로 $\lambda = \frac{x^H A x}{x^H x}$ 도 반드시 실수입니다.
+    3. **서로 다른 고유값의 고유벡터가 직교하는 이유**: $Ax = \lambda_1 x$, $Ay = \lambda_2 y$ ($\lambda_1 \neq \lambda_2$)라 하고 $x^H A y$ 를 두 가지 방식으로 계산합니다. 오른쪽부터 묶으면 $x^H (Ay) = \lambda_2 x^H y$ 입니다. 왼쪽부터 묶으면 $A = A^H$ 와 $\lambda_1$ 이 실수임($\bar{\lambda}_1 = \lambda_1$)을 이용해 다음을 얻습니다.
+
+    $$
+    x^H A y = (A^H x)^H y = (Ax)^H y = (\lambda_1 x)^H y = \lambda_1 x^H y
+    $$
+
+    4. 두 식을 빼면 $(\lambda_1 - \lambda_2) x^H y = 0$ 인데, $\lambda_1 \neq \lambda_2$ 이므로 $x^H y = 0$ (직교)입니다.
+    5. **스펙트럼 분해 전개**: 이제 실수 대칭 행렬의 정규 직교 고유벡터를 모은 $Q$ 는 $Q^{-1} = Q^\top$ 이므로 $A = Q \Lambda Q^\top$ 가 됩니다. 여기서 $(Q\Lambda)Q^\top$ 을 열과 행의 곱으로 펼치면 사영 행렬들의 가중합을 얻습니다.
+
+    $$
+    Q \Lambda Q^\top = \begin{bmatrix} \lambda_1 x_1 & \cdots & \lambda_n x_n \end{bmatrix} \begin{bmatrix} x_1^\top \\ \vdots \\ x_n^\top \end{bmatrix} = \lambda_1 x_1 x_1^\top + \cdots + \lambda_n x_n x_n^\top
+    $$
+
+    직관적으로, 대칭(에르미트) 행렬은 공간을 비틀지 않고 서로 직각인 축($x_i$)들로만 늘이거나 줄이므로($\lambda_i$), 어떤 대칭 행렬도 수직인 사영들의 가중합으로 깔끔하게 쪼개집니다.
+
+    - **관련 기초 문서**: [3. 직교성](03-orthogonality.md), [6. 양의 정부호 행렬](06-positive-definite.md)
 
 이 절의 증명은 고유값이 서로 다를 때만 성립합니다. 고유값이 반복되어도 성립한다는 증명은 5.6절의 슈어 정리로 마칩니다.
 

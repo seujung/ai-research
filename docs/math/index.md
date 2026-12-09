@@ -24,6 +24,12 @@ tags:
 | 확률론 | Evans & Rosenthal, *Probability and Statistics* | 1~11장 정리 | [바로 가기](probability/index.md) |
 | 볼록 최적화 | Boyd & Vandenberghe, *Convex Optimization* | 1~11장 정리 | [바로 가기](convex-optimization/index.md) |
 | 통계 추론 | Efron & Hastie, *Computer Age Statistical Inference* | 1~21장, 에필로그 정리 | [바로 가기](statistical-inference/index.md) |
+| 다변수 미적분과 행렬 미분 | Parr & Howard, *The Matrix Calculus You Need For Deep Learning* / Deisenroth et al., *MML* 5장 | 1~7장 정리 | [바로 가기](matrix-calculus/index.md) |
+| 정보 이론 | MacKay, *Information Theory, Inference, and Learning Algorithms* | 1~7장 정리 | [바로 가기](information-theory/index.md) |
+| 수치해석과 컴퓨터 산술 | Moler, *Numerical Computing with MATLAB* / Goldberg (1991) | 1~7장 정리 | [바로 가기](numerical-analysis/index.md) |
+| 푸리에 해석과 회전 기하 | Osgood, *Lectures on the Fourier Transform and Its Applications* | 1~7장 정리 | [바로 가기](fourier-analysis/index.md) |
+| 실해석학 기초 | Lebl, *Basic Analysis: Introduction to Real Analysis* | 1~7장 정리 | [바로 가기](real-analysis/index.md) |
+| 미분방정식과 상태 공간 모델 | Lebl, *Notes on Diffy Qs: Differential Equations for Engineers* | 1~7장 정리 | [바로 가기](differential-equations/index.md) |
 
 ## 새 주제를 추가하는 방법
 

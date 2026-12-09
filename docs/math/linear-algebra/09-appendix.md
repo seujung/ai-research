@@ -72,6 +72,50 @@ $$
 
 두 공간이 겹치는 만큼을 $V \cap W$ 가 셉니다.
 
+??? note "수식 배경과 전개: 차원 공식 $\dim(V+W) + \dim(V \cap W) = \dim V + \dim W$ 증명"
+
+    **기호와 배경**
+
+    - $\dim(\cdot)$: 부분 공간의 차원, 즉 그 공간을 빠짐없이 뻗어 나가는 데 필요한 최소 기저 벡터의 개수입니다.
+    - $V + W$: $V$ 의 벡터 하나와 $W$ 의 벡터 하나를 더해 만들 수 있는 모든 벡터들의 집합입니다.
+    - $V \cap W$: $V$ 와 $W$ 에 동시에 들어 있는 공통 벡터들의 집합입니다.
+    - $[A \ \ B]$: 행렬 $A$ 와 행렬 $B$ 를 왼쪽과 오른쪽으로 나란히 이어 붙인 블록 행렬입니다.
+    - $\operatorname{rank}, N(\cdot)$: 각각 행렬의 랭크(독립인 열의 최대 개수)와 영공간($Mx = 0$ 을 만족하는 벡터 $x$ 들의 공간)입니다.
+
+    두 집합의 원소 개수를 셀 때 교집합을 한 번 빼 주는 포함-배제 원리가 왜 벡터 공간의 차원에서도 똑같이 성립하는지 행렬의 랭크와 영공간으로 증명합니다.
+
+    **단계별 전개**
+
+    $V$ 의 기저 벡터 $k$ 개를 열로 넣은 행렬 $A$ ($m \times k$)와, $W$ 의 기저 벡터 $\ell$ 개를 열로 넣은 행렬 $B$ ($m \times \ell$)를 만들어 나란히 이어 붙인 $m \times (k + \ell)$ 행렬 $M = [A \ \ B]$ 를 생각합니다.
+
+    먼저 $M$ 의 열 공간은 $A$ 의 열들과 $B$ 의 열들의 모든 일차 결합이므로 $C(M) = V + W$ 입니다. 열 공간의 차원이 곧 랭크이므로 다음이 성립합니다.
+
+    $$
+    \operatorname{rank}(M) = \dim(V + W)
+    $$
+
+    다음으로 $M$ 의 영공간 $N(M)$ 에 속한 벡터를 $\begin{bmatrix} x_1 \\ -x_2 \end{bmatrix}$ 로 씁니다. 블록 곱셈 $M \begin{bmatrix} x_1 \\ -x_2 \end{bmatrix} = 0$ 은 두 벡터가 같다는 뜻이 됩니다.
+
+    $$
+    A x_1 - B x_2 = 0 \iff A x_1 = B x_2 = y
+    $$
+
+    여기서 $y = A x_1$ 은 $V$ 에 속하고, 동시에 $y = B x_2$ 이므로 $W$ 에도 속합니다. 즉 $y \in V \cap W$ 입니다. 반대로 $A$ 와 $B$ 의 열은 각각 선형 독립이므로, 교집합 원소 $y$ 하나가 정해지면 $x_1$ 과 $x_2$ 도 유일하게 하나씩만 정해집니다. 따라서 영공간의 차원은 교집합의 차원과 같습니다.
+
+    $$
+    \dim N(M) = \dim(V \cap W)
+    $$
+
+    마지막으로 2장의 기본 정리(랭크 + 영공간의 차원 = 전체 열의 개수 $k + \ell$)를 $M$ 에 적용하면 차원 공식이 완성됩니다.
+
+    $$
+    \operatorname{rank}(M) + \dim N(M) = k + \ell \implies \dim(V + W) + \dim(V \cap W) = \dim V + \dim W
+    $$
+
+    **직관**: 두 공간을 합쳤을 때 겹치는 부분($V \cap W$)만큼의 자유도가 중복 계산되므로, 겹친 차원만큼을 합에서 빼 주어야 두 공간 원래 차원의 합과 균형이 맞습니다.
+
+    - **관련 기초 문서**: [2장 벡터 공간](02-vector-spaces.md), [3장 직교성](03-orthogonality.md)
+
 **예시.** $\mathbb{R}^3$ 에서 $V$ 를 $xy$ 평면, $W$ 를 $yz$ 평면으로 둡니다. 기저를 열로 넣습니다.
 
 $$
@@ -165,6 +209,43 @@ $$
 $X = v w^\top$ 이면 우변은 $A v w^\top B^\top$ 이며, 위의 정의와 같습니다.
 $A \otimes B$ 를 곱하는 일은 $X$ 의 열 방향에 $A$ 를, 행 방향에 $B$ 를 적용하는 일과 같습니다.
 
+??? note "수식 배경과 전개: 크로네커 곱과 $\operatorname{vec}$ 항등식 $(A \otimes B)\operatorname{vec}(X) = \operatorname{vec}(AXB^\top)$ 유도"
+
+    **기호와 배경**
+
+    - $\otimes$: 텐서 곱 또는 크로네커 곱 기호입니다. $A \otimes B$ 는 행렬 $A$ 의 각 숫자 $a_{ij}$ 자리에 행렬 $B$ 통째로 $a_{ij} B$ 블록을 박아 넣어 만든 큰 행렬입니다.
+    - $v w^\top$: 세로 벡터 $v$ 와 가로 벡터 $w^\top$ 을 곱해 만든 랭크 $1$ 행렬(외적)입니다.
+    - $\operatorname{vec}(X)$: 행렬 $X$ 를 한 줄짜리 긴 세로 벡터로 펼친 연산입니다. 이 책의 규약에서는 $X$ 의 첫 번째 행, 두 번째 행, $\dots$ 을 순서대로 이어 붙여 세로 벡터를 만듭니다.
+    - $\top$: 전치 기호로, 행과 열을 뒤바꾸는 연산입니다.
+
+    이미지나 2차원 격자 행렬 $X$ 의 앞뒤로 행렬 $A, B^\top$ 를 곱하는 연산이, 왜 $X$ 를 1차원으로 편 벡터에 크로네커 곱 $A \otimes B$ 를 한 번 곱하는 것과 똑같은지 확인합니다.
+
+    **단계별 전개**
+
+    먼저 가장 단순한 랭크 $1$ 행렬 $X = v w^\top$ ($v \in \mathbb{R}^n$, $w \in \mathbb{R}^q$)에 대해 양변을 직접 비교합니다. $X$ 의 $j$ 번째 행은 $v_j w^\top$ 이므로, 책의 행 순서 $\operatorname{vec}$ 정의로 펼치면 $v_1 w, v_2 w, \dots, v_n w$ 를 세로로 쌓은 벡터 $v \otimes w$ 가 됩니다.
+
+    $$
+    \operatorname{vec}(v w^\top) = \begin{bmatrix} v_1 w \\ v_2 w \\ \vdots \\ v_n w \end{bmatrix} = v \otimes w
+    $$
+
+    이제 여기에 $A \otimes B$ 를 곱하고, 결과 벡터의 $i$ 번째 블록 행을 계산합니다. $A \otimes B$ 의 $i$ 번째 블록 행은 $[a_{i1}B \ \ a_{i2}B \ \ \cdots \ \ a_{in}B]$ 입니다.
+
+    $$
+    \big((A \otimes B)\operatorname{vec}(v w^\top)\big)_i = \sum_{j=1}^n (a_{ij} B)(v_j w) = \left(\sum_{j=1}^n a_{ij} v_j\right) (Bw) = (Av)_i (Bw)
+    $$
+
+    한편 우변 행렬 $A X B^\top = A (v w^\top) B^\top = (Av)(Bw)^\top$ 을 봅니다. 이 행렬의 $i$ 번째 행은 $(Av)_i (Bw)^\top$ 이므로, 이를 행 순서로 펼친 $\operatorname{vec}(A X B^\top)$ 의 $i$ 번째 블록 역시 정확히 $(Av)_i (Bw)$ 입니다.
+
+    $$
+    (A \otimes B)\operatorname{vec}(v w^\top) = (Av) \otimes (Bw) = \operatorname{vec}\left((Av)(Bw)^\top\right) = \operatorname{vec}(A v w^\top B^\top)
+    $$
+
+    일반 행렬 $X$ 는 항상 이런 랭크 $1$ 행렬들의 합으로 쓸 수 있고, $\operatorname{vec}$ 와 행렬 곱이 모두 덧셈에 대해 선형이므로 모든 행렬 $X$ 에 대해 항등식이 성립합니다.
+
+    **직관**: 2차원 행렬의 양쪽에서 각각 열 방향($A$)과 행 방향($B^\top$)을 따로 변환하는 작업은, 행렬을 1차원 긴 벡터로 펼쳤을 때 거대한 블록 행렬 $A \otimes B$ 한 번의 곱셈으로 완전히 표현됩니다.
+
+    - **관련 기초 문서**: [2장 벡터 공간](02-vector-spaces.md), [5장 고유값과 고유벡터](05-eigenvalues.md)
+
 ### 크로네커 곱의 성질
 
 $A$ 가 $n \times n$, $B$ 가 $p \times p$ 일 때 다음이 성립합니다. 마지막 세 줄은 책이 제시한 결과입니다(교재 p.464).
@@ -181,6 +262,51 @@ $A$ 가 $n \times n$, $B$ 가 $p \times p$ 일 때 다음이 성립합니다. �
 역행렬 공식은 혼합 곱에서 나옵니다. $(A \otimes B)(A^{-1} \otimes B^{-1}) = I \otimes I = I$ 입니다.
 고유값 공식도 같은 방식으로 확인합니다. $Ax = \lambda x$, $By = \mu y$ 이면 $(A \otimes B)(x \otimes y) = (Ax) \otimes (By) = \lambda\mu\,(x \otimes y)$ 입니다.
 $A$ 와 $B$ 가 모두 $n \times n$ 이면 행렬식은 $(\det A)^n (\det B)^n$ 입니다.
+
+??? note "수식 배경과 전개: 크로네커 곱의 혼합 곱, 고유값($\lambda_i \mu_j$), 행렬식 공식 증명"
+
+    **기호와 배경**
+
+    - $\lambda_i(A), \mu_j(B)$: 각각 $n \times n$ 행렬 $A$ 의 고유값($i=1,\dots,n$)과 $p \times p$ 행렬 $B$ 의 고유값($j=1,\dots,p$)입니다.
+    - $\det(\cdot)$: 정사각 행렬의 행렬식(determinant)으로, 모든 고유값을 곱한 값과 같습니다.
+    - $\operatorname{tr}(\cdot)$: 행렬의 대각합(trace)으로, 주대각선 위에 놓인 성분들을 모두 더한 값입니다.
+    - $\sum, \prod$: 각각 여러 항을 모두 더하는 시그마 기호와, 모두 곱하는 파이 기호입니다.
+
+    크기가 $np \times np$ 인 거대한 크로네커 곱 행렬 $A \otimes B$ 를 직접 풀지 않고도, 작은 행렬 $A$ 와 $B$ 의 성질만으로 역행렬·고유값·행렬식·대각합을 한 번에 계산하는 이유를 유도합니다.
+
+    **단계별 전개**
+
+    먼저 **혼합 곱** $(A \otimes B)(C \otimes D) = (AC) \otimes (BD)$ 를 블록 행렬 곱셈으로 확인합니다. 좌변의 $(i, k)$ 위치 블록은 $A \otimes B$ 의 $i$ 번째 블록 행과 $C \otimes D$ 의 $k$ 번째 블록 열을 곱해 더한 것입니다.
+
+    $$
+    \big((A \otimes B)(C \otimes D)\big)_{ik} = \sum_j (a_{ij} B)(c_{jk} D) = \left(\sum_j a_{ij} c_{jk}\right) (BD) = (AC)_{ik} (BD)
+    $$
+
+    이는 정의에 따라 $(AC) \otimes (BD)$ 의 $(i, k)$ 블록과 같습니다. 여기에 $C = A^{-1}$, $D = B^{-1}$ 을 대입하면 $(A \otimes B)(A^{-1} \otimes B^{-1}) = I_n \otimes I_p = I_{np}$ 가 되어 역행렬 공식 $(A \otimes B)^{-1} = A^{-1} \otimes B^{-1}$ 이 바로 증명됩니다.
+
+    같은 혼합 곱 규칙을 열벡터($n \times 1$, $p \times 1$ 행렬)인 고유벡터 $x_i, y_j$ 에 적용하면 고유값 공식을 얻습니다.
+
+    $$
+    (A \otimes B)(x_i \otimes y_j) = (A x_i) \otimes (B y_j) = (\lambda_i x_i) \otimes (\mu_j y_j) = (\lambda_i \mu_j)(x_i \otimes y_j)
+    $$
+
+    이때 $(A \otimes I_p) + (I_n \otimes B)$ 에 $x_i \otimes y_j$ 를 곱하면 $(\lambda_i x_i) \otimes y_j + x_i \otimes (\mu_j y_j) = (\lambda_i + \mu_j)(x_i \otimes y_j)$ 가 되어 합의 고유값이 $\lambda_i + \mu_j$ 임도 함께 나옵니다.
+
+    **대각합**은 주대각선 위의 블록 $a_{ii} B$ 들의 대각합을 모두 더하면 됩니다.
+
+    $$
+    \operatorname{tr}(A \otimes B) = \sum_{i=1}^n \operatorname{tr}(a_{ii} B) = \left(\sum_{i=1}^n a_{ii}\right) \operatorname{tr}(B) = \operatorname{tr}(A)\operatorname{tr}(B)
+    $$
+
+    **행렬식**은 모든 고유값 $\lambda_i \mu_j$ ($n \times p$ 개)의 곱입니다.
+
+    $$
+    \det(A \otimes B) = \prod_{i=1}^n \prod_{j=1}^p (\lambda_i \mu_j) = \left(\prod_{i=1}^n \lambda_i^p\right)\left(\prod_{j=1}^p \mu_j^n\right) = (\det A)^p (\det B)^n
+    $$
+
+    **직관**: 크로네커 곱은 두 공간의 연산을 서로 간섭 없이 직교 좌표축처럼 묶기 때문에, 역행렬·고유값·대각합·행렬식이 각각 작은 행렬 두 개의 결과를 단순히 곱하거나 더하는 형태로 분리됩니다.
+
+    - **관련 기초 문서**: [4장 행렬식](04-determinants.md), [5장 고유값과 고유벡터](05-eigenvalues.md)
 
 ### 예시 1: 2차원 라플라스 차분 행렬
 
@@ -305,6 +431,47 @@ $$
 
 $D$ 는 대각선에 $1, w, w^2, \dots, w^{n/2 - 1}$ 이 있는 대각 행렬입니다.
 $n = 2^\ell$ 이면 이 분해를 $\ell$ 번 반복합니다. 곱셈 수는 $n^2$ 에서 $\frac{1}{2} n \ell$ 로 줄어듭니다.
+
+??? note "수식 배경과 전개: 푸리에 행렬 $F_n$ 의 분할 항등식과 $O(n \log_2 n)$ 연산량 유도"
+
+    **기호와 배경**
+
+    - $w = e^{2\pi i / n}$: 복소평면의 단위원을 $n$ 등분하는 기본 회전수(1의 $n$ 제곱근)입니다. $n$ 번 곱하면 한 바퀴를 돌아 $w^n = 1$ 이 되고, 반 바퀴를 돈 $w^{n/2} = e^{\pi i} = -1$ 이 됩니다.
+    - $F_n$: $(j, k)$ 성분이 $w^{jk}$ 인 $n \times n$ 푸리에 행렬입니다($0 \le j, k \le n-1$).
+    - $D$: 주대각선 위에 $1, w, w^2, \dots, w^{n/2 - 1}$ 이 놓이고 나머지는 $0$ 인 $n/2 \times n/2$ 대각 행렬입니다.
+    - $\ell = \log_2 n$: $n = 2^\ell$ 일 때 $n$ 을 반씩 몇 번 나눌 수 있는지 나타내는 지수입니다.
+
+    길이가 $n$ 인 신호에 푸리에 행렬 $F_n$ 을 그대로 곱하면 $n^2$ 번의 곱셈이 들지만, 짝수와 홀수 성분으로 가르면 왜 똑같은 크기의 절반짜리 푸리에 행렬 $F_{n/2}$ 두 개로 쪼개지는지 확인합니다.
+
+    **단계별 전개**
+
+    벡터 $x = (x_0, x_1, \dots, x_{n-1})^\top$ 에 $F_n$ 을 곱한 결과 $y = F_n x$ 의 $j$ 번째 성분은 다음과 같습니다. 이 합을 인덱스 $k$ 가 짝수($k = 2m$)인 항과 홀수($k = 2m + 1$)인 항으로 분리합니다.
+
+    $$
+    y_j = \sum_{k=0}^{n-1} w^{jk} x_k = \sum_{m=0}^{n/2 - 1} w^{j(2m)} x_{2m} + \sum_{m=0}^{n/2 - 1} w^{j(2m+1)} x_{2m+1}
+    $$
+
+    둘째 합의 공통 인수 $w^j$ 를 바깥으로 빼내고, $w^2 = (e^{2\pi i / n})^2 = e^{2\pi i / (n/2)}$ 임을 씁니다. 즉 $w^2$ 은 크기 $n/2$ 짜리 푸리에 행렬 $F_{n/2}$ 의 기본 회전수입니다. 따라서 $0 \le j < n/2$ 인 앞쪽 절반 성분은 다음과 같이 묶입니다.
+
+    $$
+    y_j = \left(F_{n/2} x_{\text{even}}\right)_j + w^j \left(F_{n/2} x_{\text{odd}}\right)_j \quad \left(0 \le j < \frac{n}{2}\right)
+    $$
+
+    이제 뒤쪽 절반 성분 $y_{j + n/2}$ 를 보기 위해 $j$ 자리에 $j + n/2$ 를 넣습니다. $(w^2)^{n/2} = w^n = 1$ 이므로 $F_{n/2}$ 안쪽은 그대로 반복되고, 바깥의 회전 인자만 $w^{j + n/2} = w^j w^{n/2} = -w^j$ 로 부호가 바뀝니다.
+
+    $$
+    y_{j + n/2} = \left(F_{n/2} x_{\text{even}}\right)_j - w^j \left(F_{n/2} x_{\text{odd}}\right)_j \quad \left(0 \le j < \frac{n}{2}\right)
+    $$
+
+    이 두 식을 대각 행렬 $D = \operatorname{diag}(1, w, \dots, w^{n/2-1})$ 를 써서 블록 행렬로 쓰면 본문의 FFT 분해 공식이 됩니다. 크기 $n$ 에 필요한 곱셈 횟수를 $M(n)$ 이라 하면, $F_{n/2}$ 두 번과 $D$ 의 대각 곱셈 $n/2$ 번만 더하면 되므로 점화식 $M(n) = 2 M(n/2) + \frac{n}{2}$ 를 얻습니다.
+
+    $$
+    M(n) = 2\left(2M(n/4) + \frac{n}{4}\right) + \frac{n}{2} = 4M(n/4) + 2\left(\frac{n}{2}\right) = \cdots = \frac{1}{2} n \ell = \frac{1}{2} n \log_2 n
+    $$
+
+    **직관**: 복소 회전수 $w$ 가 반 바퀴마다 부호만 반대로 반복되는 대칭성 덕분에, 짝수 항과 홀수 항의 절반 크기 변환을 한 번만 계산해 위쪽은 더하고 아래쪽은 빼서 재사용합니다.
+
+    - **관련 기초 문서**: [3장 직교성](03-orthogonality.md), [푸리에 해석](../fourier-analysis/index.md)
 
 !!! note "분해를 고르는 기준"
 

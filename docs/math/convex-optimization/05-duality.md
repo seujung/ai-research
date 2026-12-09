@@ -66,6 +66,48 @@ Lagrangian은 제약을 **부드러운 벌점**으로 바꾼 것으로 볼 수 �
 딱딱한 벌점이고, Lagrangian은 이를 선형 벌점 $\lambda_i f_i(x)$ 로 근사합니다. 선형 벌점은 제약을 만족하는 쪽에서
 오히려 보상을 주므로 딱딱한 벌점보다 항상 작습니다. 따라서 하한이 됩니다.
 
+??? note "수식 배경과 전개: 약쌍대성과 하한 성질 $g(\lambda, \nu) \le p^\star$ 의 한 줄씩 전개"
+
+    **기호와 배경**
+
+    어떤 최적화 문제를 풀 때, "현재 찾은 해가 최선인가?" 를 알려면 목적 함수 값이 절대 내려갈 수 없는 바닥(하한)이 필요합니다. 쌍대 함수 $g(\lambda, \nu)$ 가 왜 원래 문제가 볼록이든 아니든 상관없이 언제나 최적값 $p^\star$ 의 하한이 되는지 한 단계씩 풀어 봅니다.
+
+    - $\lambda_i \ge 0$: 부등식 제약 $f_i(x) \le 0$ 에 붙이는 음이 아닌 가중치(라그랑주 승수)입니다. 위반에 벌점을 매기려면 부호가 $0$ 이상이어야 합니다.
+    - $\nu_i$: 등식 제약 $h_i(x) = 0$ 에 붙이는 실수 가중치입니다. 등식에서는 $h_i(\tilde{x}) = 0$ 이므로 $\nu_i$ 의 부호는 양수든 음수든 상관없습니다.
+    - $\tilde{x}$: 모든 제약을 만족하는 임의의 가능해(feasible point)입니다.
+    - $\inf_{x \in \mathcal{D}}$: 정의역 $\mathcal{D}$ 안의 모든 $x$ 를 다 집어넣었을 때 나올 수 있는 가장 작은 값(하한, infimum)입니다.
+    - $p^\star$: 가능해 $\tilde{x}$ 들만 모아 $f_0(\tilde{x})$ 의 최솟값(하한)을 구한 원 문제의 최적값입니다.
+
+    **단계별 전개**
+
+    1단계로, 아무 가능해 $\tilde{x}$ 나 하나 고릅니다. 가능해의 정의에 따라 모든 부등식 제약 $f_i(\tilde{x}) \le 0$ 이고, 모든 등식 제약 $h_i(\tilde{x}) = 0$ 입니다. 여기에 $\lambda_i \ge 0$ 을 곱하면 부호가 유지되므로 각 항에 대해 다음이 성립합니다.
+
+    $$
+    \lambda_i f_i(\tilde{x}) \le 0 \quad (i = 1, \dots, m), \qquad \nu_i h_i(\tilde{x}) = \nu_i \cdot 0 = 0 \quad (i = 1, \dots, p)
+    $$
+
+    2단계로, 이 항들을 모두 더해 $f_0(\tilde{x})$ 와 비교합니다. $0$ 이하인 값들을 더했으므로 전체 합은 원래 값 $f_0(\tilde{x})$ 보다 커질 수 없습니다.
+
+    $$
+    L(\tilde{x}, \lambda, \nu) = f_0(\tilde{x}) + \sum_{i=1}^m \lambda_i f_i(\tilde{x}) + \sum_{i=1}^p \nu_i h_i(\tilde{x}) \le f_0(\tilde{x}) + 0 + 0 = f_0(\tilde{x})
+    $$
+
+    3단계로, 쌍대 함수 $g(\lambda, \nu) = \inf_{x \in \mathcal{D}} L(x, \lambda, \nu)$ 와 연결합니다. 정의역 전체에서 찾은 최솟값($\inf$)은 특정 점 $\tilde{x}$ 하나에서의 함숫값보다 작거나 같을 수밖에 없습니다.
+
+    $$
+    g(\lambda, \nu) = \inf_{x \in \mathcal{D}} L(x, \lambda, \nu) \le L(\tilde{x}, \lambda, \nu) \le f_0(\tilde{x})
+    $$
+
+    4단계로, 이 부등식 $g(\lambda, \nu) \le f_0(\tilde{x})$ 가 **모든** 가능해 $\tilde{x}$ 에 대해 성립하므로, 우변에서 가능한 $\tilde{x}$ 들 중 가장 작은 값($p^\star = \inf_{\tilde{x}\text{ feasible}} f_0(\tilde{x})$)을 취해도 부등식은 그대로 유지됩니다.
+
+    $$
+    g(\lambda, \nu) \le \inf_{\tilde{x}\text{ feasible}} f_0(\tilde{x}) = p^\star
+    $$
+
+    한 줄 직관: **가능해에서는 제약 위반 벌점 $\lambda_i f_i(\tilde{x})$ 이 $0$ 이하의 할인으로 바뀌어 $L \le f_0$ 이 되고, $L$ 을 제약 없이 최소화하면 값이 더 내려가므로 $g(\lambda, \nu)$ 는 언제나 $p^\star$ 의 안전한 바닥이 됩니다.**
+
+    - **관련 기초 문서**: [볼록 최적화 문제](04-convex-problems.md), [실해석학 개요](../real-analysis/index.md)
+
 ### 예: 1차원 문제
 
 교재의 예를 끝까지 계산합니다. 이 장의 그림은 모두 이 문제를 씁니다.
@@ -87,6 +129,66 @@ g(\lambda) = -\frac{9\lambda^2}{1 + \lambda} + 1 + 8\lambda
 $$
 
 $g'(\lambda) = 0$ 을 풀면 $\lambda^\star = 2$ 이고 $g(2) = -12 + 1 + 16 = 5$ 입니다. **가장 좋은 하한이 정확히 $p^\star$ 와 같습니다.**
+
+??? note "수식 배경과 전개: 1차원 이차 문제의 Lagrangian 정리와 쌍대 함수 $g(\lambda)$ 완전 도출"
+
+    **기호와 배경**
+
+    Lagrangian에서 쌍대 함수 $g(\lambda)$ 를 뽑아내고, 다시 $g(\lambda)$ 를 최대화해 $\lambda^\star$ 를 구하는 전 과정을 중간 생략 없이 손으로 따라가 봅니다.
+
+    - $L(x, \lambda)$: 원 문제 목적 함수 $x^2 + 1$ 에 제약 $(x-2)(x-4) \le 0$ 의 가중치 $\lambda$ 배를 더한 함수입니다.
+    - $g(\lambda)$: $\lambda$ 를 상수로 고정한 채 $x$ 를 끝까지 움직여 찾은 $L(x, \lambda)$ 의 최솟값입니다.
+    - $g'(\lambda)$: $g(\lambda)$ 를 $\lambda$ 에 대해 미분한 도함수입니다. $g$ 는 오목 함수이므로 $g'(\lambda) = 0$ 인 점이 최댓값이 됩니다.
+
+    **단계별 전개**
+
+    1단계로, 제약 식 $(x - 2)(x - 4)$ 를 전개해 Lagrangian을 $x$ 에 대한 내림차순 이차식으로 정리합니다.
+
+    $$
+    \begin{aligned}
+    L(x, \lambda) &= x^2 + 1 + \lambda (x^2 - 6x + 8) \\
+    &= (1 + \lambda) x^2 - 6\lambda x + (1 + 8\lambda)
+    \end{aligned}
+    $$
+
+    2단계로, $x$ 에 대한 최솟값을 구하기 위해 $x^2$ 의 계수 $1 + \lambda$ 의 부호를 따집니다.
+    - 만약 $1 + \lambda < 0$ (즉 $\lambda < -1$)이면 아래로 볼록이 아니라 위로 볼록인 포물선이 되어 $x \to \infty$ 일 때 $L \to -\infty$ 로 끝없이 내려갑니다.
+    - 만약 $\lambda = -1$ 이면 $L(x, -1) = 6x - 7$ 인 직선이 되어 역시 $x \to -\infty$ 일 때 $-\infty$ 가 됩니다.
+    - 따라서 유한한 최솟값이 나오려면 $\lambda > -1$ (쌍대 제약 $\lambda \ge 0$ 을 고려하면 자동 만족)이어야 합니다.
+
+    $\lambda > -1$ 일 때 $L$ 을 $x$ 로 미분해 $0$ 이 되는 꼭짓점 $x$ 를 찾습니다.
+
+    $$
+    \frac{\partial L}{\partial x} = 2(1 + \lambda) x - 6\lambda = 0 \implies x_{\min} = \frac{6\lambda}{2(1 + \lambda)} = \frac{3\lambda}{1 + \lambda}
+    $$
+
+    3단계로, 이 $x_{\min}$ 을 $L(x, \lambda)$ 에 다시 대입해 쌍대 함수 $g(\lambda)$ 를 구합니다.
+
+    $$
+    \begin{aligned}
+    g(\lambda) &= (1 + \lambda) \left(\frac{3\lambda}{1 + \lambda}\right)^2 - 6\lambda \left(\frac{3\lambda}{1 + \lambda}\right) + 1 + 8\lambda \\
+    &= \frac{9\lambda^2}{1 + \lambda} - \frac{18\lambda^2}{1 + \lambda} + 1 + 8\lambda \\
+    &= -\frac{9\lambda^2}{1 + \lambda} + 1 + 8\lambda
+    \end{aligned}
+    $$
+
+    4단계로, 쌍대 문제 $\max_{\lambda \ge 0} g(\lambda)$ 를 풀기 위해 몫의 미분법 $\left(\frac{u}{v}\right)' = \frac{u'v - uv'}{v^2}$ 으로 $g'(\lambda)$ 를 계산합니다.
+
+    $$
+    g'(\lambda) = -\frac{18\lambda(1 + \lambda) - 9\lambda^2(1)}{(1 + \lambda)^2} + 8 = -\frac{9\lambda^2 + 18\lambda}{(1 + \lambda)^2} + 8 = 0
+    $$
+
+    양변에 $(1 + \lambda)^2$ 를 곱해 분모를 없애고 정리하면 이차방정식이 나옵니다.
+
+    $$
+    8(1 + \lambda)^2 = 9\lambda^2 + 18\lambda \implies 8\lambda^2 + 16\lambda + 8 = 9\lambda^2 + 18\lambda \implies \lambda^2 + 2\lambda - 8 = 0
+    $$
+
+    인수분해하면 $(\lambda + 4)(\lambda - 2) = 0$ 이므로 근은 $\lambda = 2$ 또는 $\lambda = -4$ 입니다. 조건 $\lambda \ge 0$ 을 만족하는 해는 $\lambda^\star = 2$ 뿐이며, 이때 $g(2) = -\frac{36}{3} + 1 + 16 = 5$ 가 되어 원 문제 최적값 $p^\star = 5$ 와 정확히 일치합니다.
+
+    한 줄 직관: **쌍대 함수 $g(\lambda)$ 를 구할 때는 먼저 $x$ 를 변수로 보고 꼭짓점을 찾아 소거한 뒤, 남은 $\lambda$ 만의 오목 함수를 최대화하면 됩니다.**
+
+    - **관련 기초 문서**: [볼록 최적화 문제](04-convex-problems.md), [실해석학 개요](../real-analysis/index.md)
 
 <figure markdown>
 ![Lagrangian과 쌍대 함수](images/05-dual-function.png)
@@ -313,6 +415,49 @@ $$
 
 최적점에서 느슨한 제약의 승수는 0이고, 승수가 양수인 제약은 반드시 활성입니다. 2절 LP 예에서 비활성 제약 $x_1 \le 3$ 의 승수가 0이었던 이유입니다.
 
+??? note "수식 배경과 전개: 강쌍대성 부등식 사슬과 상보성 여유 조건(complementary slackness) 유도"
+
+    **기호와 배경**
+
+    "제약이 여유가 있으면($f_i(x^\star) < 0$) 가격($\lambda_i^\star$)이 $0$ 이고, 가격이 양수($\lambda_i^\star > 0$)이면 제약 경계에 딱 붙는다($f_i(x^\star) = 0$)" 라는 규칙을 상보성 여유 조건(complementary slackness)이라고 합니다. 이 규칙이 강쌍대성($p^\star = d^\star$)이라는 단 하나의 가정에서 어떻게 자동으로 튀어나오는지 확인합니다.
+
+    - $x^\star$: 원 문제의 최적해이므로 $f_i(x^\star) \le 0$ 이고 $h_i(x^\star) = 0$ 이며 $f_0(x^\star) = p^\star$ 입니다.
+    - $(\lambda^\star, \nu^\star)$: 쌍대 문제의 최적해이므로 $\lambda_i^\star \ge 0$ 이고 $g(\lambda^\star, \nu^\star) = d^\star$ 입니다.
+    - $\Rightarrow$: 왼쪽 조건이 참이면 오른쪽 결론이 반드시 따라온다는 함의 기호입니다.
+
+    **단계별 전개**
+
+    1단계로, 다섯 개의 식을 연결한 부등식 사슬의 각 연결 고리를 하나씩 확인합니다.
+    - 첫째 등호 $f_0(x^\star) = g(\lambda^\star, \nu^\star)$: 강쌍대성($p^\star = d^\star$)이 성립한다는 가정 때문입니다.
+    - 둘째 등호 $g(\lambda^\star, \nu^\star) = \inf_x L(x, \lambda^\star, \nu^\star)$: 쌍대 함수 $g$ 의 정의 그대로입니다.
+    - 첫째 부등호 $\inf_x L(x, \lambda^\star, \nu^\star) \le L(x^\star, \lambda^\star, \nu^\star)$: 전체 $x$ 중에서 가장 작은 값은 특정 점 $x^\star$ 의 값보다 클 수 없습니다.
+    - 셋째 등호: $L$ 의 정의를 그대로 펼친 것입니다.
+    - 둘째 부등호: $h_i(x^\star) = 0$ 이므로 $\sum_i \nu_i^\star h_i(x^\star) = 0$ 이고, $\lambda_i^\star \ge 0$ 과 $f_i(x^\star) \le 0$ 의 곱은 모두 $0$ 이하이므로 전체 합은 $f_0(x^\star)$ 이하입니다.
+
+    2단계로, 샌드위치 원리를 적용합니다. 사슬의 맨 왼쪽 끝과 맨 오른쪽 끝이 둘 다 똑같이 $f_0(x^\star)$ 입니다.
+
+    $$
+    f_0(x^\star) \le L(x^\star, \lambda^\star, \nu^\star) \le f_0(x^\star)
+    $$
+
+    따라서 중간에 낀 모든 부등호는 사실 **등호($=$)** 여야 합니다. 첫째 부등호가 등호라는 말은 "$x^\star$ 가 $L(x, \lambda^\star, \nu^\star)$ 의 최솟값을 실제로 달성한다"는 뜻이고, 둘째 부등호가 등호라는 말은 제약 항의 합이 $0$ 이라는 뜻입니다.
+
+    $$
+    \sum_{i=1}^m \lambda_i^\star f_i(x^\star) = 0
+    $$
+
+    3단계로, 합이 $0$ 인 것에서 **각각의 항**이 $0$ 임을 뽑아냅니다. 각 항 $a_i = \lambda_i^\star f_i(x^\star)$ 는 (음이 아닌 수)$\times$(양수가 아닌 수)이므로 $a_i \le 0$ 입니다. 음수나 $0$ 만 있는 숫자들을 다 더했는데 결과가 $0$ 이 되려면, 어느 한 항도 음수일 수 없고 **모든 항이 빠짐없이 $0$** 이어야 합니다.
+
+    $$
+    \lambda_i^\star f_i(x^\star) = 0 \quad (i = 1, \dots, m)
+    $$
+
+    두 실수의 곱이 $0$ 이면 둘 중 적어도 하나는 $0$ 이어야 하므로, $\lambda_i^\star > 0$ 이면 반드시 $f_i(x^\star) = 0$ 이고, $f_i(x^\star) < 0$ 이면 반드시 $\lambda_i^\star = 0$ 이 됩니다.
+
+    한 줄 직관: **강쌍대성이 성립해 틈(duality gap)이 $0$ 이라면, 벌점 총합도 $0$ 이어야 하고, 벌점 각 항의 부호가 모두 같으므로 모든 제약에서 $\lambda_i^\star f_i(x^\star)$ 가 낱낱이 $0$ 이 될 수밖에 없습니다.**
+
+    - **관련 기초 문서**: [볼록 최적화 문제](04-convex-problems.md), [선호 학습과 RLHF](../../ai/rl/14-preference-rlhf.md)
+
 ### 네 가지 조건
 
 $f_i$, $h_i$ 가 미분 가능하면, 위 결론을 모아 **KKT 조건**(Karush-Kuhn-Tucker conditions)을 얻습니다.
@@ -365,6 +510,56 @@ x_i^\star = \max\{0, \ 1/\nu^\star - \alpha_i\}, \qquad \sum_{i=1}^n \max\{0, \ 
 $$
 
 왼쪽 합은 $1/\nu$ 에 대해 증가하는 구간별 선형 함수이므로 $\nu^\star$ 는 하나로 정해집니다.
+
+??? note "수식 배경과 전개: water-filling 문제의 KKT 조건 분기와 최적 전력 배분 공식 유도"
+
+    **기호와 배경**
+
+    한정된 총 전력 $1$ 을 잡음 수준 $\alpha_i$ 가 서로 다른 $n$ 개 채널에 나누어 통신 전송률 $\sum_i \log(\alpha_i + x_i)$ 를 최대화하는 문제입니다. "나쁜 채널에는 전력을 아예 $0$ 으로 주고, 좋은 채널들만 똑같은 수위 $1/\nu^\star$ 까지 채운다"는 공식이 KKT 조건에서 어떻게 기계적으로 도출되는지 확인합니다.
+
+    - $\alpha_i > 0$: $i$ 번째 채널의 고유 잡음 수준(물통 그림에서 바닥의 높이)입니다.
+    - $x_i \ge 0$: $i$ 번째 채널에 배분할 전력(부어 넣을 물의 높이)입니다.
+    - $\mathbf{1}^\top x = \sum_{i=1}^n x_i = 1$: 모든 채널에 나눈 전력의 총합이 $1$ 이어야 한다는 예산 제약입니다.
+    - $\lambda_i \ge 0$: 부등식 제약 $-x_i \le 0$ (즉 $x_i \ge 0$) 에 붙는 라그랑주 승수입니다.
+    - $\nu$: 등식 제약 $\sum_{i=1}^n x_i - 1 = 0$ 에 붙는 라그랑주 승수(공통 수위의 역수)입니다.
+
+    **단계별 전개**
+
+    1단계로, 표준형 제약($-x_i \le 0$, $\sum_i x_i - 1 = 0$)에 맞춰 Lagrangian을 적습니다.
+
+    $$
+    L(x, \lambda, \nu) = -\sum_{i=1}^n \log(\alpha_i + x_i) - \sum_{i=1}^n \lambda_i x_i + \nu \left(\sum_{i=1}^n x_i - 1\right)
+    $$
+
+    2단계로, 정상성 조건을 구하기 위해 $L$ 을 각 변수 $x_i$ 에 대해 편미분하고 $0$ 으로 놓습니다. ($\frac{d}{du}\log u = \frac{1}{u}$ 입니다.)
+
+    $$
+    \frac{\partial L}{\partial x_i} = -\frac{1}{\alpha_i + x_i} - \lambda_i + \nu = 0 \implies \lambda_i = \nu - \frac{1}{\alpha_i + x_i}
+    $$
+
+    3단계로, 쌍대 가능성($\lambda_i \ge 0$)과 상보성 여유 조건($\lambda_i x_i = 0$)을 합쳐 $\lambda_i$ 를 없앱니다. $\lambda_i \ge 0$ 이므로 항상 $\nu \ge \frac{1}{\alpha_i + x_i}$ 가 성립해야 하며, 특히 $x_i > 0$ 이면 상보성 여유 조건 때문에 $\lambda_i = 0$ 이 되어 $\nu = \frac{1}{\alpha_i + x_i}$ 가 됩니다. 이제 수위 후보 $1/\nu$ 와 바닥 높이 $\alpha_i$ 를 비교해 두 경우로 나눕니다.
+
+    **경우 A ($\alpha_i < 1/\nu$, 즉 $\nu < 1/\alpha_i$: 바닥이 수위보다 낮음)**:
+
+    만약 $x_i = 0$ 이라고 가정하면, 위 식에서 $\lambda_i = \nu - \frac{1}{\alpha_i + 0} < 0$ 이 되어 조건 $\lambda_i \ge 0$ 을 위반합니다. 따라서 $x_i = 0$ 일 수 없고 반드시 $x_i > 0$ 이어야 합니다. 그러면 $\lambda_i x_i = 0$ 에 의해 $\lambda_i = 0$ 이므로 다음을 얻습니다.
+
+    $$
+    \nu - \frac{1}{\alpha_i + x_i} = 0 \implies \alpha_i + x_i = \frac{1}{\nu} \implies x_i = \frac{1}{\nu} - \alpha_i > 0
+    $$
+
+    **경우 B ($\alpha_i \ge 1/\nu$, 즉 $\nu \ge 1/\alpha_i$: 바닥이 수위와 같거나 높음)**:
+
+    만약 $x_i > 0$ 이라고 가정하면 $\lambda_i = 0$ 이어야 하므로 $\alpha_i + x_i = 1/\nu$ 가 됩니다. 그런데 $x_i > 0$ 이므로 $\alpha_i < \alpha_i + x_i = 1/\nu$ 가 되어 가정($\alpha_i \ge 1/\nu$)에 모순입니다. 따라서 $x_i = 0$ 일 수밖에 없습니다.
+
+    4단계로, 경우 A($1/\nu - \alpha_i > 0$ 일 때 $x_i = 1/\nu - \alpha_i$)와 경우 B($1/\nu - \alpha_i \le 0$ 일 때 $x_i = 0$)를 $\max\{0, \cdot\}$ 기호 하나로 묶고, 총 전력 제약 $\sum_{i=1}^n x_i^\star = 1$ 에 대입해 수위 $1/\nu^\star$ 를 결정합니다.
+
+    $$
+    x_i^\star = \max\left\{0,\ \frac{1}{\nu^\star} - \alpha_i\right\}, \qquad \sum_{i=1}^n \max\left\{0,\ \frac{1}{\nu^\star} - \alpha_i\right\} = 1
+    $$
+
+    한 줄 직관: **$\lambda_i \ge 0$ 과 $\lambda_i x_i = 0$ 은 바닥 높이 $\alpha_i$ 를 공통 수위 $1/\nu^\star$ 와 비교해, 잠기는 채널만 수위까지 채우고 솟은 채널은 $0$ 으로 끄는 스위치 역할을 합니다.**
+
+    - **관련 기초 문서**: [볼록 최적화 문제](04-convex-problems.md), [정보 이론 개요](../information-theory/index.md)
 
 <figure markdown>
 ![water-filling](images/05-water-filling.png)
@@ -432,6 +627,47 @@ p^\star(u) = -(1 + u/2) - 2(3 + u/2) = -7 - 1.5u
 $$
 
 기울기 $-1.5$ 가 정확히 $-\lambda_1^\star$ 입니다. 비활성 제약 $x_1 \le 3$ 은 승수가 0이므로 조금 바꿔도 최적값이 변하지 않습니다.
+
+??? note "수식 배경과 전개: 섭동된 문제의 민감도 부등식과 라그랑주 승수의 한계 비용(Shadow Price) 의미"
+
+    **기호와 배경**
+
+    라그랑주 승수 $\lambda_i^\star$ 를 경제학이나 공학에서 "제약의 가격(shadow price)" 이라고 부르는 수학적 근거를 확인합니다. 제약의 오른쪽 상한을 $0$ 에서 $u_i$ 로 살짝 밀어 보았을 때, 최적값 $p^\star(u, v)$ 가 얼마나 변하는지 전역 부등식에서 미분(국소 민감도)까지 끌어내는 과정입니다.
+
+    - $u_i, v_i$: 각각 $i$ 번째 부등식 제약($f_i(x) \le u_i$)과 등식 제약($h_i(x) = v_i$)을 느슨하게($u_i > 0$) 또는 빡빡하게($u_i < 0$) 흔드는 작은 변화량(섭동)입니다.
+    - $p^\star(u, v)$: 제약이 $(u, v)$ 만큼 바뀌었을 때의 새로운 최적값입니다. 원래 문제의 최적값은 $p^\star(0, 0)$ 입니다.
+    - $\lambda^{\star\top} u$: $\sum_{i=1}^m \lambda_i^\star u_i$ 를 줄여 쓴 내적 기호입니다.
+    - $\frac{\partial p^\star(0, 0)}{\partial u_i}$: 다른 제약은 그대로 두고 $u_i$ 만 아주 조금 늘릴 때 최적값 $p^\star$ 가 변하는 순간 비율(편미분)입니다.
+
+    **단계별 전개**
+
+    1단계로, 전역 부등식을 증명합니다. 섭동된 문제의 아무 가능해 $x$ 를 하나 잡으면 $f_i(x) \le u_i$, $h_i(x) = v_i$ 를 만족합니다. 한편 섭동 전($u=0, v=0$) 문제에 강쌍대성이 성립하므로 $p^\star(0, 0) = g(\lambda^\star, \nu^\star)$ 이고, $g$ 는 정의역 전체에서 $L$ 의 하한이므로 이 $x$ 에서도 다음이 성립합니다.
+
+    $$
+    p^\star(0, 0) = g(\lambda^\star, \nu^\star) \le f_0(x) + \sum_{i=1}^m \lambda_i^\star f_i(x) + \sum_{i=1}^p \nu_i^\star h_i(x)
+    $$
+
+    여기에 $\lambda_i^\star \ge 0$ 이므로 $\lambda_i^\star f_i(x) \le \lambda_i^\star u_i$ 이고, $h_i(x) = v_i$ 를 대입하면 다음을 얻습니다.
+
+    $$
+    p^\star(0, 0) \le f_0(x) + \lambda^{\star\top} u + \nu^{\star\top} v
+    $$
+
+    이 식은 섭동된 문제의 **모든** 가능해 $x$ 에 대해 성립하므로, 우변의 $f_0(x)$ 를 그 최솟값 $p^\star(u, v)$ 로 바꾸고 항을 이항해도 부등식이 유지됩니다.
+
+    $$
+    p^\star(u, v) - p^\star(0, 0) \ge -\lambda^{\star\top} u - \nu^{\star\top} v
+    $$
+
+    2단계로, $p^\star$ 가 원점에서 미분 가능할 때 왜 정확히 등식이 되는지 확인합니다. 다른 성분은 모두 $0$ 으로 두고 $i$ 번째 성분 $u_i$ 만 움직입니다.
+    - $u_i > 0$ (양수)으로 양변을 나누면 부등호 방향이 그대로여서 $\dfrac{p^\star(u_i e_i, 0) - p^\star(0, 0)}{u_i} \ge -\lambda_i^\star$ 가 됩니다.
+    - $u_i < 0$ (음수)으로 양변을 나누면 부등호 방향이 **뒤집혀서** $\dfrac{p^\star(u_i e_i, 0) - p^\star(0, 0)}{u_i} \le -\lambda_i^\star$ 가 됩니다.
+
+    이제 $u_i \to 0^+$ (오른쪽 극한)과 $u_i \to 0^-$ (왼쪽 극한)을 각각 취하면, 미분 가능하다는 가정에 의해 두 극한값이 같은 도함수 $\frac{\partial p^\star(0, 0)}{\partial u_i}$ 로 수렴합니다. 한쪽에서는 $-\lambda_i^\star$ 이상이고 다른 쪽에서는 $-\lambda_i^\star$ 이하이므로, 그 극한값은 정확히 $-\lambda_i^\star$ 일 수밖에 없습니다. (등식 제약 $v_i$ 도 똑같이 $\frac{\partial p^\star(0,0)}{\partial v_i} = -\nu_i^\star$ 가 됩니다.)
+
+    한 줄 직관: **제약 상한을 $u_i$ 만큼 풀어 주면($u_i > 0$) 최적 목적값(비용)은 단위당 $\lambda_i^\star$ 의 속도로 줄어들므로, $\lambda_i^\star$ 는 곧 그 제약 $1$ 단위의 한계 가치입니다.**
+
+    - **관련 기초 문서**: [실해석학 개요](../real-analysis/index.md), [내점법](11-interior-point.md)
 
 ## 8. 재구성이 쌍대를 바꿉니다
 

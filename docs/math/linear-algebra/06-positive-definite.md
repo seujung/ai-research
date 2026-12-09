@@ -63,6 +63,45 @@ $$
 괄호 밖의 계수 $a$ 와 $(ac - b^2)/a$ 는 소거의 두 피벗입니다. 괄호 안의 $b/a$ 는 승수입니다.
 **완전제곱은 소거와 같은 계산입니다.**
 
+??? note "수식 배경과 전개: 완전제곱이 가우스 소거·피벗과 같아지는 대수적 이유"
+
+    **기호와 배경**
+
+    - $x^\top A x$: 열벡터 $x = \begin{bmatrix} x \\ y \end{bmatrix}$ 와 그 전치 행벡터 $x^\top = \begin{bmatrix} x & y \end{bmatrix}$ 사이에 행렬 $A$ 를 끼워 곱한 **2차 형식**(모든 변수의 제곱항 $x^2, y^2$ 과 교차항 $xy$ 의 합)입니다.
+    - $a, b, c$: $2 \times 2$ 대칭 행렬 $A = \begin{bmatrix} a & b \\ b & c \end{bmatrix}$ 의 성분으로, $F_{xx}/2$, $F_{xy}/2$, $F_{yy}/2$ 에 해당합니다.
+    - $\frac{ac - b^2}{a}$: $2 \times 2$ 행렬식 $ac - b^2$ 을 첫 번째 피벗 $a$ 로 나눈 값으로, 소거 후 대각선에 남는 두 번째 피벗입니다.
+    - 다변수 함수가 극솟값(아래로 볼록한 그릇 바닥)을 가지는지 판정하려면 교차항 $2bxy$ 를 없애고 제곱들의 합으로 바꾸어야 하는데, 이 과정이 놀랍게도 $1$ 장의 가우스 소거와 동일한 대수 연산입니다.
+
+    **단계별 전개**
+
+    1. 먼저 행렬 곱셈으로 $x^\top A x$ 를 풀어서 쓰면 교차항 $bxy$ 와 $byx$ 가 두 번 더해져 $2bxy$ 가 됩니다.
+
+    $$
+    \begin{bmatrix} x & y \end{bmatrix} \begin{bmatrix} a & b \\ b & c \end{bmatrix} \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} x & y \end{bmatrix} \begin{bmatrix} ax + by \\ bx + cy \end{bmatrix} = ax^2 + bxy + byx + cy^2 = ax^2 + 2bxy + cy^2
+    $$
+
+    2. $a \neq 0$ 일 때 앞 두 항을 $a$ 로 묶은 뒤, 완전제곱을 만들기 위해 괄호 안에 $(\frac{b}{a}y)^2$ 을 더하고 바깥에서 그만큼 다시 뺍니다.
+
+    $$
+    \begin{aligned}
+    ax^2 + 2bxy + cy^2 &= a\left(x^2 + 2\frac{b}{a}xy + \frac{b^2}{a^2}y^2\right) - a \cdot \frac{b^2}{a^2}y^2 + cy^2 \\
+    &= a\left(x + \frac{b}{a}y\right)^2 + \left(c - \frac{b^2}{a}\right)y^2 \\
+    &= a\left(x + \frac{b}{a}y\right)^2 + \frac{ac - b^2}{a}y^2
+    \end{aligned}
+    $$
+
+    3. 이제 $A$ 를 $1$ 장처럼 $LDL^\top$ 로 분해하면 승수는 $b/a$, 피벗은 $a$ 와 $(ac - b^2)/a$ 가 됩니다.
+
+    $$
+    A = \begin{bmatrix} 1 & 0 \\ b/a & 1 \end{bmatrix} \begin{bmatrix} a & 0 \\ 0 & (ac - b^2)/a \end{bmatrix} \begin{bmatrix} 1 & b/a \\ 0 & 1 \end{bmatrix} = L D L^\top
+    $$
+
+    4. $L^\top \begin{bmatrix} x \\ y \end{bmatrix} = \begin{bmatrix} x + \frac{b}{a}y \\ y \end{bmatrix}$ 이므로 $x^\top A x = (L^\top x)^\top D (L^\top x)$ 를 계산하면 위 완전제곱 식과 기호 하나까지 완전히 일치합니다. 따라서 두 피벗 $a > 0$ 과 $\frac{ac - b^2}{a} > 0$ 이 모두 양수(즉 $a > 0$, $ac > b^2$)이면 $(x, y) \neq (0, 0)$ 에서 항상 양수입니다.
+
+    직관적으로, 완전제곱은 $x$ 와 $y$ 가 뒤섞여 기울어진 2차식을 $a(\text{새 변수}_1)^2 + d_2(\text{새 변수}_2)^2$ 처럼 독립된 제곱의 합으로 떼어 내는 작업이며, 그 제곱 앞에 곱해지는 계수가 곧 소거의 피벗입니다.
+
+    - **관련 기초 문서**: [1. 가우스 소거](01-gaussian-elimination.md), [4. 행렬식](04-determinants.md), [행렬 미적분 목차](../matrix-calculus/index.md)
+
 ### 극대, 준정부호, 안장점
 
 | 경우 | 조건 | 모양 | 책의 예 |
@@ -125,6 +164,38 @@ $\det A > 0$ 하나만으로는 부족합니다. $A = -I$ ($2 \times 2$)는 $\de
 - **3 ⇒ 4**: 4장의 피벗 공식 $d_k = \det A_k / \det A_{k-1}$ 입니다.
 - **4 ⇒ 1**: $A = LDL^\top$ 이면 $x^\top A x = (L^\top x)^\top D (L^\top x)$ 이고, 이는 피벗을 계수로 하는 제곱의 합입니다.
 - **5 ⇒ 1**: $x^\top R^\top R x = \lVert Rx \rVert^2 \ge 0$ 입니다. $R$ 의 열이 독립이므로 $x \neq 0$ 이면 $Rx \neq 0$ 입니다.
+
+??? note "수식 배경과 전개: 양의 정부호의 5가지 동치 조건 연결고리 ($\sum$, $\lVert \cdot \rVert$, 스펙트럼 정리)"
+
+    **기호와 배경**
+
+    - $\sum_{i=1}^n$: 인덱스 $i$ 를 $1$ 부터 $n$ 까지 바꾸며 뒤따르는 항을 모두 더하라는 합 기호입니다.
+    - $\lVert v \rVert$: 벡터 $v$ 의 유클리드 길이(**노름, norm**)입니다. $\lVert v \rVert^2 = v^\top v = v_1^2 + \cdots + v_n^2$ 이므로 항상 $0$ 이상입니다.
+    - $q_1, \dots, q_n$: 대칭 행렬 $A$ 의 스펙트럼 정리 $A = Q \Lambda Q^\top$ 에서 얻은 서로 수직이고 길이가 $1$ 인(**정규 직교**) 고유벡터들입니다.
+    - $c_i$: 임의의 벡터 $x$ 를 고유벡터들의 합 $c_1 q_1 + \cdots + c_n q_n$ 으로 분해했을 때 각 방향에 놓이는 좌표 계수입니다.
+    - 왜 에너지 조건($x^\top A x > 0$), 고유값 조건($\lambda_i > 0$), 피벗 조건($d_i > 0$), 분해 조건($A = R^\top R$)이 모두 똑같은 행렬을 가리키는지 대수로 확인합니다.
+
+    **단계별 전개**
+
+    1. **1 $\implies$ 2 (에너지 $\to$ 고유값)**: $\lambda$ 가 고유값이고 $x \neq 0$ 이 고유벡터라면 $Ax = \lambda x$ 입니다. 양변 왼쪽에 $x^\top$ 를 곱합니다.
+
+    $$
+    x^\top A x = x^\top (\lambda x) = \lambda (x^\top x) = \lambda \lVert x \rVert^2 > 0
+    $$
+
+    2. $x \neq 0$ 이므로 $\lVert x \rVert^2 > 0$ 입니다. 양변을 $\lVert x \rVert^2$ 로 나누면 모든 고유값 $\lambda > 0$ 임이 바로 나옵니다.
+    3. **2 $\implies$ 1 (고유값 $\to$ 에너지)**: 임의의 $x \neq 0$ 을 직교 고유벡터로 $x = \sum_{i=1}^n c_i q_i$ 라 쓰면 $Ax = \sum_{i=1}^n c_i \lambda_i q_i$ 입니다. 여기에 $x^\top$ 를 곱하면, 서로 다른 벡터끼리는 수직($q_i^\top q_j = 0$)이고 같은 벡터끼리는 단위 길이($q_i^\top q_i = 1$)이므로 교차항이 전부 사라집니다.
+
+    $$
+    x^\top A x = \left(\sum_{i=1}^n c_i q_i\right)^\top \left(\sum_{j=1}^n \lambda_j c_j q_j\right) = \sum_{i=1}^n \lambda_i c_i^2
+    $$
+
+    4. $x \neq 0$ 이므로 적어도 하나의 $c_i \neq 0$ ($c_i^2 > 0$)이고 모든 $\lambda_i > 0$ 이므로 합은 반드시 $0$ 보다 큽니다.
+    5. **4 $\implies$ 1과 5 $\implies$ 1**: 피벗이 모두 양수이면 $A = LDL^\top$ 에서 $y = L^\top x$ 라 둘 때 $x^\top A x = y^\top D y = \sum_{i=1}^n d_i y_i^2 > 0$ 입니다($L^\top$ 이 가역이므로 $x \neq 0 \implies y \neq 0$). 또한 $A = R^\top R$ 이면 전치 규칙 $(Rx)^\top = x^\top R^\top$ 에 의해 $x^\top A x = (Rx)^\top (Rx) = \lVert Rx \rVert^2 \ge 0$ 인데, $R$ 의 열들이 선형 독립이므로 $x \neq 0$ 일 때 $Rx \neq 0$ 이 되어 엄격히 $> 0$ 이 됩니다.
+
+    직관적으로, 다섯 조건은 모두 "어느 방향으로 움직여도 원점에서 높이가 올라가는 위로 볼록한 그릇"이라는 하나의 성질을 에너지, 축의 곡률, 소거 피벗, 제곱 표현의 언어로 각각 번역한 것입니다.
+
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](05-eigenvalues.md), [3. 직교성](03-orthogonality.md), [볼록 최적화 목차](../convex-optimization/index.md)
 
 대각 성분 $a_{ii}$ 는 모두 양수여야 합니다. 그러나 대각 성분만 보는 것으로는 전혀 충분하지 않습니다.
 
@@ -322,6 +393,33 @@ $$
 $A v_i = \sigma_i u_i$ 를 행렬로 모으면 $AV = U\Sigma$ 이고, 따라서 $A = U\Sigma V^\top$ 입니다.
 반대 방향으로 보면 $AA^\top = U\Sigma\Sigma^\top U^\top$, $A^\top A = V\Sigma^\top\Sigma V^\top$ 입니다. 따라서 $U$ 와 $V$ 는 두 행렬의 고유벡터 행렬이어야 합니다.
 
+??? note "수식 배경과 전개: 특이값 분해(SVD) $A = U \Sigma V^\top$ 의 한 줄씩 유도"
+
+    **기호와 배경**
+
+    - $\sigma_i$ (소문자 시그마): 행렬 $A$ 의 $i$ 번째 **특이값(singular value)**으로, $A^\top A$ 의 음이 아닌 고유값 $\lambda_i \ge 0$ 에 제곱근을 씌운 값($\sigma_i = \sqrt{\lambda_i}$)입니다.
+    - $\Sigma$ (대문자 시그마): $m \times n$ 직사각 행렬의 왼쪽 위 대각선에 $\sigma_1 \ge \cdots \ge \sigma_r > 0$ 을 배치하고 나머지를 모두 $0$ 으로 채운 행렬입니다.
+    - $\delta_{ij}$ (**크로네커 델타, Kronecker delta**): 두 첨자 $i$ 와 $j$ 가 같으면($i = j$) $1$, 다르면($i \neq j$) $0$ 을 뜻하는 약속 기호입니다. 정규 직교 벡터끼리의 내적 $v_i^\top v_j = \delta_{ij}$ 를 한 줄로 쓸 때 사용합니다.
+    - $U, V$: 각각 $m \times m$, $n \times n$ 크기의 직교 행렬($U^\top U = I$, $V^\top V = I$)입니다.
+    - 정사각 대칭 행렬이 아니어서 고유값 분해를 바로 적용할 수 없는 임의의 직사각 행렬 $A$ 를 직교 행렬과 대각 행렬의 곱으로 분해하기 위해 $A^\top A$ 를 징검다리로 삼습니다.
+
+    **단계별 전개**
+
+    1. 임의의 $m \times n$ 행렬 $A$ 에 대해 $A^\top A$ 는 $n \times n$ 정사각 대칭 행렬입니다. 또한 모든 벡터 $x$ 에 대해 $x^\top (A^\top A) x = \lVert Ax \rVert^2 \ge 0$ 이므로 양의 준정부호입니다.
+    2. 스펙트럼 정리에 의해 $A^\top A$ 는 $n$ 개의 정규 직교 고유벡터 $v_1, \dots, v_n$ ($v_i^\top v_j = \delta_{ij}$)과 음이 아닌 고유값 $\sigma_i^2 \ge 0$ 을 가집니다. 즉 $A^\top A v_j = \sigma_j^2 v_j$ 입니다.
+    3. $0$ 이 아닌 특이값 $\sigma_1, \dots, \sigma_r > 0$ 에 대해 출력 쪽 단위 벡터를 $u_j = \frac{1}{\sigma_j} A v_j$ 로 정의합니다. 이제 $u_i$ 와 $u_j$ 의 내적을 계산해 서로 직교하고 길이가 $1$ 인지 확인합니다.
+
+    $$
+    u_i^\top u_j = \left(\frac{A v_i}{\sigma_i}\right)^\top \left(\frac{A v_j}{\sigma_j}\right) = \frac{v_i^\top (A^\top A v_j)}{\sigma_i \sigma_j} = \frac{v_i^\top (\sigma_j^2 v_j)}{\sigma_i \sigma_j} = \frac{\sigma_j}{\sigma_i} (v_i^\top v_j) = \frac{\sigma_j}{\sigma_i} \delta_{ij} = \delta_{ij}
+    $$
+
+    4. $i \neq j$ 이면 $\delta_{ij} = 0$ 이므로 $0$ 이고, $i = j$ 이면 $\frac{\sigma_i}{\sigma_i} \cdot 1 = 1$ 이므로 $u_1, \dots, u_r$ 은 완벽히 정규 직교합니다(나머지 $u_{r+1}, \dots, u_m$ 은 $A^\top$ 의 영공간에서 정규 직교 기저로 채워 직교 행렬 $U$ 를 완성합니다).
+    5. $A v_i = \sigma_i u_i$ ($i \le r$)와 $A v_i = 0$ ($i > r$)을 열로 나란히 모으면 $AV = U\Sigma$ 가 됩니다. $V$ 가 직교 행렬이어서 $V^{-1} = V^\top$ 이므로 양변 오른쪽에 $V^\top$ 을 곱해 $A = U \Sigma V^\top$ 를 얻습니다.
+
+    직관적으로, 정사각 대칭이 아닌 행렬이라도 $A^\top A$ 라는 대칭 행렬을 거치면 입력 공간의 수직 축($v_i$)을 출력 공간의 수직 축($u_i$)으로 $\sigma_i$ 배만큼 늘여 보내는 회전-늘이기-회전 분해를 항상 찾을 수 있습니다.
+
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](05-eigenvalues.md), [3. 직교성](03-orthogonality.md), [선형대수 목차](index.md)
+
 ### 네 부분 공간의 정규 직교 기저
 
 SVD는 2장과 3장의 큰 그림을 완성합니다. 네 부분 공간 각각에 정규 직교 기저를 줍니다.
@@ -454,6 +552,37 @@ $$
 $A^+$ 는 열 공간의 $u_i$ 를 행 공간의 $v_i / \sigma_i$ 로 되돌리고, 왼쪽 영공간을 0으로 보냅니다. $A$ 의 행 공간은 $A^+$ 의 열 공간입니다.
 증명은 $\lVert Ax - b \rVert = \lVert \Sigma V^\top x - U^\top b \rVert$ 에서 $y = V^\top x$ 로 바꾸면 됩니다. 대각 문제의 최선 해는 $y^+ = \Sigma^+ U^\top b$ 이고, $x^+ = Vy^+$ 입니다.
 
+??? note "수식 배경과 전개: 왜 유사 역행렬 $x^+ = V \Sigma^+ U^\top b$ 가 최단 길이 최소제곱 해인가?"
+
+    **기호와 배경**
+
+    - $A^+$ (**유사 역행렬, pseudoinverse**): 역행렬이 없는 직사각 행렬이나 특이 행렬에 대해 역행렬과 가장 가까운 역할을 수행하도록 만든 $n \times m$ 행렬입니다.
+    - $\Sigma^+$: $m \times n$ 행렬 $\Sigma$ 를 전치($n \times m$)하고, $0$ 이 아닌 특이값 $\sigma_1, \dots, \sigma_r$ 만 역수 $1/\sigma_i$ 로 바꾼 행렬입니다(원래 $0$ 이던 자리는 $1/0$ 을 하지 않고 그대로 $0$ 으로 둡니다).
+    - $\hat{x}$, $x^+$: 오차 $\lVert Ax - b \rVert$ 를 최소화하는 최소제곱 해들($\hat{x}$)이 여러 개일 때, 그중 벡터 길이 $\lVert x \rVert$ 까지 가장 짧은 유일한 해가 $x^+$ 입니다.
+    - 데이터가 과잉 결정(방정식이 너무 많음)이면서 동시에 중복 열이 있어 해가 하나로 정해지지 않는 일반적인 상황에서도 유일하고 안정적인 해를 구하기 위해 유도합니다.
+
+    **단계별 전개**
+
+    1. 직교 행렬 $U^\top$ 은 벡터를 회전만 시킬 뿐 길이를 바꾸지 않으므로($\lVert U^\top z \rVert = \lVert z \rVert$), 최소화할 제곱 오차에 $A = U \Sigma V^\top$ 를 넣고 $U^\top$ 을 곱해도 값이 같습니다.
+
+    $$
+    \lVert Ax - b \rVert^2 = \lVert U \Sigma V^\top x - b \rVert^2 = \lVert U^\top (U \Sigma V^\top x - b) \rVert^2 = \lVert \Sigma (V^\top x) - U^\top b \rVert^2
+    $$
+
+    2. 새 변수 $y = V^\top x$ 와 $b' = U^\top b$ 로 치환합니다. $V$ 역시 직교 행렬이므로 해의 길이도 $\lVert x \rVert = \lVert Vy \rVert = \lVert y \rVert$ 로 보존됩니다. 이제 대각 행렬 $\Sigma$ 덕분에 제곱 오차가 성분별로 깔끔하게 쪼개집니다.
+
+    $$
+    \lVert \Sigma y - b' \rVert^2 = \sum_{i=1}^r (\sigma_i y_i - b'_i)^2 + \sum_{i=r+1}^m (b'_i)^2
+    $$
+
+    3. 뒤쪽 합 $\sum_{i=r+1}^m (b'_i)^2$ 에는 $y$ 가 전혀 들어 있지 않으므로 어떻게 해도 줄일 수 없는 고정 오차입니다. 앞쪽 합을 $0$ 으로 만들려면 $i = 1, \dots, r$ 에 대해 반드시 $y_i = b'_i / \sigma_i$ 를 택해야 합니다.
+    4. 반면 $y_{r+1}, \dots, y_n$ 은 $\Sigma$ 의 $0$ 열들과 곱해져 오차 식에 아무 영향도 주지 못합니다. 그러면서도 전체 길이 제곱 $\lVert y \rVert^2 = y_1^2 + \cdots + y_n^2$ 은 키우므로, 가장 짧은 해를 얻으려면 $y_{r+1} = \cdots = y_n = 0$ 으로 두어야 합니다.
+    5. 이를 행렬 표기로 모으면 $y^+ = \Sigma^+ b' = \Sigma^+ U^\top b$ 이고, $x = Vy$ 로 되돌리면 $x^+ = V \Sigma^+ U^\top b = A^+ b$ 가 됩니다.
+
+    직관적으로, 오차도 남고 해가 무한히 많은 방정식도 SVD 좌표계로 옮겨 보면 해결 가능한 축만 $1/\sigma_i$ 로 풀고, 손댈 수 없는 오차와 남아도는 자유도는 깔끔히 $0$ 으로 끄는 것이 최단 길이 최소제곱 해입니다.
+
+    - **관련 기초 문서**: [3. 직교성](03-orthogonality.md), [선형 회귀](../../ai/d2l/01-linear-regression.md), [수치해석 목차](../numerical-analysis/index.md)
+
 책의 예시 6(교재 p.372)은 방정식 하나 $-x_1 + 2x_2 + 2x_3 = 18$ 입니다. 해는 평면 전체입니다.
 최단 해는 행 공간, 즉 $(-1, 2, 2)$ 의 배수이고 $x^+ = (-2, 4, 4)$ 입니다. $(-2, 5, 3)$ 같은 다른 해는 영공간 성분을 가지므로 더 깁니다.
 $A = [-1\ 2\ 2]$ 의 SVD는 $\sigma_1 = 3$ 이고, 유사 역행렬은 다음과 같습니다.
@@ -490,6 +619,46 @@ P(y) - P(x) = \frac12 (y - x)^\top A (y - x) \ge 0
 $$
 
 $A$ 가 양의 정부호이므로 등호는 $y = x$ 에서만 성립합니다.
+
+??? note "수식 배경과 전개: $P(x) = \frac{1}{2} x^\top A x - x^\top b$ 의 최솟값이 $Ax = b$ 인 이유"
+
+    **기호와 배경**
+
+    - $P(x)$: 계의 전체 에너지(또는 목적 함수)입니다. $\frac{1}{2} x^\top A x$ 는 탄성·내부 에너지에, $-x^\top b$ 는 외부에서 가한 힘 $b$ 가 한 일의 음수에 해당합니다.
+    - $\operatorname{grad} P$ (또는 $\nabla P$): 각 변수 $x_1, \dots, x_n$ 으로 편미분해 모은 기울기(**그래디언트**) 벡터입니다.
+    - $P_{\min}$: 함수 $P(x)$ 가 취할 수 있는 가장 작은 최솟값입니다.
+    - 미적분에서 1변수 2차 함수 $\frac{1}{2}ax^2 - bx$ ($a > 0$)의 꼭짓점이 미분 $ax - b = 0$ 인 지점인 것과 똑같이, 연립방정식 $Ax = b$ 를 푸는 일이 곧 에너지 $P(x)$ 를 최소화하는 일과 같음을 보입니다.
+
+    **단계별 전개**
+
+    1. $Ax = b$ 를 만족하는 해 $x$ 와 임의의 다른 점 $y$ 에서의 에너지 차이 $P(y) - P(x)$ 를 직접 계산해 봅니다.
+
+    $$
+    P(y) - P(x) = \left(\frac12 y^\top A y - y^\top b\right) - \left(\frac12 x^\top A x - x^\top b\right)
+    $$
+
+    2. 여기서 $b = Ax$ 를 대입합니다. 이때 $A$ 가 대칭 행렬($A^\top = A$)이므로 스칼라인 $y^\top A x$ 를 전치해도 값이 같아 $y^\top A x = (y^\top A x)^\top = x^\top A^\top y = x^\top A y$ 가 됩니다.
+
+    $$
+    -y^\top b + x^\top b = -y^\top A x + x^\top A x = -\frac12 y^\top A x - \frac12 x^\top A y + x^\top A x
+    $$
+
+    3. 위 식을 모두 합쳐 인수분해하면 정확한 완전제곱 차이 꼴이 나타납니다.
+
+    $$
+    P(y) - P(x) = \frac12 \left( y^\top A y - y^\top A x - x^\top A y + x^\top A x \right) = \frac12 (y - x)^\top A (y - x)
+    $$
+
+    4. $A$ 가 양의 정부호이므로 $y - x \neq 0$ 이면 $(y - x)^\top A (y - x) > 0$, 즉 $P(y) > P(x)$ 가 항상 성립합니다. 따라서 $x = A^{-1}b$ 가 유일한 전역 최솟점입니다.
+    5. 최솟값 $P_{\min}$ 은 $P(x)$ 에 $Ax = b$ 와 $x = A^{-1}b$ 를 대입해 얻습니다.
+
+    $$
+    P_{\min} = \frac12 x^\top (Ax) - x^\top b = \frac12 x^\top b - x^\top b = -\frac12 x^\top b = -\frac12 b^\top (A^{-1})^\top b = -\frac12 b^\top A^{-1} b
+    $$
+
+    직관적으로, 양의 정부호 행렬 $A$ 는 모든 방향으로 위로 휜 그릇을 만들며, 기울기가 $0$ 이 되는 그릇의 맨 바닥 지점이 정확히 $Ax = b$ 의 해입니다.
+
+    - **관련 기초 문서**: [볼록 최적화 목차](../convex-optimization/index.md), [행렬 미적분 목차](../matrix-calculus/index.md), [최적화 기초](../../ai/d2l/09-optimization.md)
 책의 예시 1은 $P(x) = x_1^2 - x_1x_2 + x_2^2 - b_1x_1 - b_2x_2$ 입니다. 편미분을 0으로 두면 $\begin{bmatrix} 2 & -1 \\ -1 & 2 \end{bmatrix} x = b$ 가 나옵니다.
 응용에서 $\tfrac12 x^\top A x$ 는 내부 에너지이고 $-x^\top b$ 는 외부 일입니다. 계는 전체 에너지가 최소인 $x = A^{-1}b$ 로 갑니다.
 
@@ -549,6 +718,41 @@ $$
 $$
 
 최솟값 $\lambda_1$ 은 $x = x_1$ 에서, 최댓값 $\lambda_n$ 은 $x = x_n$ 에서 나옵니다.
+
+??? note "수식 배경과 전개: 레일리 몫 $R(x) = \frac{x^\top A x}{x^\top x}$ 가 왜 항상 $\lambda_1$ 과 $\lambda_n$ 사이에 있을까?"
+
+    **기호와 배경**
+
+    - $R(x)$ (**레일리 몫, Rayleigh quotient**): $0$ 이 아닌 벡터 $x$ 를 넣었을 때 대칭 행렬 $A$ 가 그 방향으로 얼마나 늘리는지 평균 배율을 재는 비율입니다. $x$ 에 상수 $k$ 를 곱해도 분자와 분모가 모두 $k^2$ 배 되어 약분되므로, $R(x)$ 는 $x$ 의 길이가 아니라 **방향**에만 의존합니다.
+    - $y = Q^\top x$: 스펙트럼 정리 $A = Q \Lambda Q^\top$ 의 직교 행렬 $Q$ 를 이용해 원래 벡터 $x$ 를 고유벡터 좌표계로 회전시켜 표현한 새 좌표 벡터입니다($x = Qy$).
+    - $\lambda_1 \le \lambda_2 \le \cdots \le \lambda_n$: 크기 순서대로 정렬한 대칭 행렬 $A$ 의 실수 고유값들입니다($\lambda_1$ 이 최솟값, $\lambda_n$ 이 최댓값).
+    - $Ax = \lambda x$ 라는 비선형 문제를 2차 형식의 비율 최적화로 바꾸어, 최소·최대 고유값의 기하적 의미를 찾고 근사값을 구하기 위해 사용합니다.
+
+    **단계별 전개**
+
+    1. 분자 $x^\top A x$ 에 $A = Q \Lambda Q^\top$ 를 대입하고 $y = Q^\top x$ ($y^\top = x^\top Q$)로 치환합니다.
+
+    $$
+    x^\top A x = x^\top Q \Lambda Q^\top x = (Q^\top x)^\top \Lambda (Q^\top x) = y^\top \Lambda y = \lambda_1 y_1^2 + \lambda_2 y_2^2 + \cdots + \lambda_n y_n^2
+    $$
+
+    2. 분모 $x^\top x$ 역시 $x = Qy$ 와 직교성 $Q^\top Q = I$ 를 이용해 $y$ 로 바꿉니다.
+
+    $$
+    x^\top x = (Qy)^\top (Qy) = y^\top Q^\top Q y = y^\top y = y_1^2 + y_2^2 + \cdots + y_n^2
+    $$
+
+    3. 따라서 레일리 몫은 각 고유값 $\lambda_i$ 에 음이 아닌 가중치 $y_i^2 \ge 0$ 을 곱해 평균 낸 값이 됩니다. 모든 $i$ 에 대해 $\lambda_1 \le \lambda_i \le \lambda_n$ 이므로 다음 부등식이 성립합니다.
+
+    $$
+    \lambda_1 (y_1^2 + \cdots + y_n^2) \le \lambda_1 y_1^2 + \cdots + \lambda_n y_n^2 \le \lambda_n (y_1^2 + \cdots + y_n^2)
+    $$
+
+    4. $x \neq 0$ 이므로 분모 $y_1^2 + \cdots + y_n^2 > 0$ 으로 양변을 나누면 $\lambda_1 \le R(x) \le \lambda_n$ 을 얻습니다. $x = x_1$ ($y = (1, 0, \dots, 0)$)일 때 정확히 $\lambda_1$, $x = x_n$ ($y = (0, \dots, 0, 1)$)일 때 정확히 $\lambda_n$ 이 됩니다.
+
+    직관적으로, 레일리 몫은 행렬의 고유값들에 가중치를 매겨 구한 가중 평균이므로, 어떤 방향을 골라도 가장 작은 고유값보다 작아지거나 가장 큰 고유값보다 커질 수 없습니다.
+
+    - **관련 기초 문서**: [5. 고유값과 고유벡터](05-eigenvalues.md), [볼록 최적화 목차](../convex-optimization/index.md)
 기하로 보면 $x^\top A x = 1$ 위에서 $\lVert x \rVert$ 를 최대로 하는 점, 즉 타원체의 장축 끝을 찾는 문제입니다.
 
 $x = (1, 0, \dots, 0)$ 이면 $R(x) = a_{11}$ 입니다. 따라서 **대칭 행렬의 대각 성분은 모두 $\lambda_1$ 과 $\lambda_n$ 사이에 있습니다.**

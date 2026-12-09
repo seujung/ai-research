@@ -54,6 +54,35 @@ $\boldsymbol{\alpha}_t = \alpha_t\mathbf{1}$ 이면 $\operatorname{Diag}(\boldsy
 
 Kimi Linear 보고서는 상태를 $\mathbf{S} \in \mathbb{R}^{d_k \times d_v}$ 로 써서 $\mathbf{S}_t = (\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top)\operatorname{Diag}(\boldsymbol{\alpha}_t)\mathbf{S}_{t-1} + \beta_t\mathbf{k}_t\mathbf{v}_t^\top$ 로 적습니다. 위 식을 전치한 꼴입니다. $\operatorname{Diag}(\boldsymbol{\alpha}_t)$ 와 $\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top$ 가 대칭이므로 두 표기는 같습니다.
 
+??? note "수식 배경과 전개: 대각 감쇠 행렬 $\operatorname{Diag}(\boldsymbol{\alpha}_t)$ 와 전치 동치"
+    - **기호와 배경**:
+    - $\boldsymbol{\alpha}_t = (\alpha_{t,1}, \dots, \alpha_{t,d_k})^\top \in [0, 1]^{d_k}$: 키 채널 $d_k$개마다 각각 $0$과 $1$ 사이의 유지 비율을 담은 벡터입니다.
+    - $\operatorname{Diag}(\boldsymbol{\alpha}_t)$: 벡터 $\boldsymbol{\alpha}_t$의 성분을 주대각선에 순서대로 놓고 나머지 칸은 모두 $0$으로 채운 $d_k \times d_k$ **대각 행렬**입니다.
+    - $\mathbf{1}$: 모든 성분이 $1$인 벡터입니다. 따라서 $\boldsymbol{\alpha}_t = \alpha_t\mathbf{1}$은 모든 채널의 감쇠율이 똑같이 $\alpha_t$라는 뜻입니다.
+    - $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top\mathbf{A}^\top$: 두 행렬을 곱한 뒤 전치(행과 열 뒤바꿈)하면 각각을 전치해서 **순서를 거꾸로** 곱한 것과 같습니다.
+    - 대칭 행렬(symmetric matrix): 전치해도 자기 자신과 똑같은 행렬($\mathbf{M}^\top = \mathbf{M}$)입니다.
+
+    - **단계별 전개**:
+    1. 먼저 상태 $\mathbf{S}_{t-1} \in \mathbb{R}^{d_v \times d_k}$ 오른쪽에 대각 행렬 $\operatorname{Diag}(\boldsymbol{\alpha}_t)$를 곱할 때 왜 $j$번째 열에만 $\alpha_{t,j}$가 곱해지는지 $(i, j)$ 성분으로 확인합니다.
+
+    $$
+    \big(\mathbf{S}_{t-1}\operatorname{Diag}(\boldsymbol{\alpha}_t)\big)_{ij} = \sum_{m=1}^{d_k} (\mathbf{S}_{t-1})_{im}\,\big(\operatorname{Diag}(\boldsymbol{\alpha}_t)\big)_{mj}
+    $$
+
+    2. 대각 행렬은 $m \neq j$일 때 성분이 $0$이고 $m = j$일 때만 $\alpha_{t,j}$이므로, 합에서 $m = j$ 항 하나만 살아남아 $(\mathbf{S}_{t-1})_{ij}\,\alpha_{t,j}$가 됩니다. 즉 키 채널(열)마다 서로 다른 감쇠율이 곱해집니다.
+
+    3. 이제 본문의 $\mathbf{S}_t \in \mathbb{R}^{d_v \times d_k}$ 식을 전치해 논문의 $\mathbf{S}_t^\top \in \mathbb{R}^{d_k \times d_v}$ 꼴과 같음을 보입니다. 대각 행렬 $\mathbf{D} = \operatorname{Diag}(\boldsymbol{\alpha}_t)$는 $\mathbf{D}^\top = \mathbf{D}$이고, $\mathbf{P} = \mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top$ 역시 $(\mathbf{k}_t\mathbf{k}_t^\top)^\top = \mathbf{k}_t\mathbf{k}_t^\top$이므로 $\mathbf{P}^\top = \mathbf{P}$인 대칭 행렬입니다.
+
+    4. 본문 식 $\mathbf{S}_t = \mathbf{S}_{t-1}\mathbf{D}\mathbf{P} + \beta_t\mathbf{v}_t\mathbf{k}_t^\top$의 양변에 전치를 취하고 곱의 전치 순서 반전 규칙을 적용합니다.
+
+    $$
+    \mathbf{S}_t^\top = (\mathbf{S}_{t-1}\mathbf{D}\mathbf{P})^\top + (\beta_t\mathbf{v}_t\mathbf{k}_t^\top)^\top = \mathbf{P}^\top\mathbf{D}^\top\mathbf{S}_{t-1}^\top + \beta_t\mathbf{k}_t\mathbf{v}_t^\top = \mathbf{P}\mathbf{D}\mathbf{S}_{t-1}^\top + \beta_t\mathbf{k}_t\mathbf{v}_t^\top
+    $$
+
+    5. $\mathbf{P} = \mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top$과 $\mathbf{D} = \operatorname{Diag}(\boldsymbol{\alpha}_t)$를 다시 대입하면 논문의 식 $\big(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top\big)\operatorname{Diag}(\boldsymbol{\alpha}_t)\mathbf{S}_{t-1}^\top + \beta_t\mathbf{k}_t\mathbf{v}_t^\top$와 정확히 일치합니다.
+    - **직관**: 오른쪽에 대각 행렬을 곱하면 열(키 채널)마다 독립적으로 크기를 줄일 수 있고, 두 인자가 모두 대칭 행렬이라 행·열 방향을 뒤집어 써도 계산 내용은 완전히 같습니다.
+    - **관련 기초 문서**: [7. 선형 어텐션과 Gated DeltaNet](07-linear-attention.md), [선형대수 개관](../../math/linear-algebra/index.md), [양의 정부호 행렬](../../math/linear-algebra/06-positive-definite.md)
+
 <figure markdown>
 ![행렬 단위로 본 KDA의 전체 흐름](images/a09-pipeline.png)
 <figcaption markdown>
@@ -103,6 +132,38 @@ GDN은 채널 1을 덮어쓰는 동안 채널 3도 함께 지웁니다. 39토큰
 GDN이 사실을 지키려면 $\alpha$ 를 1 가까이 둬야 합니다. 그러면 모든 채널의 감쇠가 함께 약해집니다.
 KDA는 채널마다 반감기를 따로 정합니다. 반감기는 $\ln 0.5 / \ln\alpha$ 이므로 $\alpha = 0.5$ 이면 1토큰, $\alpha = 0.995$ 이면 약 138토큰입니다.
 
+??? note "수식 배경과 전개: 감쇠율 $\alpha$ 로부터 채널 반감기 구하기"
+    - **기호와 배경**:
+    - $\alpha \in (0, 1)$: 한 토큰이 지날 때마다 특정 채널의 기억 크기에 곱해지는 유지 비율입니다.
+    - $T$: 처음 저장한 기억의 크기가 절반($0.5$, 곧 $50\%$)으로 줄어드는 데 걸리는 토큰 수, 즉 **반감기(half-life)**입니다.
+    - $\ln$: 밑이 자연상수 $e \approx 2.718$인 자연로그입니다. 로그 법칙 $\ln(\alpha^T) = T\ln\alpha$를 쓰면 거듭제곱의 지수 $T$를 앞으로 끌어내릴 수 있습니다.
+    - 왜 반감기를 계산할까요? $\alpha = 0.98$과 $\alpha = 0.995$는 숫자만 보면 차이가 작아 보여도, 여러 토큰이 거듭 곱해지는 순환 구조에서는 기억 수명이 몇 배씩 달라지기 때문입니다.
+
+    - **단계별 전개**:
+    1. 해당 채널에 새 값이 덮어써지지 않고 감쇠만 계속 일어난다고 하면, $t$토큰 뒤 초기값 $s_0$은 매 단계 $\alpha$가 곱해져 $\alpha^t s_0$가 됩니다.
+
+    2. $T$토큰 뒤 크기가 처음의 절반이 되는 방정식을 세우고 양변에서 $s_0$을 약분합니다.
+
+    $$
+    \alpha^T s_0 = 0.5\,s_0 \;\Rightarrow\; \alpha^T = 0.5
+    $$
+
+    3. 양변에 자연로그 $\ln$을 취하고 로그의 거듭제곱 성질 $\ln(\alpha^T) = T\ln\alpha$를 적용합니다.
+
+    $$
+    \ln(\alpha^T) = \ln(0.5) \;\Rightarrow\; T\ln\alpha = \ln(0.5)
+    $$
+
+    4. $0 < \alpha < 1$이므로 $\ln\alpha < 0$이고 $\ln(0.5) \approx -0.6931 < 0$입니다. 양변을 $\ln\alpha$로 나누면 음수끼리 나뉘어 양수 $T$를 얻습니다.
+
+    $$
+    T = \frac{\ln(0.5)}{\ln\alpha}
+    $$
+
+    5. 본문 수치를 대입해 보면 $\alpha = 0.5$일 때 $\frac{\ln 0.5}{\ln 0.5} = 1$토큰, $\alpha = 0.995$일 때 $\ln(0.995) \approx -0.00501$이므로 $T \approx \frac{-0.6931}{-0.00501} \approx 138.3$토큰이 됩니다.
+    - **직관**: $\alpha$가 $1$에 아주 조금만 가까워져도 $\ln\alpha$의 절댓값이 크게 작아지므로, 채널별로 $\alpha$를 달리 두면 $1$토큰짜리 단기 기억과 수백 토큰짜리 장기 기억을 한 상태 안에 함께 둘 수 있습니다.
+    - **관련 기초 문서**: [7. 상태 공간 모델(SSM)과 Mamba의 수학](../../math/differential-equations/07-ssm-mamba-ai.md), [3. 행렬 지수와 상태 천이 행렬](../../math/differential-equations/03-matrix-exponential.md), [1. 정보량과 섀넌 엔트로피](../../math/information-theory/01-information-entropy.md)
+
 <figure markdown>
 ![스칼라 감쇠와 채널별 감쇠의 수명](images/a07-kda-channel-decay.png)
 <figcaption markdown>
@@ -131,6 +192,36 @@ KDA는 채널마다 반감기를 따로 정합니다. 반감기는 $\ln 0.5 / \l
 5. **갱신**: 커널 안에서 $\mathbf{q}, \mathbf{k}$ 를 L2 정규화하고 2절의 갱신식을 계산합니다. 학습과 긴 프리필은 청크 커널(`chunk_kda`), 64토큰 이하의 짧은 입력과 생성은 순환 커널(`fused_recurrent_kda`)을 씁니다.
 6. **출력 게이트**: 헤드별 RMSNorm 뒤에 저랭크 시그모이드 게이트를 곱합니다. $\operatorname{RMSNorm}(\mathbf{o}_t) \odot \sigma(\mathbf{W}_g^{\uparrow}\mathbf{W}_g^{\downarrow}\mathbf{x}_t)$
 7. **출력 사상**으로 은닉 차원에 돌려놓습니다.
+
+??? note "수식 배경과 전개: 로그 공간 감쇠 파라미터화와 저랭크 사상"
+    - **기호와 배경**:
+    - $\mathbf{W}_f^{\downarrow}, \mathbf{W}_f^{\uparrow}$: 입력 $\mathbf{x}_t$를 먼저 작은 차원($128$)으로 줄인($\downarrow$) 뒤 다시 전체 채널 수($32 \times 128$)로 펼치는($\uparrow$) 두 선형 사상 행렬입니다.
+    - $\operatorname{softplus}(x) = \ln(1 + e^x)$: 어떤 실수 $x$가 들어가도 항상 $0$보다 큰 양수로 바꿔 주는 부드러운 함수입니다.
+    - $A_h$: 헤드 $h$마다 학습하는 스칼라 매개변수입니다. $e^{A_h}$는 지수 함수이므로 항상 양수($> 0$)입니다.
+    - $\sim U(1, 16)$: "$1$과 $16$ 사이의 균일분포(uniform distribution)에서 같은 확률로 초깃값을 뽑는다"는 표기입니다.
+    - $\operatorname{RMSNorm}(\mathbf{o}_t)$: 벡터 $\mathbf{o}_t$를 각 성분 제곱 평균의 제곱근(RMS)으로 나누어 벡터 크기를 일정하게 맞추는 정규화 연산이고, $\odot$은 원소별 곱셈입니다.
+    - 왜 바로 시그모이드 대신 $-e^{A_h}\operatorname{softplus}(\cdot)$를 거쳐 $e^{g_{t,j}}$를 쓸까요? 청크 병렬 계산에서 누적 곱 $\prod \alpha_{i,j}$를 로그 공간의 덧셈 $\exp\left(\sum g_{i,j}\right)$으로 바꾸면 언더플로우를 피할 수 있고, $e^{A_h}$ 배율로 헤드마다 서로 다른 망각 속도 범위를 쉽게 잡을 수 있기 때문입니다.
+
+    - **단계별 전개**:
+    1. 먼저 저랭크 사상 $\mathbf{u}_t = \mathbf{W}_f^{\uparrow}(\mathbf{W}_f^{\downarrow}\mathbf{x}_t)$의 매개변수 절감 효과를 봅니다. 은닉 차원을 $D$, 헤드 수를 $H$, 헤드 차원을 $d_h$라 할 때 직접 사상 행렬 $\mathbf{W} \in \mathbb{R}^{(H d_h)\times D}$는 $H d_h D$개의 매개변수가 들지만, 중간 병목 차원 $d_h$를 거치면 $(d_h D + H d_h^2)$개만 필요합니다($D \gg d_h$일 때 약 $H$배 줄어듭니다).
+
+    2. 이제 감쇠율 $\alpha_{t,j}$가 반드시 $(0, 1)$ 구간 안에 들어가는 이유를 부호로 확인합니다. 임의의 실수 $x = u_{t,j} + b_j$에 대해 $e^x > 0$이므로 $1 + e^x > 1$이고, 따라서 $\operatorname{softplus}(x) = \ln(1 + e^x) > 0$입니다.
+
+    3. 여기에 항상 양수인 $e^{A_h} > 0$과 음수 부호($-$)를 곱하면 로그 감쇠 $g_{t,j}$는 항상 음수입니다.
+
+    $$
+    g_{t,j} = -e^{A_h}\operatorname{softplus}(u_{t,j} + b_j) < 0
+    $$
+
+    4. 마지막으로 지수 함수를 취하면 $e^0 = 1$이고 음수의 지수 값은 항상 $0$과 $1$ 사이이므로, $\alpha_{t,j}$는 언제나 유효한 감쇠 비율이 됩니다.
+
+    $$
+    0 < \alpha_{t,j} = e^{g_{t,j}} < 1
+    $$
+
+    5. 여러 토큰에 걸쳐 감쇠를 누적할 때도 지수 법칙 $\prod_{i=1}^t \alpha_{i,j} = \prod_{i=1}^t e^{g_{i,j}} = \exp\left(\sum_{i=1}^t g_{i,j}\right)$에 의해 곱셈이 로그 공간의 누적합으로 바뀝니다.
+    - **직관**: 입력에 따라 변하는 양수에 마이너스를 붙여 지수에 넣으면 "항상 0과 1 사이인 감쇠율"과 "누적 곱을 덧셈으로 바꾸는 로그 표현"을 한 번에 얻습니다.
+    - **관련 기초 문서**: [1. 부동소수점 표현과 IEEE 754](../../math/numerical-analysis/01-floating-point.md), [2. 반올림 오차와 상쇄, 안정화 트릭](../../math/numerical-analysis/02-rounding-cancellation.md), [4. 연속 시스템의 이산화: ZOH와 쌍선형 변환](../../math/differential-equations/04-discretization-zoh.md)
 
 <figure markdown>
 ![KDA의 채널별 감쇠 게이트](images/a09-gate-function.png)
@@ -182,6 +273,42 @@ $$
 
 $\mathbf{M}_t$ 는 대각 행렬에서 랭크 1 행렬을 뺀 **DPLR(Diagonal-Plus-Low-Rank)** 형태입니다. $\mathbf{a}_t = \beta_t\mathbf{k}_t$, $\mathbf{b}_t = \boldsymbol{\alpha}_t \odot \mathbf{k}_t$ 로 두면 $\mathbf{M}_t = \operatorname{Diag}(\boldsymbol{\alpha}_t) - \mathbf{a}_t\mathbf{b}_t^\top$ 입니다.
 일반 DPLR은 $\mathbf{a}, \mathbf{b}$ 가 서로 독립인 벡터입니다. KDA는 두 벡터가 같은 키 $\mathbf{k}_t$ 에서 나오도록 묶인 특수한 경우입니다.
+
+??? note "수식 배경과 전개: KDA 갱신식에서 DPLR 전이 행렬 $\mathbf{M}_t$ 유도"
+    - **기호와 배경**:
+    - $\odot$(아다마르 곱): 같은 차원의 두 벡터 $\boldsymbol{\alpha}_t$와 $\mathbf{k}_t$에서 $j$번째 원소끼리 곱해 새 벡터 $(\alpha_{t,1}k_{t,1}, \dots, \alpha_{t,d_k}k_{t,d_k})^\top$을 만드는 연산입니다.
+    - DPLR(Diagonal-Plus-Low-Rank): "대각 행렬($\operatorname{Diag}(\boldsymbol{\alpha}_t)$) + 랭크가 낮은 행렬($-\mathbf{a}_t\mathbf{b}_t^\top$)" 꼴로 분해되는 행렬을 뜻합니다.
+    - $\mathbf{M}_t$: 직전 상태 $\mathbf{S}_{t-1}^\top$을 다음 시점으로 넘길 때 왼쪽에서 곱해지는 선형 **상태 전이 행렬(transition matrix)**입니다.
+    - 왜 DPLR 꼴로 정리할까요? $\mathbf{S}_t^\top = \mathbf{M}_t\mathbf{S}_{t-1}^\top + \mathbf{B}_t$ 형태의 일차 선형 점화식으로 묶어 두어야, 일반 DPLR 청크 알고리즘과 구조를 비교하고 KDA만의 단순화 조건을 쓸 수 있기 때문입니다.
+
+    - **단계별 전개**:
+    1. 먼저 첫 번째 접힌 상자에서 유도한 KDA의 전치 표기($\mathbf{S}_t^\top$)에서 출발합니다.
+
+    $$
+    \mathbf{S}_t^\top = \big(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top\big)\operatorname{Diag}(\boldsymbol{\alpha}_t)\mathbf{S}_{t-1}^\top + \beta_t\mathbf{k}_t\mathbf{v}_t^\top
+    $$
+
+    2. 앞의 두 행렬 곱 $\big(\mathbf{I} - \beta_t\mathbf{k}_t\mathbf{k}_t^\top\big)\operatorname{Diag}(\boldsymbol{\alpha}_t)$를 분배법칙으로 전개해 전이 행렬 $\mathbf{M}_t$를 정리합니다.
+
+    $$
+    \mathbf{M}_t = \mathbf{I}\operatorname{Diag}(\boldsymbol{\alpha}_t) - \beta_t\mathbf{k}_t\big(\mathbf{k}_t^\top\operatorname{Diag}(\boldsymbol{\alpha}_t)\big)
+    $$
+
+    3. 여기서 행벡터와 대각 행렬의 곱 $\mathbf{k}_t^\top\operatorname{Diag}(\boldsymbol{\alpha}_t)$를 성분별로 보면 $j$번째 자리가 $k_{t,j}\alpha_{t,j} = (\boldsymbol{\alpha}_t \odot \mathbf{k}_t)_j$이므로, 열벡터 $\boldsymbol{\alpha}_t \odot \mathbf{k}_t$를 전치한 것과 정확히 같습니다.
+
+    $$
+    \mathbf{k}_t^\top\operatorname{Diag}(\boldsymbol{\alpha}_t) = (\boldsymbol{\alpha}_t \odot \mathbf{k}_t)^\top
+    $$
+
+    4. 이를 $\mathbf{M}_t$에 대입하면 대각 행렬에서 랭크 $1$ 외적 행렬을 뺀 DPLR 꼴이 완성됩니다.
+
+    $$
+    \mathbf{M}_t = \operatorname{Diag}(\boldsymbol{\alpha}_t) - \beta_t\mathbf{k}_t(\boldsymbol{\alpha}_t \odot \mathbf{k}_t)^\top = \operatorname{Diag}(\boldsymbol{\alpha}_t) - \mathbf{a}_t\mathbf{b}_t^\top
+    $$
+
+    5. 여기서 $\mathbf{a}_t = \beta_t\mathbf{k}_t$, $\mathbf{b}_t = \boldsymbol{\alpha}_t \odot \mathbf{k}_t$이므로, 두 벡터가 서로 독립이 아니라 모두 같은 키 $\mathbf{k}_t$에서 나온다는 제약이 걸려 있습니다.
+    - **직관**: "채널별 감쇠 뒤 현재 키 방향 지우기"라는 두 단계 연산을 전개해 합치면 "대각 행렬 빼기 랭크-1 행렬"이라는 깔끔한 DPLR 전이 행렬 하나가 됩니다.
+    - **관련 기초 문서**: [7. 선형 어텐션과 Gated DeltaNet](07-linear-attention.md), [선형대수 개관](../../math/linear-algebra/index.md), [5. 고윳값, SVD와 반복 직교화](../../math/numerical-analysis/05-eigen-svd-iterative.md)
 
 ### 보고서가 밝힌 효율
 

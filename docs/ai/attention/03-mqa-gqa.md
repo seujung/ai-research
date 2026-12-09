@@ -36,6 +36,36 @@ $$
 \mathbf{o}_t = \operatorname{softmax}\!\left(\frac{\mathbf{q}_t^\top\mathbf{K}_{1:t}^\top}{\sqrt{d_h}}\right)\mathbf{V}_{1:t}
 $$
 
+??? note "수식 배경과 전개: 디코드 단계의 대입 기호($\leftarrow$)와 행렬 모양 변화"
+    **기호와 배경**: 프리필과 달리 디코드 단계에서는 토큰을 한 번에 하나씩만 생성하므로, 새로 계산하는 양은 줄고 대신 과거에 저장해 둔 캐시 전체를 읽어 들이는 모양이 됩니다.
+
+    - $\leftarrow$ (대입 화살표): 수학의 등호($=$)가 아니라 프로그래밍처럼 "오른쪽 값을 계산해서 왼쪽 변수(또는 캐시)를 갱신하라"는 뜻입니다.
+    - $\mathbf{K}_{1:t}, \mathbf{V}_{1:t}$: 콜론(`1:t`)은 1번 토큰부터 현재 $t$ 번 토큰까지 순서대로 쌓아 모았다는 슬라이스 표기입니다. 각각 $t$ 줄, $d_h$ 칸짜리 행렬($t \times d_h$)입니다.
+    - $\mathbf{q}_t^\top$: $t$ 번째 토큰의 세로 쿼리 벡터 $\mathbf{q}_t$ ($d_h \times 1$)를 전치해 가로 행벡터($1 \times d_h$)로 눕힌 것입니다.
+
+    **단계별 전개**:
+
+    1. 새 토큰 $\mathbf{x}_t$ ($1 \times d_{\text{model}}$) 하나에 사상 행렬을 곱해 길이 $d_h$ 인 벡터 $\mathbf{q}_t, \mathbf{k}_t, \mathbf{v}_t$ 세 개만 새로 만듭니다. 그중 $\mathbf{k}_t, \mathbf{v}_t$ 는 기존의 $(t-1) \times d_h$ 캐시 맨 아래에 한 줄 추가되어 $t \times d_h$ 크기의 $\mathbf{K}_{1:t}, \mathbf{V}_{1:t}$ 가 됩니다.
+
+    2. 점수 계산 $\mathbf{q}_t^\top \mathbf{K}_{1:t}^\top$ 에서 행렬 모양을 따라가면, $(1 \times d_h)$ 행벡터와 $(d_h \times t)$ 행렬이 곱해져 $(1 \times t)$ 짜리 점수 한 줄이 나옵니다.
+
+    $$
+    \underbrace{\mathbf{q}_t^\top}_{1 \times d_h}\;\underbrace{\mathbf{K}_{1:t}^\top}_{d_h \times t}
+    \;\longrightarrow\; \text{점수 한 줄 } (1 \times t)
+    \;\xrightarrow{\operatorname{softmax}}\; \text{가중치 } \mathbf{a}_t \ (1 \times t)
+    $$
+
+    3. 이어서 가중치 한 줄 $(1 \times t)$ 에 값 캐시 $\mathbf{V}_{1:t}$ $(t \times d_h)$ 를 곱하면 현재 토큰의 출력 $\mathbf{o}_t$ ($1 \times d_h$) 한 줄이 완성됩니다.
+
+    $$
+    \underbrace{\mathbf{a}_t}_{1 \times t}\;\underbrace{\mathbf{V}_{1:t}}_{t \times d_h}
+    \;\longrightarrow\; \underbrace{\mathbf{o}_t}_{1 \times d_h}
+    $$
+
+    **직관**: 인과 마스크 덕분에 과거 토큰들의 키·값은 변하지 않으므로 한 번 저장해 둔 $\mathbf{K}_{1:t}, \mathbf{V}_{1:t}$ 를 재사용할 수 있고, 디코드 한 걸음의 연산량은 $t^2$ 이 아니라 현재 길이 $t$ 에만 비례합니다.
+
+    - **관련 기초 문서**: [스케일드 내적 어텐션](01-scaled-dot-product.md), [선형대수학 개론](../../math/linear-algebra/index.md)
+
 ```python
 import torch
 
@@ -119,6 +149,33 @@ g(i) = \left\lfloor \frac{i}{r} \right\rfloor,\qquad
 \mathbf{head}_i = \operatorname{softmax}\!\left(\frac{\mathbf{Q}^{(i)}\,\mathbf{K}^{(g(i))\top}}{\sqrt{d_h}}\right)\mathbf{V}^{(g(i))}
 $$
 
+??? note "수식 배경과 전개: 바닥 함수 $\lfloor i / r \rfloor$ 로 쿼리 헤드를 그룹에 묶는 원리"
+    **기호와 배경**: GQA는 쿼리 헤드 $h$ 개를 $G$ 개의 그룹으로 나누어 각 그룹이 KV 헤드 $1$ 개를 공유하게 합니다. 이때 "쿼리 헤드 번호 $i$ 가 몇 번 KV 헤드를 써야 하는가"를 한 줄로 적기 위해 바닥 함수를 씁니다.
+
+    - $\lfloor x \rfloor$ (**바닥 함수, floor function**): 실수 $x$ 보다 크지 않은 가장 큰 정수로 내리는 연산입니다. 양수에서는 소수점 아래를 그대로 버리는 것과 같습니다(예: $\lfloor 1.75 \rfloor = 1$). 파이썬 정수 나눗셈 `i // r` 과 정확히 같습니다.
+    - $r = h / G$: 한 KV 헤드를 함께 쓰는 쿼리 헤드의 개수(그룹 크기)입니다.
+    - 윗첨자 $(i), (g(i))$: 거듭제곱이 아니라 각각 "$i$ 번째 쿼리 헤드"와 "$g(i)$ 번째 KV 헤드"를 가리키는 번호입니다.
+
+    **단계별 전개**:
+
+    1. 본문 예제처럼 쿼리 헤드 $h = 8$, KV 헤드 그룹 수 $G = 2$ 이면 그룹 크기는 $r = 8 / 2 = 4$ 입니다. 헤드 번호 $i = 0, 1, \dots, 7$ 을 $r = 4$ 로 나누고 바닥 함수를 씌워 봅니다.
+
+    $$
+    i = 0, 1, 2, 3 \;\Rightarrow\; \frac{i}{4} \in \{0,\ 0.25,\ 0.5,\ 0.75\} \;\Rightarrow\; g(i) = \left\lfloor \frac{i}{4} \right\rfloor = 0
+    $$
+
+    $$
+    i = 4, 5, 6, 7 \;\Rightarrow\; \frac{i}{4} \in \{1.0,\ 1.25,\ 1.5,\ 1.75\} \;\Rightarrow\; g(i) = \left\lfloor \frac{i}{4} \right\rfloor = 1
+    $$
+
+    2. 경계 경우로 $G = h$ 를 대입하면 $r = 1$ 이므로 $g(i) = \lfloor i / 1 \rfloor = i$ 가 되어 모든 쿼리 헤드가 자기만의 KV 헤드를 갖는 **MHA**가 됩니다.
+
+    3. 반대로 $G = 1$ 을 대입하면 $r = h$ 이고 $0 \le i < h$ 이므로 $0 \le i / h < 1$, 즉 항상 $g(i) = 0$ 이 되어 모든 쿼리 헤드가 0번 KV 헤드 하나만 공유하는 **MQA**가 됩니다.
+
+    **직관**: 연속된 $r$ 개의 번호를 $r$ 로 나눈 뒤 소수점을 버리면, $0$ 번부터 $(r-1)$ 번까지는 $0$ 으로, $r$ 번부터 $(2r-1)$ 번까지는 $1$ 로 깔끔하게 묶여 그룹 번호가 됩니다.
+
+    - **관련 기초 문서**: [멀티헤드 어텐션](02-multi-head.md), [선형대수학 개론](../../math/linear-algebra/index.md)
+
 **예제.** $h = 8$, $G = 2$ 이면 $r = 4$ 입니다. 쿼리 헤드 0~3은 KV 헤드 0을, 쿼리 헤드 4~7은 KV 헤드 1을 씁니다.
 같은 그룹의 쿼리 헤드 네 개는 같은 키를 보지만, 쿼리가 다르므로 어텐션 분포는 서로 다릅니다.
 
@@ -184,6 +241,38 @@ $$
 $$
 
 BF16($b = 2$)이면 산술 강도는 $r$ FLOP/바이트입니다.
+
+??? note "수식 배경과 전개: 디코드 산술 강도 $\frac{2r}{b}$ 의 약분 과정과 메모리 병목"
+    **기호와 배경**: 디코드 단계에서 GPU 연산기가 빠르게 돌지 못하고 놀게 되는 이유는, 메모리(HBM)에서 숫자 1바이트를 가져오는 동안 수행하는 계산량(**산술 강도**)이 너무 작기 때문입니다.
+
+    - **산술 강도(arithmetic intensity)**: 메모리에서 읽거나 쓴 데이터 $1$ 바이트당 몇 번의 부동소수점 연산(FLOPs)을 수행하는지 나타내는 비율($\text{FLOPs} / \text{Bytes}$)입니다.
+    - $n$: 현재까지 캐시에 쌓인 문맥 길이(토큰 수), $d_h$: 헤드 차원, $b$: 숫자 하나가 차지하는 바이트 수(BF16이면 $2$, FP8이면 $1$), $r$: KV 헤드 하나를 공유하는 쿼리 헤드 수입니다.
+
+    **단계별 전개**:
+
+    1. **읽는 바이트 수(분모)**: KV 헤드 하나에 저장된 키 캐시 $\mathbf{K}_{1:n}$ ($n \times d_h$)와 값 캐시 $\mathbf{V}_{1:n}$ ($n \times d_h$)를 HBM에서 모두 읽어야 합니다. 원소 하나당 $b$ 바이트이므로 읽는 데이터양은 다음과 같습니다.
+
+    $$
+    \text{읽는 바이트} = (\underbrace{n d_h}_{\text{키}} + \underbrace{n d_h}_{\text{값}}) \times b = 2 n d_h b
+    $$
+
+    2. **수행하는 연산량(분자)**: 쿼리 헤드 $1$ 개는 길이 $d_h$ 인 벡터와 길이 $n$ 만큼의 키를 내적하는 데 $2 n d_h$ FLOPs(곱셈 $n d_h$ 번 + 덧셈 $n d_h$ 번), 값 벡터와 가중합을 계산하는 데 $2 n d_h$ FLOPs가 필요해 총 $4 n d_h$ FLOPs를 씁니다. 한 KV 헤드를 쿼리 헤드 $r$ 개가 공유하면 같은 캐시를 한 번만 읽고 계산은 $r$ 번 합니다.
+
+    $$
+    \text{총 연산량} = r \times (2 n d_h + 2 n d_h) = 4 r n d_h\ \text{FLOPs}
+    $$
+
+    3. 이제 분자를 분모로 나누면 시퀀스 길이 $n$ 과 헤드 차원 $d_h$ 가 위아래에서 깔끔하게 약분되고 $4 / 2 = 2$ 만 남습니다.
+
+    $$
+    \text{산술 강도} \approx \frac{4 r n d_h}{2 n d_h b} = \frac{4}{2} \cdot \frac{r}{b} \cdot \frac{n d_h}{n d_h} = \frac{2r}{b}
+    $$
+
+    4. BF16($b = 2$)을 대입하면 $\frac{2r}{2} = r$ FLOP/바이트가 되어, 문맥 길이 $n$ 을 아무리 늘려도 바이트당 연산량은 오직 그룹 크기 $r$ 에만 비례함을 알 수 있습니다.
+
+    **직관**: 캐시 길이가 길어져도 읽어야 할 데이터와 계산량이 똑같이 $n$ 에 비례해 커지므로, 메모리 대역폭 대비 효율을 높이려면 한 번 읽은 KV 헤드를 $r$ 개의 쿼리 헤드가 함께 재사용하는 수밖에 없습니다.
+
+    - **관련 기초 문서**: [부동소수점 표현](../../math/numerical-analysis/01-floating-point.md), [스케일드 내적 어텐션](01-scaled-dot-product.md)
 
 **예제.** $n = 32{,}768$, $d_h = 128$, $r = 8$ 이면 KV 헤드 하나에서 16MiB를 읽고 약 1억 3,400만 FLOPs를 계산합니다. 바이트당 8 FLOP입니다.
 
@@ -277,6 +366,39 @@ $$
 $$
 
 키는 학습 가능한 배율 $\gamma_k$ 를 가진 RMSNorm과 위치 회전(RoPE)을 거칩니다. 값은 배율이 없는 RMSNorm만 거칩니다.
+
+??? note "수식 배경과 전개: $\operatorname{RMSNorm}$ 의 제곱평균제곱근 정규화 식"
+    **기호와 배경**: K=V 구조에서는 하나의 사상 $\mathbf{P} = \mathbf{X}\mathbf{W}_K$ 에서 키와 값을 동시에 뽑아내되, 크기 폭발을 막고 키·값의 역할을 살짝 갈라 주기 위해 **RMSNorm**(Root Mean Square Normalization)을 적용합니다.
+
+    - $\|\mathbf{p}\|_2$ (**L2 노름, 유클리드 크기**): 벡터 $\mathbf{p} = (p_1, \dots, p_{d_h})$ 의 각 성분을 제곱해 모두 더한 뒤 제곱근을 씌운 벡터의 길이 $\sqrt{\sum_{m=1}^{d_h} p_m^2}$ 입니다.
+    - $\operatorname{RMS}(\mathbf{p})$ (**제곱평균제곱근**): 성분 제곱의 합을 차원 수 $d_h$ 로 나누어 **평균**을 낸 뒤 제곱근을 씌운 값입니다. 0으로 나누는 오류를 막기 위해 아주 작은 양수 $\varepsilon$ (예: $10^{-6}$)을 더합니다.
+    - $\gamma_k \odot \hat{\mathbf{p}}$: 기호 $\odot$ (아다마르 곱)은 벡터의 **같은 위치 성분끼리** 하나씩 곱하라는 뜻이며, $\gamma_k \in \mathbb{R}^{d_h}$ 는 학습으로 조절되는 각 차원의 배율(스케일)입니다.
+
+    **단계별 전개**:
+
+    1. 한 토큰의 사상 결과 벡터 $\mathbf{p} = (p_1, p_2, \dots, p_{d_h})$ 에 대해 먼저 제곱평균제곱근 $\operatorname{RMS}(\mathbf{p})$ 를 구합니다.
+
+    $$
+    \operatorname{RMS}(\mathbf{p}) = \sqrt{\frac{1}{d_h}\sum_{m=1}^{d_h} p_m^2 + \varepsilon} \approx \frac{\|\mathbf{p}\|_2}{\sqrt{d_h}}
+    $$
+
+    2. 원래 벡터 $\mathbf{p}$ 를 $\operatorname{RMS}(\mathbf{p})$ 로 나누어 정규화된 벡터 $\hat{\mathbf{p}}$ 를 만듭니다(이 상태가 배율 없는 $\operatorname{RMSNorm}(\mathbf{p})$ 인 값 $\mathbf{V}$ 입니다).
+
+    $$
+    \hat{\mathbf{p}} = \frac{\mathbf{p}}{\operatorname{RMS}(\mathbf{p})}
+    $$
+
+    3. 실제로 $\hat{\mathbf{p}}$ 의 제곱 평균을 계산해 보면, 모든 성분이 똑같은 스칼라 $\operatorname{RMS}(\mathbf{p})$ 로 나뉘었으므로 약 $1$ 로 맞춰집니다(벡터 길이 $\|\hat{\mathbf{p}}\|_2 \approx \sqrt{d_h}$).
+
+    $$
+    \frac{1}{d_h}\sum_{m=1}^{d_h} \hat{p}_m^2 = \frac{\frac{1}{d_h}\sum_{m=1}^{d_h} p_m^2}{\operatorname{RMS}(\mathbf{p})^2} \approx 1
+    $$
+
+    4. 키 $\mathbf{K}$ 는 여기에 학습 가능한 배율 벡터 $\gamma_k$ 를 성분별로 곱한 뒤($\operatorname{RMSNorm}_{\gamma_k}(\mathbf{p}) = \gamma_k \odot \hat{\mathbf{p}}$), 위치 회전 $\operatorname{RoPE}$ 를 추가해 방향과 중요도 척도를 키에 맞게 다듬습니다.
+
+    **직관**: RMSNorm은 평균을 빼지 않고 벡터의 크기(제곱평균제곱근)만 $1$ 로 맞추어, 같은 행렬 $\mathbf{P}$ 에서 나온 키와 값이 수치적으로 안정된 크기에서 각기 다른 후처리를 받도록 합니다.
+
+    - **관련 기초 문서**: [노름과 거리 공간](../../math/real-analysis/04-norms-metric-spaces.md), [RoPE와 주파수 해석](../../math/fourier-analysis/07-rope-frequency-ai.md)
 RoPE는 [LLM 핵심 기법 1장](../llm-techniques/01-rope.md), RMSNorm은 [3장](../llm-techniques/03-normalization.md)에서 다룹니다.
 
 | 항목 | 효과 |

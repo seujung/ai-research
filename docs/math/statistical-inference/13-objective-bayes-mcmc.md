@@ -31,6 +31,38 @@ tags:
 다차원 모수 $\theta \in \mathbb{R}^p$ 에서 관심 스칼라 모수 $\tau = t(\theta)$ 에 대한 **피복 매칭 사전 분포**(coverage matching prior)를 구성하려면, 피셔 정보 행렬이 대각 행렬 $\mathrm{diag}(I_\tau, I_{\lambda\lambda})$ 가 되도록 직교 재매개화 $\theta \leftrightarrow (\tau, \lambda)$ 를 수행한 뒤 $g(\tau, \lambda) = I_\tau^{1/2} h(\lambda)$ 를 사용합니다.
 핵심 한계는 어떤 단일 사전 분포 $g(\theta)$ 도 모든 관심 함수 $\tau = t(\theta)$ 에 대해 동시에 무정보적일 수 없다는 사실입니다.
 
+??? note "수식 배경과 전개: 제프리스 사전 분포가 변환 불변성을 갖는 이유"
+
+    - **기호와 배경**: $\theta$ 는 우리가 알고 싶은 모수, $\phi = h(\theta)$ 는 $\theta$ 를 다른 단위로 바꾼 모수(예: 표준편차 $\sigma$ 대신 분산 $\sigma^2$ 를 쓰는 재매개화)입니다. $f_\theta(x)$ 는 모수가 $\theta$ 일 때 데이터 $x$ 가 나올 확률(우도), $\log$ 는 자연로그, $\frac{d}{d\theta}$ 는 $\theta$ 에 대한 미분(변화율), $\mathbb{E}_\theta[\cdot]$ 는 모수가 $\theta$ 일 때의 기댓값(평균), $\propto$ 는 '비례한다'는 기호입니다. 모수를 어떤 단위로 표현하든 사후 추론 결과가 달라지지 않도록(변환 불변성) 하려면, 밀도가 좌표 변환 시 늘어나는 비율을 상쇄하는 사전 분포가 필요합니다.
+
+    - **단계별 전개**:
+
+    1. **피셔 정보량 정의**: 데이터 하나가 모수 $\theta$ 에 대해 얼마나 민감한 정보를 담고 있는지 나타내는 피셔 정보량 $I(\theta)$ 는 로그우도의 이계 도함수 기댓값으로 정의합니다.
+
+    $$
+    I(\theta) = -\mathbb{E}_\theta\!\left[\frac{d^2}{d\theta^2}\log f_\theta(x)\right] = \mathbb{E}_\theta\!\left[\left(\frac{d}{d\theta}\log f_\theta(x)\right)^2\right]
+    $$
+
+    2. **좌표 변환과 피셔 정보량의 변화**: 새로운 모수 $\phi = h(\theta)$ (역변환 $\theta = h^{-1}(\phi)$)로 바꾸면 연쇄 법칙(chain rule)에 의해 $\frac{d}{d\phi}\log f_{\theta(\phi)}(x) = \frac{d}{d\theta}\log f_\theta(x) \cdot \frac{d\theta}{d\phi}$ 가 됩니다. 이를 제곱해 기댓값을 취하면 새로운 모수의 피셔 정보량 $I_\phi(\phi)$ 를 얻습니다.
+
+    $$
+    I_\phi(\phi) = \mathbb{E}\!\left[\left(\frac{d}{d\theta}\log f_\theta(x)\right)^2 \left(\frac{d\theta}{d\phi}\right)^2\right] = I(\theta)\left(\frac{d\theta}{d\phi}\right)^2
+    $$
+
+    3. **제곱근과 확률밀도 변수 변환의 일치**: 양변에 양의 제곱근을 취하면 $I_\phi(\phi)^{1/2} = I(\theta)^{1/2}\left|\frac{d\theta}{d\phi}\right|$ 가 됩니다. 확률밀도 함수 $g(\theta)$ 를 $\phi$ 의 밀도 $\tilde{g}(\phi)$ 로 바꿀 때는 구간 폭의 비율인 야코비안 $\left|\frac{d\theta}{d\phi}\right|$ 를 곱해 $\tilde{g}(\phi) = g(\theta)\left|\frac{d\theta}{d\phi}\right|$ 가 되어야 합니다. 따라서 $g_{\mathrm{Jeff}}(\theta) \propto I(\theta)^{1/2}$ 로 잡으면 변환 뒤에도 $\tilde{g}_{\mathrm{Jeff}}(\phi) \propto I_\phi(\phi)^{1/2}$ 로 형태가 완전히 보존됩니다.
+
+    4. **포아송 분포에서의 $g_{\mathrm{Jeff}}(\theta) = \theta^{-1/2}$ 유도**: 포아송 확률질량함수 $f_\theta(x) = \frac{e^{-\theta}\theta^x}{x!}$ 에 로그를 취하고 두 번 미분하면 다음과 같습니다.
+
+    $$
+    \log f_\theta(x) = -\theta + x\log\theta - \log(x!) \;\Longrightarrow\; \frac{d}{d\theta}\log f_\theta(x) = -1 + \frac{x}{\theta} \;\Longrightarrow\; \frac{d^2}{d\theta^2}\log f_\theta(x) = -\frac{x}{\theta^2}
+    $$
+
+    포아송 분포의 기댓값은 $\mathbb{E}_\theta[x] = \theta$ 이므로 $I(\theta) = -\mathbb{E}_\theta[-x/\theta^2] = \frac{\theta}{\theta^2} = \frac{1}{\theta}$ 가 되고, 제곱근을 취하면 $g_{\mathrm{Jeff}}(\theta) \propto I(\theta)^{1/2} = \theta^{-1/2}$ 를 얻습니다.
+
+    직관적으로, 피셔 정보량의 제곱근을 사전 밀도로 쓰면 측정 단위를 바꾸어 공간이 늘어나거나 줄어들어도 그 비율만큼 사전 밀도가 자동으로 보정되어 추론 결과가 일관됩니다.
+
+    - **관련 기초 문서**: [03장. 베이즈 추론](03-bayesian-inference.md), [04장. 피셔주의와 최대우도추정](04-fisherian-mle.md), [확률론](../probability/index.md)
+
 ## 13.2 켤레 사전 분포
 
 실무에서는 계산이 편한 **켤레 사전 분포**(conjugate prior)를 자주 사용합니다.
@@ -46,6 +78,42 @@ $$
 $$
 n_+ = n_0 + n, \qquad \bar{x}_+ = \frac{n_0}{n_+}\, x_0 + \frac{n}{n_+}\, \bar{x} = E\{\mu \mid x\}
 $$
+
+??? note "수식 배경과 전개: 1-모수 지수족 켤레 사전 분포와 사후 기댓값 가중 평균"
+
+    - **기호와 배경**: $\alpha$ 는 지수족의 자연 모수(natural parameter), $\mu = E_\alpha\{x\}$ 는 데이터의 기댓값 모수, $\psi(\alpha)$ 는 확률 합이 $1$ 이 되도록 맞추는 로그 정규화 상수입니다. $V(\mu) = \mathrm{var}_\mu(x)$ 는 분산(데이터의 퍼짐 정도), $\sum_{i=1}^n$ 은 $1$ 번부터 $n$ 번까지 모두 더하라는 기호, $\prod_{i=1}^n$ 은 모두 곱하라는 기호, $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$ 는 표본 평균입니다. 켤레 사전 분포를 쓰면 사후 분포를 구할 때 복잡한 적분 없이 모수 숫자만 덧셈으로 갱신할 수 있습니다.
+
+    - **단계별 전개**:
+
+    1. **표본 $n$ 개의 결합 우도 계산**: 표본 $x_1, \ldots, x_n$ 이 서로 독립이므로 결합 확률(우도)은 각 확률밀도의 곱($\prod$)으로 씁니다. 지수 함수 $e^A e^B = e^{A+B}$ 성질을 이용해 지수 부분을 하나로 모읍니다.
+
+    $$
+    f_\mu(x_1, \ldots, x_n) = \prod_{i=1}^n e^{\alpha x_i - \psi(\alpha)} f_0(x_i) = \exp\!\left(\alpha \sum_{i=1}^n x_i - n\psi(\alpha)\right) \prod_{i=1}^n f_0(x_i) = e^{n[\bar{x}\alpha - \psi(\alpha)]} \prod_{i=1}^n f_0(x_i)
+    $$
+
+    2. **사전 분포와 우도의 곱(베이즈 정리)**: 사후 밀도 $g(\mu \mid x)$ 는 사전 밀도 $g_{n_0, x_0}(\mu)$ 와 우도의 곱에 비례($\propto$)합니다. $\mu$ 에 의존하지 않는 상수항 $c$ 와 $\prod_{i=1}^n f_0(x_i)$ 는 비례 상수에 흡수됩니다.
+
+    $$
+    g(\mu \mid x) \propto g_{n_0, x_0}(\mu) \cdot f_\mu(x_1, \ldots, x_n) \propto \frac{e^{n_0[x_0\alpha - \psi(\alpha)]}}{V(\mu)} \cdot e^{n[\bar{x}\alpha - \psi(\alpha)]}
+    $$
+
+    3. **지수의 덧셈으로 모수 갱신**: 두 지수항을 합치고, $\alpha$ 와 $\psi(\alpha)$ 의 계수를 정리합니다.
+
+    $$
+    n_0[x_0\alpha - \psi(\alpha)] + n[\bar{x}\alpha - \psi(\alpha)] = (n_0 + n)\left[\left(\frac{n_0 x_0 + n\bar{x}}{n_0 + n}\right)\alpha - \psi(\alpha)\right] = n_+[\bar{x}_+\alpha - \psi(\alpha)]
+    $$
+
+    따라서 사후 밀도는 $g(\mu \mid x) \propto e^{n_+[\bar{x}_+\alpha - \psi(\alpha)]}/V(\mu)$ 가 되어, 사전 분포와 완전히 같은 함수 꼴인 $g_{n_+, \bar{x}_+}(\mu)$ 를 따릅니다.
+
+    4. **사후 기댓값과 이항 분포 예시 확인**: 켤레 밀도식의 $\alpha$ 에 대한 정규화 적분 $\int \frac{d}{d\alpha} e^{n_+[\bar{x}_+\alpha - \psi(\alpha)]} \dots$ 에서 $\psi'(\alpha) = \mu$ 성질과 부분적분을 이용하면 사후 평균 $E\{\mu \mid x\} = \bar{x}_+$ 가 성립합니다. 특히 성공 횟수 $s = n\bar{x}$ 인 이항 분포에서 $(n_0, x_0) = (2, 1/2)$ 를 대입하면 다음과 같습니다.
+
+    $$
+    \bar{x}_+ = \frac{2 \cdot \frac{1}{2} + n \cdot \frac{s}{n}}{2 + n} = \frac{s + 1}{n + 2}
+    $$
+
+    직관적으로, 켤레 사전 분포는 실제 데이터를 모으기 전에 크기 $n_0$, 평균 $x_0$ 인 가상의 예비 표본을 미리 관측해 둔 것과 같아서 사후 평균이 두 평균의 가중 평균이 됩니다.
+
+    - **관련 기초 문서**: [05장. 모수적 지수족](05-parametric-exponential-families.md), [03장. 베이즈 추론](03-bayesian-inference.md)
 
 이는 크기 $n_0$, 평균 $x_0$ 인 가상의 사전 표본을 관측 데이터에 합친 것과 같습니다.
 이항 분포($n$ 회 중 $s$ 회 성공)에서 $(n_0, x_0) = (2, 1/2)$ 를 두면 사후 기댓값이 $(s + 1)/(n + 2)$ 가 됩니다.
@@ -80,6 +148,40 @@ $$
 \log B_{\mathrm{BIC}}(x) = \mathrm{BIC}(M_1) - \mathrm{BIC}(M_0) = \frac{1}{2}\big\{W(x) - d\log n\big\}
 $$
 
+??? note "수식 배경과 전개: 베이즈 인자(Bayes factor)에서 BIC 근사 유도 (라플라스 근사)"
+
+    - **기호와 배경**: 모형 $M_k$ ($k \in \{0, 1\}$)는 $p_k$ 개의 자유 모수 $\theta \in \mathbb{R}^{p_k}$ 를 가집니다. $\int_{M_k} (\cdots)\,d\theta$ 는 모수 공간 전체에 대한 다차원 적분, $\hat{\theta}_k$ 는 데이터를 가장 잘 설명하는 최대우도추정량(MLE), $\nabla$ 는 기울기(일계 미분 벡터), $\top$ 는 행렬이나 벡터의 행과 열을 뒤집는 전치 기호, $\det(\cdot)$ 는 행렬식(공간 부피가 늘어나는 배율)입니다. 모형 주변 밀도 $f_k(x) = \int_{M_k} f_\theta(x) g_k(\theta)\,d\theta$ 는 직접 적분하기 어렵기 때문에, 정점 $\hat{\theta}_k$ 근처에서 종 모양(정규 분포)으로 근사해 계산 가능한 BIC 공식을 얻습니다.
+
+    - **단계별 전개**:
+
+    1. **로그우도의 2차 테일러 근사**: 표본 크기 $n$ 이 크면 우도 $f_\theta(x)$ 는 최대우도추정량 $\hat{\theta}_k$ 근처에 날카롭게 모입니다. 최대점 $\hat{\theta}_k$ 에서는 일계 미분(기울기)이 $\mathbf{0}$ 이므로 로그우도 $\ell(\theta) = \log f_\theta(x)$ 를 2차까지만 전개할 수 있습니다. 여기서 $H_n = -\nabla^2 \ell(\hat{\theta}_k) = n \hat{I}_k$ 는 관측 피셔 정보 행렬입니다.
+
+    $$
+    \log f_\theta(x) \approx \log f_{\hat{\theta}_k}(x) - \frac{1}{2}(\theta - \hat{\theta}_k)^\top (n\hat{I}_k)(\theta - \hat{\theta}_k)
+    $$
+
+    2. **가우시안 적분으로 주변 우도 근사 (라플라스 근사)**: $\hat{\theta}_k$ 주변에서 사전 밀도 $g_k(\theta)$ 는 거의 상수 $g_k(\hat{\theta}_k)$ 로 취급해 적분 밖으로 빼냅니다. $p_k$ 차원 다변량 정규 밀도의 적분 공식 $\int_{\mathbb{R}^{p_k}} \exp\!\left(-\frac{1}{2} u^\top A u\right) du = (2\pi)^{p_k/2} (\det A)^{-1/2}$ 에 $A = n\hat{I}_k$ 를 대입합니다.
+
+    $$
+    f_k(x) \approx f_{\hat{\theta}_k}(x)\, g_k(\hat{\theta}_k) \int_{\mathbb{R}^{p_k}} \exp\!\left(-\frac{n}{2}(\theta - \hat{\theta}_k)^\top \hat{I}_k (\theta - \hat{\theta}_k)\right) d\theta = f_{\hat{\theta}_k}(x)\, g_k(\hat{\theta}_k) \cdot (2\pi)^{p_k/2} \det(n\hat{I}_k)^{-1/2}
+    $$
+
+    3. **로그 변환과 $\log n$ 항 분리**: $p_k \times p_k$ 행렬에 스칼라 $n$ 을 곱하면 행렬식은 $\det(n\hat{I}_k) = n^{p_k} \det(\hat{I}_k)$ 이 됩니다. 양변에 자연로그를 취하고 $n$ 에 따라 커지는 항과 상수 크기 항($O(1)$)을 분리합니다.
+
+    $$
+    \log f_k(x) \approx \log f_{\hat{\theta}_k}(x) - \frac{p_k}{2}\log n + \underbrace{\log g_k(\hat{\theta}_k) + \frac{p_k}{2}\log(2\pi) - \frac{1}{2}\log\det(\hat{I}_k)}_{O(1)\text{ 상수 오차}}
+    $$
+
+    4. **두 모형의 차이로 BIC 공식 완성**: $O(1)$ 항을 무시한 값이 $\mathrm{BIC}(M_k) = \log f_{\hat{\theta}_k}(x) - \frac{p_k}{2}\log n$ 입니다. 두 모형의 로그 베이즈 인자 $\log B(x) = \log f_1(x) - \log f_0(x)$ 를 근사하고, $W(x) = 2\log\{f_{\hat{\theta}_1}(x)/f_{\hat{\theta}_0}(x)\}$ 와 $d = p_1 - p_0$ 을 대입하면 최종식을 얻습니다.
+
+    $$
+    \log B_{\mathrm{BIC}}(x) = \left(\log f_{\hat{\theta}_1}(x) - \log f_{\hat{\theta}_0}(x)\right) - \frac{p_1 - p_0}{2}\log n = \frac{1}{2}\big\{W(x) - d\log n\big\}
+    $$
+
+    직관적으로, 모수 하나를 늘릴 때마다 데이터 적합도($\log f_{\hat{\theta}}$)는 올라가지만 모수 공간의 부피가 $1/\sqrt{n}$ 씩 넓어지며 사전 확률이 흩어지기 때문에 모수당 $\frac{1}{2}\log n$ 만큼의 벌점이 자동으로 붙습니다.
+
+    - **관련 기초 문서**: [12장. 교차 검증과 Cp](12-cross-validation-cp.md), [행렬 미적분](../matrix-calculus/index.md), [선형대수학](../linear-algebra/index.md)
+
 AIC의 페널티 $2d$ 와 달리 BIC의 페널티 $d\log n$ 은 표본 크기 $n$ 이 커질수록 커져 작은 모형 $M_0$ 를 강하게 선호합니다.
 혈관수축 데이터($d = 1$)에서 $W = 7.07$ 일 때 $B_{\mathrm{BIC}} = 5.49$ 로 제프리스 척도에서는 긍정적이지만 강하지 않은 증거인 반면, 빈도주의 $z = 2.36$(유의 수준 약 $0.018$)은 피셔 척도에서 상당한 증거입니다.
 
@@ -112,6 +214,44 @@ $$
 이 전이 확률은 세부 균형 조건 $p(i)Q(i, j) = p(j)Q(j, i)$ 를 만족하므로 목표 분포 $p$ 로 수렴합니다.
 핵심 장점은 비율 $p(j)/p(i)$ 에서 계산 불가능한 정규화 상수 $f(x)$ 가 약분된다는 점입니다.
 
+??? note "수식 배경과 전개: 메트로폴리스-헤이스팅스 수락 확률과 세부 균형 조건 증명"
+
+    - **기호와 배경**: $p(i) = g(\theta(i) \mid x) = \frac{g(\theta(i))f_{\theta(i)}(x)}{f(x)}$ 는 우리가 표본을 뽑고 싶은 목표 사후 확률 분포입니다. $q(i, j)$ 는 현재 상태 $i$ 에서 다음 후보 $j$ 를 제안하는 확률, $\min(a, 1)$ 은 $a$ 와 $1$ 중 더 작은 값을 고르는 함수(확률이 $1$ 을 넘지 않도록 자름), $Q(i, j)$ 는 실제로 상태 $i$ 에서 $j$ 로 이동할 최종 전이 확률입니다. 분모 $f(x)$ 를 계산하지 않고도 $p$ 에 맞는 표본을 생성하는 것이 이 알고리즘의 핵심입니다.
+
+    - **단계별 전개**:
+
+    1. **정규화 상수 $f(x)$ 의 약분**: 목표 분포의 비율 $\frac{p(j)}{p(i)}$ 를 쓰면 분자와 분모 모두에 똑같이 들어 있는 주변 밀도 $f(x)$ 가 그대로 지워집니다.
+
+    $$
+    \frac{p(j)}{p(i)} = \frac{g(\theta(j)) f_{\theta(j)}(x) / f(x)}{g(\theta(i)) f_{\theta(i)}(x) / f(x)} = \frac{g(\theta(j)) f_{\theta(j)}(x)}{g(\theta(i)) f_{\theta(i)}(x)}
+    $$
+
+    따라서 계산 불가능한 고차원 적분 $f(x)$ 를 전혀 몰라도 수락 확률 $\alpha(i, j) = \min\!\left(\frac{p(j)q(j, i)}{p(i)q(i, j)},\, 1\right)$ 을 정확히 계산할 수 있습니다.
+
+    2. **세부 균형 조건(Detailed Balance) 증명**: 서로 다른 두 상태 $i \neq j$ 를 잡을 때, $\frac{p(j)q(j,i)}{p(i)q(i,j)}$ 이 $1$ 이상인 경우와 $1$ 미만인 경우 중 하나가 성립합니다. 일반성을 잃지 않고 $p(i)q(i, j) \le p(j)q(j, i)$ 라고 가정하면 $\frac{p(j)q(j,i)}{p(i)q(i,j)} \ge 1$ 이고 역수인 $\frac{p(i)q(i,j)}{p(j)q(j,i)} \le 1$ 입니다. 양방향 유량을 계산해 비교합니다.
+
+    $$
+    p(i)Q(i, j) = p(i)q(i, j) \cdot \min\!\left(\frac{p(j)q(j, i)}{p(i)q(i, j)},\, 1\right) = p(i)q(i, j) \cdot 1 = p(i)q(i, j)
+    $$
+
+    $$
+    p(j)Q(j, i) = p(j)q(j, i) \cdot \min\!\left(\frac{p(i)q(i, j)}{p(j)q(j, i)},\, 1\right) = p(j)q(j, i) \cdot \frac{p(i)q(i, j)}{p(j)q(j, i)} = p(i)q(i, j)
+    $$
+
+    두 결과가 정확히 같으므로 $p(i)Q(i, j) = p(j)Q(j, i)$ 가 성립합니다($i = j$ 일 때는 자명하게 성립).
+
+    3. **정상 분포(Stationary Distribution) 확인**: 위 등식의 양변을 모든 출발 상태 $i$ 에 대해 더하고($\sum_i$), 상태 $j$ 에서 어딘가로 갈 확률의 총합 $\sum_i Q(j, i) = 1$ 임을 이용합니다.
+
+    $$
+    \sum_i p(i) Q(i, j) = \sum_i p(j) Q(j, i) = p(j) \sum_i Q(j, i) = p(j)
+    $$
+
+    즉, 한 번 분포 $p$ 에 도달하면 다음 단계에서도 분포가 그대로 $p$ 로 유지됩니다. (깁스 표집은 제안 분포로 완전 조건부 분포를 쓰므로 수락 비율이 항상 $1$ 이 되는 특수한 경우입니다.)
+
+    직관적으로, 두 상태 $i$ 와 $j$ 사이를 오가는 확률 흐름의 양을 정확히 똑같이 맞춰 주면 시간이 지날수록 연쇄 전체의 비율이 목표 사후 분포 $p$ 에 안착합니다.
+
+    - **관련 기초 문서**: [03장. 베이즈 추론](03-bayesian-inference.md), [확률론](../probability/index.md)
+
 <figure markdown>
 ![깁스 표집과 유전자 집단 혼합 삼각도](images/ch13-mcmc-and-admixture.svg)
 <figcaption markdown>
@@ -132,6 +272,32 @@ $n = 197$ 명(일본인, 유럽인, 아프리카인, 아프리카계 미국인)�
 
 1. 현재 $P, Q$ 가 주어졌을 때 각 염색체 사본의 조상 $Z_{im}^{(c)}$ 를 조건부 확률 $\Pr(Z_{im}^{(c)} = j \mid X, P, Q) \propto Q_{ij}\Pr(X_{im}^{(c)} \mid P, Z_{im}^{(c)} = j)$ 에서 추출합니다.
 2. 현재 $Z$ 가 주어졌을 때 켤레성을 이용해 $P_{jm} \mid X, Z \sim \mathrm{D}(\beta + n_{jm}^{(0)}, \beta + n_{jm}^{(1)})$ 과 $Q_i \mid X, Z \sim \mathrm{D}(\alpha + m_{i1}, \alpha + m_{i2}, \alpha + m_{i3})$ 을 추출합니다.
+
+??? note "수식 배경과 전개: 디리클레-다항 켤레성과 집단 혼합 깁스 업데이트"
+
+    - **기호와 배경**: $\mathcal{S}_3 = \{(q_1, q_2, q_3) : q_j \ge 0,\; q_1 + q_2 + q_3 = 1\}$ 은 합이 $1$ 인 $3$ 개 비율 벡터의 집합(삼각 단체), $\mathrm{D}(\alpha_1, \alpha_2, \alpha_3)$ 는 이러한 비율 벡터에 대한 디리클레(Dirichlet) 확률분포입니다. $\sim$ 는 '이 분포에서 표본을 뽑는다(따른다)', $\mid$ 는 '조건하에(주어졌을 때)', $Z_{im}^{(c)} \in \{1, 2, 3\}$ 은 $i$ 번째 사람의 $m$ 번째 유전자좌의 $c$ 번째 염색체 사본($c \in \{1, 2\}$)이 어느 조상 집단에서 왔는지 나타내는 잠재 지시 변수, $m_{ij}$ 는 $i$ 번째 개인에서 조상 $j$ 로 배정된 유전자좌 사본 수입니다. 잠재 변수 $Z$ 를 알면 관측 유전자형과 조상 비율이 단순한 횟수 세기 문제로 분해됩니다.
+
+    - **단계별 전개**:
+
+    1. **1단계: 각 염색체 사본의 조상 배정 ($Z \mid X, P, Q$)**: $i$ 번째 사람의 조상 비율 $Q_i = (Q_{i1}, Q_{i2}, Q_{i3})$ 가 주어졌을 때, 특정 사본이 조상 $j$ 에서 유래할 사전 확률은 $Q_{ij}$ 입니다. 조상 $j$ 에서 왔을 때 관측 대립유전자 $X_{im}^{(c)} \in \{0, 1\}$ 이 나올 우도는 $P_{jm}^{X_{im}^{(c)}}(1 - P_{jm})^{1 - X_{im}^{(c)}}$ 이므로 베이즈 정리에 의해 사후 확률은 다음과 같습니다.
+
+    $$
+    \Pr(Z_{im}^{(c)} = j \mid X, P, Q) = \frac{Q_{ij}\, \Pr(X_{im}^{(c)} \mid P_{jm}, Z_{im}^{(c)} = j)}{\sum_{k=1}^3 Q_{ik}\, \Pr(X_{im}^{(c)} \mid P_{km}, Z_{im}^{(c)} = k)}
+    $$
+
+    분모는 $j = 1, 2, 3$ 에 대해 분자를 모두 더한 값으로, 세 확률의 합을 $1$ 로 만들어 주는 정규화 역할을 합니다.
+
+    2. **2단계: 조상 비율의 디리클레-다항 켤레 업데이트 ($Q_i \mid X, Z$)**: $Z$ 가 고정되면, $i$ 번째 사람의 유전자 사본들이 각 조상 $1, 2, 3$ 에 배정된 횟수를 $m_{i1}, m_{i2}, m_{i3}$ 라 할 수 있습니다. 이에 따른 다항 분포 우도는 $\prod_{j=1}^3 Q_{ij}^{m_{ij}}$ 이며, 디리클레 사전 밀도 $\mathrm{D}(\alpha, \alpha, \alpha)$ 는 $\prod_{j=1}^3 Q_{ij}^{\alpha - 1}$ 에 비례합니다. 두 식을 곱하면 지수끼리 더해집니다.
+
+    $$
+    p(Q_i \mid X, Z) \propto \left(\prod_{j=1}^3 Q_{ij}^{\alpha - 1}\right) \left(\prod_{j=1}^3 Q_{ij}^{m_{ij}}\right) = \prod_{j=1}^3 Q_{ij}^{(\alpha + m_{ij}) - 1}
+    $$
+
+    이는 정확히 모수가 $(\alpha + m_{i1}, \alpha + m_{i2}, \alpha + m_{i3})$ 인 디리클레 분포의 밀도 꼴입니다. 대립유전자 빈도 $P_{jm}$ 역시 $0$ 과 $1$ 의 개수 $n_{jm}^{(0)}, n_{jm}^{(1)}$ 만 세면 2차원 디리클레(즉, 베타 분포) $\mathrm{D}(\beta + n_{jm}^{(0)}, \beta + n_{jm}^{(1)})$ 로 똑같이 업데이트됩니다.
+
+    직관적으로, 1단계에서는 현재 비율과 빈도를 보고 각 유전자 조각의 출처를 추측하고, 2단계에서는 그 출처별 개수를 단순히 세어 사전 매개변수($\alpha, \beta$)에 더해 주면 됩니다.
+
+    - **관련 기초 문서**: [05장. 모수적 지수족](05-parametric-exponential-families.md), [09장. 생존 분석과 EM 알고리즘](09-survival-em.md)
 
 비지도 학습임에도 사후 평균 $\hat{Q}_i$ 를 삼각 좌표계에 찍으면 유럽인, 일본인, 아프리카인이 각 꼭짓점에 모이고, 아프리카계 미국인은 아프리카와 유럽 꼭짓점 사이에 분포합니다.
 MCMC는 계산 가능성의 한계를 크게 넓혔지만, 보편적 레시피가 아니며 연쇄 표본 간의 높은 자기상관으로 수렴 속도가 느리고 버린 구간($B_0$)과 표본 수($B$) 선택 기준이 모호하다는 한계가 남습니다.

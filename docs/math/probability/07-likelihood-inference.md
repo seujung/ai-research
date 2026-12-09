@@ -92,6 +92,41 @@ $$
 3.3 \pm \sqrt{\frac{2 \ln 2}{25}} = [3.0645,\ 3.5355]
 $$
 
+??? note "수식 배경과 전개: 위치 정규 모형에서 우도 함수가 $\bar x$ 만으로 정리되는 이유"
+
+    - **기호와 배경**: $\prod_{i=1}^n$ 은 $i=1$ 부터 $n$ 까지 값을 모두 곱하라는 뜻이고, $\sum_{i=1}^n$ 은 모두 더하라는 뜻입니다. $\exp(\cdot)$ 은 자연상수 $e$ 의 거듭제곱($e^{\cdot}$)을 뜻하고, $\propto$ 는 '$\mu$ 와 무관한 양의 상수배를 빼면 같다(비례한다)'는 기호입니다. $\bar x = \frac{1}{n}\sum_{i=1}^n x_i$ 는 표본 평균, $s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2$ 는 표본 분산입니다. 관측값 $n$ 개를 전부 들고 다니지 않고 평균 $\bar x$ 하나만으로도 우도를 완전히 계산할 수 있는 이유를 확인합니다.
+    - **단계별 전개**:
+
+    1. 각 $x_i$ 가 서로 독립이고 평균 $\mu$, 분산 $\sigma_0^2$ 인 정규 분포를 따르므로, 결합 확률 밀도(우도)는 각 밀도를 모두 곱한 식입니다.
+
+    $$
+    L(\mu \mid x_1, \dots, x_n) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi}\,\sigma_0} \exp\!\left( -\frac{(x_i - \mu)^2}{2\sigma_0^2} \right) = (2\pi\sigma_0^2)^{-n/2} \exp\!\left( -\frac{1}{2\sigma_0^2} \sum_{i=1}^n (x_i - \mu)^2 \right)
+    $$
+
+    2. 지수 안의 제곱합 $\sum_{i=1}^n (x_i - \mu)^2$ 을 전개하기 위해 $x_i - \mu$ 안에 표본 평균 $\bar x$ 를 더하고 빼서 $(x_i - \bar x) + (\bar x - \mu)$ 로 쪼갭니다.
+
+    $$
+    \sum_{i=1}^n (x_i - \mu)^2 = \sum_{i=1}^n \big[(x_i - \bar x) + (\bar x - \mu)\big]^2 = \sum_{i=1}^n (x_i - \bar x)^2 + 2(\bar x - \mu)\sum_{i=1}^n (x_i - \bar x) + \sum_{i=1}^n (\bar x - \mu)^2
+    $$
+
+    3. 가운데 항에서 편차의 합은 항상 $\sum_{i=1}^n (x_i - \bar x) = \sum_{i=1}^n x_i - n\bar x = 0$ 이므로 사라집니다. 마지막 항은 $i$ 에 무관한 값이 $n$ 번 더해지므로 $n(\bar x - \mu)^2$ 이 됩니다.
+
+    $$
+    \sum_{i=1}^n (x_i - \mu)^2 = (n - 1)s^2 + n(\bar x - \mu)^2
+    $$
+
+    4. 이 식을 지수에 대입하고, $\mu$ 를 포함하지 않는 상수항 $(2\pi\sigma_0^2)^{-n/2} \exp\!\big(-\frac{n-1}{2\sigma_0^2}s^2\big)$ 을 비례 기호 $\propto$ 안으로 묶어 내면 본문의 우도식이 나옵니다.
+
+    $$
+    L(\mu \mid x_1, \dots, x_n) \propto \exp\!\left( -\frac{n}{2\sigma_0^2} (\bar x - \mu)^2 \right)
+    $$
+
+    5. 추가로, 최댓값이 1인 위 식에서 $L \ge 0.5$ 인 구간을 풀면 $\exp\!\big(-\frac{25}{2}(3.3 - \mu)^2\big) \ge \frac{1}{2}$ 이므로 양변에 자연로그($\ln$)를 취해 $-\frac{25}{2}(3.3-\mu)^2 \ge -\ln 2$, 즉 $\lvert \mu - 3.3 \rvert \le \sqrt{\frac{2\ln 2}{25}}$ 이 됩니다.
+
+    6. **직관 한 줄**: 데이터 각 점과 $\mu$ 사이의 거리 제곱합은 '데이터 내부의 흩어짐($(n-1)s^2$)'과 '표본 평균과 $\mu$ 사이의 거리($n(\bar x - \mu)^2$)'로 깔끔히 갈라지므로, $\mu$ 를 고를 때는 평균 $\bar x$ 만 보면 됩니다.
+
+    - **관련 기초 문서**: [확률 변수](02-random-variables.md), [기댓값](03-expectation.md), [통계적 추론](06-statistical-inference.md)
+
 ### 예: 다항 모형 (예 6.1.5)
 
 범주가 3개인 반응에서 $P(s = i) = \theta_i$ 라고 합니다. 매개변수 공간은 $\theta_i \ge 0$, $\theta_1 + \theta_2 + \theta_3 = 1$ 이므로 실제로는 2차원입니다.
@@ -211,6 +246,34 @@ $$
 \hat\mu = \bar x, \qquad \hat\sigma^2 = \frac{n-1}{n} s^2 = \frac{1}{n} \sum_{i=1}^n (x_i - \bar x)^2
 $$
 
+??? note "수식 배경과 전개: 위치-척도 정규 모형의 로그 우도와 MLE($\hat\mu, \hat\sigma^2$) 미분 유도"
+
+    - **기호와 배경**: $l(\mu, \sigma^2) = \ln L(\mu, \sigma^2)$ 는 우도에 자연로그($\ln$)를 씌운 로그 우도 함수입니다. 로그를 씌우면 곱셈이 덧셈으로 바뀌고 지수 함수 $\exp(\cdot)$ 가 풀려 미분이 훨씬 쉬워집니다. $\partial / \partial \mu$ 와 $\partial / \partial \sigma^2$ 는 각각 다른 변수는 고정한 채 $\mu$ 또는 $\sigma^2$ 에 대해서만 변화율(편미분)을 구하라는 기호입니다.
+    - **단계별 전개**:
+
+    1. 정규 밀도의 곱 $(2\pi \sigma^2)^{-n/2} \exp\!\big(-\frac{1}{2\sigma^2}\sum_{i=1}^n (x_i - \mu)^2\big)$ 에 자연로그를 취하고, 앞서 보인 항등식 $\sum_{i=1}^n (x_i - \mu)^2 = n(\bar x - \mu)^2 + (n-1)s^2$ 을 대입합니다.
+
+    $$
+    l(\mu, \sigma^2) = -\frac{n}{2} \ln 2\pi - \frac{n}{2} \ln \sigma^2 - \frac{n}{2\sigma^2}(\bar x - \mu)^2 - \frac{n-1}{2\sigma^2} s^2
+    $$
+
+    2. 먼저 $\sigma^2 > 0$ 을 상수로 보고 $\mu$ 에 대해 편미분합니다. 오직 셋째 항만 $\mu$ 를 포함하므로, $(\bar x - \mu)^2$ 를 미분하면 $-2(\bar x - \mu)$ 가 나옵니다.
+
+    $$
+    \frac{\partial l}{\partial \mu} = \frac{n}{\sigma^2}(\bar x - \mu) = 0 \implies \hat\mu = \bar x
+    $$
+
+    3. 이차 도함수가 $\partial^2 l / \partial \mu^2 = -n/\sigma^2 < 0$ 이므로 어떤 $\sigma^2$ 에서도 $\mu = \bar x$ 가 최댓값입니다. 이제 $\mu = \bar x$ 를 대입해 셋째 항을 $0$ 으로 없앤 뒤, 분산 $v = \sigma^2$ 을 하나의 변수로 보고 미분합니다($\frac{d}{dv}\ln v = \frac{1}{v}$, $\frac{d}{dv}\frac{1}{v} = -\frac{1}{v^2}$).
+
+    $$
+    \frac{\partial l(\bar x, v)}{\partial v} = -\frac{n}{2v} + \frac{(n-1)s^2}{2v^2} = 0
+    $$
+
+    4. 양변에 $2v^2 > 0$ 을 곱하면 $-nv + (n-1)s^2 = 0$ 이 되어 MLE 해 $\hat\sigma^2 = \frac{n-1}{n}s^2 = \frac{1}{n}\sum_{i=1}^n (x_i - \bar x)^2$ 을 얻습니다. 이 점에서 $v$ 에 대한 이차 도함수는 $\frac{n}{2v^2} - \frac{(n-1)s^2}{v^3} = -\frac{n}{2\hat\sigma^4} < 0$ 이므로 극대(최댓값)입니다.
+    5. **직관 한 줄**: 평균을 모를 때는 먼저 표본 평균 $\bar x$ 로 중심을 잡은 뒤, 그 중심에서의 제곱 오차 평균을 그대로($n$ 으로 나누어) 쓰면 주어진 표본을 가장 잘 설명하는 분산 추정값이 됩니다.
+
+    - **관련 기초 문서**: [미적분학과 행렬 미분](../matrix-calculus/index.md), [기댓값](03-expectation.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+
 $\hat\sigma^2$ 은 $n$ 으로 나누므로 $n-1$ 로 나누는 $s^2$ 과 다릅니다. 이 차이는 7.3절의 편향에서 다시 나옵니다.
 
 ### 대입 MLE의 함정 (예 6.2.7)
@@ -250,6 +313,39 @@ $$
 \mathrm{MSE}_\theta(T) = \mathrm{Var}_\theta(T) + \big( E_\theta(T) - \psi(\theta) \big)^2
 $$
 
+??? note "수식 배경과 전개: 평균 제곱 오차(MSE)의 편향-분산 분해 유도"
+
+    - **기호와 배경**: $\psi(\theta)$ 는 우리가 맞히고 싶은 참값이고, $T$ 는 데이터로 계산한 추정량(데이터가 랜덤이므로 $T$ 도 확률 변수)입니다. $E_\theta(\cdot)$ 은 참값이 $\theta$ 일 때의 기댓값(평균), $\mathrm{Var}_\theta(T) = E_\theta\big[(T - E_\theta(T))^2\big]$ 는 $T$ 가 자기 평균 주변에 얼마나 퍼져 있는지를 재는 분산입니다. 추정량의 총 오차가 '얼마나 흔들리는가(분산)'와 '얼마나 과녁에서 치우쳐 있는가(편향)'의 합으로 갈라지는 이유를 유도합니다.
+    - **단계별 전개**:
+
+    1. 기댓값을 간단히 $m = E_\theta(T)$ 로 적습니다. 정의 $\mathrm{MSE}_\theta(T) = E_\theta\big[(T - \psi(\theta))^2\big]$ 의 괄호 안에 $m$ 을 한 번 빼고 한 번 더합니다.
+
+    $$
+    T - \psi(\theta) = (T - m) + (m - \psi(\theta))
+    $$
+
+    2. 양변을 제곱합니다($m - \psi(\theta)$ 는 상수이므로 계산할 때 숫자처럼 다룹니다).
+
+    $$
+    \big(T - \psi(\theta)\big)^2 = (T - m)^2 + 2(T - m)\big(m - \psi(\theta)\big) + \big(m - \psi(\theta)\big)^2
+    $$
+
+    3. 양변에 기댓값 $E_\theta[\cdot]$ 을 취하고, 기댓값의 선형성(합의 기댓값 = 기댓값의 합, 상수는 밖으로 꺼냄)을 적용합니다.
+
+    $$
+    \mathrm{MSE}_\theta(T) = E_\theta\big[(T - m)^2\big] + 2\big(m - \psi(\theta)\big) E_\theta[T - m] + \big(m - \psi(\theta)\big)^2
+    $$
+
+    4. 가운데 항에서 $E_\theta[T - m] = E_\theta[T] - m = m - m = 0$ 이므로 가운데 항이 통째로 사라집니다. 첫째 항은 분산의 정의 $\mathrm{Var}_\theta(T)$ 이고, 셋째 항은 편향 $(E_\theta(T) - \psi(\theta))^2$ 입니다.
+
+    $$
+    \mathrm{MSE}_\theta(T) = \mathrm{Var}_\theta(T) + \big(E_\theta(T) - \psi(\theta)\big)^2
+    $$
+
+    5. **직관 한 줄**: 과녁($\psi(\theta)$)에서 빗나간 평균 제곱 거리는 '탄착군이 넓게 퍼진 정도(분산)'와 '탄착군의 중심이 과녁에서 어긋난 거리 제곱(편향$^2$)'을 더한 값과 정확히 같습니다.
+
+    - **관련 기초 문서**: [기댓값](03-expectation.md), [최적 추론](09-optimal-inferences.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+
 둘째 항의 괄호 안을 **편향**(bias)이라고 부릅니다. 모든 $\theta$ 에서 편향이 0인 추정량을 **불편 추정량**(unbiased estimator)이라고 부릅니다.
 불편 추정량이면 $\mathrm{MSE}$ 가 분산과 같습니다. 분산의 추정값에 제곱근을 씌운 값을 **표준 오차**(standard error)라고 부릅니다.
 추정값을 보고할 때는 표준 오차를 함께 보고하는 것이 좋은 관행입니다.
@@ -288,6 +384,40 @@ $2\Phi(k) - 1 = \gamma$ 로 두면 $k = z_{(1+\gamma)/2}$ 입니다. 이렇게 �
 $$
 \left[ \bar x - z_{(1+\gamma)/2} \frac{\sigma_0}{\sqrt n},\ \bar x + z_{(1+\gamma)/2} \frac{\sigma_0}{\sqrt n} \right]
 $$
+
+??? note "수식 배경과 전개: 표준화 통계량에서 z-신뢰 구간과 오차 한계 도출하기"
+
+    - **기호와 배경**: $\bar X$ 는 표본을 뽑기 전의 랜덤한 표본 평균(대문자)이고 $\bar x$ 는 실제로 관측된 숫자(소문자)입니다. $\sim$ 는 '~의 분포를 따른다'는 뜻이고, $\Phi(k)$ 는 표준 정규 분포 $N(0, 1)$ 이 $k$ 이하일 확률(누적 분포 함수)입니다. $z_p$ 는 $\Phi(z_p) = p$ 가 되게 하는 경계값(분위수)입니다. 모평균 $\mu$ 를 감싸는 구간의 확률을 정확히 $\gamma$ (예: $0.95$)로 맞추는 과정을 따라갑니다.
+    - **단계별 전개**:
+
+    1. $\bar X \sim N(\mu, \sigma_0^2 / n)$ 에서 평균 $\mu$ 를 빼고 표준 편차 $\sigma_0/\sqrt{n}$ 으로 나누어 표준화하면 항상 $N(0, 1)$ 을 따릅니다.
+
+    $$
+    Z = \frac{\bar X - \mu}{\sigma_0/\sqrt{n}} \sim N(0, 1)
+    $$
+
+    2. 사건 $\lvert Z \rvert \le k$ 를 부등식으로 풀면 $-k \le \frac{\bar X - \mu}{\sigma_0/\sqrt{n}} \le k$ 가 됩니다. 양변에 $\sigma_0/\sqrt{n}$ 을 곱한 뒤 $\mu$ 를 가운데에 두고 정리하면 신뢰 구간의 부등식이 나옵니다.
+
+    $$
+    -k\frac{\sigma_0}{\sqrt{n}} \le \bar X - \mu \le k\frac{\sigma_0}{\sqrt{n}}
+    \iff \bar X - k\frac{\sigma_0}{\sqrt{n}} \le \mu \le \bar X + k\frac{\sigma_0}{\sqrt{n}}
+    $$
+
+    3. 따라서 구간의 포함 확률은 표준 정규 분포가 $[-k, k]$ 안에 들어갈 확률과 같습니다. 정규 분포는 $0$ 에 대해 좌우 대칭이므로 $\Phi(-k) = 1 - \Phi(k)$ 가 성립합니다.
+
+    $$
+    P_\mu\big(\lvert Z \rvert \le k\big) = \Phi(k) - \Phi(-k) = \Phi(k) - (1 - \Phi(k)) = 2\Phi(k) - 1
+    $$
+
+    4. 이 확률이 목표 신뢰 수준 $\gamma$ 가 되도록 방정식 $2\Phi(k) - 1 = \gamma$ 를 풉니다.
+
+    $$
+    2\Phi(k) = 1 + \gamma \implies \Phi(k) = \frac{1 + \gamma}{2} \implies k = z_{(1+\gamma)/2}
+    $$
+
+    5. **직관 한 줄**: 참값 $\mu$ 가 랜덤한 표본 평균 $\bar X$ 로부터 좌우 $k$ 표준 오차 안에 들어갈 확률이 $\gamma$ 이므로, 거꾸로 관측된 $\bar x$ 를 중심으로 좌우 $k$ 표준 오차만큼 펼치면 신뢰 수준 $\gamma$ 구간이 됩니다.
+
+    - **관련 기초 문서**: [확률 변수](02-random-variables.md), [표본 분포와 극한 정리](04-sampling-limits.md), [통계적 추론 개론](../statistical-inference/index.md)
 
 $\gamma = 0.95$ 이면 $z_{0.975} = 1.96$ 입니다. 구간의 반 길이를 **오차 한계**(margin of error)라고 부릅니다.
 표준 오차가 오차 한계를 정합니다. 예를 들어 $\bar x \pm 3\sigma_0/\sqrt n$ 은 참값을 확률 $0.9974$ 로 포함합니다.
@@ -609,6 +739,40 @@ $$
 E_\theta\big( S(\theta \mid X) \big) = 0, \qquad
 I(\theta) = \mathrm{Var}_\theta\big( S(\theta \mid X) \big) = -E_\theta\left( \frac{\partial^2}{\partial \theta^2} l(\theta \mid X) \right)
 $$
+
+??? note "수식 배경과 전개: 점수의 기댓값이 0이고 분산이 음의 곡률 기댓값(피셔 정보)과 같은 이유"
+
+    - **기호와 배경**: $l(\theta \mid x) = \ln f_\theta(x)$ 는 로그 우도이고, $S(\theta \mid x) = \frac{\partial l}{\partial \theta}$ 는 로그 우도의 기울기(점수 함수)입니다. $\int (\cdot)\,dx$ 는 모든 가능한 데이터 $x$ 에 대해 합산(적분)하라는 기호이며, $\frac{\partial^2 l}{\partial\theta^2}$ 는 로그 우도를 두 번 미분한 곡률(위로 볼록한 정도)입니다. 확률 밀도의 총합이 언제나 $1$ 로 일정하다는 사실에서 피셔 정보의 두 얼굴(점수의 분산 = 음의 곡률 기댓값)이 동시에 나옵니다.
+    - **단계별 전개**:
+
+    1. 어떤 $\theta$ 를 넣어도 확률 밀도의 전체 적분(총합)은 항상 $1$ 입니다. 이 항등식의 양변을 $\theta$ 로 미분하고, 정칙 조건에 따라 미분과 적분의 순서를 바꿉니다.
+
+    $$
+    \int f_\theta(x)\,dx = 1 \implies \frac{\partial}{\partial\theta} \int f_\theta(x)\,dx = \int \frac{\partial f_\theta(x)}{\partial\theta}\,dx = 0
+    $$
+
+    2. 로그 미분법 $\frac{\partial \ln f_\theta(x)}{\partial\theta} = \frac{1}{f_\theta(x)}\frac{\partial f_\theta(x)}{\partial\theta}$ 를 뒤집어 쓰면 $\frac{\partial f_\theta(x)}{\partial\theta} = S(\theta \mid x)\, f_\theta(x)$ 입니다. 이를 위 식에 넣으면 첫째 정리인 점수 기댓값 $= 0$ 이 됩니다.
+
+    $$
+    \int S(\theta \mid x)\, f_\theta(x)\,dx = E_\theta\big[S(\theta \mid X)\big] = 0
+    $$
+
+    3. 기댓값이 $0$ 이므로 점수의 분산은 단순히 점수 제곱의 기댓값과 같습니다: $\mathrm{Var}_\theta(S) = E_\theta[S^2] - (E_\theta[S])^2 = E_\theta[S^2]$.
+    4. 이제 $\int S(\theta \mid x)\, f_\theta(x)\,dx = 0$ 의 양변을 $\theta$ 로 한 번 더 미분하며 곱의 미분법 $(uv)' = u'v + uv'$ 를 적용합니다.
+
+    $$
+    \int \left( \frac{\partial S(\theta \mid x)}{\partial\theta} f_\theta(x) + S(\theta \mid x) \frac{\partial f_\theta(x)}{\partial\theta} \right) dx = 0
+    $$
+
+    5. 앞 항의 $\frac{\partial S}{\partial\theta}$ 는 $\frac{\partial^2 l}{\partial\theta^2}$ 이고, 뒤 항에 $\frac{\partial f_\theta}{\partial\theta} = S f_\theta$ 를 대입하면 $S^2 f_\theta$ 가 됩니다. 적분을 기댓값으로 고치면 두 식의 합이 $0$ 이 됩니다.
+
+    $$
+    E_\theta\left[ \frac{\partial^2 l}{\partial\theta^2} \right] + E_\theta\big[S^2\big] = 0 \implies I(\theta) = \mathrm{Var}_\theta(S) = -E_\theta\left( \frac{\partial^2}{\partial\theta^2} l(\theta \mid X) \right)
+    $$
+
+    6. **직관 한 줄**: 확률의 총합은 $\theta$ 가 변해도 늘 $1$ 이어야 하므로 평균 기울기(점수)는 $0$ 이 되고, 참값 주변에서 로그 우도가 날카롭게 꺾일수록(음의 곡률이 클수록) 데이터마다 점수가 크게 요동쳐 $\theta$ 에 대한 정보량 $I(\theta)$ 가 커집니다.
+
+    - **관련 기초 문서**: [정보 이론 개론](../information-theory/index.md), [실해석학 개론](../real-analysis/index.md), [정책 경사법](../../ai/rl/11-policy-gradient.md)
 
 $I(\theta)$ 를 모형의 **피셔 정보**(Fisher information)라고 부릅니다. 첫째 식은 $\int f_\theta(x)\, dx = 1$ 을 $\theta$ 로 미분해서 얻습니다.
 

@@ -64,6 +64,48 @@ $\lambda_1$ 만으로 민감도를 재면 안 됩니다. $A$ 에 1000을 곱하�
 
     비 $c = \lambda_{\max} / \lambda_{\min}$ 이 양의 정부호 행렬의 **조건수**입니다. 등호는 $b = x_n$, $\delta b = \varepsilon x_1$ 일 때 성립합니다.
 
+??? note "수식 배경과 전개: 양의 정부호 행렬에서 조건수 $\lambda_{\max}/\lambda_{\min}$ 이 나오는 이유"
+
+    **기호와 배경**
+
+    - $A$: 대칭이고 양의 정부호인 행렬입니다.
+    - $\lambda_1 \le \cdots \le \lambda_n$: $A$ 의 고유값으로, 모두 $0$ 보다 큽니다. 가장 작은 값을 $\lambda_{\min} = \lambda_1$, 가장 큰 값을 $\lambda_{\max} = \lambda_n$ 이라 씁니다.
+    - $x_1, \dots, x_n$: 서로 직교하고 길이가 $1$ 인 고유벡터들로, $A x_i = \lambda_i x_i$ 를 만족합니다.
+    - $\|\cdot\|$: 벡터의 길이(유클리드 노름)입니다. 예를 들어 $\|v\| = \sqrt{v_1^2 + \cdots + v_n^2}$ 입니다.
+    - $\delta b, \delta x$: 오른쪽 벡터 $b$ 에 들어간 작은 오차와 그로 인해 해 $x$ 에 생긴 오차입니다. 여기서 $\delta$ 는 '아주 작은 변화량'을 뜻합니다.
+
+    입력 $b$ 에 작은 반올림 오차 $\delta b$ 가 섞였을 때, 실제 해 $x$ 의 길이에 비해 오차 $\delta x$ 의 길이가 최대 몇 배까지 커질 수 있는지 알아보기 위해 상대 오차 비율의 상한을 구합니다.
+
+    **단계별 전개**
+
+    먼저 $b$ 를 서로 직교하는 고유벡터들의 합 $b = \sum_{i=1}^n c_i x_i$ 로 분해합니다. 여기서 $c_i$ 는 각 고유벡터 방향의 성분 크기입니다. 피타고라스 정리에 의해 길이의 제곱은 각 성분 제곱의 합이 됩니다.
+
+    $$
+    \|b\|^2 = \sum_{i=1}^n c_i^2
+    $$
+
+    이제 $A^{-1} x_i = \frac{1}{\lambda_i} x_i$ 임을 이용해 $x = A^{-1} b$ 를 구하고 길이를 계산합니다. 모든 고유값이 $\lambda_{\max}$ 이하이므로 역수 $\frac{1}{\lambda_i}$ 는 항상 $\frac{1}{\lambda_{\max}}$ 이상입니다.
+
+    $$
+    x = \sum_{i=1}^n \frac{c_i}{\lambda_i} x_i \implies \|x\|^2 = \sum_{i=1}^n \frac{c_i^2}{\lambda_i^2} \ge \frac{1}{\lambda_{\max}^2} \sum_{i=1}^n c_i^2 = \frac{\|b\|^2}{\lambda_{\max}^2}
+    $$
+
+    양변에 제곱근을 취하면 첫 번째 부등식 $\|x\| \ge \frac{\|b\|}{\lambda_{\max}}$ 를 얻습니다. 같은 방식으로 $\delta b = \sum_{i=1}^n d_i x_i$ 로 전개하면, 모든 고유값이 $\lambda_{\min}$ 이상이므로 $\frac{1}{\lambda_i} \le \frac{1}{\lambda_{\min}}$ 이 되어 다음 부등식이 나옵니다.
+
+    $$
+    \|\delta x\|^2 = \sum_{i=1}^n \frac{d_i^2}{\lambda_i^2} \le \frac{1}{\lambda_{\min}^2} \sum_{i=1}^n d_i^2 = \frac{\|\delta b\|^2}{\lambda_{\min}^2} \implies \|\delta x\| \le \frac{\|\delta b\|}{\lambda_{\min}}
+    $$
+
+    마지막으로 $\|\delta x\|$ 의 상한을 $\|x\|$ 의 하한으로 나누면 상대 오차의 상한이 완성됩니다.
+
+    $$
+    \frac{\|\delta x\|}{\|x\|} \le \frac{\|\delta b\| / \lambda_{\min}}{\|b\| / \lambda_{\max}} = \frac{\lambda_{\max}}{\lambda_{\min}} \frac{\|\delta b\|}{\|b\|}
+    $$
+
+    **직관**: 원래 신호 $b$ 가 행렬에 의해 가장 크게 줄어드는 방향에 놓이고 오차 $\delta b$ 가 가장 크게 부풀려지는 방향에 놓일 때, 상대 오차가 최대 $\lambda_{\max}/\lambda_{\min}$ 배까지 증폭됩니다.
+
+    - **관련 기초 문서**: [6장 양의 정부호 행렬](06-positive-definite.md), [5장 고유값과 고유벡터](05-eigenvalues.md), [수치해석](../numerical-analysis/index.md)
+
 위 예시 행렬의 고유값은 약 $5 \times 10^{-5}$ 과 $2$ 이므로 $c \approx 4 \times 10^4$ 입니다.
 실제 증폭률 $2 \times 10^4$ 는 상한의 절반입니다. 예시의 $x$ 와 $\delta b$ 가 최악의 방향과 $45°$ 를 이루기 때문입니다.
 
@@ -117,6 +159,49 @@ $$
 \frac{\|\delta x\|}{\|x\|} \le c \, \frac{\|\delta b\|}{\|b\|}, \qquad c = \|A\|\, \|A^{-1}\| = \frac{\sigma_{\max}}{\sigma_{\min}}
 $$
 
+??? note "수식 배경과 전개: 행렬 노름 $\|A\| = \sigma_{\max}(A)$ 와 비대칭 행렬의 조건수 유도"
+
+    **기호와 배경**
+
+    - $\|A\|$: 행렬 노름으로, $0$ 이 아닌 벡터 $x$ 를 넣었을 때 출력 $Ax$ 의 길이가 입력 $x$ 의 길이에 비해 최대 몇 배까지 늘어나는지 측정한 값입니다.
+    - $\max_{x \neq 0}$: 영벡터가 아닌 모든 벡터 $x$ 중에서 식의 값을 가장 크게 만드는 최댓값을 뜻합니다.
+    - $\top$: 전치(transpose) 기호로, 행과 열을 맞바꾸는 연산입니다. 세로 열벡터 $x$ 에 전치를 붙인 $x^\top$ 은 가로 행벡터가 됩니다.
+    - $\sigma_{\max}, \sigma_{\min}$: 행렬 $A$ 의 가장 큰 특이값과 가장 작은 특이값입니다. 특이값 $\sigma_i$ 는 대칭 행렬 $A^\top A$ 의 고유값 $\lambda_i(A^\top A)$ 에 제곱근을 씌운 값입니다.
+
+    비대칭 행렬에서는 고유값만으로 벡터가 얼마나 늘어나는지 알 수 없기 때문에, 대칭 행렬 $A^\top A$ 를 매개로 행렬 노름과 일반 행렬의 조건수 $c$ 를 엄밀하게 유도합니다.
+
+    **단계별 전개**
+
+    벡터의 길이 제곱은 자기 자신과의 내적($v^\top v$)이므로, $\|Ax\|^2$ 를 전치로 풀어 씁니다. 곱셈의 전치는 순서가 뒤집혀 $(Ax)^\top = x^\top A^\top$ 이 됩니다.
+
+    $$
+    \|Ax\|^2 = (Ax)^\top (Ax) = x^\top (A^\top A) x
+    $$
+
+    $A^\top A$ 는 항상 대칭이고 고유값이 $0$ 이상이므로, 길이가 $1$ 이고 서로 직교하는 고유벡터 $v_1, \dots, v_n$ 과 고유값 $\sigma_1^2 \ge \cdots \ge \sigma_n^2 \ge 0$ 을 가집니다. 임의의 벡터 $x = \sum_{i=1}^n c_i v_i$ 를 대입합니다.
+
+    $$
+    \frac{\|Ax\|^2}{\|x\|^2} = \frac{x^\top (A^\top A) x}{x^\top x} = \frac{\sum_{i=1}^n c_i^2 \sigma_i^2}{\sum_{i=1}^n c_i^2} \le \frac{\sigma_{\max}^2 \sum_{i=1}^n c_i^2}{\sum_{i=1}^n c_i^2} = \sigma_{\max}^2
+    $$
+
+    $x = v_1$ 을 넣으면 등호가 성립하므로 $\|A\| = \max_{x \neq 0} \frac{\|Ax\|}{\|x\|} = \sigma_{\max}$ 입니다. 역행렬 $A^{-1}$ 의 특이값은 원래 특이값의 역수 $1/\sigma_i$ 이므로, 가장 큰 역수인 $\|A^{-1}\| = 1/\sigma_{\min}$ 을 얻습니다.
+
+    이제 행렬 노름의 정의 $\|Mv\| \le \|M\|\|v\|$ 를 $Ax = b$ 와 $\delta x = A^{-1} \delta b$ 에 각각 적용합니다.
+
+    $$
+    \|b\| = \|Ax\| \le \|A\|\|x\| \implies \frac{1}{\|x\|} \le \frac{\|A\|}{\|b\|}, \qquad \|\delta x\| = \|A^{-1}\delta b\| \le \|A^{-1}\|\|\delta b\|
+    $$
+
+    두 부등식을 양변끼리 곱하면 일반 행렬의 조건수 부등식이 바로 얻어집니다.
+
+    $$
+    \frac{\|\delta x\|}{\|x\|} \le \|A\|\,\|A^{-1}\| \frac{\|\delta b\|}{\|b\|} = \frac{\sigma_{\max}}{\sigma_{\min}} \frac{\|\delta b\|}{\|b\|}
+    $$
+
+    **직관**: 비대칭 행렬이라도 $A^\top A$ 를 통해 공간을 가장 많이 늘이는 방향($\sigma_{\max}$)과 가장 덜 늘이는 방향($\sigma_{\min}$)의 비율을 재면 오차 증폭 한계를 정확히 잡을 수 있습니다.
+
+    - **관련 기초 문서**: [3장 직교성](03-orthogonality.md), [6장 양의 정부호 행렬](06-positive-definite.md), [수치해석](../numerical-analysis/index.md)
+
 $c$ 를 **조건수**라고 부릅니다. 대칭 양의 정부호이면 $\lambda_{\max}/\lambda_{\min}$ 과 같습니다. $A$ 자체가 $\delta A$ 만큼 바뀌는 경우에도 같은 $c$ 가 증폭률이 됩니다.
 
 $$
@@ -166,6 +251,43 @@ $$
 \frac{u_k}{\lambda_n^k} = c_1 \left(\frac{\lambda_1}{\lambda_n}\right)^k x_1 + \cdots + c_{n-1}\left(\frac{\lambda_{n-1}}{\lambda_n}\right)^k x_{n-1} + c_n x_n
 $$
 
+??? note "수식 배경과 전개: 거듭제곱법이 가장 큰 고유값 방향으로 수렴하는 원리"
+
+    **기호와 배경**
+
+    - $u_0, u_k$: 임의로 고른 시작 벡터 $u_0$ 와, 그 벡터에 행렬 $A$ 를 $k$ 번 거듭 곱한 벡터 $u_k = A^k u_0$ 입니다.
+    - $\lambda_1, \dots, \lambda_n$: 절댓값 크기 순서 $\lvert \lambda_1 \rvert \le \cdots \le \lvert \lambda_{n-1} \rvert < \lvert \lambda_n \rvert$ 로 정렬한 고유값들입니다. 여기서 $\lvert \cdot \rvert$ 는 수의 크기(절댓값)를 뜻합니다.
+    - $x_1, \dots, x_n$: 각 고유값 $\lambda_i$ 에 짝지어지는 고유벡터로, $A x_i = \lambda_i x_i$ 를 만족합니다.
+    - $c_1, \dots, c_n$: 시작 벡터 $u_0$ 을 고유벡터들의 일차 결합으로 펼쳤을 때 붙는 상수 계수입니다.
+
+    크기가 매우 큰 행렬에서 방정식 $\det(A - \lambda I) = 0$ 을 직접 풀지 않고도 행렬-벡터 곱셈만 반복해 가장 큰 고유값과 고유벡터를 찾아내는 원리를 확인합니다.
+
+    **단계별 전개**
+
+    $n$ 개의 고유벡터가 공간을 이룬다고 가정하고, 임의의 초기 벡터 $u_0$ 을 고유벡터들의 합으로 분해합니다.
+
+    $$
+    u_0 = c_1 x_1 + c_2 x_2 + \cdots + c_{n-1} x_{n-1} + c_n x_n
+    $$
+
+    여기에 행렬 $A$ 를 한 번 곱하면 $A x_i = \lambda_i x_i$ 이므로 각 항에 $\lambda_i$ 가 하나씩 붙습니다. $A$ 를 $k$ 번 반복해 곱하면 각 항에 $\lambda_i^k$ 가 붙습니다.
+
+    $$
+    u_k = A^k u_0 = c_1 \lambda_1^k x_1 + c_2 \lambda_2^k x_2 + \cdots + c_{n-1} \lambda_{n-1}^k x_{n-1} + c_n \lambda_n^k x_n
+    $$
+
+    값이 무한히 커지거나 $0$ 으로 사라지는 것을 막고 비율만 보기 위해 양변을 가장 큰 고유값의 거듭제곱 $\lambda_n^k$ 로 나눕니다.
+
+    $$
+    \frac{u_k}{\lambda_n^k} = c_1 \left(\frac{\lambda_1}{\lambda_n}\right)^k x_1 + \cdots + c_{n-1}\left(\frac{\lambda_{n-1}}{\lambda_n}\right)^k x_{n-1} + c_n x_n
+    $$
+
+    가정에 따라 $i < n$ 인 모든 항에서 비율 $r_i = \lvert \lambda_i / \lambda_n \rvert < 1$ 입니다. $1$ 보다 작은 수를 여러 번 거듭제곱하면 $k$ 가 커질수록 $0$ 으로 급격히 수렴하므로, 결국 마지막 항 $c_n x_n$ 만 남게 됩니다($c_n \neq 0$ 가정).
+
+    **직관**: 행렬을 계속 곱하면 가장 큰 고유값 성분이 다른 모든 성분보다 훨씬 빠르게 자라나므로, 결국 가장 우세한 고유벡터 방향 하나만 남습니다.
+
+    - **관련 기초 문서**: [5장 고유값과 고유벡터](05-eigenvalues.md), [수치해석](../numerical-analysis/index.md)
+
 $c_n \neq 0$ 이면 $u_k$ 는 $x_n$ 방향으로 수렴합니다. 오차는 **비율 $r = \lvert \lambda_{n-1} \rvert / \lvert \lambda_n \rvert$ 의 거듭제곱**으로 줄어듭니다.
 실제로는 매 단계 $u_k$ 를 첫 성분 $\alpha_k$ 로 나눠서 넘침을 막습니다. 이때 $\alpha_k$ 는 $\lambda_n$ 으로 수렴합니다.
 
@@ -208,6 +330,47 @@ $H$ 는 대칭이면서 직교인 행렬입니다. 즉 $H = H^\top = H^{-1}$ 입
 !!! note "7E (교재 p.402)"
 
     $z = (1, 0, \ldots, 0)$, $\sigma = \|x\|$, $v = x + \sigma z$ 로 잡으면 $Hx = -\sigma z = (-\sigma, 0, \ldots, 0)$ 입니다.
+
+??? note "수식 배경과 전개: 하우스홀더 행렬 $H$ 가 직교 대칭이며 $x$ 를 한 축으로 접는 이유"
+
+    **기호와 배경**
+
+    - $I$: 대각선 성분만 $1$ 이고 나머지는 $0$ 인 단위행렬입니다.
+    - $v v^\top$: 세로 벡터 $v$ 와 가로 벡터 $v^\top$ 을 곱해 만든 정사각 행렬(외적)입니다.
+    - $\|v\|^2 = v^\top v$: 벡터 $v$ 의 길이 제곱(자기 자신과의 내적)입니다.
+    - $z = (1, 0, \dots, 0)^\top$: 첫 번째 좌표만 $1$ 이고 나머지는 $0$ 인 기준 단위벡터입니다. $\sigma = \|x\|$ 는 벡터 $x$ 의 길이입니다.
+
+    삼각 행렬이나 헤센베르크 행렬을 만들 때 수치 오차를 키우지 않고 벡터의 특정 성분들을 한꺼번에 $0$ 으로 만드는 반사 변환의 대수적 성질을 유도합니다.
+
+    **단계별 전개**
+
+    먼저 $H = I - 2\frac{v v^\top}{\|v\|^2}$ 가 대칭이면서 직교인지 확인합니다. 전치를 취하면 $(v v^\top)^\top = (v^\top)^\top v^\top = v v^\top$ 이므로 $H^\top = H$ (대칭)입니다. 이제 $H^\top H = H^2$ 을 전개합니다. 여기서 $v^\top v = \|v\|^2$ 임을 이용해 약분합니다.
+
+    $$
+    H^2 = \left(I - 2\frac{v v^\top}{\|v\|^2}\right)\left(I - 2\frac{v v^\top}{\|v\|^2}\right) = I - 4\frac{v v^\top}{\|v\|^2} + 4\frac{v (v^\top v) v^\top}{\|v\|^4} = I - 4\frac{v v^\top}{\|v\|^2} + 4\frac{v v^\top}{\|v\|^2} = I
+    $$
+
+    따라서 $H$ 는 대칭($H^\top = H$)이면서 직교($H^\top H = I$)이고 자기 자신이 역행렬($H^{-1} = H$)입니다.
+
+    다음으로 $v = x + \sigma z$ 일 때 $Hx = -\sigma z$ 가 되는 이유를 계산합니다. $\|z\|^2 = 1$ 이고 $z^\top x = x_1$ ($x$ 의 첫 번째 성분)이므로, $\|v\|^2$ 과 $v^\top x$ 를 각각 전개합니다.
+
+    $$
+    \|v\|^2 = (x + \sigma z)^\top (x + \sigma z) = \|x\|^2 + 2\sigma z^\top x + \sigma^2 \|z\|^2 = \sigma^2 + 2\sigma x_1 + \sigma^2 = 2\sigma(\sigma + x_1)
+    $$
+
+    $$
+    v^\top x = (x + \sigma z)^\top x = \|x\|^2 + \sigma z^\top x = \sigma^2 + \sigma x_1 = \sigma(\sigma + x_1)
+    $$
+
+    두 식을 비교하면 $\frac{2(v^\top x)}{\|v\|^2} = 1$ 이 정확히 성립합니다. 이를 $Hx$ 식에 대입하면 $x$ 가 첫 축의 반대 방향으로 깔끔하게 접힙니다.
+
+    $$
+    Hx = x - 2\frac{v (v^\top x)}{\|v\|^2} = x - v = x - (x + \sigma z) = -\sigma z
+    $$
+
+    **직관**: 하우스홀더 행렬은 벡터 $v$ 에 수직인 거울 면을 세워 벡터 $x$ 를 반사시킴으로써, 길이는 보존한 채 첫 번째 축 이외의 성분을 모두 $0$ 으로 날려 보냅니다.
+
+    - **관련 기초 문서**: [3장 직교성](03-orthogonality.md), [수치해석](../numerical-analysis/index.md)
 
 첫 단계에서는 $A$ 의 첫 열 중 대각선 **아래** 성분 $(a_{21}, \ldots, a_{n1})$ 을 $x$ 로 씁니다. $n-1$ 차 $H$ 를 $U_1 = \operatorname{diag}(1, H)$ 에 넣고 $U_1^{-1} A U_1$ 을 계산합니다.
 같은 방법을 다음 열에 반복합니다. $Q = U_1 U_2 \cdots U_{n-2}$ 이고, 전체 비용은 $n^3$ 정도입니다.
@@ -281,6 +444,48 @@ $$
 
     반복 $Sx_{k+1} = Tx_k + b$ 는 $S^{-1}T$ 의 모든 고유값이 $\lvert \lambda \rvert < 1$ 일 때, 그리고 그때만 수렴합니다.
     수렴 속도는 **스펙트럼 반지름** $\rho(S^{-1}T) = \max_i \lvert \lambda_i \rvert$ 가 결정합니다.
+
+??? note "수식 배경과 전개: 반복법 오차 $e_k = (S^{-1}T)^k e_0$ 와 스펙트럼 반지름 조건"
+
+    **기호와 배경**
+
+    - $A = S - T$: 풀기 어려운 행렬 $A$ 를 풀기 쉬운 부분 $S$(예: 대각 행렬이나 삼각 행렬)와 나머지 $T$ 로 쪼갠 분할입니다.
+    - $e_k = x - x_k$: 정확한 참 해 $x$ 와 $k$ 번째 반복에서 구한 근사해 $x_k$ 사이의 오차 벡터입니다.
+    - $S^{-1}T$: 매 단계 오차에 곱해지는 반복 행렬(iteration matrix)입니다.
+    - $\rho(S^{-1}T) = \max_i \lvert \lambda_i \rvert$: 행렬 $S^{-1}T$ 의 모든 고유값 $\lambda_i$ 중 절댓값이 가장 큰 값으로, **스펙트럼 반지름**이라 부릅니다.
+    - $\ln$: 밑이 자연상수 $e \approx 2.718$ 인 자연로그입니다. 곱셈 거듭제곱이 몇 번 만에 목표치에 닿는지 횟수를 풀 때 씁니다.
+
+    반복법이 출발점 $x_0$ 에 상관없이 참 해 $x$ 로 다가가는 조건이 왜 행렬 $S^{-1}T$ 의 고유값 크기만으로 결정되는지 유도합니다.
+
+    **단계별 전개**
+
+    참 해 $x$ 는 $Ax = b$ 를 만족하므로, $A = S - T$ 를 대입해 정리하면 $Sx = Tx + b$ 가 됩니다. 여기서 알고리즘 식 $Sx_{k+1} = Tx_k + b$ 를 변끼리 뺍니다.
+
+    $$
+    S(x - x_{k+1}) = T(x - x_k) \implies S e_{k+1} = T e_k \implies e_{k+1} = (S^{-1}T) e_k
+    $$
+
+    이 관계를 $k = 0$ 부터 차례대로 $k$ 번 반복 대입하면 $k$ 단계 후의 오차 공식을 얻습니다.
+
+    $$
+    e_k = (S^{-1}T)^k e_0
+    $$
+
+    $S^{-1}T$ 가 대각화 가능하다고 두고 $S^{-1}T = P \Lambda P^{-1}$ 로 쓰면(단, $\Lambda$ 는 고유값 $\lambda_i$ 들을 담은 대각 행렬), 거듭제곱에서 안쪽의 $P^{-1}P = I$ 가 상쇄됩니다.
+
+    $$
+    (S^{-1}T)^k = P \Lambda^k P^{-1}
+    $$
+
+    행렬 $\Lambda^k$ 의 대각 성분은 $\lambda_1^k, \dots, \lambda_n^k$ 이므로, 모든 고유값이 $\lvert \lambda_i \rvert < 1$ 일 때만 $k \to \infty$ 에서 $\Lambda^k \to 0$ 이 되어 어떤 초기 오차 $e_0$ 도 $0$ 으로 사라집니다. 또한 오차를 $10^{-6}$ 배로 줄이는 반복 횟수 $k$ 는 $\rho^k \approx 10^{-6}$ 의 양변에 자연로그 $\ln$ 을 취해 구합니다.
+
+    $$
+    k \ln \rho \approx \ln 10^{-6} \implies k \approx \frac{\ln 10^{-6}}{\ln \rho}
+    $$
+
+    **직관**: 스펙트럼 반지름 $\rho(S^{-1}T)$ 는 한 번의 반복이 오차를 줄이는 최대 배율이며, $\rho$ 가 $1$ 보다 작을수록 $0$ 에 가깝게 빠르게 수렴합니다.
+
+    - **관련 기초 문서**: [5장 고유값과 고유벡터](05-eigenvalues.md), [수치해석](../numerical-analysis/index.md)
 
 $\rho$ 가 작을수록 빠릅니다. 수렴률은 보통 $-\log \rho$ 로 정의합니다.
 $S$ 에 대한 두 요구는 서로 충돌합니다. $S = A$ 이면 $T = 0$ 이고 한 번에 수렴하지만, $Ax = b$ 를 푸는 것이 원래 어려운 문제입니다.
@@ -379,6 +584,54 @@ r_n = r_{n-1} - \alpha_n A p_{n-1}, \quad
 \beta_n = \frac{r_n^\top r_n}{r_{n-1}^\top r_{n-1}}, \quad
 p_n = r_n + \beta_n p_{n-1}
 $$
+
+??? note "수식 배경과 전개: 켤레 기울기법(CG)의 보폭 $\alpha_n$ 과 $A$-직교 갱신 $\beta_n$ 유도"
+
+    **기호와 배경**
+
+    - $r_n = b - Ax_n$: 현재 추정치 $x_n$ 이 정답에서 얼마나 벗어나 있는지 나타내는 잔차(residual) 벡터입니다.
+    - $p_n$: 다음 추정치 $x_{n+1}$ 을 향해 나아갈 탐색 방향 벡터입니다.
+    - $\alpha_n$: 탐색 방향 $p_{n-1}$ 을 따라 얼마나 멀리 이동할지 정하는 보폭(스텝 크기)입니다.
+    - $\beta_n$: 새 잔차 $r_n$ 에 직전 탐색 방향 $p_{n-1}$ 을 얼마나 섞을지 정하는 보정 계수입니다.
+    - $p_i^\top A p_j = 0$: 두 방향 $p_i, p_j$ 가 행렬 $A$ 를 가운데에 끼고 내적이 $0$ 이 되는 관계로, 이를 **$A$-직교**(또는 켤레)라고 부릅니다.
+
+    대칭 양의 정부호 행렬 $A$ 에 대해 $Ax = b$ 를 푸는 것은 그릇 모양 이차 함수 $P(x) = \frac{1}{2}x^\top A x - x^\top b$ 의 최저점을 찾는 것과 같습니다. 매 단계 최저점을 향해 가장 효율적으로 걸어가는 공식이 어떻게 나오는지 유도합니다.
+
+    **단계별 전개**
+
+    먼저 현재 위치 $x_{n-1}$ 에서 방향 $p_{n-1}$ 을 따라 $\alpha_n$ 만큼 갔을 때 $P(x_{n-1} + \alpha_n p_{n-1})$ 을 가장 작게 만드는 보폭 $\alpha_n$ 을 구합니다. $P(x)$ 를 $\alpha_n$ 으로 미분해 $0$ 으로 둡니다($A^\top = A$ 사용).
+
+    $$
+    \frac{d}{d\alpha_n} P(x_{n-1} + \alpha_n p_{n-1}) = p_{n-1}^\top (A x_{n-1} + \alpha_n A p_{n-1} - b) = -p_{n-1}^\top r_{n-1} + \alpha_n p_{n-1}^\top A p_{n-1} = 0
+    $$
+
+    따라서 $\alpha_n = \frac{p_{n-1}^\top r_{n-1}}{p_{n-1}^\top A p_{n-1}}$ 입니다. 여기서 $p_{n-1} = r_{n-1} + \beta_{n-1} p_{n-2}$ 를 대입하면, 직전 단계의 최적 보폭 조건 때문에 $r_{n-1}^\top p_{n-2} = 0$ 이므로 분자가 $r_{n-1}^\top r_{n-1}$ 로 단순화됩니다.
+
+    $$
+    \alpha_n = \frac{r_{n-1}^\top r_{n-1}}{p_{n-1}^\top A p_{n-1}}
+    $$
+
+    잔차의 점화식은 $x_n = x_{n-1} + \alpha_n p_{n-1}$ 을 $r_n = b - Ax_n$ 에 대입해 바로 얻습니다.
+
+    $$
+    r_n = b - A(x_{n-1} + \alpha_n p_{n-1}) = (b - Ax_{n-1}) - \alpha_n A p_{n-1} = r_{n-1} - \alpha_n A p_{n-1}
+    $$
+
+    다음 탐색 방향 $p_n = r_n + \beta_n p_{n-1}$ 은 직전 방향 $p_{n-1}$ 과 $A$-직교하도록 $p_{n-1}^\top A p_n = 0$ 조건으로 $\beta_n$ 을 정합니다.
+
+    $$
+    p_{n-1}^\top A (r_n + \beta_n p_{n-1}) = 0 \implies \beta_n = -\frac{p_{n-1}^\top A r_n}{p_{n-1}^\top A p_{n-1}}
+    $$
+
+    잔차 점화식에서 $A p_{n-1} = \frac{1}{\alpha_n}(r_{n-1} - r_n)$ 을 분자에 대입하고, 서로 다른 잔차끼리의 직교성($r_n^\top r_{n-1} = 0$)과 $\alpha_n$ 공식을 함께 쓰면 깔끔하게 정리됩니다.
+
+    $$
+    \beta_n = -\frac{\frac{1}{\alpha_n}(r_{n-1} - r_n)^\top r_n}{p_{n-1}^\top A p_{n-1}} = \frac{r_n^\top r_n}{\alpha_n (p_{n-1}^\top A p_{n-1})} = \frac{r_n^\top r_n}{r_{n-1}^\top r_{n-1}}
+    $$
+
+    **직관**: 지그재그로 헤매는 일반 경사 하강법과 달리, 이전 이동 방향에 대한 오차를 완전히 다시 건드리지 않는 $A$-직교 방향을 골라 $n$ 차원 공간에서 최대 $n$ 걸음 안에 바닥에 도달합니다.
+
+    - **관련 기초 문서**: [6장 양의 정부호 행렬](06-positive-definite.md), [볼록 최적화](../convex-optimization/index.md), [수치해석](../numerical-analysis/index.md)
 
 시작값은 $x_0 = 0$, $r_0 = p_0 = b$ 입니다. 잔차들은 서로 직교하고, 탐색 방향들은 $A$-직교($p_i^\top A p_j = 0$)입니다.
 

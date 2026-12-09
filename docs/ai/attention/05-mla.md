@@ -45,6 +45,43 @@ $$
 \mathbf{q}_{t,i}^{C} = \mathbf{W}_i^{UQ}\mathbf{c}_t^{Q}
 $$
 
+??? note "수식 배경과 전개: 저랭크 압축과 복원 행렬 $[\mathbf{W}_1^{UK}; \ldots; \mathbf{W}_{n_h}^{UK}]\,\mathbf{W}^{DKV}$ 의 랭크 제한"
+
+    **기호와 배경**: 헤드마다 키와 값을 따로 저장하면 메모리가 폭발하지만, 사실 모든 헤드의 키와 값은 동일한 은닉 상태 $\mathbf{h}_t$ 에서 선형 변환으로 만들어집니다. MLA는 이 변환 행렬을 얇은 중간 차원 $d_c$ 를 거치도록 둘로 쪼개 저장 공간을 줄입니다.
+
+    - $\in$ (속한다): 왼쪽 벡터가 오른쪽 공간의 원소라는 뜻입니다.
+    - $\mathbb{R}^{d_c}$: 실수(real number) $d_c$ 개를 순서대로 나열한 $d_c$ 차원 벡터 공간입니다.
+    - $\mathbf{W}^{DKV} \in \mathbb{R}^{d_c \times d_{\text{model}}}$: $d_{\text{model}}$ 차원 은닉 상태를 $d_c$ 차원으로 압축(Down)하는 행렬입니다.
+    - $\mathbf{W}_i^{UK} \in \mathbb{R}^{d_h \times d_c}$: $d_c$ 차원 잠재 벡터를 $i$ 번째 헤드의 $d_h$ 차원 키로 복원(Up)하는 행렬입니다.
+    - $[\mathbf{W}_1^{UK}; \ldots; \mathbf{W}_{n_h}^{UK}]$: 세미콜론 `;` 은 행렬들을 위아래(세로 방향)로 쌓아 하나의 큰 $(n_h d_h) \times d_c$ 행렬 $\mathbf{W}^{UK}$ 로 묶었다는 표기입니다.
+    - **랭크(rank)**: 행렬이 출력으로 만들어 낼 수 있는 독립적인 방향(차원)의 최대 개수입니다.
+
+    **단계별 전개**:
+
+    1단계로 $i$ 번째 헤드의 키 $\mathbf{k}_{t,i}^C$ 식에 잠재 벡터 $\mathbf{c}_t^{KV} = \mathbf{W}^{DKV}\mathbf{h}_t$ 를 대입하면, 압축과 복원이 하나의 선형 사상으로 합쳐집니다.
+
+    $$
+    \mathbf{k}_{t,i}^C = \mathbf{W}_i^{UK}\mathbf{c}_t^{KV} = \mathbf{W}_i^{UK}\big(\mathbf{W}^{DKV}\mathbf{h}_t\big) = \big(\mathbf{W}_i^{UK}\mathbf{W}^{DKV}\big)\mathbf{h}_t
+    $$
+
+    2단계로 $n_h$ 개 헤드의 키를 모두 세로로 이어 붙인 전체 키 벡터 $\mathbf{k}_t^C \in \mathbb{R}^{n_h d_h}$ 를 쓰면 다음과 같습니다.
+
+    $$
+    \mathbf{k}_t^C = \begin{bmatrix} \mathbf{W}_1^{UK} \\ \vdots \\ \mathbf{W}_{n_h}^{UK} \end{bmatrix} \mathbf{W}^{DKV}\mathbf{h}_t = \mathbf{W}^{UK}\mathbf{W}^{DKV}\mathbf{h}_t
+    $$
+
+    3단계로 선형대수의 **행렬 곱 랭크 부등식**을 적용합니다. 두 행렬을 곱해 만든 행렬 $\mathbf{A}\mathbf{B}$ 의 출력 공간은 먼저 $\mathbf{B}$ 가 만든 차원을 넘어서 넓어질 수 없으므로 다음이 항상 성립합니다.
+
+    $$
+    \operatorname{rank}\big(\mathbf{W}^{UK}\mathbf{W}^{DKV}\big) \le \min\!\big(\operatorname{rank}(\mathbf{W}^{UK}),\, \operatorname{rank}(\mathbf{W}^{DKV})\big) \le d_c
+    $$
+
+    4단계로 DeepSeek V3처럼 $n_h d_h = 128 \times 128 = 16{,}384$ 차원이더라도, 잠재 차원 $d_c = 512$ 인 병목을 통과시키면 전체 키 벡터가 놓이는 부분공간의 실질 차원은 최대 $512$ 로 제한됩니다. 따라서 수만 개 원소 대신 병목 좌표 $\mathbf{c}_t^{KV}$ 의 $512$ 개 숫자만 캐시에 남겨도 모든 헤드의 키와 값을 손실 없이 다시 계산할 수 있습니다.
+
+    직관적으로 MLA는 16,384차원 방에 흩어진 키들을 모두 적는 대신, 그 키들이 놓인 512차원 평면 위의 좌표만 메모장에 적어 두는 압축 기법입니다.
+
+    - **관련 기초 문서**: [선형대수 기초](../../math/linear-algebra/index.md), [고윳값과 SVD](../../math/linear-algebra/05-eigenvalues.md), [3장: MQA와 GQA](03-mqa-gqa.md)
+
 <figure markdown>
 ![행렬 단위로 본 MLA의 전체 흐름](images/a05-pipeline.png)
 <figcaption markdown>
@@ -115,6 +152,53 @@ $$
 
 값 쪽도 같습니다. 헤드 출력은 $\sum_j a_{tj}\mathbf{W}_i^{UV}\mathbf{c}_j^{KV} = \mathbf{W}_i^{UV}\sum_j a_{tj}\mathbf{c}_j^{KV}$ 입니다.
 잠재 벡터를 먼저 가중합하고, $\mathbf{W}_i^{UV}$ 는 출력 사상 $\mathbf{W}^O$ 와 합쳐 둡니다.
+
+??? note "수식 배경과 전개: 행렬 전치와 결합 법칙을 이용한 가중치 흡수(Absorption)"
+
+    **기호와 배경**: 캐시에 잠재 벡터 $\mathbf{c}_j^{KV}$ 만 저장해 두고 추론 때 매번 $\mathbf{W}_i^{UK}\mathbf{c}_j^{KV}$ 를 계산하면, 과거 토큰 수 $n$ 만큼 큰 행렬 곱을 반복해야 해 오히려 느려집니다. 행렬 곱의 괄호 묶는 순서를 바꾸면 이 복원 과정을 완전히 없앨 수 있습니다.
+
+    - $\top$ (전치, transpose): 행과 열을 서로 뒤바꾸는 기호입니다. 세로 열벡터 $\mathbf{u}$ 에 $\top$ 를 붙인 $\mathbf{u}^\top$ 는 가로 행벡터가 되며, 두 벡터의 내적은 $\mathbf{u}^\top \mathbf{v} = \sum_r u_r v_r$ 로 씁니다.
+    - $(\mathbf{A}\mathbf{B})^\top = \mathbf{B}^\top \mathbf{A}^\top$: 행렬 곱을 통째로 전치하면 순서가 뒤집힌다는 전치의 핵심 성질입니다.
+    - $\sum_j$: 과거의 모든 토큰 번호 $j$ 에 대해 차례로 더하라는 합의 기호입니다.
+    - $a_{tj}$: 현재 토큰 $t$ 가 과거 토큰 $j$ 에 주는 Softmax 어텐션 가중치(합이 1인 확률값)입니다.
+
+    **단계별 전개**:
+
+    1단계로 쿼리 $\mathbf{q}_{t,i}^C \in \mathbb{R}^{d_h}$ 와 복원된 키 $\mathbf{k}_{j,i}^C = \mathbf{W}_i^{UK}\mathbf{c}_j^{KV}$ 의 내적을 성분별 합으로 직접 풀어봅니다($W_{rs}$ 는 $\mathbf{W}_i^{UK}$ 의 $r$ 행 $s$ 열 원소).
+
+    $$
+    \mathbf{q}_{t,i}^{C\top}\big(\mathbf{W}_i^{UK}\mathbf{c}_j^{KV}\big)
+    = \sum_{r=1}^{d_h} q_r \left(\sum_{s=1}^{d_c} W_{rs}\, c_s\right)
+    $$
+
+    2단계로 유한 합 $\sum_r$ 과 $\sum_s$ 의 순서를 바꾸고, 과거 토큰 $j$ 에 무관한 항들을 안쪽 괄호로 묶습니다.
+
+    $$
+    \sum_{s=1}^{d_c} \left(\sum_{r=1}^{d_h} W_{rs}\, q_r\right) c_s
+    = \sum_{s=1}^{d_c} \big(\mathbf{W}_i^{UK\top}\mathbf{q}_{t,i}^C\big)_s\, c_s
+    = \big(\mathbf{W}_i^{UK\top}\mathbf{q}_{t,i}^C\big)^\top \mathbf{c}_j^{KV}
+    $$
+
+    전치 법칙 $(\mathbf{W}_i^{UK\top}\mathbf{q}_{t,i}^C)^\top = \mathbf{q}_{t,i}^{C\top}(\mathbf{W}_i^{UK\top})^\top = \mathbf{q}_{t,i}^{C\top}\mathbf{W}_i^{UK}$ 를 쓰면, 단지 행렬 곱셈의 결합 법칙 $\mathbf{q}^\top(\mathbf{W}\mathbf{c}) = (\mathbf{q}^\top\mathbf{W})\mathbf{c}$ 를 한 줄로 쓴 것임을 알 수 있습니다.
+
+    3단계로 쿼리 압축 $\mathbf{q}_{t,i}^C = \mathbf{W}_i^{UQ}\mathbf{c}_t^Q$ 까지 대입하면 두 가중치 행렬을 추론 전에 미리 곱해 하나의 흡수 행렬 $\mathbf{W}_i^{\text{absorb}}$ 로 합칠 수 있습니다.
+
+    $$
+    \tilde{\mathbf{q}}_{t,i} = \big(\mathbf{W}_i^{UK\top}\mathbf{W}_i^{UQ}\big)\mathbf{c}_t^Q = \mathbf{W}_i^{\text{absorb}}\mathbf{c}_t^Q
+    $$
+
+    4단계로 값(Value) 쪽 출력 $\mathbf{o}_{t,i}$ 도 행렬 곱의 분배 법칙으로 묶어냅니다.
+
+    $$
+    \mathbf{o}_{t,i} = \sum_{j} a_{tj}\big(\mathbf{W}_i^{UV}\mathbf{c}_j^{KV}\big)
+    = \mathbf{W}_i^{UV}\left(\sum_{j} a_{tj}\,\mathbf{c}_j^{KV}\right)
+    $$
+
+    이렇게 과거 토큰 $j$ 에 대한 가중합을 잠재 공간($d_c$ 차원)에서 먼저 끝낸 뒤, 마지막에 출력 행렬 $\mathbf{W}^O = [\mathbf{W}_1^O, \dots, \mathbf{W}_{n_h}^O]$ 를 곱할 때 $\mathbf{W}_i^O \mathbf{W}_i^{UV}$ 를 하나로 합쳐 두면 추론 내내 키와 값을 한 번도 복원하지 않아도 결과가 수학적으로 100% 같습니다.
+
+    직관적으로 "과거 토큰 수천 개를 각각 $d_h$ 차원으로 펴서 계산하기" 대신 "현재 쿼리 1개만 $d_c$ 차원으로 접어서 캐시와 바로 내적하기"로 일거리를 $n$ 배에서 1번으로 줄이는 셈법입니다.
+
+    - **관련 기초 문서**: [선형대수 기초](../../math/linear-algebra/index.md), [직교성과 내적](../../math/linear-algebra/03-orthogonality.md), [1장: 스케일드 닷 프로덕트 어텐션](01-scaled-dot-product.md)
 
 **예제로 확인.** 2절의 헤드 2를 흡수로 다시 계산합니다.
 
@@ -200,6 +284,41 @@ $$
 - **위치 항** $\mathbf{q}^{R\top}\mathbf{k}^{R}$ 은 RoPE를 적용한 작은 벡터끼리 직접 내적합니다.
 - RoPE 키 $\mathbf{k}_t^R$ 는 헤드마다 따로 두지 않고 **모든 헤드가 공유**합니다. 따라서 캐시에는 토큰당 $d_h^R$ 개만 더 저장합니다.
 
+??? note "수식 배경과 전개: 회전 행렬 $\mathbf{R}_{j-t}$ 가 흡수를 깨뜨리는 이유와 분리 RoPE 내적 분리"
+
+    **기호와 배경**: RoPE는 위치 번호에 따라 벡터를 일정 각도로 돌리는 변환입니다. 이 회전이 압축·복원 행렬 사이에 끼어들면 흡수가 불가능해지므로, 위치 정보를 담당하는 별도의 작은 조각을 떼어내 뒤에 이어 붙입니다.
+
+    - $\mathbf{R}_t$: 위치 $t$ 에 해당하는 회전 행렬(2차원 쌍마다 각도 $t\theta_m$ 만큼 회전시키는 직교 행렬)입니다.
+    - $\mathbf{R}_t^\top \mathbf{R}_j = \mathbf{R}_{j-t}$: 직교 회전 행렬은 전치가 곧 반대 방향 회전($\mathbf{R}_t^\top = \mathbf{R}_{-t}$)이므로, 두 회전을 연달아 적용하면 상대 거리 $j - t$ 만큼의 회전이 됩니다.
+    - $[\mathbf{a};\, \mathbf{b}]$: 세미콜론 `;` 은 두 벡터 $\mathbf{a}$ 와 $\mathbf{b}$ 를 세로로 이어 붙여 길이가 더 긴 하나의 벡터로 만들었다는 뜻입니다.
+    - $\sqrt{d_h + d_h^R}$: 전체 쿼리·키 길이의 제곱근으로, 내적 값의 크기가 차원에 따라 너무 커지지 않게 맞추는 스케일링 분모입니다.
+
+    **단계별 전개**:
+
+    1단계로 만약 압축 키에 RoPE를 그대로 씌워 내적한다면, 전치의 역순 법칙 $(\mathbf{A}\mathbf{x})^\top = \mathbf{x}^\top \mathbf{A}^\top$ 에 의해 다음과 같이 전개됩니다.
+
+    $$
+    \big(\mathbf{R}_t\mathbf{q}_{t,i}^C\big)^\top \big(\mathbf{R}_j\mathbf{W}_i^{UK}\mathbf{c}_j^{KV}\big)
+    = \mathbf{q}_{t,i}^{C\top}\big(\mathbf{R}_t^\top\mathbf{R}_j\big)\mathbf{W}_i^{UK}\mathbf{c}_j^{KV}
+    = \mathbf{q}_{t,i}^{C\top}\,\mathbf{R}_{j-t}\,\mathbf{W}_i^{UK}\,\mathbf{c}_j^{KV}
+    $$
+
+    여기서 $\mathbf{R}_{j-t}$ 는 과거 토큰 $j$ 마다 값이 바뀝니다. 회전과 행렬 곱은 일반적으로 교환 법칙($\mathbf{R}_{j-t}\mathbf{W}_i^{UK} \neq \mathbf{W}_i^{UK}\mathbf{R}_{j-t}$)이 성립하지 않으므로, $\mathbf{W}_i^{UK}$ 를 왼쪽으로 넘겨 쿼리에 미리 흡수할 수 없습니다.
+
+    2단계로 분리 RoPE에서는 내용 벡터와 위치 벡터를 세로로 이어 붙여 $\mathbf{q}_{t,i} = [\mathbf{q}_{t,i}^C;\, \mathbf{q}_{t,i}^R]$, $\mathbf{k}_{j,i} = [\mathbf{k}_{j,i}^C;\, \mathbf{k}_{j}^R]$ 로 만듭니다. 두 이어 붙인 벡터의 내적은 앞부분끼리의 내적과 뒷부분끼리의 내적을 더한 것과 정확히 같습니다.
+
+    $$
+    \mathbf{q}_{t,i}^\top \mathbf{k}_{j,i}
+    = \sum_{r=1}^{d_h} q_{t,i,r}^C k_{j,i,r}^C + \sum_{r=1}^{d_h^R} q_{t,i,r}^R k_{j,r}^R
+    = \mathbf{q}_{t,i}^{C\top}\mathbf{k}_{j,i}^C + \mathbf{q}_{t,i}^{R\top}\mathbf{k}_{j}^R
+    $$
+
+    3단계로 첫째 항 $\mathbf{q}_{t,i}^{C\top}\mathbf{k}_{j,i}^C$ 에는 RoPE가 없으므로 3절의 흡수 공식을 그대로 적용해 $\tilde{\mathbf{q}}_{t,i}^\top \mathbf{c}_j^{KV}$ 로 계산하고, 둘째 항 $\mathbf{q}_{t,i}^{R\top}\mathbf{k}_j^R$ 만 $d_h^R = 64$ 차원의 작은 벡터로 직접 내적합니다. 전체 길이가 $d_h + d_h^R$ 이므로 분산 $1$ 을 유지하기 위해 $\sqrt{d_h + d_h^R}$ 로 나눕니다.
+
+    직관적으로 위치 회전이라는 "흡수 불가능한 기어"를 전체 차원에서 분리해 작은 64차원 별실로 옮겨 놓음으로써, 나머지 512차원 내용 계산의 흡수 최적화를 온전히 지켜 낸 것입니다.
+
+    - **관련 기초 문서**: [푸리에 해석: 복소수와 회전](../../math/fourier-analysis/01-complex-rotation.md), [푸리에 해석: RoPE 주파수와 AI](../../math/fourier-analysis/07-rope-frequency-ai.md), [직교성과 내적](../../math/linear-algebra/03-orthogonality.md)
+
 DeepSeek V3의 공개 설정은 $d_h = 128$ (`qk_nope_head_dim`), $d_h^R = 64$ (`qk_rope_head_dim`)이므로 점수를 $\sqrt{192}$ 로 나눕니다.
 이 방식은 [RoPE 장](../llm-techniques/01-rope.md)의 부분 RoPE와 같은 결과를 냅니다. 헤드 차원의 일부만 위치 정보를 받습니다.
 
@@ -256,6 +375,51 @@ MLA는 읽는 양을 1/57로 줄이고 계산량은 늘립니다. 따라서 생�
 </figure>
 
 산술 강도가 이만큼 높으면 생성 비용은 메모리 읽기가 아니라 계산량이 정합니다. 계산량은 헤드 수에 비례합니다.
+
+??? note "수식 배경과 전개: 생성 단계의 산술 강도(FLOP/B) 계산과 병목 전환"
+
+    **기호와 배경**: 토큰 하나를 새로 생성(decode)할 때는 과거 캐시를 GPU 메모리에서 읽어 와 내적과 가중합을 계산합니다. 이때 "읽은 메모리 1바이트당 연산을 몇 번이나 하는가"를 따지면 하드웨어가 메모리 대역폭에서 막히는지, 연산기(코어)에서 막히는지 판별할 수 있습니다.
+
+    - **MAC (Multiply-Accumulate)**: 곱셈 1번과 덧셈 1번을 합친 기본 연산 단위로, 부동소수점 연산 수로는 **2 FLOPs** 에 해당합니다.
+    - **FLOP (Floating-Point Operation)**: 실수 사칙연산 1회를 세는 단위입니다.
+    - **산술 강도 (Arithmetic Intensity)**: 총 연산량(FLOPs)을 메모리에서 읽고 쓴 데이터양(Bytes)으로 나눈 비율($\text{FLOP/B}$)입니다.
+    - $n$: 현재 문맥 길이(예: $128\text{K} = 128 \times 1{,}024 = 131{,}072$ 토큰), $n_h$: 쿼리 헤드 수.
+
+    **단계별 전개**:
+
+    1단계로 $n = 131{,}072$ 토큰, BF16($b = 2\text{ B}$) 조건에서 **MHA**(헤드 $n_h = 128$, $d_h = 128$)의 읽는 양과 연산량을 계산합니다. 토큰마다 K와 V를 따로 읽으므로 읽는 바이트 수와 MAC 횟수는 다음과 같습니다.
+
+    $$
+    \text{Bytes}_{\text{MHA}} = 131{,}072 \times (2 \times 128 \times 128) \times 2\text{ B} = 8{,}589{,}934{,}592\text{ B} = 8{,}192\text{ MiB}
+    $$
+
+    $$
+    \text{MACs}_{\text{MHA}} = 131{,}072 \times 128 \times (128 + 128) = 4{,}294{,}967{,}296 \approx 4.29 \times 10^9\text{ MACs}
+    $$
+
+    1 MAC = 2 FLOPs 이므로 총 연산량은 $8.59 \times 10^9\text{ FLOPs}$ 이고, 산술 강도는 $\frac{8.59 \times 10^9}{8.59 \times 10^9} = 1\text{ FLOP/B}$ 입니다. 읽는 데 시간이 다 쓰이는 전형적인 메모리 병목입니다.
+
+    2단계로 **흡수한 MLA**(DeepSeek V3, $n_h = 128$, 캐시 $576$ 원소, 출력 잠재 $512$ 원소)의 읽는 양과 연산량을 구합니다. 모든 헤드가 같은 $576$ 개 숫자를 공유해 읽지만, 점수($576$ 차원)와 가중합($512$ 차원)은 헤드 수 $n_h$ 만큼 반복합니다.
+
+    $$
+    \text{Bytes}_{\text{MLA}} = 131{,}072 \times 576 \times 2\text{ B} = 150{,}994{,}944\text{ B} = 144\text{ MiB}
+    $$
+
+    $$
+    \text{MACs}_{\text{MLA}} = 131{,}072 \times 128 \times (576 + 512) = 18{,}253{,}611{,}008 \approx 18.3 \times 10^9\text{ MACs}
+    $$
+
+    3단계로 이를 바이트당 FLOPs로 나누어 산술 강도를 얻습니다.
+
+    $$
+    \text{산술 강도}_{\text{MLA}} = \frac{2 \times 18.25 \times 10^9\text{ FLOPs}}{150.99 \times 10^6\text{ B}} \approx 241.8 \approx 242\text{ FLOP/B}
+    $$
+
+    GLM-5처럼 헤드 수 $n_h$ 를 $128$ 에서 $64$ 로 절반 줄이면, 읽는 양($144\text{ MiB}$)은 그대로지만 분자의 MACs가 $9.1\text{G}$ 로 절반이 되어 산술 강도도 약 $121\text{ FLOP/B}$ 로 절반이 됩니다.
+
+    직관적으로 흡수한 MLA는 캐시를 한 번 읽어 와서 128개 헤드가 돌려 쓰며 242배 더 빡빡하게 계산하므로, 이제는 메모리 속도보다 GPU 연산 속도가 전체 생성 속도를 결정합니다.
+
+    - **관련 기초 문서**: [3장: MQA와 GQA](03-mqa-gqa.md), [수치해석: 양자화와 수치 AI](../../math/numerical-analysis/07-quantization-numerical-ai.md)
 GLM-5가 쓴 **MLA-256**은 이 점을 이용합니다. 헤드 차원을 192에서 256으로 키우고 헤드 수를 1/3 줄였습니다(공개 설정 64개).
 GLM-5 보고서는 이 변경이 학습 계산량과 매개변수 수를 유지하면서 생성 단계의 계산을 줄인다고 설명합니다.
 같은 보고서의 실험에서 MLA-256 + Muon Split은 MMLU 62.0, GSM8K 47.5, HumanEval 36.6으로 GQA-8(61.2, 47.6, 38.5)과 비슷했습니다.

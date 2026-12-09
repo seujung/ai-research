@@ -70,6 +70,40 @@ $\phi(z) = -\log p(z)$ 로 둔 것과 같습니다. **페널티 함수는 잡음
 
 균등 잡음에서는 $|a_i^\top x - y_i| \le a$ 를 모두 만족하는 $x$ 가 전부 최대우도 추정입니다. 우도가 그 집합 안에서 일정하기 때문입니다.
 
+??? note "수식 배경과 전개: 선형 측정의 로그 우도와 잡음 분포별 페널티 유도"
+
+    **기호와 배경**
+
+    관측값 $y_i$ 를 설명 변수 벡터 $a_i$ 와 미지 파라미터 벡터 $x$ 의 내적 $a_i^\top x$ 에 잡음 $v_i$ 가 더해진 형태로 봅니다. 여기서 기호 $\top$(전치)는 세로로 세운 열벡터 $a_i$ 를 가로로 눕혀 $a_i^\top x = \sum_{j=1}^n a_{ij} x_j$ 처럼 성분끼리 곱해 더하라는 뜻입니다. $\prod_{i=1}^m$ 은 $i=1$ 부터 $m$ 까지 모두 곱하라는 기호이고, $\sum_{i=1}^m$ 은 모두 더하라는 기호입니다. 잡음 $v_1, \dots, v_m$ 이 서로 독립이고 같은 확률 밀도 $p(z)$ 를 따른다(IID)고 가정하면, 관측 데이터 전체가 동시에 나올 확률 밀도는 각 잡음 확률 밀도의 곱이 되어 최대화하기 어렵습니다. 이를 로그($\log$)로 바꾸어 덧셈 꼴의 최적화 문제로 정리하는 것이 목적입니다.
+
+    **단계별 전개**
+
+    1. 오차(잡음)는 $v_i = y_i - a_i^\top x$ 이므로, 모든 관측값에 대한 결합 우도(곱)에 자연로그 $\log$ 를 씌우면 곱셈이 덧셈으로 바뀝니다($\log(AB) = \log A + \log B$).
+
+    $$
+    l(x) = \log \left( \prod_{i=1}^m p(y_i - a_i^\top x) \right) = \sum_{i=1}^m \log p(y_i - a_i^\top x)
+    $$
+
+    2. 로그 우도 $l(x)$ 를 최대화하는 것은 음의 로그 우도 $-l(x)$ 를 최소화하는 것과 같습니다. 잔차 벡터의 각 성분을 $z_i = y_i - a_i^\top x$ (즉 $Ax - y$ 의 $-i$ 번째 성분)로 두고 세 분포를 차례로 대입합니다.
+
+    3. **Gaussian 잡음** $\mathcal{N}(0, \sigma^2)$ ($\sigma$ 는 표준편차, $\sigma^2$ 은 분산, $e^{\cdot}$ 는 자연지수함수): $p(z) = \frac{1}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{z^2}{2\sigma^2}\right)$ 에 음의 로그를 취하면 $-\log p(z) = \frac{1}{2}\log(2\pi\sigma^2) + \frac{z^2}{2\sigma^2}$ 가 됩니다. 앞의 상수항은 $x$ 와 무관하므로 버리고 $i=1,\dots,m$ 에 대해 합하면 유클리드 노름의 제곱 $\|Ax - y\|_2^2 = \sum_{i=1}^m (a_i^\top x - y_i)^2$ 이 나타납니다.
+
+    $$
+    -l(x) = \text{상수} + \frac{1}{2\sigma^2}\sum_{i=1}^m (y_i - a_i^\top x)^2 = \text{상수} + \frac{1}{2\sigma^2}\|Ax - y\|_2^2
+    $$
+
+    4. **Laplace 잡음** ($a > 0$ 은 분포의 퍼짐 척도): $p(z) = \frac{1}{2a} \exp\left(-\frac{|z|}{a}\right)$ 이므로 $-\log p(z) = \log(2a) + \frac{|z|}{a}$ 입니다. 상수를 제외하고 합하면 절댓값의 합인 $\ell_1$ 노름 $\|Ax - y\|_1 = \sum_{i=1}^m |a_i^\top x - y_i|$ 가 됩니다.
+
+    $$
+    -l(x) = \text{상수} + \frac{1}{a}\sum_{i=1}^m |y_i - a_i^\top x| = \text{상수} + \frac{1}{a}\|Ax - y\|_1
+    $$
+
+    5. **균등 잡음** $[-a, a]$: $|z| \le a$ 일 때만 $p(z) = \frac{1}{2a}$ 이고, 범위를 벗어나면 $p(z) = 0$ 입니다. $\log(0) = -\infty$ 이므로 $-\log p(z)$ 는 $|z| \le a$ 일 때 상수 $\log(2a)$, 아니면 $\infty$ 가 됩니다. 모든 $i$ 에서 $|y_i - a_i^\top x| \le a$ 이어야 하므로 최댓값 노름 $\|Ax - y\|_\infty = \max_i |a_i^\top x - y_i| \le a$ 제약 문제가 됩니다.
+
+    즉, 우리가 흔히 고르는 오차 기준($\ell_2$, $\ell_1$, $\ell_\infty$)은 사실 데이터에 섞인 잡음이 어떤 확률 분포를 따른다고 믿는지의 수학적 표현입니다.
+
+    - **관련 기초 문서**: [확률론](../probability/index.md), [통계적 추론](../statistical-inference/index.md), [6. 근사와 피팅](06-approximation.md)
+
 <figure markdown>
 ![잡음 밀도와 페널티 함수](images/07-noise-penalty.png)
 <figcaption markdown>
@@ -105,6 +139,44 @@ $$
 선형에서 볼록을 빼면 오목입니다. 따라서 로지스틱 회귀의 MLE는 볼록 문제입니다.
 $-l(a, b)$ 는 딥러닝에서 쓰는 **이진 교차 엔트로피(binary cross-entropy)** 와 같습니다.
 
+??? note "수식 배경과 전개: 로지스틱 회귀의 로그 우도 및 이진 교차 엔트로피 유도"
+
+    **기호와 배경**
+
+    입력 특징 벡터 $u_i \in \mathbf{R}^n$ 가 주어졌을 때 정답 $y_i$ 가 $1$ 일 확률을 모델링하려면, 선형 점수 $t_i = a^\top u_i + b$ (실수 전체 범위)를 $0$ 과 $1$ 사이의 확률 값으로 바꾸어야 합니다. 여기서 $a$ 는 가중치 벡터, $b$ 는 편향 스칼라, $\exp(t) = e^t$ 는 지수함수입니다. 이 식이 왜 본문의 로그 우도 형태가 되며 왜 항상 전역 최적 해를 보장하는 볼록 문제가 되는지 확인합니다.
+
+    **단계별 전개**
+
+    1. $t_i = a^\top u_i + b$ 로 두면, $y_i = 1$ 일 확률 $p_i$ 와 $y_i = 0$ 일 확률 $1 - p_i$ 는 다음과 같이 정리됩니다.
+
+    $$
+    p_i = \frac{e^{t_i}}{1 + e^{t_i}}, \qquad 1 - p_i = 1 - \frac{e^{t_i}}{1 + e^{t_i}} = \frac{1}{1 + e^{t_i}}
+    $$
+
+    2. 데이터 $1, \dots, k$ 는 $y_i = 1$ 이고, $k+1, \dots, m$ 은 $y_i = 0$ 이라고 정렬하면 전체 데이터의 결합 우도는 $\prod_{i=1}^k p_i \cdot \prod_{i=k+1}^m (1 - p_i)$ 입니다. 여기에 로그를 취합니다.
+
+    $$
+    l(a, b) = \sum_{i=1}^k \log\left(\frac{e^{t_i}}{1 + e^{t_i}}\right) + \sum_{i=k+1}^m \log\left(\frac{1}{1 + e^{t_i}}\right)
+    $$
+
+    3. 나눗셈의 로그 규칙 $\log(A/B) = \log A - \log B$ 와 $\log(e^{t_i}) = t_i$, $\log(1) = 0$ 을 적용해 펼칩니다.
+
+    $$
+    l(a, b) = \sum_{i=1}^k t_i - \sum_{i=1}^k \log(1 + e^{t_i}) - \sum_{i=k+1}^m \log(1 + e^{t_i}) = \sum_{i=1}^k (a^\top u_i + b) - \sum_{i=1}^m \log\big(1 + \exp(a^\top u_i + b)\big)
+    $$
+
+    4. 같은 식을 $y_i \in \{0, 1\}$ 을 그대로 써서 $-l(a, b) = -\sum_{i=1}^m \big[ y_i \log p_i + (1 - y_i)\log(1 - p_i) \big]$ 로 적으면, 이것이 곧 이진 교차 엔트로피 손실입니다.
+
+    5. 마지막으로 $g(t) = \log(1 + e^t)$ 를 $t$ 에 대해 두 번 미분하여 볼록성을 확인합니다.
+
+    $$
+    g'(t) = \frac{e^t}{1 + e^t}, \qquad g''(t) = \frac{e^t(1 + e^t) - e^t \cdot e^t}{(1 + e^t)^2} = \frac{e^t}{(1 + e^t)^2} > 0
+    $$
+
+    이계 도함수 $g''(t)$ 가 항상 양수이므로 $\log(1+e^t)$ 는 아래로 볼록하고, 따라서 음의 로그 우도 $-l(a, b)$ 는 어떤 데이터셋에서도 골짜기가 단 하나뿐인 볼록 함수가 됩니다.
+
+    - **관련 기초 문서**: [신경망 기초 2. 선형 분류](../../ai/d2l/02-linear-classification.md), [3. 볼록 함수](03-convex-functions.md), [정보이론](../information-theory/index.md)
+
 <figure markdown>
 ![로지스틱 회귀의 최대우도 추정](images/07-logistic.png)
 <figcaption markdown>
@@ -130,6 +202,42 @@ $$
 
 $\log\det S$ 는 오목이고 $\mathbf{tr}(SY)$ 는 선형이므로 $l(S)$ 는 오목입니다. **같은 문제도 매개화를 바꾸면 볼록이 됩니다.**
 $S$ 는 정밀도 행렬(precision matrix)이고, Gaussian을 지수족으로 쓸 때의 자연 파라미터입니다.
+
+??? note "수식 배경과 전개: 다변량 정규분포 로그 우도와 정밀도 행렬 $S = \Sigma^{-1}$ 치환"
+
+    **기호와 배경**
+
+    $n$ 차원 벡터 데이터 $y_1, \dots, y_N$ 이 평균 $0$, 공분산 행렬 $\Sigma$ 인 다변량 정규분포를 따른다고 할 때, 행렬 $\Sigma$ 를 추정하는 문제입니다. 여기서 $\det \Sigma$ (행렬식)는 분포가 공간에 퍼진 부피의 제곱에 비례하고, $\Sigma^{-1}$ 은 $\Sigma$ 의 역행렬입니다. $\mathbf{tr}(M)$ 은 정사각행렬 $M$ 의 대각선 원소를 모두 더한 **대각합(trace)** 기호로, $\mathbf{tr}(AB) = \mathbf{tr}(BA)$ 처럼 곱의 순서를 순환 이동해도 값이 같다는 성질이 있습니다. 이 성질과 $S = \Sigma^{-1}$ 변수 치환을 통해 비볼록 문제를 볼록 문제로 바꾸는 과정을 밟아 봅니다.
+
+    **단계별 전개**
+
+    1. $n$ 차원 정규분포 $\mathcal{N}(0, \Sigma)$ 의 확률 밀도 함수는 다음과 같습니다.
+
+    $$
+    p(y_k) = (2\pi)^{-n/2} (\det \Sigma)^{-1/2} \exp\left(-\frac{1}{2} y_k^\top \Sigma^{-1} y_k\right)
+    $$
+
+    2. 독립인 $N$ 개 표본의 우도를 모두 곱한 뒤 자연로그를 씌우면 각 표본의 로그 밀도를 더한 값이 됩니다.
+
+    $$
+    l(\Sigma) = \sum_{k=1}^N \left( -\frac{n}{2}\log(2\pi) - \frac{1}{2}\log\det\Sigma - \frac{1}{2} y_k^\top \Sigma^{-1} y_k \right)
+    $$
+
+    3. 이차 형식 $y_k^\top \Sigma^{-1} y_k$ 는 $1 \times 1$ 스칼라 값이므로 자기 자신의 대각합과 같습니다. 여기에 대각합의 순환 성질 $\mathbf{tr}(ABC) = \mathbf{tr}(BCA)$ 와 선형성을 적용하면 $y_k$ 들을 표본 공분산 행렬 $Y = \frac{1}{N}\sum_{k=1}^N y_k y_k^\top$ 하나로 묶어낼 수 있습니다.
+
+    $$
+    \sum_{k=1}^N y_k^\top \Sigma^{-1} y_k = \sum_{k=1}^N \mathbf{tr}\left(y_k^\top \Sigma^{-1} y_k\right) = \sum_{k=1}^N \mathbf{tr}\left(\Sigma^{-1} y_k y_k^\top\right) = \mathbf{tr}\left(\Sigma^{-1} \sum_{k=1}^N y_k y_k^\top\right) = N\,\mathbf{tr}(\Sigma^{-1} Y)
+    $$
+
+    4. 앞선 식에 대입하면 본문의 $l(\Sigma) = \frac{N}{2}\big(-n\log 2\pi - \log\det\Sigma - \mathbf{tr}(\Sigma^{-1}Y)\big)$ 를 얻습니다. 이제 정밀도 행렬 $S = \Sigma^{-1}$ 로 치환하면 역행렬의 행렬식 성질 $\det \Sigma = \det(S^{-1}) = (\det S)^{-1}$ 에 의해 $-\log\det\Sigma = +\log\det S$ 로 부호가 바뀝니다.
+
+    $$
+    l(S) = \frac{N}{2}\big(-n\log 2\pi + \log\det S - \mathbf{tr}(SY)\big)
+    $$
+
+    공분산 행렬 $\Sigma$ 대신 그 역행렬 $S$ 를 변수로 잡기만 해도, 어렵게 얽혀 있던 $\Sigma^{-1}$ 과 $-\log\det\Sigma$ 가 선형 항 $-\mathbf{tr}(SY)$ 와 오목 함수 $\log\det S$ 로 풀려 단번에 볼록 문제가 됩니다.
+
+    - **관련 기초 문서**: [선형대수학](../linear-algebra/index.md), [행렬 미적분](../matrix-calculus/index.md), [3. 볼록 함수](03-convex-functions.md)
 
 $S_{ij} = 0$ 은 나머지 변수가 주어졌을 때 $y_i$ 와 $y_j$ 가 조건부 독립이라는 뜻입니다. 희소한 $S$ 를 얻으려면
 $\ell_1$ 정규화를 더합니다. 이 방법을 **graphical lasso** 라고 합니다.
@@ -200,6 +308,38 @@ $$
 이것이 **우도비 검정(likelihood ratio test)** 입니다. $p_k / q_k$ 가 임계값 $\lambda$ 이상이면 가설 1을 고릅니다.
 Neyman-Pearson 보조정리의 결론을 LP의 최적성으로 다시 얻은 셈입니다.
 
+??? note "수식 배경과 전개: 검출기 오류 확률 $P_{\text{fp}}, P_{\text{fn}}$ 과 우도비 검정 유도"
+
+    **기호와 배경**
+
+    관측값 $X$ 는 $1$ 부터 $n$ 까지 중 하나의 값을 가지며, 가설 1이 참이면 확률 벡터 $p = (p_1, \dots, p_n)^\top$, 가설 2가 참이면 확률 벡터 $q = (q_1, \dots, q_n)^\top$ 에서 나옵니다. 행렬 $T \in \mathbf{R}^{2 \times n}$ 의 원소 $t_{1k}, t_{2k}$ 는 "$X=k$ 를 보았을 때 가설 1 또는 가설 2를 찍을 확률"을 뜻합니다. $(Tp)_2$ 는 행렬 $T$ 와 벡터 $p$ 를 곱해 만든 2차원 벡터의 두 번째 성분을 의미하며, $\lambda > 0$ 은 두 종류의 오판 중 어느 쪽을 더 무겁게 벌할지 정하는 가중치입니다.
+
+    **단계별 전개**
+
+    1. 행렬-벡터 곱의 정의에 따라 두 오류 확률을 성분별 합으로 풀어서 씁니다. 실제 분포가 $p$ 일 때 가설 2를 고를 확률(거짓 양성 $P_{\text{fp}}$)과, 실제가 $q$ 일 때 가설 1을 고를 확률(거짓 음성 $P_{\text{fn}}$)은 다음과 같습니다.
+
+    $$
+    P_{\text{fp}} = (Tp)_2 = \sum_{k=1}^n t_{2k} p_k, \qquad P_{\text{fn}} = (Tq)_1 = \sum_{k=1}^n t_{1k} q_k
+    $$
+
+    2. 가중 합 목적 함수 $P_{\text{fp}} + \lambda P_{\text{fn}}$ 를 하나의 $\sum_{k=1}^n$ 안으로 모으면 각 관측 $k$ 가 서로 독립적으로 분리됩니다.
+
+    $$
+    P_{\text{fp}} + \lambda P_{\text{fn}} = \sum_{k=1}^n \big(t_{2k} p_k + \lambda t_{1k} q_k\big)
+    $$
+
+    3. 모든 $k$ 에서 확률의 합은 $1$ 이므로 $t_{2k} = 1 - t_{1k}$ 이고 $0 \le t_{1k} \le 1$ 입니다. 이를 $k$ 번째 항에 대입해 $t_{1k}$ 로 정리합니다.
+
+    $$
+    t_{2k} p_k + \lambda t_{1k} q_k = (1 - t_{1k}) p_k + \lambda t_{1k} q_k = p_k + (\lambda q_k - p_k) t_{1k}
+    $$
+
+    4. 위 일차식을 $t_{1k} \in [0, 1]$ 에서 최소화하려면 기울기 $(\lambda q_k - p_k)$ 의 부호만 보면 됩니다. $p_k \ge \lambda q_k$ 이면 기울기 $\lambda q_k - p_k \le 0$ 이므로 $t_{1k}$ 를 가장 큰 값인 $1$ (그리고 $t_{2k} = 0$)으로 두어야 최소입니다. 반대로 $p_k < \lambda q_k$ 이면 기울기가 양수이므로 $t_{1k}$ 를 가장 작은 값인 $0$ (그리고 $t_{2k} = 1$)으로 두어야 최소입니다.
+
+    즉, 두 오류의 가중 합을 줄이는 최적 규칙은 각 관측에서 두 가설의 우도 비율 $p_k / q_k$ 를 임계값 $\lambda$ 와 비교해 큰 쪽에 $100\%$ 몰아주는 것입니다.
+
+    - **관련 기초 문서**: [확률론](../probability/index.md), [통계적 추론](../statistical-inference/index.md), [4. 볼록 최적화 문제](04-convex-problems.md)
+
 ### 작은 예: 미니맥스 검출기는 무작위입니다
 
 슬라이드의 예 $p = (0.70, 0.20, 0.05, 0.05)$, $q = (0.10, 0.10, 0.70, 0.10)$ 을 봅니다.
@@ -248,6 +388,42 @@ $\log \mathbf{E}\, e^{\lambda X}$ 는 **누적 생성 함수(cumulant generating
 표준 정규 분포에서는 $\log \mathbf{E}\, e^{\lambda X} = \lambda^2 / 2$ 이므로 $\lambda = u$ 에서 최소이고, $\mathrm{prob}(X \ge u) \le e^{-u^2/2}$ 입니다.
 $u = 3$ 이면 상한은 $e^{-4.5} \approx 0.011$ 입니다. 분산만 쓰는 Chebyshev 부등식 $\mathrm{prob}(|X| \ge 3) \le 1/9 \approx 0.111$ 보다
 10배 좁습니다. 분포에 대한 정보를 더 쓸수록 한계가 좁아집니다.
+
+??? note "수식 배경과 전개: 지시 함수 상계로부터 Chernoff 한계와 정규분포 꼬리 확률 유도"
+
+    **기호와 배경**
+
+    확률 변수 $X$ 가 기준값 $u$ 이상일 꼬리 확률 $\mathrm{prob}(X \ge u)$ 를 직접 적분하지 않고 위에서 누르는(상한을 구하는) 기법입니다. 여기서 $\mathbf{1}_{[u, \infty)}(z)$ 는 **지시 함수**로, $z \ge u$ 이면 $1$, $z < u$ 이면 $0$ 을 출력하는 계단 함수입니다. $\mathbf{E}[\cdot]$ 는 확률 분포에 따른 평균(기댓값)이고, $\inf_{\lambda \ge 0}$ 는 $0$ 이상인 모든 $\lambda$ 를 넣어 보았을 때 나올 수 있는 가장 작은 값(하한)을 뜻합니다.
+
+    **단계별 전개**
+
+    1. 지시 함수의 기댓값은 사건이 일어날 확률 그 자체입니다: $\mathbf{E}[\mathbf{1}_{[u,\infty)}(X)] = 1 \cdot \mathrm{prob}(X \ge u) + 0 \cdot \mathrm{prob}(X < u) = \mathrm{prob}(X \ge u)$.
+
+    2. 임의의 $\lambda \ge 0$ 에 대해 지수함수 $f(z) = e^{\lambda(z - u)}$ 는 항상 $\mathbf{1}_{[u, \infty)}(z)$ 이상입니다. $z \ge u$ 이면 지수가 $\lambda(z - u) \ge 0$ 이므로 $e^{\lambda(z - u)} \ge e^0 = 1 = \mathbf{1}_{[u, \infty)}(z)$ 가 됩니다. 반대로 $z < u$ 이면 지수함수는 언제나 양수이므로 $e^{\lambda(z - u)} > 0 = \mathbf{1}_{[u, \infty)}(z)$ 가 성립합니다.
+
+    3. 부등식 양변에 기댓값 $\mathbf{E}$ 를 취하고 상수 $e^{-\lambda u}$ 를 기댓값 밖으로 꺼낸 뒤, 로그($\log$)를 취하면(단조 증가 함수이므로 부등호 방향 유지) 다음을 얻습니다.
+
+    $$
+    \mathrm{prob}(X \ge u) = \mathbf{E}\big[\mathbf{1}_{[u,\infty)}(X)\big] \le \mathbf{E}\big[e^{\lambda(X - u)}\big] = e^{-\lambda u} \mathbf{E}\big[e^{\lambda X}\big]
+    $$
+
+    $$
+    \log \mathrm{prob}(X \ge u) \le -\lambda u + \log \mathbf{E}\big[e^{\lambda X}\big]
+    $$
+
+    이 부등식은 모든 $\lambda \ge 0$ 에서 성립하므로, 오른쪽 식이 가장 작아지는 $\lambda$ 를 고른 값($\inf_{\lambda \ge 0}$)보다도 왼쪽이 작거나 같습니다.
+
+    4. **표준 정규 분포 $\mathcal{N}(0, 1)$ 적용**: 밀도 함수 $\frac{1}{\sqrt{2\pi}} e^{-z^2/2}$ 에 대해 $\mathbf{E}[e^{\lambda X}]$ 를 계산할 때 지수 안을 완전제곱식으로 묶습니다.
+
+    $$
+    \mathbf{E}\big[e^{\lambda X}\big] = \int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi}} e^{\lambda z - z^2/2} \, dz = e^{\lambda^2 / 2} \int_{-\infty}^{\infty} \frac{1}{\sqrt{2\pi}} e^{-(z - \lambda)^2 / 2} \, dz = e^{\lambda^2 / 2}
+    $$
+
+    5. 평균이 $\lambda$ 인 정규분포 밀도의 전체 적분은 $1$ 이므로 $\log \mathbf{E}[e^{\lambda X}] = \lambda^2 / 2$ 입니다. 따라서 최소화할 함수 $h(\lambda) = -\lambda u + \lambda^2/2$ 를 미분해 $h'(\lambda) = -u + \lambda = 0$ 을 풀면 $\lambda^\star = u$ ($u \ge 0$)에서 최솟값 $-u^2/2$ 를 얻고, 다시 지수를 취하면 $\mathrm{prob}(X \ge u) \le e^{-u^2/2}$ 가 됩니다.
+
+    계단 모양이라 다루기 까다로운 지시 함수를 매끄러운 지수 곡선으로 덮어 씌운 뒤, 가장 꽉 조이는 곡선 하나($\lambda^\star$)를 고르는 것이 Chernoff 한계의 원리입니다.
+
+    - **관련 기초 문서**: [확률론](../probability/index.md), [3. 볼록 함수](03-convex-functions.md)
 
 ## 9. 실험 설계
 

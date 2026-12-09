@@ -51,6 +51,40 @@ $$
 
 $a_{ij} \ge 0$ 이고 $\sum_j a_{ij} = 1$ 입니다. 이 "합이 1"이라는 제약은 [8장](08-attention-sink-gating.md)에서 다시 문제가 됩니다.
 
+??? note "수식 배경과 전개: 내적 유사도와 행별 소프트맥스 가중 평균"
+    **기호와 배경**: 어텐션은 "현재 토큰(쿼리)이 과거 토큰(키)과 얼마나 관련 있는가"를 점수로 재고, 그 비율만큼 값(밸류)을 섞어 새 표현을 만드는 과정입니다.
+
+    - $\mathbf{X} \in \mathbb{R}^{n \times d_{\text{model}}}$: 기호 $\in$ 은 "원소로 속한다"는 뜻이고, $\mathbb{R}^{n \times d_{\text{model}}}$ 은 실수로 채워진 세로 $n$ 줄(토큰 수), 가로 $d_{\text{model}}$ 칸(임베딩 차원)짜리 표(행렬) 전체의 집합을 뜻합니다.
+    - $\top$ (전치, transpose): 행렬이나 벡터의 행과 열을 서로 뒤집는 연산입니다. 세로 벡터 $\mathbf{q}_i$ 에 $\top$ 을 붙인 $\mathbf{q}_i^\top$ 은 가로 벡터가 되며, $\mathbf{q}_i^\top \mathbf{k}_j$ 는 두 벡터의 같은 자리 성분끼리 곱해 더한 **내적(dot product)** 을 뜻합니다.
+    - $\sum_j$ (합 기호): 인덱스 $j$ 를 $1$ 번부터 $n$ 번 토큰까지 차례로 대입해 모두 더하라는 뜻입니다.
+    - $\exp(x)$ (지수함수): 자연상수 $e \approx 2.718$ 의 거듭제곱 $e^x$ 입니다. 음수를 넣어도 항상 $0$ 보다 큰 양수가 되며, 큰 값과 작은 값의 차이를 크게 벌립니다.
+
+    **단계별 전개**:
+
+    1. 행렬 곱 $\mathbf{Q}\mathbf{K}^\top$ 의 $(i, j)$ 번째 칸은 $i$ 번째 쿼리 벡터 $\mathbf{q}_i$ 와 $j$ 번째 키 벡터 $\mathbf{k}_j$ 의 내적입니다.
+
+    $$
+    (\mathbf{Q}\mathbf{K}^\top)_{ij} = \mathbf{q}_i^\top \mathbf{k}_j = \sum_{m=1}^{d_k} q_{im}\,k_{jm}
+    $$
+
+    2. 벡터 크기가 커질수록 내적이 커지는 것을 막기 위해 $\sqrt{d_k}$ 로 나누고, 가릴 위치에 $M_{ij} = -\infty$ 를 더해 점수 $s_{ij}$ 를 만듭니다. $\exp(-\infty) = 0$ 이므로 가려진 위치는 완전히 $0$ 이 됩니다.
+
+    $$
+    s_{ij} = \frac{\mathbf{q}_i^\top \mathbf{k}_j}{\sqrt{d_k}} + M_{ij}
+    $$
+
+    3. 각 행 $i$ 마다 지수함수 $\exp(s_{ij})$ 를 취한 뒤, 그 행의 지수함수 총합 $\sum_{l=1}^{n} \exp(s_{il})$ 로 나누어 확률 모양의 가중치 $a_{ij}$ 를 만듭니다. 양수를 양수의 합으로 나누었으므로 $a_{ij} \ge 0$ 이고 $\sum_{j=1}^n a_{ij} = 1$ 이 성립합니다.
+
+    $$
+    a_{ij} = \frac{\exp(s_{ij})}{\sum_{l=1}^{n}\exp(s_{il})}
+    $$
+
+    4. 마지막으로 각 값 벡터 $\mathbf{v}_j$ 에 가중치 $a_{ij}$ 를 곱해 모두 더하면 쿼리 $i$ 의 출력 $\mathbf{o}_i = \sum_{j=1}^n a_{ij}\mathbf{v}_j$ 가 되며, 이를 모든 행에 대해 한 번에 적은 행렬 곱이 $\mathbf{A}\mathbf{V}$ 입니다.
+
+    **직관**: 어텐션 출력은 각 토큰이 모든 키와 얼마나 닮았는지를 양수 비율(합 $1$)로 환산해, 그 비율대로 값 벡터들을 부드럽게 섞은 가중 평균입니다.
+
+    - **관련 기초 문서**: [선형대수학 개론](../../math/linear-algebra/index.md), [직교성과 내적](../../math/linear-algebra/03-orthogonality.md), [로그-미분과 소프트맥스](../../math/matrix-calculus/06-log-derivative-softmax.md)
+
 ## 2. 작동 원리: 네 단계
 
 어텐션 한 번은 다음 네 단계로 이루어집니다.
@@ -106,6 +140,36 @@ $$
 \;\Rightarrow\;
 \mathbf{a}_1 = (0.576,\,0.140,\,0.284)
 $$
+
+??? note "수식 배경과 전개: 소프트맥스에서 최댓값을 빼도 결과가 같은 이유"
+    **기호와 배경**: 컴퓨터의 부동소수점(FP16 등)은 표현할 수 있는 수의 크기에 한계가 있습니다. 예를 들어 FP16에서는 $\exp(12) \approx 162{,}755$ 만 되어도 한계($65{,}504$)를 넘어 $\infty$(오버플로)로 터져 버립니다. 이를 막기 위해 행마다 가장 큰 점수 $m_i = \max_l s_{il}$ 를 미리 빼 줍니다.
+
+    - $\exp(x) = e^x$: 지수함수는 지수의 뺄셈을 곱셈으로 바꿉니다($e^{a - b} = e^a \cdot e^{-b}$).
+    - $\max_l s_{il}$: $i$ 번째 행에 있는 점수 $s_{i1}, \dots, s_{in}$ 가운데 가장 큰 값입니다.
+
+    **단계별 전개**:
+
+    1. 모든 점수 $s_{ij}$ 에서 같은 상수 $m_i$ 를 뺀 뒤 지수함수를 적용하면, 지수 법칙에 의해 공통 인자 $e^{-m_i}$ 가 앞으로 빠져나옵니다.
+
+    $$
+    \exp(s_{ij} - m_i) = e^{s_{ij} - m_i} = e^{-m_i}\,e^{s_{ij}}
+    $$
+
+    2. 분모의 합 $\sum_l$ 안에서도 모든 항에 똑같은 상수 $e^{-m_i}$ 가 곱해져 있으므로 합 기호 밖으로 묶어 낼 수 있습니다.
+
+    $$
+    \sum_{l=1}^{n} \exp(s_{il} - m_i) = \sum_{l=1}^{n} e^{-m_i}\,e^{s_{il}} = e^{-m_i} \sum_{l=1}^{n} e^{s_{il}}
+    $$
+
+    3. 이제 분자와 분모의 공통 양수 인자 $e^{-m_i}$ 를 위아래로 약분하면 원래 소프트맥스 식과 정확히 같아집니다. 한편 모든 지수 $s_{ij} - m_i$ 는 $0$ 이하가 되므로, $\exp(s_{ij} - m_i)$ 는 항상 $0$ 과 $1$ 사이에 놓여 오버플로가 절대 일어나지 않습니다.
+
+    $$
+    \frac{\exp(s_{ij} - m_i)}{\sum_{l=1}^{n} \exp(s_{il} - m_i)} = \frac{e^{-m_i}\,e^{s_{ij}}}{e^{-m_i}\sum_{l=1}^{n} e^{s_{il}}} = \frac{\exp(s_{ij})}{\sum_{l=1}^{n} \exp(s_{il})}
+    $$
+
+    **직관**: 분자와 분모에 같은 양수 $e^{-m_i}$ 를 곱해도 비율은 변하지 않으므로, 가장 큰 점수를 $0$ 으로 맞춰 계산하면 값은 100% 같으면서 숫자 폭발을 원천 차단할 수 있습니다.
+
+    - **관련 기초 문서**: [부동소수점 표현](../../math/numerical-analysis/01-floating-point.md), [반올림 오차와 상쇄](../../math/numerical-analysis/02-rounding-cancellation.md)
 
 나머지 행도 같은 방법으로 계산합니다.
 
@@ -180,6 +244,41 @@ $$
 $d_k = 128$ 이면 점수의 표준편차가 약 11.3입니다. 점수 차이가 이만큼 크면 소프트맥스가 거의 원-핫이 되고, 가장 큰 항을 뺀 나머지 항의 기울기가 사라집니다.
 $\sqrt{d_k}$ 로 나누면 분산이 1로 돌아옵니다.
 
+??? note "수식 배경과 전개: 내적 분산이 $d_k$ 가 되는 이유와 소프트맥스 기울기 소실"
+    **기호와 배경**: 왜 그냥 $\mathbf{q}^\top\mathbf{k}$ 를 쓰지 않고 굳이 $\sqrt{d_k}$ 로 나눌까요? 차원 $d_k$ 가 커질수록 내적 값의 흔들림(분산)이 커져서 소프트맥스가 한쪽 끝으로 쏠리는 현상을 막기 위해서입니다.
+
+    - $\mathbb{E}[X]$ (기댓값): 확률변수 $X$ 가 평균적으로 어떤 값을 갖는지 나타냅니다.
+    - $\operatorname{Var}(X)$ (분산): 값이 평균에서 얼마나 넓게 퍼져 있는지 재는 지표로, $\operatorname{Var}(X) = \mathbb{E}[(X - \mathbb{E}[X])^2] = \mathbb{E}[X^2] - (\mathbb{E}[X])^2$ 로 정의됩니다. 제곱근 $\sqrt{\operatorname{Var}(X)}$ 가 표준편차입니다.
+    - **독립**: 두 변수 $A, B$ 가 서로 영향을 주지 않으면 $\mathbb{E}[AB] = \mathbb{E}[A]\mathbb{E}[B]$ 이고, 독립인 항들을 더할 때는 분산이 그대로 더해집니다.
+    - $\frac{\partial a_i}{\partial s_j}$ (편미분): 점수 $s_j$ 가 아주 조금 변할 때 소프트맥스 출력 $a_i$ 가 얼마나 변하는지(기울기)를 나타냅니다.
+
+    **단계별 전개**:
+
+    1. 가정에 의해 각 성분 $q_l, k_l$ 은 평균이 $0$, 분산이 $1$ 이므로 $\mathbb{E}[q_l] = \mathbb{E}[k_l] = 0$ 이고 $\mathbb{E}[q_l^2] = \mathbb{E}[k_l^2] = 1$ 입니다. 서로 독립이므로 곱 $q_l k_l$ 한 항의 평균과 분산은 다음과 같습니다.
+
+    $$
+    \mathbb{E}[q_l k_l] = \mathbb{E}[q_l]\mathbb{E}[k_l] = 0,\qquad
+    \operatorname{Var}(q_l k_l) = \mathbb{E}[(q_l k_l)^2] - 0^2 = \mathbb{E}[q_l^2]\mathbb{E}[k_l^2] = 1 \times 1 = 1
+    $$
+
+    2. 내적 $\mathbf{q}^\top \mathbf{k} = \sum_{l=1}^{d_k} q_l k_l$ 은 서로 독립인 항 $d_k$ 개를 더한 것이므로, 전체 분산은 각 항의 분산을 모두 더한 값이 됩니다.
+
+    $$
+    \operatorname{Var}(\mathbf{q}^\top \mathbf{k}) = \sum_{l=1}^{d_k} \operatorname{Var}(q_l k_l) = \underbrace{1 + 1 + \cdots + 1}_{d_k\text{개}} = d_k
+    $$
+
+    3. 분산의 성질상 상수 $c$ 를 곱하면 분산은 $c^2$ 배가 됩니다($\operatorname{Var}(c X) = c^2 \operatorname{Var}(X)$). 따라서 $c = \frac{1}{\sqrt{d_k}}$ 를 곱해 주면 분산이 다시 $1$ 로 돌아옵니다.
+
+    $$
+    \operatorname{Var}\!\left(\frac{\mathbf{q}^\top \mathbf{k}}{\sqrt{d_k}}\right) = \left(\frac{1}{\sqrt{d_k}}\right)^2 \operatorname{Var}(\mathbf{q}^\top \mathbf{k}) = \frac{1}{d_k} \cdot d_k = 1
+    $$
+
+    4. 반대로 나누지 않아 점수 차이가 크면, 가장 큰 점수의 가중치 $a_{\max} \approx 1$ 이 되고 나머지는 $a_j \approx 0$ 이 됩니다. 소프트맥스의 미분값 $\frac{\partial a_i}{\partial s_j} = a_i(\delta_{ij} - a_j)$ (여기서 $\delta_{ij}$ 는 $i=j$ 일 때 $1$, 다르면 $0$)는 $a_i \approx 1$ 이거나 $a_i \approx 0$ 이면 모두 $0$ 에 가까워져 학습 신호(기울기)가 사라집니다.
+
+    **직관**: 차원 수만큼 성분들을 더하면 점수의 진폭이 $\sqrt{d_k}$ 배로 커지므로, 미리 $\sqrt{d_k}$ 로 나누어 소프트맥스가 한 토큰에만 100% 쏠리지 않게 조율하는 것입니다.
+
+    - **관련 기초 문서**: [기댓값과 분산](../../math/probability/03-expectation.md), [로그-미분과 소프트맥스](../../math/matrix-calculus/06-log-derivative-softmax.md)
+
 실제 모델은 학습 중에 이 가정이 깨집니다. $\mathbf{q}$ 와 $\mathbf{k}$ 의 노름이 커지면 점수가 폭주합니다.
 소프트 캡핑, QK-Norm 같은 대응은 [LLM 핵심 기법 3장](../llm-techniques/03-normalization.md)에서 다룹니다.
 
@@ -201,6 +300,34 @@ $\sqrt{d_k}$ 로 나누면 분산이 1로 돌아옵니다.
 $$
 n = 131{,}072,\ \text{FP16} \;\Rightarrow\; 131{,}072^2 \times 2\ \text{B} = 32\ \text{GiB}
 $$
+
+??? note "수식 배경과 전개: 행렬 곱 FLOPs 계산과 $O(n^2)$ 메모리 증가"
+    **기호와 배경**: 딥러닝 연산 비용을 따질 때는 부동소수점 덧셈·곱셈을 합친 연산 횟수(**FLOPs**)와 중간 행렬을 저장하는 **메모리**를 함께 봅니다.
+
+    - **FLOPs (Floating-Point Operations)**: 실수 연산 한 번(덧셈 1회 또는 곱셈 1회)을 1 FLOP으로 셉니다. 벡터 내적에서 "곱하고 더하기(FMA)" 한 쌍은 곱셈 1회 + 덧셈 1회이므로 $2$ FLOPs가 됩니다.
+    - $O(n^2), O(n)$ (**점근 표기, Big-O**): 입력 길이 $n$ 이 매우 커질 때 계산량이나 메모리가 최고차항에 얼마나 비례해 커지는지 나타냅니다. 앞의 상수 배수($2$ 나 $d_k$)는 생략하고 $n$ 의 거듭제곱 꼴만 남깁니다.
+
+    **단계별 전개**:
+
+    1. 점수 행렬 $\mathbf{S} = \mathbf{Q}\mathbf{K}^\top$ 에는 가로 $n$ 칸, 세로 $n$ 칸, 즉 총 $n^2$ 개의 원소가 있습니다. 원소 하나를 구하려면 길이 $d_k$ 인 두 벡터를 내적해야 하므로 곱셈 $d_k$ 번과 덧셈 $d_k - 1 \approx d_k$ 번, 즉 약 $2 d_k$ FLOPs가 듭니다.
+
+    $$
+    \text{점수 FLOPs} \approx n^2 \times (2 d_k) = 2 n^2 d_k
+    $$
+
+    2. 가중합 $\mathbf{A}\mathbf{V}$ 역시 출력 행렬의 크기가 $n \times d_v$ (총 $n d_v$ 개 원소)이고, 각 원소는 길이 $n$ 인 행과 열의 내적이므로 원소당 $2n$ FLOPs가 들어 총 $2 n^2 d_v$ FLOPs가 됩니다.
+
+    3. 반면 사상($\mathbf{X}\mathbf{W}_Q$ 등)은 $(n \times d_{\text{model}}) \times (d_{\text{model}} \times d_k)$ 곱이므로 $2 n d_{\text{model}} d_k$ 로 $n$ 에 1차 비례($O(n)$)하고, $\mathbf{Q}, \mathbf{K}, \mathbf{V}, \mathbf{O}$ 네 행렬을 합치면 $4 \times 2 n d_{\text{model}} d_k = 8 n d_{\text{model}} d_k$ 입니다.
+
+    4. 메모리에서는 $n \times n$ 점수 행렬 원소 하나를 FP16(2바이트)으로 저장하므로, $n = 131{,}072 = 2^{17}$ 일 때 바이트 수는 다음과 같이 기하급수적으로 커집니다($1\ \text{GiB} = 2^{30}\ \text{B}$).
+
+    $$
+    (2^{17})^2 \times 2\ \text{B} = 2^{34} \times 2^1\ \text{B} = 2^{35}\ \text{B} = 2^5 \times 2^{30}\ \text{B} = 32\ \text{GiB}
+    $$
+
+    **직관**: 시퀀스 길이 $n$ 이 $2$ 배가 되면 사상 비용은 $2$ 배만 늘지만, 모든 토큰 쌍을 비교하는 점수 행렬의 연산과 메모리는 $4$ 배($O(n^2)$)로 뜁니다.
+
+    - **관련 기초 문서**: [선형대수학 개론](../../math/linear-algebra/index.md), [부동소수점 표현](../../math/numerical-analysis/01-floating-point.md)
 
 <figure markdown>
 ![시퀀스 길이에 따른 점수 행렬과 Q·K·V의 메모리](images/attn-basics-memory.png)
@@ -235,6 +362,44 @@ m' = \max\!\left(m,\ \max_{j \in B} s_j\right),\quad
 $$
 
 마지막 조각까지 읽은 뒤 $\mathbf{o} = \mathbf{u} / \ell$ 로 나눕니다.
+
+??? note "수식 배경과 전개: 온라인 소프트맥스 보정 계수 $e^{m - m'}$ 의 유도"
+    **기호와 배경**: 보통 소프트맥스를 구하려면 모든 키의 점수를 다 보고 최댓값 $m$ 을 찾은 뒤에야 분모의 합 $\ell$ 을 더할 수 있을 것 같습니다. 하지만 온라인 소프트맥스는 이전까지의 누적 값에 **보정 계수** $e^{m - m'}$ 만 곱해 주면, 처음부터 새 최댓값 $m'$ 으로 계산한 것과 정확히 일치함을 이용합니다.
+
+    - $\max\!\left(m, \max_{j \in B} s_j\right)$: 지금까지의 최댓값 $m$ 과 새 조각 $B$ 안의 점수들 중 최댓값을 비교해 더 큰 값을 새 최댓값 $m'$ 으로 삼습니다.
+    - $\sum_{j \in B}$: 전체 토큰이 아니라 현재 조각 $B$ 에 속한 토큰 인덱스 $j$ 에 대해서만 더한다는 뜻입니다.
+    - $A \cup B$: 지금까지 본 집합 $A$ 와 새 조각 $B$ 를 합친 전체 집합(합집합)입니다.
+
+    **단계별 전개**:
+
+    1. 직전까지 본 키 집합 $A$ 에 대해 옛 최댓값 $m = \max_{j \in A} s_j$ 기준으로 분모 누적합 $\ell$ 과 분자 누적합 $\mathbf{u}$ 가 다음과 같이 저장되어 있다고 합시다.
+
+    $$
+    \ell = \sum_{j \in A} e^{s_j - m},\qquad
+    \mathbf{u} = \sum_{j \in A} e^{s_j - m}\,\mathbf{v}_j
+    $$
+
+    2. 새 조각 $B$ 를 읽어 새 최댓값 $m' = \max(m, \max_{j \in B} s_j)$ 가 정해지면, 옛 기준 $m$ 으로 계산해 둔 $\ell$ 에 보정 계수 $e^{m - m'}$ 을 곱합니다. 지수 법칙으로 $m$ 이 상쇄되어 모든 항의 기준이 $m'$ 으로 바뀝니다.
+
+    $$
+    \ell\,e^{m - m'} = \left(\sum_{j \in A} e^{s_j - m}\right) e^{m - m'} = \sum_{j \in A} e^{(s_j - m) + (m - m')} = \sum_{j \in A} e^{s_j - m'}
+    $$
+
+    3. 여기에 새 조각 $B$ 를 새 기준 $m'$ 으로 계산해 더하면, 처음부터 합집합 $A \cup B$ 전체를 $m'$ 기준으로 한꺼번에 계산한 결과와 완전히 같아집니다.
+
+    $$
+    \ell' = \ell\,e^{m - m'} + \sum_{j \in B} e^{s_j - m'} = \sum_{j \in A \cup B} e^{s_j - m'}
+    $$
+
+    4. 분자 $\mathbf{u}$ 도 선형결합이므로 똑같은 보정 계수 $e^{m - m'}$ 을 곱해 $\mathbf{u}' = \sum_{j \in A \cup B} e^{s_j - m'}\mathbf{v}_j$ 를 유지할 수 있습니다. 모든 조각을 다 읽은 뒤 마지막에 $\mathbf{u}/\ell$ 을 계산하면 위아래의 $e^{-m_{\text{final}}}$ 이 약분되어 정확한 어텐션 출력 $\mathbf{o}$ 가 나옵니다.
+
+    $$
+    \frac{\mathbf{u}_{\text{final}}}{\ell_{\text{final}}} = \frac{\sum_{j=1}^n e^{s_j - m_{\text{final}}}\mathbf{v}_j}{\sum_{j=1}^n e^{s_j - m_{\text{final}}}} = \sum_{j=1}^n \frac{e^{s_j}}{\sum_{l=1}^n e^{s_l}}\,\mathbf{v}_j = \mathbf{o}
+    $$
+
+    **직관**: 최댓값이 $m$ 에서 $m'$ 으로 올라가면 과거의 모든 누적 값들을 $e^{m - m'}$ 배만큼 똑같이 줄여 주기만 하면 되므로, $n \times n$ 점수 행렬을 메모리에 들고 있을 필요가 전혀 없습니다.
+
+    - **관련 기초 문서**: [부동소수점 표현](../../math/numerical-analysis/01-floating-point.md), [반올림 오차와 상쇄](../../math/numerical-analysis/02-rounding-cancellation.md)
 
 **예제 1: 3절의 쿼리 1.** 키 두 조각 $\{1, 2\}$, $\{3\}$ 으로 나눠 계산합니다. 점수는 $(1.414,\ 0,\ 0.707)$ 입니다.
 

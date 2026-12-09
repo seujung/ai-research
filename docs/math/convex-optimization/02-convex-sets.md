@@ -52,6 +52,43 @@ $$
 조건을 만족합니다. 따라서 볼록 조합은 "점들의 가중 평균", 또는 "확률 변수의 기댓값"으로 읽을 수 있습니다.
 3장의 Jensen 부등식이 이 해석을 씁니다.
 
+??? note "수식 배경과 전개: 조합 계수 $\theta_i$ 가 직선, 선분, 부채꼴을 만드는 이유"
+
+    **기호와 배경**
+
+    세 가지 집합(아핀 집합, 볼록 집합, 원뿔)은 모두 점들을 섞은 식 $\theta_1 x_1 + \cdots + \theta_k x_k$ 로 정의되지만, 계수 $\theta_i$ 에 거는 제한에 따라 기하학적 모양이 완전히 달라집니다.
+
+    - $\theta_i$: 각 점 $x_i$ 에 곱하는 실수 가중치(조합 계수)입니다.
+    - $\sum_{i=1}^k \theta_i = 1$: 가중치들을 모두 더($\sum$)했을 때 합이 $1$ 이 된다는 조건입니다.
+    - $\theta_i \ge 0$: 가중치가 음수가 될 수 없다는(비음수) 조건입니다.
+    - $\operatorname{conv} C$: 집합 $C$ 안의 점들을 비음수·합 $1$ 조건으로 섞어 만들 수 있는 모든 점들의 모임(볼록 껍질)입니다.
+
+    **단계별 전개**
+
+    이해를 돕기 위해 두 점 $x_1, x_2$ 를 섞는 경우($k = 2$)를 각각 계산해 봅니다.
+
+    1) **아핀 조합**($\theta_1 + \theta_2 = 1$, 부호 제한 없음): $\theta_2 = 1 - \theta_1$ 로 치환해 묶으면 출발점 $x_2$ 에서 방향 $x_1 - x_2$ 로 뻗어 나가는 식이 됩니다.
+
+    $$
+    \theta_1 x_1 + (1 - \theta_1) x_2 = x_2 + \theta_1 (x_1 - x_2)
+    $$
+
+    $\theta_1$ 이 어떤 실수든 될 수 있으므로 $x_2$ 에서 $x_1$ 방향으로도, 반대 방향으로도 끝없이 이어지는 **직선 전체**가 됩니다.
+
+    2) **볼록 조합**($\theta_1 + \theta_2 = 1$, $\theta_1, \theta_2 \ge 0$): $1 - \theta_1 \ge 0$ 이어야 하므로 $\theta_1$ 의 범위가 $0 \le \theta_1 \le 1$ 로 좁혀집니다. $\theta_1 = 0$ 일 때 $x_2$, $\theta_1 = 1$ 일 때 $x_1$ 이며 그 사이는 두 점을 곧게 잇는 **선분**이 됩니다.
+
+    3) **원뿔 조합**($\theta_1, \theta_2 \ge 0$, 합이 $1$ 일 필요 없음): 합 $s = \theta_1 + \theta_2 \ge 0$ 을 앞으로 꺼내면 선분 위의 점에 양수 배율 $s$ 를 곱한 꼴이 됩니다.
+
+    $$
+    \theta_1 x_1 + \theta_2 x_2 = s \left( \frac{\theta_1}{s} x_1 + \frac{\theta_2}{s} x_2 \right), \qquad s = \theta_1 + \theta_2 \ge 0
+    $$
+
+    괄호 안의 계수 합은 $\frac{\theta_1}{s} + \frac{\theta_2}{s} = 1$ 이므로 선분 위의 점이고, 여기에 $s \ge 0$ 을 곱하면 원점에서 출발해 두 점을 지나 끝없이 퍼져 나가는 **부채꼴** 영역이 됩니다.
+
+    한 줄 직관: **합이 $1$ 이면 두 점의 방향을 따라 움직이고, 양수 조건이 붙으면 사이를 못 벗어나며, 합 $1$ 제한이 풀리면 원점에서 크기를 마음대로 키울 수 있습니다.**
+
+    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [3. 볼록 함수](03-convex-functions.md)
+
 <figure markdown>
 ![볼록 집합, 볼록이 아닌 집합, 볼록 껍질](images/02-convex-sets.png)
 <figcaption markdown>
@@ -97,6 +134,48 @@ $$
 이 증명은 유클리드 노름의 성질 중 삼각 부등식과 동차성만 썼습니다. 따라서 **임의의 노름**의 공
 $\{x \mid \lVert x - x_c \rVert \le r\}$ 도 볼록입니다.
 
+??? note "수식 배경과 전개: 삼각 부등식과 동차성만으로 노름 공의 볼록성 증명하기"
+
+    **기호와 배경**
+
+    두 점 $x_1, x_2$ 가 중심 $x_c$ 로부터 반지름 $r$ 안에 있을 때, 두 점을 잇는 선분 위의 임의의 점도 반지름 $r$ 안에 있음을 보입니다. 거리 재는 방식(노름)의 세부 공식 대신 노름이 공통으로 가지는 두 가지 기본 성질만 씁니다.
+
+    - $\lVert v \rVert$: 벡터 $v$ 의 크기를 재는 일반 노름(norm)입니다. 유클리드 거리 $\lVert v \rVert_2$ 뿐 아니라 성분 절댓값 합 $\lVert v \rVert_1$, 최댓값 $\lVert v \rVert_\infty$ 모두 포함됩니다.
+    - 삼각 부등식: $\lVert u + v \rVert \le \lVert u \rVert + \lVert v \rVert$. 두 변의 길이 합이 나머지 한 변보다 크거나 같다는 성질입니다.
+    - 동차성(homogeneity): $\lVert \alpha u \rVert = |\alpha| \lVert u \rVert$. 벡터를 $\alpha$ 배 늘리면 길이도 $|\alpha|$ 배 된다는 성질입니다.
+
+    **단계별 전개**
+
+    공 안의 두 점 $x_1, x_2$ 에 대해 $\lVert x_1 - x_c \rVert \le r$, $\lVert x_2 - x_c \rVert \le r$ 이고 비율 $0 \le \theta \le 1$ 이라고 둡니다. 선분 위의 점 $\theta x_1 + (1 - \theta)x_2$ 에서 중심 $x_c$ 까지의 거리를 재기 위해 $x_c = \theta x_c + (1 - \theta)x_c$ 로 쪼개어 대입합니다.
+
+    $$
+    \lVert \theta x_1 + (1 - \theta)x_2 - x_c \rVert = \lVert \theta(x_1 - x_c) + (1 - \theta)(x_2 - x_c) \rVert
+    $$
+
+    여기에 삼각 부등식을 적용하면 덧셈을 두 노름의 합으로 분리할 수 있습니다.
+
+    $$
+    \lVert \theta(x_1 - x_c) + (1 - \theta)(x_2 - x_c) \rVert \le \lVert \theta(x_1 - x_c) \rVert + \lVert (1 - \theta)(x_2 - x_c) \rVert
+    $$
+
+    $\theta \ge 0$ 이고 $1 - \theta \ge 0$ 이므로 동차성에 의해 스칼라 계수가 절댓값 없이 그대로 노름 밖으로 나옵니다.
+
+    $$
+    \lVert \theta(x_1 - x_c) \rVert + \lVert (1 - \theta)(x_2 - x_c) \rVert = \theta \lVert x_1 - x_c \rVert + (1 - \theta) \lVert x_2 - x_c \rVert
+    $$
+
+    마지막으로 두 점 모두 공 안에 있으므로 각 노름을 $r$ 로 바꾸면 상한을 얻습니다.
+
+    $$
+    \theta \lVert x_1 - x_c \rVert + (1 - \theta) \lVert x_2 - x_c \rVert \le \theta r + (1 - \theta) r = r
+    $$
+
+    따라서 선분 위의 점도 중심에서 거리 $r$ 이하에 놓입니다.
+
+    한 줄 직관: **거리 재는 자가 삼각 부등식과 비례성만 만족하면, 원 모양이든 다이아몬드 모양($\ell_1$)이든 정사각형($\ell_\infty$)이든 노름 공은 모두 볼록합니다.**
+
+    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [실해석학 개관](../real-analysis/index.md)
+
 타원체(ellipsoid)는 공을 선형 변환으로 늘인 집합입니다. $P$ 는 양의 정부호 대칭 행렬입니다.
 
 $$
@@ -139,6 +218,44 @@ $z^\top (\theta_1 A + \theta_2 B) z = \theta_1 z^\top A z + \theta_2 z^\top B z 
 
 $n = 2$ 이면 눈으로 볼 수 있습니다. $X = \begin{bmatrix} x & y \\ y & z \end{bmatrix} \succeq 0$ 의 조건은
 $x \ge 0$, $z \ge 0$, $xz \ge y^2$ 입니다.
+
+??? note "수식 배경과 전개: $2 \times 2$ 대칭 행렬의 양의 준정부호 조건 $xz \ge y^2$ 유도하기"
+
+    **기호와 배경**
+
+    행렬의 부등호 $X \succeq 0$ 은 모든 성분이 $0$ 이상이라는 뜻이 아니라, 어떤 벡터를 양쪽에 곱해도 이차식이 음수가 되지 않는다는 뜻입니다. $2 \times 2$ 행렬에서 이 조건이 왜 대각 성분 비음수($x \ge 0, z \ge 0$)와 행렬식 조건($xz - y^2 \ge 0$)으로 바뀌는지 완전제곱식으로 확인합니다.
+
+    - $\mathbf{S}^n$: 행과 열을 뒤집어도 같은 $n \times n$ 대칭 행렬들의 집합입니다.
+    - $X \succeq 0$: 모든 열 벡터 $v$ 에 대해 $v^\top X v \ge 0$ 이 성립하는 양의 준정부호(PSD) 성질입니다.
+    - $v = (u_1, u_2)^\top$: 행렬의 $(2, 2)$ 원소 $z$ 와 기호가 겹치지 않도록 잡은 $2$ 차원 시험 벡터입니다.
+
+    **단계별 전개**
+
+    시험 벡터 $v = \begin{bmatrix} u_1 \\ u_2 \end{bmatrix}$ 로 이차 형식 $v^\top X v$ 를 직접 곱해 전개합니다.
+
+    $$
+    v^\top X v = \begin{bmatrix} u_1 & u_2 \end{bmatrix} \begin{bmatrix} x & y \\ y & z \end{bmatrix} \begin{bmatrix} u_1 \\ u_2 \end{bmatrix} = x u_1^2 + 2 y u_1 u_2 + z u_2^2
+    $$
+
+    이 식이 모든 실수 $(u_1, u_2)$ 에서 $0$ 이상이어야 합니다. 먼저 $u_1 = 1, u_2 = 0$ 을 넣으면 $x \ge 0$ 이, $u_1 = 0, u_2 = 1$ 을 넣으면 $z \ge 0$ 이 반드시 필요합니다.
+
+    이제 $x > 0$ 인 경우 $u_1$ 에 대해 완전제곱식으로 묶습니다.
+
+    $$
+    x u_1^2 + 2 y u_1 u_2 + z u_2^2 = x \left( u_1 + \frac{y}{x} u_2 \right)^2 + \left( z - \frac{y^2}{x} \right) u_2^2
+    $$
+
+    첫 번째 항 $x\left(u_1 + \frac{y}{x}u_2\right)^2$ 은 항상 $0$ 이상입니다. 만약 $u_1 = -\frac{y}{x} u_2$ 를 고르면 첫 번째 항이 $0$ 이 되므로, 전체 식이 $0$ 이상이려면 두 번째 항의 계수도 $0$ 이상이어야 합니다.
+
+    $$
+    z - \frac{y^2}{x} \ge 0 \quad \Longleftrightarrow \quad xz \ge y^2
+    $$
+
+    만약 $x = 0$ 이면 식은 $2y u_1 u_2 + z u_2^2 \ge 0$ 이 됩니다. 이때 $u_2 = 1$ 로 고정하고 $u_1$ 을 아주 큰 양수나 음수로 바꾸면 $y \ne 0$ 일 때 반드시 음수가 되므로 $y = 0$ 이어야 하며, 이 경우에도 $xz = 0 \ge 0 = y^2$ 이 그대로 성립합니다.
+
+    한 줄 직관: **양의 준정부호 조건은 $2$ 차 함수 $x u_1^2 + 2y u_1 u_2 + z u_2^2$ 가 아래로 볼록하고 최솟값이 $0$ 아래로 내려가지 않도록 판별식($y^2 - xz \le 0$)을 막는 조건입니다.**
+
+    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [3. 볼록 함수](03-convex-functions.md), [4. 볼록 최적화 문제](04-convex-problems.md)
 
 <figure markdown>
 ![2×2 PSD 원뿔의 경계](images/02-psd-cone.png)
@@ -206,6 +323,46 @@ $$
 분자와 분모가 모두 $p$ 의 선형식이므로 linear-fractional 함수입니다. 따라서 결합 확률의 집합이 볼록이면
 대응하는 조건부 확률의 집합도 볼록입니다.
 
+??? note "수식 배경과 전개: perspective 함수가 선분을 선분으로 보내 볼록성을 보존하는 이유"
+
+    **기호와 배경**
+
+    분모에 변수가 들어간 나눗셈 함수 $P(z, t) = z / t$ 는 선형(아핀) 함수가 아닌데도 볼록 집합을 다시 볼록 집합으로 바꿉니다. 직선 위의 균일한 간격은 일그러지지만, 두 점을 잇는 선분은 여전히 두 출력점을 잇는 선분으로 대응되기 때문입니다.
+
+    - $P(z, t) = z / t$: 마지막 좌표 $t > 0$ 으로 앞부분 벡터 $z$ 를 나누는 perspective 함수입니다.
+    - $\theta \in [0, 1]$: 입력 공간에서 두 점 $(z_1, t_1)$ 과 $(z_2, t_2)$ 를 내분하는 비율입니다.
+    - $\mu \in [0, 1]$: 출력 공간에서 두 점 $z_1/t_1$ 과 $z_2/t_2$ 를 내분하는 새로운 비율입니다.
+
+    **단계별 전개**
+
+    정의역($t > 0$) 안의 두 점 $(z_1, t_1)$ 과 $(z_2, t_2)$ 를 비율 $\theta$ 로 섞은 입력점 $(z, t)$ 를 생각합니다.
+
+    $$
+    (z, t) = \theta(z_1, t_1) + (1 - \theta)(z_2, t_2) = \big(\theta z_1 + (1 - \theta)z_2,\ \theta t_1 + (1 - \theta)t_2\big)
+    $$
+
+    여기에 $P$ 를 적용해 $z/t$ 를 쓰고, 분자의 $z_1, z_2$ 자리에 각각 $t_1 (z_1 / t_1)$ 과 $t_2 (z_2 / t_2)$ 를 억지로 끼워 넣습니다.
+
+    $$
+    P(z, t) = \frac{\theta z_1 + (1 - \theta)z_2}{\theta t_1 + (1 - \theta)t_2} = \frac{\theta t_1}{\theta t_1 + (1 - \theta)t_2}\left(\frac{z_1}{t_1}\right) + \frac{(1 - \theta)t_2}{\theta t_1 + (1 - \theta)t_2}\left(\frac{z_2}{t_2}\right)
+    $$
+
+    이제 앞쪽 분수를 $\mu = \frac{\theta t_1}{\theta t_1 + (1 - \theta)t_2}$ 로 이름 붙입니다. $t_1, t_2 > 0$ 이고 $0 \le \theta \le 1$ 이므로 분자 $\theta t_1 \ge 0$, 분모 $\theta t_1 + (1 - \theta)t_2 > 0$ 이며 분자가 분모보다 작거나 같으므로 $0 \le \mu \le 1$ 입니다. 또한 $1 - \mu$ 를 계산하면 정확히 뒤쪽 분수와 같습니다.
+
+    $$
+    1 - \mu = 1 - \frac{\theta t_1}{\theta t_1 + (1 - \theta)t_2} = \frac{(1 - \theta)t_2}{\theta t_1 + (1 - \theta)t_2}
+    $$
+
+    따라서 출력점 $P(z, t)$ 는 두 출력점 $P(z_1, t_1) = z_1/t_1$ 과 $P(z_2, t_2) = z_2/t_2$ 를 비율 $\mu$ 로 섞은 선분 위의 점이 됩니다.
+
+    $$
+    P(z, t) = \mu\, P(z_1, t_1) + (1 - \mu)\, P(z_2, t_2)
+    $$
+
+    한 줄 직관: **나눗셈은 선분 위의 눈금 간격($\theta \to \mu$)을 비틀기는 하지만, 점들이 선분 바깥으로 빠져나가지 않게 그대로 직선 위에 유지합니다.**
+
+    - **관련 기초 문서**: [확률론 개관](../probability/index.md), [3. 볼록 함수](03-convex-functions.md)
+
 ## 4. 일반화 부등식
 
 ### proper cone과 부분 순서
@@ -258,6 +415,48 @@ $$
 그러면 $d$ 에서 $u$ 쪽으로 조금 이동한 점 $d + t(u - d)$ 는 $D$ 의 볼록성 때문에 $D$ 안에 있습니다.
 $\frac{d}{dt} \lVert d + t(u - d) - c \rVert_2^2 \big|_{t=0} = 2(d - c)^\top (u - d) < 0$ 이므로, 그 점은 $c$ 에 더 가깝습니다.
 $d$ 가 가장 가까운 점이라는 가정과 모순입니다. $C$ 쪽도 같은 논리입니다.
+
+??? note "수식 배경과 전개: 분리 초평면 증명에서 수직 이등분면과 미분 부등식 $\frac{d}{dt} \lVert \cdot \rVert_2^2 < 0$ 따라가기"
+
+    **기호와 배경**
+
+    서로 떨어진 두 볼록 집합 $C$ 와 $D$ 에서 가장 가까운 두 점 $c \in C, d \in D$ 를 잡았을 때, 그 정중앙을 수직으로 자르는 평면이 왜 두 집합을 깔끔히 가르는지 대수와 미분으로 확인합니다.
+
+    - $a = d - c$: $c$ 에서 $d$ 로 향하는 화살표(벡터)로, 분리 평면의 수직 방향(법선)입니다.
+    - $b = \frac{\lVert d \rVert_2^2 - \lVert c \rVert_2^2}{2}$: 평면의 위치를 가운데에 맞추기 위한 상수입니다.
+    - $\frac{d}{dt}(\cdots)\big|_{t=0}$: 매개변수 $t$ 가 $0$ 인 순간의 변화율(미분계수)입니다. 변화율이 음수이면 $t$ 를 조금만 양수로 키워도 값이 줄어듭니다.
+
+    **단계별 전개**
+
+    먼저 왜 $a^\top x = b$ 가 선분 $[c, d]$ 의 수직 이등분면인지 봅니다. 점 $x$ 가 $c$ 와 $d$ 로부터 같은 거리에 있다는 조건 $\lVert x - c \rVert_2^2 = \lVert x - d \rVert_2^2$ 을 양변 전개합니다.
+
+    $$
+    \lVert x \rVert_2^2 - 2 c^\top x + \lVert c \rVert_2^2 = \lVert x \rVert_2^2 - 2 d^\top x + \lVert d \rVert_2^2
+    $$
+
+    $\lVert x \rVert_2^2$ 을 지우고 정리하면 $2(d - c)^\top x = \lVert d \rVert_2^2 - \lVert c \rVert_2^2$, 즉 $a^\top x = b$ 가 됩니다. 또한 $x = d$ 를 대입해 $a^\top d - b$ 를 계산하면 다음과 같습니다.
+
+    $$
+    a^\top d - b = (d - c)^\top d - \frac{\lVert d \rVert_2^2 - \lVert c \rVert_2^2}{2} = \frac{2\lVert d \rVert_2^2 - 2c^\top d - \lVert d \rVert_2^2 + \lVert c \rVert_2^2}{2} = \frac{\lVert d - c \rVert_2^2}{2} > 0
+    $$
+
+    따라서 $a^\top d > b$ 입니다. 이제 만약 $D$ 안에 $a^\top u < b$ 인 점 $u$ 가 있다고 가정하고, $d$ 에서 $u$ 쪽으로 $t$ 만큼 이동한 점과 $c$ 사이 거리의 제곱을 $h(t)$ 로 둡니다.
+
+    $$
+    h(t) = \lVert (d - c) + t(u - d) \rVert_2^2 = \lVert d - c \rVert_2^2 + 2t (d - c)^\top (u - d) + t^2 \lVert u - d \rVert_2^2
+    $$
+
+    $t$ 로 미분한 뒤 $t = 0$ 을 대입하면 $t^2$ 항이 사라집니다.
+
+    $$
+    h'(0) = 2(d - c)^\top (u - d) = 2 a^\top (u - d) = 2(a^\top u - a^\top d)
+    $$
+
+    가정에 의해 $a^\top u < b < a^\top d$ 이므로 $a^\top u - a^\top d < 0$, 즉 $h'(0) < 0$ 입니다. $t = 0$ 에서 거리가 줄어드는 방향이므로, 아주 작은 $t \in (0, 1)$ 에서 $h(t) < h(0) = \lVert d - c \rVert_2^2$ 가 되어 $d$ 가 최단 점이라는 가정에 모순됩니다.
+
+    한 줄 직관: **집합 $D$ 가 분리 평면 너머로 조금이라도 넘어가면, 그쪽으로 살짝 발을 내딛는 순간 $c$ 와의 거리가 더 가까워지므로 $d$ 가 최단 거리 점일 수 없습니다.**
+
+    - **관련 기초 문서**: [5. 쌍대성](05-duality.md), [8. 기하 문제](08-geometric-problems.md), [선형대수 개관](../linear-algebra/index.md)
 
 **엄격 분리(strict separation)**, 즉 $a^\top x < b$ 와 $a^\top x > b$ 는 추가 조건이 있어야 성립합니다.
 예를 들어 한 집합이 닫혀 있고 다른 집합이 컴팩트하면 엄격 분리가 가능합니다.
@@ -316,6 +515,38 @@ $\ell_1$ 의 쌍대는 $\ell_\infty$ 입니다.
 $\mathbf{S}^n_+$ 의 자기 쌍대성은 짧게 확인할 수 있습니다. $Y \succeq 0$ 이고 $X \succeq 0$ 이면
 $X = \sum_i \lambda_i q_i q_i^\top$ ($\lambda_i \ge 0$) 으로 분해되므로 $\operatorname{tr}(XY) = \sum_i \lambda_i q_i^\top Y q_i \ge 0$ 입니다.
 역으로 $Y \notin \mathbf{S}^n_+$ 이면 $q^\top Y q < 0$ 인 $q$ 가 있고, $X = qq^\top$ 에서 $\operatorname{tr}(XY) < 0$ 입니다.
+
+??? note "수식 배경과 전개: 대각합 $\operatorname{tr}(XY)$ 와 고윳값 분해로 $\mathbf{S}^n_+$ 의 자기 쌍대성 확인하기"
+
+    **기호와 배경**
+
+    행렬 공간에서는 두 행렬 $X, Y$ 의 내적을 성분끼리 곱해 모두 더한 값인 $\operatorname{tr}(X^\top Y)$ (대칭 행렬이면 $\operatorname{tr}(XY)$)로 정의합니다. 대칭 행렬의 고윳값 분해와 대각합의 순환 성질을 쓰면 $\mathbf{S}^n_+$ 의 쌍대 원뿔이 자기 자신($(\mathbf{S}^n_+)^* = \mathbf{S}^n_+$)임을 깔끔히 증명할 수 있습니다.
+
+    - $\operatorname{tr}(M)$: 정사각 행렬 $M$ 의 주대각선 성분들을 모두 더한 대각합(trace)입니다. $\operatorname{tr}(AB) = \operatorname{tr}(BA)$ 처럼 곱의 순서를 한 칸씩 돌릴 수 있는 순환 성질이 있습니다.
+    - $\lambda_i, q_i$: 대칭 행렬 $X$ 의 $i$ 번째 고윳값과 단위 고유 벡터입니다. $X \succeq 0$ 이면 모든 고윳값 $\lambda_i \ge 0$ 입니다.
+    - $qq^\top$: 열 벡터 $q$ 와 행 벡터 $q^\top$ 을 곱해 만든 랭크 $1$ 대칭 행렬입니다. 임의의 $z$ 에서 $z^\top (qq^\top) z = (q^\top z)^2 \ge 0$ 이므로 항상 PSD 원뿔에 속합니다.
+
+    **단계별 전개**
+
+    먼저 $X, Y \in \mathbf{S}^n_+$ 일 때 $\operatorname{tr}(XY) \ge 0$ 임을 보입니다. 대칭 행렬 $X$ 를 고윳값 분해 $X = \sum_{i=1}^n \lambda_i q_i q_i^\top$ 로 쓰고 대입합니다.
+
+    $$
+    \operatorname{tr}(XY) = \operatorname{tr}\left( \sum_{i=1}^n \lambda_i q_i q_i^\top Y \right) = \sum_{i=1}^n \lambda_i \operatorname{tr}(q_i q_i^\top Y)
+    $$
+
+    여기서 대각합의 순환 성질 $\operatorname{tr}(A B) = \operatorname{tr}(B A)$ 를 $A = q_i$, $B = q_i^\top Y$ 에 적용합니다. 그러면 $q_i^\top Y q_i$ 는 $1 \times 1$ 스칼라(단일 숫자)가 되므로 대각합 기호 $\operatorname{tr}$ 이 그대로 없어집니다.
+
+    $$
+    \operatorname{tr}(q_i (q_i^\top Y)) = \operatorname{tr}((q_i^\top Y) q_i) = q_i^\top Y q_i
+    $$
+
+    따라서 $\operatorname{tr}(XY) = \sum_{i=1}^n \lambda_i (q_i^\top Y q_i)$ 입니다. $X \succeq 0$ 이므로 $\lambda_i \ge 0$ 이고, $Y \succeq 0$ 이므로 모든 벡터 $q_i$ 에서 $q_i^\top Y q_i \ge 0$ 입니다. 음이 아닌 수끼리 곱하고 더했으므로 $\operatorname{tr}(XY) \ge 0$ 이 되어 $Y \in (\mathbf{S}^n_+)^*$ 입니다.
+
+    반대로 $Y \notin \mathbf{S}^n_+$ 이면 정의상 $q^\top Y q < 0$ 인 벡터 $q$ 가 적어도 하나 존재합니다. 이때 시험 행렬 $X = qq^\top \in \mathbf{S}^n_+$ 를 고르면 같은 순환 성질로 $\operatorname{tr}(XY) = \operatorname{tr}(qq^\top Y) = q^\top Y q < 0$ 이 되어 $Y \notin (\mathbf{S}^n_+)^*$ 입니다.
+
+    한 줄 직관: **모든 양의 준정부호 행렬 $X$ 는 $qq^\top$ 들의 음이 아닌 합으로 쪼개지고, $\operatorname{tr}(qq^\top Y) = q^\top Y q$ 가 되므로 두 행렬 내적이 음이 아니라는 조건이 곧 $Y$ 의 PSD 조건과 같아집니다.**
+
+    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [5. 쌍대성](05-duality.md)
 
 ### 쌍대 일반화 부등식
 

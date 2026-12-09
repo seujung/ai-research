@@ -109,6 +109,47 @@ $$
 선형성은 계산을 크게 줄입니다. 예 3.1.15는 이항 분포를 Bernoulli 변수의 합 $Y = X_1 + \cdots + X_n$ 으로 씁니다.
 그러면 이항 정리를 쓰지 않고도 $E(Y) = n\theta$ 를 바로 얻습니다.
 
+??? note "수식 배경과 전개: 기댓값의 선형성과 이항 분포 평균 $n\theta$ 유도"
+
+    **기호와 배경**
+
+    두 확률 변수 $X, Y$ 가 서로 얽혀 있어도 합 $aX + bY$ 의 평균은 언제나 각 평균을 따로 구해 더한 것과 같습니다.
+
+    - $E(X)$: 확률 변수 $X$ 의 기댓값(평균)으로, 각 값에 그 값이 나올 확률을 곱해 모두 더한 값입니다.
+    - $\sum_{x, y}$: 가능한 모든 순서쌍 $(x, y)$ 에 대해 식을 더한다는 뜻입니다.
+    - $I_A$: 사건 $A$ 가 일어나면 $1$, 아니면 $0$ 이 되는 지시 함수입니다.
+    - $a, b$: 무작위가 아닌 고정된 실수 상수입니다.
+
+    **단계별 전개**
+
+    이산형 확률 변수 $X, Y$ 에 대해 $h(X, Y) = aX + bY$ 의 기댓값을 결합 확률 $P(X = x, Y = y)$ 로 펼쳐 적어 봅시다.
+
+    $$
+    E(aX + bY) = \sum_{x} \sum_{y} (ax + by)\, P(X = x, Y = y)
+    $$
+
+    괄호를 풀고 합을 두 덩어리로 나눈 뒤, 상수 $a$ 와 $b$ 를 시그마 밖으로 꺼냅니다.
+
+    $$
+    E(aX + bY) = a \sum_{x} x \left(\sum_{y} P(X = x, Y = y)\right) + b \sum_{y} y \left(\sum_{x} P(X = x, Y = y)\right)
+    $$
+
+    안쪽 괄호 $\sum_y P(X = x, Y = y)$ 는 $Y$ 의 모든 경우를 합쳐 없앤 $X$ 의 주변 확률 $P(X = x)$ 이고, $\sum_x P(X = x, Y = y)$ 는 $P(Y = y)$ 입니다. 이 과정에 $X$ 와 $Y$ 가 독립이라는 가정은 전혀 쓰이지 않았습니다.
+
+    $$
+    E(aX + bY) = a \sum_{x} x\, P(X = x) + b \sum_{y} y\, P(Y = y) = a E(X) + b E(Y)
+    $$
+
+    이제 이항 분포 $Y \sim \text{Binomial}(n, \theta)$ 에 적용합니다. $Y$ 는 $n$ 번의 시행에서 성공한 횟수이므로, $i$ 번째 시행이 성공이면 $1$, 실패면 $0$ 인 베르누이 변수 $X_i$ 들의 합 $Y = X_1 + X_2 + \cdots + X_n$ 으로 쪼갤 수 있습니다. 각 $X_i$ 의 기댓값은 $E(X_i) = 1 \cdot \theta + 0 \cdot (1 - \theta) = \theta$ 입니다.
+
+    $$
+    E(Y) = E(X_1 + \cdots + X_n) = E(X_1) + \cdots + E(X_n) = \underbrace{\theta + \cdots + \theta}_{n\text{개}} = n\theta
+    $$
+
+    한 줄 직관: **합의 평균을 구할 때는 변수들끼리 서로 영향을 주더라도 각 항의 평균을 따로 구해 그대로 더하기만 하면 됩니다.**
+
+    - **관련 기초 문서**: [확률 변수와 분포](02-random-variables.md), [표본 극한 정리](04-sampling-limits.md), [유한 MDP](../../ai/rl/03-finite-mdp.md)
+
 곱의 성질은 독립이 아니면 성립하지 않을 수 있습니다. 예 3.1.16의 결합 확률 함수는 다음과 같습니다.
 
 | $(x, y)$ | $(3, 5)$ | $(3, 9)$ | $(6, 5)$ | $(6, 9)$ |
@@ -187,6 +228,48 @@ $$
 \mathrm{Cov}(X, Y) = E\big((X - \mu_X)(Y - \mu_Y)\big) = E(XY) - E(X) E(Y)
 $$
 
+??? note "수식 배경과 전개: 분산·공분산 계산 공식 $E(X^2) - (E(X))^2$ 유도"
+
+    **기호와 배경**
+
+    정의 식 $E((X - \mu_X)^2)$ 는 매번 각 값에서 평균을 빼고 제곱해야 해서 손계산이 번거롭습니다. 선형성을 이용하면 "제곱의 평균 빼기 평균의 제곱" 꼴로 바꿀 수 있습니다.
+
+    - $\mu_X = E(X)$, $\mu_Y = E(Y)$: 각각 $X$ 와 $Y$ 의 평균을 나타내는 고정된 상수입니다.
+    - $\mathrm{Var}(X)$ (분산): 평균에서 벗어난 거리의 제곱 평균이며 $\sigma_X^2$ 로도 씁니다.
+    - $\mathrm{Cov}(X, Y)$ (공분산): $X$ 와 $Y$ 가 같은 방향으로 평균에서 벗어나는지(양수) 반대 방향으로 벗어나는지(음수) 재는 값입니다.
+
+    **단계별 전개**
+
+    먼저 공분산의 정의 안쪽 식 $(X - \mu_X)(Y - \mu_Y)$ 를 일반 대수 공식처럼 전개합니다.
+
+    $$
+    (X - \mu_X)(Y - \mu_Y) = XY - \mu_X Y - \mu_Y X + \mu_X \mu_Y
+    $$
+
+    양변에 기댓값 $E(\cdot)$ 를 씌우고 선형성을 적용합니다. 이때 $\mu_X$ 와 $\mu_Y$ 는 확률 변수가 아니라 **고정된 상수**이므로 $E(\cdot)$ 밖으로 그대로 빠져나오며, 상수 $\mu_X\mu_Y$ 의 기댓값은 자기 자신입니다.
+
+    $$
+    \mathrm{Cov}(X, Y) = E(XY) - \mu_X E(Y) - \mu_Y E(X) + \mu_X \mu_Y
+    $$
+
+    여기서 $E(X) = \mu_X$, $E(Y) = \mu_Y$ 를 대입하면 뒤의 세 항이 정리됩니다.
+
+    $$
+    \mathrm{Cov}(X, Y) = E(XY) - \mu_X \mu_Y - \mu_Y \mu_X + \mu_X \mu_Y = E(XY) - \mu_X \mu_Y = E(XY) - E(X)E(Y)
+    $$
+
+    이제 분산은 자기 자신과의 공분산 $\mathrm{Var}(X) = \mathrm{Cov}(X, X)$ 이므로, 위 식에서 $Y$ 자리에 $X$ 를 넣기만 하면 분산의 계산 공식을 곧바로 얻습니다.
+
+    $$
+    \mathrm{Var}(X) = E(X \cdot X) - E(X)E(X) = E(X^2) - \big(E(X)\big)^2
+    $$
+
+    덤으로 $\mathrm{Var}(X) \ge 0$ 이므로 이 공식으로부터 항상 $E(X^2) \ge (E(X))^2$ 이 성립함도 바로 알 수 있습니다.
+
+    한 줄 직관: **편차의 제곱 평균은 원점 기준의 제곱 평균 $E(X^2)$ 에서 평균 자체의 제곱 $(E(X))^2$ 만큼을 보정해 빼 준 값과 같습니다.**
+
+    - **관련 기초 문서**: [확률 변수와 분포](02-random-variables.md), [최적 추론](09-optimal-inferences.md), [층 정규화](../../ai/llm-techniques/03-normalization.md)
+
 예 3.3.8의 결합 확률 함수는 $p(3, 4) = 1/2$, $p(3, 6) = 1/3$, $p(5, 6) = 1/6$ 입니다.
 $E(X) = 10/3$, $E(Y) = 5$ 이고, 정의대로 계산하면 다음과 같습니다.
 
@@ -206,6 +289,45 @@ $E(XY) = 35 = 5 \cdot 7 = E(X)E(Y)$ 이므로 공분산은 0입니다.
 $$
 \mathrm{Var}\Big(\sum_i X_i\Big) = \sum_i \mathrm{Var}(X_i) + 2 \sum_{i < j} \mathrm{Cov}(X_i, X_j)
 $$
+
+??? note "수식 배경과 전개: 합의 분산 공식과 교차항 $2\sum_{i<j}\mathrm{Cov}$ 유도"
+
+    **기호와 배경**
+
+    합의 평균은 언제나 평균의 합이지만, 합의 분산은 변수들 사이의 공분산(함께 움직이는 정도)까지 함께 더해야 합니다.
+
+    - $\sum_{i=1}^n X_i$: $X_1 + X_2 + \cdots + X_n$ 의 줄임 표기입니다.
+    - $\sum_{i < j}$: 가능한 모든 서로 다른 두 인덱스 쌍 $(i, j)$ 중 $i$ 가 $j$ 보다 작은 경우만 중복 없이 한 번씩 더하라는 뜻입니다. 예를 들어 $n = 3$ 이면 $(1,2), (1,3), (2,3)$ 의 세 쌍입니다.
+
+    **단계별 전개**
+
+    먼저 $n$ 개의 합 $S = \sum_{i=1}^n X_i$ 에 대해 평균과의 편차 $S - E(S)$ 를 선형성으로 묶어 봅시다.
+
+    $$
+    S - E(S) = \sum_{i=1}^n X_i - \sum_{i=1}^n \mu_i = \sum_{i=1}^n (X_i - \mu_i)
+    $$
+
+    분산은 이 편차 제곱의 기댓값입니다. 제곱을 서로 다른 두 인덱스 $i$ 와 $j$ 의 이중 합으로 펼쳐 적습니다.
+
+    $$
+    \mathrm{Var}(S) = E\Bigg[\Big(\sum_{i=1}^n (X_i - \mu_i)\Big)\Big(\sum_{j=1}^n (X_j - \mu_j)\Big)\Bigg] = E\Bigg[\sum_{i=1}^n \sum_{j=1}^n (X_i - \mu_i)(X_j - \mu_j)\Bigg]
+    $$
+
+    기댓값의 선형성을 써서 $E[\cdot]$ 를 안쪽 항마다 분배하면 각 항은 공분산 정의 $\mathrm{Cov}(X_i, X_j)$ 가 됩니다.
+
+    $$
+    \mathrm{Var}(S) = \sum_{i=1}^n \sum_{j=1}^n E\big[(X_i - \mu_i)(X_j - \mu_j)\big] = \sum_{i=1}^n \sum_{j=1}^n \mathrm{Cov}(X_i, X_j)
+    $$
+
+    이 $n \times n$ 표의 합을 세 영역으로 나눕니다. 첫째는 $i = j$ 인 대각선 항으로 $\mathrm{Cov}(X_i, X_i) = \mathrm{Var}(X_i)$ 입니다. 둘째와 셋째는 $i < j$ 인 위쪽 삼각형과 $i > j$ 인 아래쪽 삼각형인데, $\mathrm{Cov}(X_j, X_i) = \mathrm{Cov}(X_i, X_j)$ 로 대칭이므로 같은 합이 정확히 두 번 나옵니다.
+
+    $$
+    \mathrm{Var}\Big(\sum_{i=1}^n X_i\Big) = \sum_{i=1}^n \mathrm{Var}(X_i) + \sum_{i < j} \mathrm{Cov}(X_i, X_j) + \sum_{i > j} \mathrm{Cov}(X_i, X_j) = \sum_{i=1}^n \mathrm{Var}(X_i) + 2 \sum_{i < j} \mathrm{Cov}(X_i, X_j)
+    $$
+
+    한 줄 직관: **$(a+b)^2 = a^2 + b^2 + 2ab$ 를 전개할 때 $2ab$ 항이 남듯이, 합의 분산에서도 각 변수의 분산 외에 서로 다른 쌍의 공분산이 2배로 더해집니다.**
+
+    - **관련 기초 문서**: [표본 극한 정리](04-sampling-limits.md), [선형대수 개요](../linear-algebra/index.md), [Adam 옵티마이저](../../ai/llm-techniques/optimizer/01-adam.md)
 
 변수들이 독립이면 공분산 항이 사라지고 분산이 그대로 더해집니다. 예 3.3.11은 이 결과를 이항 분포에 적용합니다.
 $Y = X_1 + \cdots + X_n$ 이고 각 $X_i$ 의 분산이 $\theta(1 - \theta)$ 이므로 $\mathrm{Var}(Y) = n\theta(1-\theta)$ 입니다.
@@ -393,6 +515,55 @@ $$
 \mathrm{Var}(X) = \underbrace{\mathrm{Var}\big(E(X \mid Y)\big)}_{\text{조건부 평균의 흔들림}} + \underbrace{E\big(\mathrm{Var}(X \mid Y)\big)}_{\text{남은 흔들림의 평균}}
 $$
 
+??? note "수식 배경과 전개: 전체 기댓값 정리와 전체 분산 법칙 증명"
+
+    **기호와 배경**
+
+    데이터를 그룹 $Y$ 로 나눈 뒤 그룹별 평균과 분산을 계산하면, 전체 변동을 "그룹 간 차이"와 "그룹 내부 흔들림"으로 깔끔하게 분해할 수 있습니다.
+
+    - $E(X \mid Y)$: $Y$ 의 값이 정해질 때마다 바뀌는 $X$ 의 조건부 평균이며, $Y$ 에 따라 값이 달라지는 확률 변수입니다.
+    - $\mathrm{Var}(X \mid Y) = E((X - E(X \mid Y))^2 \mid Y)$: $Y$ 를 고정한 상태에서 $X$ 가 조건부 평균 주위로 얼마나 퍼져 있는지 잰 조건부 분산입니다.
+
+    **단계별 전개**
+
+    먼저 **전체 기댓값 정리** $E(E(X \mid Y)) = E(X)$ 를 이산형에서 확인해 봅시다. $g(y) = E(X \mid Y = y)$ 라 두면 기댓값 정의와 조건부 확률 정의에 의해 다음이 성립합니다.
+
+    $$
+    E\big(E(X \mid Y)\big) = \sum_y E(X \mid Y = y)\, P(Y = y) = \sum_y \left(\sum_x x\,\frac{P(X=x, Y=y)}{P(Y=y)}\right) P(Y = y)
+    $$
+
+    분모와 분자의 $P(Y = y)$ 가 약분되고 합의 순서를 바꾸면 $X$ 의 주변 확률 합이 되어 $E(X)$ 가 나옵니다.
+
+    $$
+    E\big(E(X \mid Y)\big) = \sum_x x \sum_y P(X=x, Y=y) = \sum_x x\, P(X=x) = E(X)
+    $$
+
+    이제 **전체 분산 법칙**을 증명합시다. 편의를 위해 $M = E(X \mid Y)$ 와 $\mu = E(X)$ 로 둡니다. 전체 편차 $X - \mu$ 사이에 $M$ 을 한 번 빼고 한 번 더해 두 부분으로 쪼갭니다.
+
+    $$
+    X - \mu = (X - M) + (M - \mu)
+    $$
+
+    양변을 제곱하고 기댓값을 취합니다.
+
+    $$
+    \mathrm{Var}(X) = E\big[(X - \mu)^2\big] = E\big[(X - M)^2\big] + E\big[(M - \mu)^2\big] + 2 E\big[(X - M)(M - \mu)\big]
+    $$
+
+    첫째 항은 전체 기댓값 정리를 $\mathrm{Var}(X \mid Y) = E((X-M)^2 \mid Y)$ 에 적용하면 $E(\mathrm{Var}(X \mid Y))$ 가 됩니다. 둘째 항은 $E(M) = E(E(X \mid Y)) = \mu$ 이므로 정의상 $\mathrm{Var}(M) = \mathrm{Var}(E(X \mid Y))$ 입니다.
+
+    마지막 교차항 $E[(X - M)(M - \mu)]$ 은 전체 기댓값 정리로 먼저 $Y$ 에 조건을 걸어 계산해 봅시다. $M - \mu$ 는 $Y$ 만 알면 결정되는 값이므로 조건부 기댓값 밖으로 빠져나옵니다(알려진 인자 빼내기).
+
+    $$
+    E\big[(X - M)(M - \mu) \mid Y\big] = (M - \mu)\, E(X - M \mid Y) = (M - \mu)\,\big(E(X \mid Y) - M\big) = (M - \mu) \cdot 0 = 0
+    $$
+
+    조건부 기댓값이 $0$ 이므로 전체 기댓값 $E[(X-M)(M-\mu)] = E(0) = 0$ 이 되어 교차항이 완전히 사라집니다.
+
+    한 줄 직관: **전체 분산은 조건부 평균 자체가 $Y$ 에 따라 출렁이는 크기(설명된 분산)와 $Y$ 를 알고 난 뒤에도 남는 잡음 분산의 평균(설명되지 않은 분산)의 합입니다.**
+
+    - **관련 기초 문서**: [통계적 추론](06-statistical-inference.md), [베이즈 추론](08-bayesian-inference.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+
 예 3.5.9에서 직접 확인합니다. $f_Y(y) = 4y^3$ 이므로 $\mathrm{Var}(2Y/3) = 8/675$ 이고 $E(Y^2/18) = 1/27$ 입니다.
 두 값의 합은 $8/675 + 25/675 = 11/225$ 이고, 결합 밀도로 직접 구한 $\mathrm{Var}(X)$ 와 같습니다.
 
@@ -518,6 +689,50 @@ KL 발산의 비음성은 젠센 부등식을 오목 함수 $\log$ 에 적용해
 $$
 -D_{\mathrm{KL}}(p \parallel q) = E_p\Big(\log \frac{q(X)}{p(X)}\Big) \le \log E_p\Big(\frac{q(X)}{p(X)}\Big) = \log \sum_x q(x) = 0
 $$
+
+??? note "수식 배경과 전개: 젠센 부등식 증명과 KL 발산의 비음성($D_{\mathrm{KL}} \ge 0$)"
+
+    **기호와 배경**
+
+    머신러닝의 손실 함수와 변분 추론에서 가장 자주 쓰이는 부등식이 젠센 부등식이며, 이를 로그 함수에 적용하면 두 확률 분포 사이의 거리를 재는 KL 발산이 항상 $0$ 이상임을 증명할 수 있습니다.
+
+    - $D_{\mathrm{KL}}(p \parallel q)$ (쿨백-라이블러 발산): 참 분포 $p$ 를 근사 분포 $q$ 로 대신 표현할 때 생기는 정보 손실량입니다. 가운데 두 줄 기호 $\parallel$ 은 비대칭 비교를 뜻합니다.
+    - $E_p(\cdot)$: 확률 변수 $X$ 가 분포 $p$ 를 따른다고 보고 계산한 기댓값, 즉 $\sum_x p(x)(\cdot)$ 입니다.
+    - 볼록(convex) / 오목(concave) 함수: $x^2$ 처럼 아래로 볼록해 임의의 점에서의 접선보다 항상 위에 있는 함수가 볼록 함수이고, $\log x$ 처럼 위로 볼록해 접선보다 항상 아래에 있는 함수가 오목 함수입니다.
+
+    **단계별 전개**
+
+    먼저 **젠센 부등식**을 증명합시다. $f$ 가 볼록 함수라면, 평균점 $\mu = E(X)$ 에서 $f$ 의 그래프에 그은 접선 $g(x) = a(x - \mu) + f(\mu)$ 는 모든 $x$ 에서 항상 곡선보다 아래에 있습니다.
+
+    $$
+    f(x) \ge g(x) = a(x - \mu) + f(\mu) \quad (\text{모든 } x)
+    $$
+
+    양변에 $x = X$ 를 대입하고 기댓값의 단조성과 선형성을 적용합니다. 이때 $a, \mu, f(\mu)$ 는 모두 상수입니다.
+
+    $$
+    E\big(f(X)\big) \ge E\big(a(X - \mu) + f(\mu)\big) = a\big(E(X) - \mu\big) + f(\mu) = a(\mu - \mu) + f(\mu) = f\big(E(X)\big)
+    $$
+
+    만약 $f$ 가 오목 함수(예: $f(x) = \log x$)라면 $-f$ 가 볼록 함수이므로 부등호 방향이 반대로 뒤집혀 $E(\log Y) \le \log E(Y)$ 가 됩니다.
+
+    이제 KL 발산의 정의 $D_{\mathrm{KL}}(p \parallel q) = \sum_x p(x) \log \frac{p(x)}{q(x)}$ 앞에 마이너스를 붙여 $\log \frac{p}{q} = -\log \frac{q}{p}$ 로 뒤집습니다.
+
+    $$
+    -D_{\mathrm{KL}}(p \parallel q) = \sum_x p(x) \log \frac{q(x)}{p(x)} = E_p\left(\log \frac{q(X)}{p(X)}\right)
+    $$
+
+    확률 변수 $Y = \frac{q(X)}{p(X)}$ 에 오목 함수 젠센 부등식 $E_p(\log Y) \le \log E_p(Y)$ 를 적용하고, $E_p\left(\frac{q(X)}{p(X)}\right)$ 를 시그마로 풀어 씁니다.
+
+    $$
+    -D_{\mathrm{KL}}(p \parallel q) \le \log E_p\left(\frac{q(X)}{p(X)}\right) = \log \left(\sum_x p(x) \frac{q(x)}{p(x)}\right) = \log \left(\sum_x q(x)\right)
+    $$
+
+    $q$ 도 확률 분포이므로 모든 $x$ 에 대한 합 $\sum_x q(x) = 1$ 이며, $\log 1 = 0$ 입니다. 따라서 $-D_{\mathrm{KL}}(p \parallel q) \le 0$, 즉 양변에 $-1$ 을 곱하면 $D_{\mathrm{KL}}(p \parallel q) \ge 0$ 이 증명됩니다.
+
+    한 줄 직관: **로그 함수의 휘어진 모양 때문에 확률비 $q/p$ 의 로그 평균은 언제나 평균 $1$ 의 로그인 $0$ 보다 작거나 같아지며, 부호를 뒤집은 KL 발산은 절대 음수가 될 수 없습니다.**
+
+    - **관련 기초 문서**: [정보 이론 개요](../information-theory/index.md), [볼록 최적화 개요](../convex-optimization/index.md), [RLHF와 선호 학습](../../ai/rl/14-preference-rlhf.md)
 
 ## 정리
 

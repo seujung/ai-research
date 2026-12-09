@@ -63,6 +63,44 @@ f(y) \ge f(x) - \frac{1}{2m} \lVert \nabla f(x) \rVert_2^2
 f(x) - p^\star \le \frac{1}{2m} \lVert \nabla f(x) \rVert_2^2
 $$
 
+??? note "수식 배경과 전개: 강볼록성으로부터 준최적성 부등식 $f(x) - p^\star \le \frac{1}{2m}\|\nabla f(x)\|_2^2$ 유도"
+
+    **기호와 배경**
+
+    최적점 $x^\star$ 와 최솟값 $p^\star = f(x^\star)$ 를 아직 모르는 상태에서, 현재 위치 $x$ 의 기울기(그래디언트) $\nabla f(x)$ 크기 $\|\nabla f(x)\|_2$ 만 보고 "정답과 얼마나 가까운지($f(x) - p^\star$)"를 가늠하고 싶습니다. 여기서 $mI \preceq \nabla^2 f(x)$ 는 헤시안 행렬 $\nabla^2 f(x)$ 의 곡률이 어느 방향으로 가든 최소한 $m > 0$ 이상이라는 뜻입니다($I$ 는 단위 행렬, $\preceq$ 는 행렬 간 크기 비교 기호). 즉, 함수가 최소한 기울기 계수 $m$ 인 이차 포물선만큼은 오목하게 휘어 있다는 보장입니다.
+
+    **단계별 전개**
+
+    1. 2차 테일러 정리에 따르면, $x$ 와 $y$ 사이 어딘가의 한 점 $z$ 에서 곡률 행렬을 잡을 때 다음이 정확히 성립합니다.
+
+    $$
+    f(y) = f(x) + \nabla f(x)^\top (y - x) + \frac{1}{2} (y - x)^\top \nabla^2 f(z) (y - x)
+    $$
+
+    2. 강볼록성 조건 $\nabla^2 f(z) \succeq mI$ 는 임의의 벡터 $v = y - x$ 에 대해 $v^\top \nabla^2 f(z) v \ge v^\top (mI) v = m \|v\|_2^2$ 임을 뜻합니다. 이를 대입하면 모든 $y$ 에 대해 아래로 받쳐주는 이차 포물선 하한 $q(y)$ 를 얻습니다.
+
+    $$
+    f(y) \ge q(y) = f(x) + \nabla f(x)^\top (y - x) + \frac{m}{2} \|y - x\|_2^2
+    $$
+
+    3. 이 포물선 $q(y)$ 가 가장 낮아지는 점 $y^\star$ 를 찾기 위해 $y$ 에 대해 미분하고 $0$ 으로 둡니다.
+
+    $$
+    \nabla_y q(y) = \nabla f(x) + m(y - x) = 0 \quad \Longrightarrow \quad y^\star = x - \frac{1}{m}\nabla f(x)
+    $$
+
+    4. 최솟값 $q(y^\star)$ 를 계산하기 위해 $y^\star - x = -\frac{1}{m}\nabla f(x)$ 를 $q(y)$ 에 대입합니다.
+
+    $$
+    q(y^\star) = f(x) + \nabla f(x)^\top \left(-\frac{1}{m}\nabla f(x)\right) + \frac{m}{2}\left\|-\frac{1}{m}\nabla f(x)\right\|_2^2 = f(x) - \frac{1}{m}\|\nabla f(x)\|_2^2 + \frac{1}{2m}\|\nabla f(x)\|_2^2 = f(x) - \frac{1}{2m}\|\nabla f(x)\|_2^2
+    $$
+
+    5. 모든 $y$ 에 대해 $f(y) \ge q(y) \ge q(y^\star)$ 이므로, $y$ 자리에 실제 최적점 $x^\star$ (즉 $f(x^\star) = p^\star$)를 넣은 뒤 $p^\star$ 와 $-\frac{1}{2m}\|\nabla f(x)\|_2^2$ 을 서로 이항하면 $f(x) - p^\star \le \frac{1}{2m}\|\nabla f(x)\|_2^2$ 이 완성됩니다.
+
+    함수가 최소한 $m$ 만큼 휘어 있기 때문에, 현재 위치의 경사 $\|\nabla f(x)\|_2$ 가 작다면 바닥 $p^\star$ 까지 더 이상 깊게 내려갈 여유가 없다는 뜻입니다.
+
+    - **관련 기초 문서**: [행렬 미적분](../matrix-calculus/index.md), [3. 볼록 함수](03-convex-functions.md), [선형대수학](../linear-algebra/index.md)
+
 이 부등식은 실용적인 정지 조건을 줍니다. $\lVert \nabla f(x) \rVert_2 \le \sqrt{2m\epsilon}$ 이면 $f(x) - p^\star \le \epsilon$ 입니다.
 같은 방법으로 $\lVert x - x^\star \rVert_2 \le (2/m) \lVert \nabla f(x) \rVert_2$ 도 얻습니다.
 상한 $M$ 을 쓰면 반대 방향의 부등식 $f(x) - p^\star \ge \lVert \nabla f(x) \rVert_2^2 / (2M)$ 이 나옵니다.
@@ -155,6 +193,44 @@ $$
 마지막 근사는 $\kappa = M/m$ 이 클 때 $\log(1/c) = -\log(1 - m/M) \approx m/M$ 인 데서 나옵니다.
 **반복 횟수는 조건수에 비례합니다.**
 
+??? note "수식 배경과 전개: 경사 하강법의 선형 수렴 비율 $1 - m/M$ 과 반복 횟수 유도"
+
+    **기호와 배경**
+
+    경사 하강법 한 스텝 $x^+ = x - t \nabla f(x)$ 를 밟을 때 오차 $f(x) - p^\star$ 가 매번 몇 퍼센트씩 줄어드는지 계산합니다. 여기서 $M$ 은 헤시안의 곡률 상한($\nabla^2 f \preceq MI$, 함수가 아무리 가파르게 휘어도 $M$ 을 넘지 않음), $m$ 은 곡률 하한, $\kappa = M/m \ge 1$ 은 골짜기의 찌그러진 정도를 재는 **조건수(condition number)**, $\epsilon$ 은 목표 허용 오차입니다.
+
+    **단계별 전개**
+
+    1. $\nabla^2 f \preceq MI$ 조건을 2차 테일러 전개에 적용하면(위와 반대 방향), $y = x - t\nabla f(x)$ 에 대해 $y - x = -t\nabla f(x)$ 이므로 이차 상한 식을 얻습니다.
+
+    $$
+    f(x - t\nabla f(x)) \le f(x) - t\|\nabla f(x)\|_2^2 + \frac{M t^2}{2}\|\nabla f(x)\|_2^2
+    $$
+
+    2. 오른쪽의 $t$ 에 관한 이차식을 미분해 $0$ 이 되는 최적 보폭을 구하면 $\frac{d}{dt}\left(-t + \frac{M}{2}t^2\right) = -1 + Mt = 0 \implies t = \frac{1}{M}$ 입니다. 이를 대입하면 $f(x^+)$ 의 감소 상한을 얻습니다($-1/M + 1/(2M) = -1/(2M)$).
+
+    $$
+    f(x^+) \le f(x - \tfrac{1}{M}\nabla f(x)) \le f(x) - \frac{1}{2M}\|\nabla f(x)\|_2^2
+    $$
+
+    3. 양변에서 $p^\star$ 를 빼고, 1절에서 유도한 부등식 $\|\nabla f(x)\|_2^2 \ge 2m(f(x) - p^\star)$ 를 대입합니다(앞에 마이너스가 붙어 부등호 방향이 유지됩니다).
+
+    $$
+    f(x^+) - p^\star \le (f(x) - p^\star) - \frac{1}{2M} \cdot 2m(f(x) - p^\star) = \left(1 - \frac{m}{M}\right)(f(x) - p^\star)
+    $$
+
+    4. 매 반복마다 오차에 $c = 1 - m/M < 1$ 이 곱해지므로 $k$ 번 반복 뒤에는 $f(x^{(k)}) - p^\star \le c^k (f(x^{(0)}) - p^\star)$ 가 됩니다. 이 값이 $\epsilon$ 이하가 되려면 $c^k \le \frac{\epsilon}{f(x^{(0)}) - p^\star}$ 이어야 하고, 양변에 자연로그를 취합니다($\log c < 0$ 이므로 나눌 때 부등호 방향이 뒤집힙니다).
+
+    $$
+    k \log c \le \log\frac{\epsilon}{f(x^{(0)}) - p^\star} \quad \Longrightarrow \quad k \ge \frac{\log\big((f(x^{(0)}) - p^\star)/\epsilon\big)}{\log(1/c)}
+    $$
+
+    5. 마지막으로 테일러 근사 $\log(1 - u) = -u - \frac{u^2}{2} - \cdots$ 에서 $u = m/M$ 이 작을 때 $\log(1/c) = -\log(1 - m/M) \approx m/M$ 이므로, 분모에 $m/M$ 을 넣으면 반복 횟수가 조건수 $\kappa = M/m$ 에 정비례함을 알 수 있습니다.
+
+    골짜기가 한쪽으로 길게 찌그러져 $M/m$ 이 커질수록, 한 번에 내디딜 수 있는 안전한 보폭($1/M$)이 좁아져 제자리걸음이 늘어난다는 뜻입니다.
+
+    - **관련 기초 문서**: [신경망 기초 9장. 최적화 알고리즘](../../ai/d2l/09-optimization.md), [수치해석](../numerical-analysis/index.md), [행렬 미적분](../matrix-calculus/index.md)
+
 ### backtracking line search일 때
 
 backtracking line search는 $t \ge \min\{1, \beta/M\}$ 인 보폭을 고릅니다. 같은 논리로 다음 비율을 얻습니다.
@@ -174,6 +250,44 @@ $$
 x^{(k)} = \left(\frac{\gamma - 1}{\gamma + 1}\right)^k \left(\gamma,\; (-1)^k\right), \qquad
 f(x^{(k)}) = \left(\frac{\gamma - 1}{\gamma + 1}\right)^{2k} f(x^{(0)})
 $$
+
+??? note "수식 배경과 전개: 2차원 이차 함수에서의 정확한 선 탐색 지그재그 궤적 유도"
+
+    **기호와 배경**
+
+    함수 $f(x_1, x_2) = \frac{1}{2}(x_1^2 + \gamma x_2^2)$ 은 $x_1$ 방향 곡률이 $1$, $x_2$ 방향 곡률이 $\gamma \ge 1$ 인 타원형 그릇입니다. 출발점 $x^{(0)} = (\gamma, 1)$ 에서 기울기 반대 방향 $-\nabla f(x)$ 로 움직이되 매번 그 직선 위에서 함숫값을 최소로 만드는 보폭 $t$ 를 고르면, 왜 점이 원점으로 곧장 가지 않고 위아래로 진동하며($(-1)^k$) 수렴하는지 직접 계산해 봅니다.
+
+    **단계별 전개**
+
+    1. $f(x)$ 를 각 성분으로 편미분하면 그래디언트는 $\nabla f(x) = (x_1,\; \gamma x_2)^\top$ 입니다. 따라서 보폭 $t$ 만큼 이동한 다음 점의 좌표는 다음과 같습니다.
+
+    $$
+    x^+ = x - t\nabla f(x) = \big((1 - t)x_1,\; (1 - \gamma t)x_2\big)
+    $$
+
+    2. 정확한 선 탐색은 $g(t) = f(x^+) = \frac{1}{2}(1 - t)^2 x_1^2 + \frac{\gamma}{2}(1 - \gamma t)^2 x_2^2$ 를 최소화하는 $t$ 를 찾습니다. $t$ 로 미분해 $0$ 으로 둡니다.
+
+    $$
+    g'(t) = -(1 - t)x_1^2 - \gamma^2 (1 - \gamma t)x_2^2 = 0 \quad \Longrightarrow \quad t = \frac{x_1^2 + \gamma^2 x_2^2}{x_1^2 + \gamma^3 x_2^2}
+    $$
+
+    3. 출발점 $x^{(0)} = (\gamma, 1)$ 을 대입하면 $x_1^2 = \gamma^2$, $x_2^2 = 1$ 이므로 최적 보폭은 항상 단순한 분수가 됩니다.
+
+    $$
+    t^{(0)} = \frac{\gamma^2 + \gamma^2}{\gamma^2 + \gamma^3} = \frac{2\gamma^2}{\gamma^2(1 + \gamma)} = \frac{2}{\gamma + 1}
+    $$
+
+    4. 이 보폭 $t^{(0)} = \frac{2}{\gamma + 1}$ 을 $x^+$ 공식에 대입해 두 축의 축소 배율을 계산합니다.
+
+    $$
+    1 - t^{(0)} = 1 - \frac{2}{\gamma + 1} = \frac{\gamma - 1}{\gamma + 1}, \qquad 1 - \gamma t^{(0)} = 1 - \frac{2\gamma}{\gamma + 1} = \frac{1 - \gamma}{\gamma + 1} = -\frac{\gamma - 1}{\gamma + 1}
+    $$
+
+    5. 따라서 $x^{(1)} = \frac{\gamma - 1}{\gamma + 1}(\gamma, -1)$ 가 되며, 여전히 $|x_1| = \gamma |x_2|$ 비율이 유지되므로 다음 단계의 보폭도 똑같이 $t^{(k)} = \frac{2}{\gamma + 1}$ 가 됩니다. $k$ 번 반복하면 크기는 $\left(\frac{\gamma - 1}{\gamma + 1}\right)^k$ 배 줄고 두 번째 좌표의 부호만 $(-1)^k$ 로 계속 뒤집힙니다. 함숫값 $f(x^{(k)})$ 는 좌표의 제곱에 비례하므로 감소 비율도 제곱인 $\left(\frac{\gamma - 1}{\gamma + 1}\right)^{2k}$ 가 됩니다.
+
+    가장 가파른 경사 방향($-\nabla f$)이 타원 중심을 향하지 않고 골짜기 벽을 가로질러 비스듬히 빗나가기 때문에, 매 단계 직각으로 꺾이는 지그재그 행보가 나타납니다.
+
+    - **관련 기초 문서**: [선형대수학](../linear-algebra/index.md), [신경망 기초 9장. 최적화 알고리즘](../../ai/d2l/09-optimization.md)
 
 $m = 1$, $M = \gamma$ 이므로 조건수가 $\gamma$ 입니다. 아래 그림은 $f$ 를 $10^{-8}$ 배로 줄이는 데 필요한 반복 횟수를 측정한 결과입니다.
 $\gamma = 10$ 에서 46회, $\gamma = 100$ 에서 461회, $\gamma = 1000$ 에서 4606회입니다. 조건수가 10배 커질 때 반복 횟수도 정확히 10배가 됩니다.
@@ -252,6 +366,38 @@ $$
 따라서 $\lambda(x)^2 / 2$ 는 $f(x) - p^\star$ 의 추정값입니다. 정지 조건은 $\lambda(x)^2/2 \le \epsilon$ 으로 씁니다.
 선 탐색에 필요한 방향 미분도 $\nabla f(x)^\top \Delta x_{\text{nt}} = -\lambda(x)^2$ 로 바로 구할 수 있습니다.
 
+??? note "수식 배경과 전개: 뉴턴 단계 $\Delta x_{\text{nt}}$ 와 Newton decrement $\lambda(x)$ 의 2차 근사 유도"
+
+    **기호와 배경**
+
+    경사 하강법이 현재 위치에서 직선(1차 근사)만 보고 걷는다면, **뉴턴법**은 현재 위치 $x$ 에서 함수를 이차 다항식 그릇 $\hat{f}(x + v)$ 로 본뜬 뒤 그 그릇의 바닥까지 단숨에 점프합니다. 여기서 $\nabla^2 f(x)$ 는 헤시안(곡률) 행렬, $\nabla^2 f(x)^{-1}$ 은 그 역행렬, $\Delta x_{\text{nt}}$ 는 뉴턴 점프 벡터, $\lambda(x)$ 는 **Newton decrement**(헤시안으로 잰 기울기 크기)입니다. 이 두 식이 2차 근사의 최소점 및 감소량과 어떻게 정확히 맞물리는지 확인합니다.
+
+    **단계별 전개**
+
+    1. $x$ 주변의 2차 테일러 근사 함수 $\hat{f}(x + v) = f(x) + \nabla f(x)^\top v + \frac{1}{2} v^\top \nabla^2 f(x) v$ 를 이동 벡터 $v$ 에 대해 미분하고 $0$ 으로 둡니다($\nabla^2 f(x)$ 가 대칭이므로 $\nabla_v (\frac{1}{2} v^\top H v) = H v$ 입니다).
+
+    $$
+    \nabla_v \hat{f}(x + v) = \nabla f(x) + \nabla^2 f(x) v = 0 \quad \Longrightarrow \quad v^\star = -\nabla^2 f(x)^{-1} \nabla f(x) = \Delta x_{\text{nt}}
+    $$
+
+    2. 역으로 양변에 $\nabla^2 f(x)$ 를 곱하면 $\nabla f(x) = -\nabla^2 f(x) \Delta x_{\text{nt}}$ 라는 관계가 성립합니다. 이를 내적 $\nabla f(x)^\top \Delta x_{\text{nt}}$ 에 대입하면 Newton decrement의 두 가지 표현이 같음이 보입니다.
+
+    $$
+    \nabla f(x)^\top \Delta x_{\text{nt}} = -\nabla f(x)^\top \nabla^2 f(x)^{-1} \nabla f(x) = -\Delta x_{\text{nt}}^\top \nabla^2 f(x) \Delta x_{\text{nt}} = -\lambda(x)^2
+    $$
+
+    3. 이제 최적 점프 $v^\star = \Delta x_{\text{nt}}$ 를 2차 근사식 $\hat{f}(x + v)$ 에 대입해 그릇 바닥에서 함숫값이 얼마나 내려가는지 계산합니다.
+
+    $$
+    \inf_v \hat{f}(x + v) = f(x) + \nabla f(x)^\top \Delta x_{\text{nt}} + \frac{1}{2} \Delta x_{\text{nt}}^\top \nabla^2 f(x) \Delta x_{\text{nt}} = f(x) - \lambda(x)^2 + \frac{1}{2}\lambda(x)^2 = f(x) - \frac{1}{2}\lambda(x)^2
+    $$
+
+    4. 이항하면 $f(x) - \inf_v \hat{f}(x + v) = \frac{1}{2}\lambda(x)^2$ 가 되어, $\lambda(x)^2 / 2$ 가 곧 "현재 그릇을 기준으로 바닥까지 남은 높이 추정값"임이 드러납니다.
+
+    뉴턴법은 현재 곡률에 맞춰 좌표를 알아서 펴준 뒤 바닥까지 점프하므로, $\lambda(x)^2 / 2$ 만 보면 지금 멈춰도 될지 바로 알 수 있습니다.
+
+    - **관련 기초 문서**: [행렬 미적분](../matrix-calculus/index.md), [선형대수학](../linear-algebra/index.md), [수치해석](../numerical-analysis/index.md)
+
 ### 아핀 불변성
 
 정칙 행렬 $T$ 로 변수를 $x = Ty$ 로 바꾸고 $\bar{f}(y) = f(Ty)$ 를 정의합니다. 연쇄 법칙으로 다음을 얻습니다.
@@ -265,6 +411,38 @@ $$
 $y$ 공간의 뉴턴 단계는 $x$ 공간의 뉴턴 단계를 그대로 옮긴 결과입니다. Newton decrement도 같습니다.
 **뉴턴법은 좌표를 어떻게 잡든 같은 반복점을 만듭니다.** 따라서 조건수의 영향을 받지 않습니다.
 경사 하강법은 그렇지 않습니다. $\Delta y_{\text{gd}} = -T^\top \nabla f(x)$ 이므로 좌표 변환이 방향을 바꿉니다.
+
+??? note "수식 배경과 전개: 뉴턴법의 아핀 불변성과 경사 하강법의 좌표 의존성 비교"
+
+    **기호와 배경**
+
+    변수의 단위나 축의 스케일을 바꾸는 선형 좌표 변환 $x = Ty$ 를 생각합니다. 여기서 $T$ 는 역행렬 $T^{-1}$ 이 존재하는 정칙 행렬(가역 행렬)이고, $T^\top$ 은 전치 행렬, $\bar{f}(y) = f(Ty)$ 는 새 좌표계 $y$ 에서 본 함수입니다. 왜 경사 하강법은 축의 단위만 바꿔도 이동 경로가 망가지는 반면 뉴턴법은 완전히 똑같은 궤적을 밟는지(아핀 불변성) 행렬 역연산으로 증명합니다.
+
+    **단계별 전개**
+
+    1. 다변수 연쇄 법칙(chain rule)에 의해 $\bar{f}(y) = f(Ty)$ 의 1차 미분(그래디언트)과 2차 미분(헤시안)은 다음과 같이 변환됩니다.
+
+    $$
+    \nabla \bar{f}(y) = T^\top \nabla f(x), \qquad \nabla^2 \bar{f}(y) = T^\top \nabla^2 f(x) T
+    $$
+
+    2. 새 좌표 $y$ 에서 뉴턴 단계 $\Delta y_{\text{nt}} = -\nabla^2 \bar{f}(y)^{-1} \nabla \bar{f}(y)$ 를 계산합니다. 세 행렬 곱의 역행렬 공식 $(ABC)^{-1} = C^{-1} B^{-1} A^{-1}$ 을 적용합니다(순서가 거꾸로 뒤집힙니다).
+
+    $$
+    \big(T^\top \nabla^2 f(x) T\big)^{-1} = T^{-1} \nabla^2 f(x)^{-1} (T^\top)^{-1}
+    $$
+
+    3. 이를 $\nabla \bar{f}(y) = T^\top \nabla f(x)$ 와 곱하면 가운데의 $(T^\top)^{-1} T^\top$ 이 단위 행렬 $I$ 가 되어 서로 지워집니다.
+
+    $$
+    \Delta y_{\text{nt}} = -T^{-1} \nabla^2 f(x)^{-1} (T^\top)^{-1} T^\top \nabla f(x) = -T^{-1} \nabla^2 f(x)^{-1} \nabla f(x) = T^{-1} \Delta x_{\text{nt}}
+    $$
+
+    4. 따라서 새 좌표에서 갱신한 점 $y^+ = y + t \Delta y_{\text{nt}}$ 를 원래 좌표로 되돌리면 $T y^+ = T y + t T(T^{-1}\Delta x_{\text{nt}}) = x + t \Delta x_{\text{nt}} = x^+$ 가 되어 정확히 같은 위치에 떨어집니다. 반면 경사 하강법은 $T \Delta y_{\text{gd}} = -T T^\top \nabla f(x)$ 이므로 $T T^\top$ 만큼 방향이 찌그러집니다.
+
+    뉴턴법 내부의 역행렬 $\nabla^2 f^{-1}$ 이 좌표 변환 행렬 $T$ 를 자동으로 상쇄해 주기 때문에, 단위를 미터에서 킬로미터로 바꾸어도 똑같은 점을 찍습니다.
+
+    - **관련 기초 문서**: [선형대수학](../linear-algebra/index.md), [행렬 미적분](../matrix-calculus/index.md)
 
 ### 알고리즘
 
@@ -313,6 +491,36 @@ f(x^{(l)}) - p^\star \le \frac{2m^3}{L^2} \left(\frac{1}{2}\right)^{2^{l - k + 1
 $$
 
 지수에 지수가 붙어 있습니다. **맞는 자릿수가 반복마다 대략 두 배**가 됩니다.
+
+??? note "수식 배경과 전개: 감쇠 뉴턴 단계의 상한과 이차 수렴의 자릿수 두 배 의미"
+
+    **기호와 배경**
+
+    뉴턴법이 최적점 근처에 들어가기 전(감쇠 단계)에는 왜 매번 최소 $\gamma$ 이상씩 확실히 내려가는지, 그리고 일단 근처에 들어간 뒤(이차 수렴 단계)에는 왜 오차 상한에 이중 지수 $2^{l-k+1}$ 이 붙어 "자릿수 두 배" 속도가 나오는지 살펴봅니다. 여기서 $m, M$ 은 각각 곡률 하한과 상한, $\alpha \in (0, 0.5)$ 와 $\beta \in (0, 1)$ 은 backtracking line search의 보수성 상수입니다.
+
+    **단계별 전개**
+
+    1. 감쇠 단계의 상한 유도를 위해 먼저 강볼록성 $\lambda(x)^2 = \Delta x_{\text{nt}}^\top \nabla^2 f(x) \Delta x_{\text{nt}} \ge m \|\Delta x_{\text{nt}}\|_2^2$ 에서 $\|\Delta x_{\text{nt}}\|_2^2 \le \frac{\lambda(x)^2}{m}$ 을 얻습니다.
+
+    2. 이제 $\nabla^2 f \preceq MI$ 로 얻은 2차 테일러 상한에 이동 벡터 $t \Delta x_{\text{nt}}$ 와 앞서 구한 $\nabla f(x)^\top \Delta x_{\text{nt}} = -\lambda(x)^2$ 을 차례로 대입합니다.
+
+    $$
+    f(x + t\Delta x_{\text{nt}}) \le f(x) + t\nabla f(x)^\top \Delta x_{\text{nt}} + \frac{M t^2}{2}\|\Delta x_{\text{nt}}\|_2^2 \le f(x) - t\lambda(x)^2 + \frac{M}{2m} t^2 \lambda(x)^2
+    $$
+
+    3. 보폭 후보 $\hat{t} = \frac{m}{M}$ 을 대입하면 우변은 $f(x) - \hat{t}\lambda(x)^2 + \frac{1}{2}\hat{t}\lambda(x)^2 = f(x) - \frac{1}{2}\hat{t}\lambda(x)^2$ 가 됩니다. $\alpha < 0.5$ 이므로 $-\frac{1}{2}\hat{t}\lambda(x)^2 \le -\alpha \hat{t}\lambda(x)^2$ 가 성립해 backtracking 종료 조건을 통과합니다. 따라서 선택되는 보폭 $t$ 는 최소 $\beta \hat{t} = \beta m / M$ 이상이고, 감소량은 $\alpha t \lambda(x)^2 \ge \alpha\beta \frac{m}{M} \lambda(x)^2$ 가 됩니다.
+
+    4. 마지막으로 이차 수렴 상한 $f(x^{(l)}) - p^\star \le \frac{2m^3}{L^2} \left(\frac{1}{2}\right)^{2^{l - k + 1}}$ 에서 상용로그($\log_{10}$)를 취하면 유효숫자 자릿수가 보입니다.
+
+    $$
+    -\log_{10}\big(f(x^{(l)}) - p^\star\big) \ge \text{상수} + 2^{l - k + 1} \log_{10} 2 \approx \text{상수} + 0.301 \times 2^{l - k + 1}
+    $$
+
+    5. 반복 횟수 $l$ 이 $1$ 증가할 때마다 $2^{l-k+1}$ 에 $2$ 가 곱해지므로, 소수점 아래 맞는 자릿수가 $3$ 자리 $\to 6$ 자리 $\to 12$ 자리처럼 매 반복 대략 두 배씩 불어납니다.
+
+    멀리 있을 때는 안전한 보폭 축소 덕분에 일정량씩 착실히 내려오고, 목표 근처에 들어서면 오차가 스스로 제곱으로 쪼그라드는 이중 구조 덕분에 전체 반복이 순식간에 끝납니다.
+
+    - **관련 기초 문서**: [수치해석](../numerical-analysis/index.md), [3. 볼록 함수](03-convex-functions.md)
 
 ### 전체 반복 횟수
 

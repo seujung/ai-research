@@ -71,6 +71,39 @@ $$
 \mathrm{MSE}(c\,s^2) = \sigma^4 \left[(c - 1)^2 + \frac{2c^2}{n-1}\right]
 $$
 
+??? note "수식 배경과 전개: 표본 분산의 축소 계수 $c^*$ 와 최소 MSE 유도하기"
+
+    - **기호와 배경**: $s^2 = \frac{1}{n-1}\sum_{i=1}^n (x_i - \bar x)^2$ 은 표본 분산이고, $\sigma^2$ 은 우리가 추정하려는 진짜 모분산입니다. $\chi^2(n-1)$ 은 자유도가 $n-1$ 인 카이제곱 분포를 뜻하며, 이 분포의 평균은 $n-1$, 분산은 $2(n-1)$ 입니다. 불편 추정량 $s^2$ ($c=1$) 대신 $c$ 를 살짝 줄여서 $c\,s^2$ 을 쓰면 왜 전체 오차(MSE)가 더 작아지는지 계산합니다.
+    - **단계별 전개**:
+
+    1. 정규 표본에서 $W = \frac{(n-1)s^2}{\sigma^2} \sim \chi^2(n-1)$ 이므로 $E[W] = n-1$, $\mathrm{Var}(W) = 2(n-1)$ 입니다. 이를 $s^2 = \frac{\sigma^2}{n-1} W$ 에 적용해 $s^2$ 의 평균과 분산을 구합니다($\mathrm{Var}(aW) = a^2\mathrm{Var}(W)$).
+
+    $$
+    E[s^2] = \frac{\sigma^2}{n-1}(n-1) = \sigma^2, \qquad
+    \mathrm{Var}(s^2) = \left(\frac{\sigma^2}{n-1}\right)^2 \cdot 2(n-1) = \frac{2\sigma^4}{n-1}
+    $$
+
+    2. 이제 추정량 $T = c\,s^2$ 의 편향과 분산을 구합니다. 기댓값은 $E[c\,s^2] = c\sigma^2$ 이므로 편향은 $c\sigma^2 - \sigma^2 = (c-1)\sigma^2$ 이고, 분산은 $\mathrm{Var}(c\,s^2) = c^2\mathrm{Var}(s^2) = \frac{2c^2\sigma^4}{n-1}$ 입니다.
+    3. 앞선 공식 $\mathrm{MSE} = \mathrm{Var} + \text{편향}^2$ 에 두 값을 대입하고 $\sigma^4$ 로 묶습니다.
+
+    $$
+    \mathrm{MSE}(c\,s^2) = \frac{2c^2\sigma^4}{n-1} + (c - 1)^2\sigma^4 = \sigma^4\left[(c - 1)^2 + \frac{2c^2}{n-1}\right]
+    $$
+
+    4. $\sigma^4 > 0$ 이므로 괄호 안 함수 $f(c) = (c-1)^2 + \frac{2c^2}{n-1}$ 을 $c$ 로 미분해 $0$ 이 되는 점을 찾습니다.
+
+    $$
+    f'(c) = 2(c - 1) + \frac{4c}{n-1} = 0
+    \implies c\left(1 + \frac{2}{n-1}\right) = 1
+    \implies c\,\frac{n+1}{n-1} = 1
+    \implies c^* = \frac{n-1}{n+1}
+    $$
+
+    5. 이차 도함수가 $f''(c) = 2 + \frac{4}{n-1} > 0$ 이므로 아래로 볼록하여 $c^*$ 가 유일한 최솟값입니다. 대입하면 최소 MSE는 $\frac{2\sigma^4}{n+1}$ 이 되어 $s^2$ 의 $\frac{2\sigma^4}{n-1}$ 보다 항상 작습니다.
+    6. **직관 한 줄**: $c=1$ 에서 출발해 $c$ 를 조금 줄이면 편향 제곱 $(c-1)^2$ 은 처음에 거의 0에 가깝게 천천히 늘어나지만 분산 항 $c^2$ 은 즉시 줄어들기 때문에, 살짝 작게 축소($\frac{n-1}{n+1}$)하는 편이 총 오차를 낮춥니다.
+
+    - **관련 기초 문서**: [기댓값](03-expectation.md), [표본 분포와 극한 정리](04-sampling-limits.md), [최적화](../../ai/d2l/09-optimization.md)
+
 $c$ 로 미분해서 0으로 두면 $c^* = (n-1)/(n+1)$ 입니다. $n = 10$, $\sigma^2 = 1$ 에서 세 추정량을 비교합니다.
 
 | 추정량 | $c$ | 편향 | MSE |
@@ -118,6 +151,35 @@ $$
 정리 8.1.2 덕분에 이 조건부 기댓값은 $\theta$ 에 의존하지 않습니다. 따라서 $T_U$ 도 추정량입니다.
 
 **정리 8.1.3 (라오-블랙웰).** $U$ 가 충분 통계량이고 $E_\theta(T^2) < \infty$ 이면 모든 $\theta$ 에서 $\mathrm{MSE}_\theta(T_U) \le \mathrm{MSE}_\theta(T)$ 입니다.
+
+??? note "수식 배경과 전개: 전체 분산 법칙으로 라오-블랙웰 정리 증명하기"
+
+    - **기호와 배경**: $U$ 는 데이터 $s$ 에서 $\theta$ 에 관한 정보를 빠짐없이 담은 충분 통계량이고, $T_U = E[T \mid U]$ 는 $U$ 의 값이 고정되었을 때 추정량 $T$ 가 낼 수 있는 모든 값들의 조건부 평균입니다. $\mathrm{Var}(T \mid U)$ 는 $U$ 가 같아도 $T$ 가 얼마나 들쭉날쭉 흔들리는지를 재는 조건부 분산입니다. 왜 $T$ 를 충분 통계량으로 평균 내기만 하면 오차가 절대 커지지 않고 대개 더 줄어드는지 확인합니다.
+    - **단계별 전개**:
+
+    1. 먼저 전체 기댓값 법칙(이중 기댓값 법칙: 조건부 평균을 다시 전체 평균하면 원래 평균과 같다)을 쓰면 $T_U$ 와 $T$ 의 기댓값이 정확히 같습니다.
+
+    $$
+    E_\theta[T_U] = E_\theta\big[E[T \mid U]\big] = E_\theta[T]
+    $$
+
+    2. 따라서 $T_U$ 와 $T$ 는 편향도 완전히 같습니다: $\big(E_\theta[T_U] - \psi(\theta)\big)^2 = \big(E_\theta[T] - \psi(\theta)\big)^2$.
+    3. 이제 전체 분산 법칙(Law of Total Variance, $\mathrm{Var}(Y) = E[\mathrm{Var}(Y \mid U)] + \mathrm{Var}(E[Y \mid U])$)을 $Y = T$ 에 적용합니다.
+
+    $$
+    \mathrm{Var}_\theta(T) = E_\theta\big[\mathrm{Var}(T \mid U)\big] + \mathrm{Var}_\theta\big(E[T \mid U]\big) = E_\theta\big[\mathrm{Var}(T \mid U)\big] + \mathrm{Var}_\theta(T_U)
+    $$
+
+    4. 분산은 제곱의 평균이므로 언제나 $\mathrm{Var}(T \mid U) \ge 0$ 이고, 그 기댓값도 $E_\theta[\mathrm{Var}(T \mid U)] \ge 0$ 입니다. 따라서 $T_U$ 의 분산은 원래 분산보다 크지 않습니다.
+
+    $$
+    \mathrm{Var}_\theta(T_U) = \mathrm{Var}_\theta(T) - E_\theta\big[\mathrm{Var}(T \mid U)\big] \le \mathrm{Var}_\theta(T)
+    $$
+
+    5. 양변에 똑같은 $\text{편향}^2$ 을 더하면 곧바로 $\mathrm{MSE}_\theta(T_U) \le \mathrm{MSE}_\theta(T)$ 가 됩니다. $U$ 가 같을 때 $T$ 가 조금이라도 흔들리면($\mathrm{Var}(T \mid U) > 0$) 오차가 엄격히 줄어듭니다.
+    6. **직관 한 줄**: 충분 통계량 $U$ 바깥에 남은 잡음 때문에 $T$ 가 쓸데없이 흔들리던 성분을 조건부 평균으로 매끈하게 지워 주면, 치우침(편향)은 그대로 둔 채 분산만 깔끔히 덜어 냅니다.
+
+    - **관련 기초 문서**: [기댓값](03-expectation.md), [우도 추론](07-likelihood-inference.md), [정책 경사법](../../ai/rl/11-policy-gradient.md)
 
 증명은 3장의 전체 기댓값 법칙과 정리 8.1.1을 씁니다. 조건부 MSE는 조건부 분산과 조건부 편향의 제곱으로 나뉩니다.
 조건부 분산을 버리면 $T_U$ 의 MSE만 남습니다.
@@ -175,6 +237,35 @@ $U$ 자리에 **점수 함수**(score function) $S(\theta \mid s) = \partial_\th
 $$
 \mathrm{Var}_\theta(T) \ge \frac{\big(\psi'(\theta)\big)^2}{I(\theta)}
 $$
+
+??? note "수식 배경과 전개: 코시-슈바르츠 부등식에서 크라메르-라오 하한 유도하기"
+
+    - **기호와 배경**: $\mathrm{Cov}_\theta(T, U) = E_\theta\big[(T - E_\theta T)(U - E_\theta U)\big]$ 는 두 확률 변수가 같은 방향으로 움직이는 정도(공분산)이고, $S(\theta \mid x) = \frac{\partial}{\partial\theta}\ln f_\theta(x)$ 는 점수 함수, $I(\theta) = \mathrm{Var}_\theta(S)$ 는 피셔 정보입니다. $\psi'(\theta) = \frac{d}{d\theta}\psi(\theta)$ 는 추정 대상 함수의 미분(기울기)입니다. 코시-슈바르츠 부등식과 불편성 $E_\theta(T) = \psi(\theta)$ 를 결합해 불편 추정량의 분산이 넘을 수 없는 바닥을 유도합니다.
+    - **단계별 전개**:
+
+    1. 임의의 두 확률 변수 $T, U$ 에 대해 코시-슈바르츠 부등식 $\mathrm{Cov}_\theta(T, U)^2 \le \mathrm{Var}_\theta(T)\,\mathrm{Var}_\theta(U)$ 이 성립합니다. 양변을 $\mathrm{Var}_\theta(U) > 0$ 으로 나누고 $U = S(\theta \mid X)$ 를 대입합니다.
+
+    $$
+    \mathrm{Var}_\theta(T) \ge \frac{\mathrm{Cov}_\theta(T, S)^2}{\mathrm{Var}_\theta(S)} = \frac{\mathrm{Cov}_\theta(T, S)^2}{I(\theta)}
+    $$
+
+    2. 7장에서 보았듯이 점수 함수의 평균은 항상 $E_\theta[S] = 0$ 입니다. 따라서 공분산은 곱의 기댓값 $\mathrm{Cov}_\theta(T, S) = E_\theta[T \cdot S] - E_\theta[T]E_\theta[S] = E_\theta[T \cdot S]$ 로 단순해집니다.
+    3. 이를 적분으로 쓰고 로그 미분 $\frac{\partial \ln f_\theta(x)}{\partial\theta} = \frac{1}{f_\theta(x)}\frac{\partial f_\theta(x)}{\partial\theta}$ 를 대입하면 $f_\theta(x)$ 가 약분됩니다.
+
+    $$
+    \mathrm{Cov}_\theta(T, S) = \int T(x) \left(\frac{1}{f_\theta(x)}\frac{\partial f_\theta(x)}{\partial\theta}\right) f_\theta(x)\, dx = \int T(x) \frac{\partial f_\theta(x)}{\partial\theta}\, dx
+    $$
+
+    4. 정칙 조건에 의해 미분 $\frac{\partial}{\partial\theta}$ 를 적분 바깥으로 꺼내면 기댓값의 미분이 됩니다. 여기에 $T$ 가 불편 추정량이라는 조건 $E_\theta[T] = \psi(\theta)$ 를 넣습니다.
+
+    $$
+    \mathrm{Cov}_\theta(T, S) = \frac{\partial}{\partial\theta} \int T(x) f_\theta(x)\, dx = \frac{\partial}{\partial\theta} E_\theta[T] = \psi'(\theta)
+    $$
+
+    5. 이 결과를 1단계 식에 넣으면 크라메르-라오 하한 $\mathrm{Var}_\theta(T) \ge \frac{(\psi'(\theta))^2}{I(\theta)}$ 을 얻습니다. 등호는 코시-슈바르츠 부등식의 등호 조건, 즉 $T - \psi(\theta)$ 가 $S(\theta \mid X)$ 의 상수배일 때만 성립합니다.
+    6. **직관 한 줄**: $\theta$ 를 살짝 바꿀 때 추정량의 평균이 $\psi'(\theta)$ 만큼 반응해야 하므로 추정량 $T$ 와 데이터의 기울기 $S$ 사이의 상관성은 반드시 0 이상이어야 하고, 그 최소한의 연결 강도가 $T$ 의 분산을 $I(\theta)$ 에 반비례하는 바닥 위로 밀어 올립니다.
+
+    - **관련 기초 문서**: [선형대수 개론](../linear-algebra/index.md), [정보 이론 개론](../information-theory/index.md), [우도 추론](07-likelihood-inference.md)
 
 등호는 $T(s) - \psi(\theta) = \psi'(\theta) I^{-1}(\theta) S(\theta \mid s)$ 일 때만 성립합니다.
 이 오른쪽이 $\theta$ 에 의존하면 하한에 닿는 추정량은 없습니다.
@@ -269,6 +360,31 @@ $c_0$ 는 $P_{\theta_0}(\text{우도비} > c_0) \le \alpha$ 를 만족하는 가
 $$
 \gamma = \frac{\alpha - P_{\theta_0}(\text{우도비} > c_0)}{P_{\theta_0}(\text{우도비} = c_0)}
 $$
+
+??? note "수식 배경과 전개: 네이만-피어슨 정리에서 우도비 검정이 최강력(UMP)인 이유"
+
+    - **기호와 배경**: $\varphi(s) \in [0, 1]$ 은 데이터 $s$ 를 보고 $H_0$ 을 기각할 확률(검정 함수)이고, $E_\theta[\varphi] = \int \varphi(s)\, f_\theta(s)\,ds$ 는 참값이 $\theta$ 일 때 $H_0$ 을 기각할 확률입니다. $\theta_0$ 에서는 제1종 오류 확률($\le \alpha$), $\theta_1$ 에서는 검정력이 됩니다. 왜 수많은 검정 규칙 $\varphi$ 가운데 우도비 $f_{\theta_1}(s)/f_{\theta_0}(s)$ 가 큰 곳에서 기각하는 $\varphi_0$ 가 언제나 최고 검정력을 내는지 증명합니다.
+    - **단계별 전개**:
+
+    1. $\varphi$ 를 제1종 오류 확률 조건 $E_{\theta_0}[\varphi] \le \alpha$ 를 만족하는 **아무** 검정 함수라고 합니다. 한편 $\varphi_0$ 은 $\gamma$ 의 정의에 의해 크기가 정확히 $E_{\theta_0}[\varphi_0] = \alpha$ 입니다. 우리의 목표는 $E_{\theta_1}[\varphi_0] \ge E_{\theta_1}[\varphi]$ 를 보이는 것입니다.
+    2. 모든 데이터 $s$ 에서 다음 곱의 부호를 따져 봅니다.
+
+    $$
+    \Delta(s) = \big(\varphi_0(s) - \varphi(s)\big)\big(f_{\theta_1}(s) - c_0\, f_{\theta_0}(s)\big)
+    $$
+
+    3. 세 가지 경우로 나누어 보면 $\Delta(s)$ 는 언제나 $0$ 이상입니다(항상 $0 \le \varphi(s) \le 1$ 이기 때문입니다). 첫째, $f_{\theta_1}(s) > c_0 f_{\theta_0}(s)$ 인 곳에서는 $\varphi_0(s) = 1 \ge \varphi(s)$ 이므로 앞뒤 괄호가 모두 $\ge 0$ 이어서 $\Delta(s) \ge 0$ 입니다. 둘째, $f_{\theta_1}(s) < c_0 f_{\theta_0}(s)$ 인 곳에서는 $\varphi_0(s) = 0 \le \varphi(s)$ 이므로 앞뒤 괄호가 모두 $\le 0$ 이어서 음수×음수 $\ge 0$ 이 됩니다. 셋째, $f_{\theta_1}(s) = c_0 f_{\theta_0}(s)$ 인 곳에서는 뒤 괄호가 $0$ 이므로 $\Delta(s) = 0$ 입니다.
+    4. 모든 $s$ 에서 $\Delta(s) \ge 0$ 이므로 전체 데이터 공간에서 적분(이산이면 합산)해도 $0$ 이상입니다. 괄호를 펼쳐 기댓값으로 씁니다.
+
+    $$
+    \int \big(\varphi_0(s) - \varphi(s)\big)\big(f_{\theta_1}(s) - c_0\, f_{\theta_0}(s)\big)\, ds
+    = \big(E_{\theta_1}[\varphi_0] - E_{\theta_1}[\varphi]\big) - c_0\big(E_{\theta_0}[\varphi_0] - E_{\theta_0}[\varphi]\big) \ge 0
+    $$
+
+    5. 여기서 $c_0 \ge 0$ 이고 $E_{\theta_0}[\varphi_0] = \alpha \ge E_{\theta_0}[\varphi]$ 이므로 빼는 항 $c_0(E_{\theta_0}[\varphi_0] - E_{\theta_0}[\varphi]) \ge 0$ 입니다. 이를 우변으로 넘기면 $E_{\theta_1}[\varphi_0] - E_{\theta_1}[\varphi] \ge 0$, 즉 $E_{\theta_1}[\varphi_0] \ge E_{\theta_1}[\varphi]$ 가 증명됩니다.
+    6. **직관 한 줄**: 제한된 제1종 오류 예산($\alpha$) 안에서 대립 가설 점수를 최대화하는 배낭 채우기 문제이므로, '단위 예산($f_{\theta_0}$)당 대립 가설 이득($f_{\theta_1}$)'인 우도비가 높은 데이터부터 차례로 기각역에 담는 전략이 무조건 최적입니다.
+
+    - **관련 기초 문서**: [기댓값](03-expectation.md), [우도 추론](07-likelihood-inference.md), [볼록 최적화 개론](../convex-optimization/index.md)
 
 라오-블랙웰 정리의 검정 버전도 있습니다(정리 8.2.2). 검정 함수를 충분 통계량에 대해 조건부 평균해도 크기와 검정력 함수가 그대로입니다.
 따라서 충분 통계량의 함수인 검정만 찾으면 됩니다.
@@ -372,6 +488,29 @@ $\theta$ 마다 MSE를 비교하는 대신, 사전 분포로 평균한 MSE를 �
 $$
 E_\Pi\big[\mathrm{MSE}_\theta(T)\big] = E_M\Big[E_{\Pi(\cdot \mid s)}\big[(T(s) - \psi(\theta))^2\big]\Big]
 $$
+
+??? note "수식 배경과 전개: 베이즈 위험(사전 평균 MSE) 최소화 해가 사후 평균 $E[\psi(\theta) \mid s]$ 인 이유"
+
+    - **기호와 배경**: $E_\Pi[\cdot]$ 은 모수 $\theta$ 에 대한 사전 분포 $\Pi$ 로 평균하라는 뜻이고, $E_M[\cdot]$ 은 데이터 $s$ 의 사전 예측 분포 $M$ (밀도 $m(s)$)으로 평균하라는 뜻입니다. $E_{\Pi(\cdot \mid s)}[\cdot]$ 은 데이터 $s$ 를 본 뒤의 사후 분포로 $\theta$ 를 평균하라는 기호입니다. 이중 적분 순서를 바꾸어 '각 데이터 $s$ 마다 따로' 최적의 추정값 $T(s)$ 를 고르면 사후 평균이 튀어나오는 과정을 확인합니다.
+    - **단계별 전개**:
+
+    1. 사전 평균 MSE(제곱 오차 손실의 베이즈 위험)를 $\theta$ 와 $s$ 에 대한 이중 적분으로 펼칩니다.
+
+    $$
+    E_\Pi\big[\mathrm{MSE}_\theta(T)\big] = \int_\Omega \left[ \int_S \big(T(s) - \psi(\theta)\big)^2 f_\theta(s)\, ds \right] \pi(\theta)\, d\theta
+    $$
+
+    2. 적분 순서를 바꾸어 바깥을 $s$, 안쪽을 $\theta$ 로 둔 뒤, 베이즈 정리의 항등식 $\pi(\theta)\,f_\theta(s) = m(s)\,\pi(\theta \mid s)$ 를 대입합니다.
+
+    $$
+    E_\Pi\big[\mathrm{MSE}_\theta(T)\big] = \int_S \left[ \int_\Omega \big(T(s) - \psi(\theta)\big)^2 \pi(\theta \mid s)\, d\theta \right] m(s)\, ds = E_M\Big[E_{\Pi(\cdot \mid s)}\big[(T(s) - \psi(\theta))^2\big]\Big]
+    $$
+
+    3. 바깥의 $m(s) \ge 0$ 은 추정량 $T$ 와 무관하므로, 전체 적분을 줄이려면 각각의 $s$ 마다 안쪽 값 $E_{\Pi(\cdot \mid s)}\big[(\psi(\theta) - T(s))^2\big]$ 을 최소화하면 됩니다.
+    4. $s$ 를 고정하면 $T(s)$ 는 하나의 숫자 $c$ 이고, 사후 분포에서 $\psi(\theta)$ 는 확률 변수입니다. 정리 8.1.1에 따라 $E[(Y - c)^2] = \mathrm{Var}(Y) + (E[Y] - c)^2$ 은 $c = E[Y]$ 일 때 최솟값을 가집니다. 따라서 $T(s) = E[\psi(\theta) \mid s]$ 가 유일한 최적해입니다.
+    5. **직관 한 줄**: 전체 평균 오차를 줄이는 문제는 각 관측 데이터 $s$ 를 받은 시점에서 사후 분포의 무게중심을 고르는 문제로 쪼개지며, 거리의 제곱 합을 가장 작게 만드는 점은 언제나 평균(사후 평균)입니다.
+
+    - **관련 기초 문서**: [기댓값](03-expectation.md), [베이즈 추론](08-bayesian-inference.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 여기서 $M$ 은 사전 예측 분포이고 $\Pi(\cdot \mid s)$ 는 사후 분포입니다. 바깥 기댓값은 $s$ 에 관해 취합니다.
 따라서 $s$ 마다 안쪽 기댓값을 최소화하면 됩니다. 안쪽은 $\psi(\theta)$ 의 사후 분포에 대한 제곱 오차이므로, 정리 8.1.1에 따라 사후 평균이 답입니다.

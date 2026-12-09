@@ -53,6 +53,34 @@ $$
 \pi(\theta \mid s) = \frac{\pi(\theta) f_\theta(s)}{m(s)} \propto \pi(\theta) \, L(\theta \mid s)
 $$
 
+??? note "수식 배경과 전개: 조건부 확률에서 사후 분포와 정규화 상수 $m(s)$ 도출하기"
+
+    - **기호와 배경**: $\pi(\theta)$ 는 데이터를 보기 전 모수 $\theta$ 에 대한 믿음(사전 밀도), $f_\theta(s)$ 는 $\theta$ 가 주어졌을 때 데이터 $s$ 가 나올 조건부 밀도입니다. $\Omega$ 는 $\theta$ 가 가질 수 있는 모든 값의 집합(모수 공간), $\int_\Omega (\cdot)\,d\theta$ 는 가능한 모든 $\theta$ 에 대해 적분(합산)하라는 기호입니다. $\propto$ 는 '$\theta$ 에 의존하지 않는 상수배를 무시하면 같다(비례한다)'는 뜻입니다. 왜 복잡한 분모 $m(s)$ 를 계산하지 않고도 사후 분포의 모양을 바로 알아낼 수 있는지 확인합니다.
+    - **단계별 전개**:
+
+    1. 확률의 곱셈 법칙에 의해 $(\theta, s)$ 가 동시에 나타날 결합 밀도 $p(\theta, s)$ 는 사전 밀도와 조건부 밀도의 곱입니다.
+
+    $$
+    p(\theta, s) = \pi(\theta)\, f_\theta(s)
+    $$
+
+    2. 데이터 $s$ 만의 주변 밀도 $m(s)$ 는 결합 밀도에서 $\theta$ 의 모든 가능성을 적분해 없앤 값입니다(전확률 정리).
+
+    $$
+    m(s) = \int_\Omega p(\theta, s)\, d\theta = \int_\Omega \pi(\theta)\, f_\theta(s)\, d\theta
+    $$
+
+    3. 이제 데이터 $s$ 를 관측한 뒤 $\theta$ 의 조건부 밀도(사후 분포)는 결합 밀도를 데이터의 주변 밀도로 나눈 값으로 정의됩니다.
+
+    $$
+    \pi(\theta \mid s) = \frac{p(\theta, s)}{m(s)} = \frac{\pi(\theta)\, f_\theta(s)}{m(s)}
+    $$
+
+    4. 관측이 끝나면 $s$ 는 고정된 숫자이므로 분모 $m(s)$ 는 $\theta$ 와 무관한 상수입니다. 또한 $f_\theta(s)$ 를 $\theta$ 의 함수로 보면 바로 가능도 $L(\theta \mid s)$ 이므로 비례 관계 $\pi(\theta \mid s) \propto \pi(\theta)\, L(\theta \mid s)$ 가 성립합니다. 분자 $\pi(\theta)L(\theta \mid s)$ 를 $\Omega$ 전체에서 적분한 값이 $m(s)$ 이므로, $m(s)$ 로 나누어야 전체 사후 확률이 $\int_\Omega \pi(\theta \mid s)\, d\theta = 1$ 이 됩니다.
+    5. **직관 한 줄**: 사후 믿음의 '모양'은 사전 믿음과 데이터가 주는 증거(가능도)를 곱한 분자가 전부 결정하고, 분모 $m(s)$ 는 그 곡선 아래 전체 넓이를 1로 맞추는 크기 조절용 숫자일 뿐입니다.
+
+    - **관련 기초 문서**: [확률 모형](01-probability-models.md), [우도 추론](07-likelihood-inference.md), [통계적 추론 개론](../statistical-inference/index.md)
+
 이 식은 1장 베이즈 정리의 연속형 버전입니다. 계산에서 중요한 사실은 두 가지입니다.
 
 - $m(s)$ 는 $\theta$ 와 무관한 정규화 상수입니다. 따라서 **사전 분포 × 가능도**의 모양만 보고 분포를 알아낼 때가 많습니다.
@@ -95,6 +123,42 @@ $x_1, \dots, x_n$ 이 $N(\mu, \sigma_0^2)$ 표본이고 $\sigma_0^2$ 은 알려�
 $$
 \mu \mid x \sim N\!\left( \left(\frac{1}{\tau_0^2} + \frac{n}{\sigma_0^2}\right)^{-1} \left(\frac{\mu_0}{\tau_0^2} + \frac{n \bar x}{\sigma_0^2}\right),\ \left(\frac{1}{\tau_0^2} + \frac{n}{\sigma_0^2}\right)^{-1} \right)
 $$
+
+??? note "수식 배경과 전개: 정규-정규 모형에서 완전제곱으로 사후 평균(정밀도 가중 평균)과 사후 분산 유도하기"
+
+    - **기호와 배경**: $\mu_0$ 와 $\tau_0^2$ 은 사전 분포의 평균과 분산이고, $\sigma_0^2$ 은 개별 관측치의 분산(알려진 값), $\bar x$ 는 표본 평균입니다. 분산의 역수인 $1/\tau_0^2$ 과 $n/\sigma_0^2$ 을 **정밀도**(precision)라고 부르는데, 분포가 좁고 확실할수록 정밀도가 커집니다. $\exp(\cdot)$ 은 $e^{(\cdot)}$ 을 뜻하고, $(\cdot)^{-1}$ 은 역수($1/\cdot$)입니다. 두 정규 함수(사전과 가능도)를 곱했을 때 지수 안의 이차식을 완전제곱하면 왜 다시 정규 분포가 나오는지 계산해 봅니다.
+    - **단계별 전개**:
+
+    1. 사전 밀도와 위치 정규 모형의 가능도에서 $\mu$ 를 포함한 핵심 부분만 적습니다(앞에 붙는 상수 계수는 $\propto$ 안으로 보냅니다).
+
+    $$
+    \pi(\mu) \propto \exp\!\left( -\frac{(\mu - \mu_0)^2}{2\tau_0^2} \right), \qquad
+    L(\mu \mid x) \propto \exp\!\left( -\frac{n(\mu - \bar x)^2}{2\sigma_0^2} \right)
+    $$
+
+    2. 두 식을 곱하면 지수 법칙 $e^a e^b = e^{a+b}$ 에 따라 지수 안이 두 항의 합이 됩니다.
+
+    $$
+    \pi(\mu \mid x) \propto \exp\!\left( -\frac{1}{2}\left[ \frac{(\mu - \mu_0)^2}{\tau_0^2} + \frac{n(\mu - \bar x)^2}{\sigma_0^2} \right] \right)
+    $$
+
+    3. 대괄호 안을 $\mu$ 에 대한 내림차순 이차식 $A\mu^2 - 2B\mu + C$ 로 전개합니다. 여기서 $A = \frac{1}{\tau_0^2} + \frac{n}{\sigma_0^2}$, $B = \frac{\mu_0}{\tau_0^2} + \frac{n\bar x}{\sigma_0^2}$ 이고 $C = \frac{\mu_0^2}{\tau_0^2} + \frac{n\bar x^2}{\sigma_0^2}$ 입니다.
+
+    $$
+    A\mu^2 - 2B\mu + C = A\left(\mu - \frac{B}{A}\right)^2 - \frac{B^2}{A} + C
+    $$
+
+    4. $\mu$ 와 무관한 상수항 $-\frac{B^2}{A} + C$ 는 $\exp$ 밖으로 꺼내 $\propto$ 에 흡수시킵니다. 그러면 사후 밀도는 정규 분포 $N(m_*, v_*)$ 의 핵심 꼴 $\exp\!\big(-\frac{(\mu - m_*)^2}{2v_*}\big)$ 와 정확히 같은 모양이 됩니다.
+
+    $$
+    \pi(\mu \mid x) \propto \exp\!\left( -\frac{(\mu - B/A)^2}{2(1/A)} \right)
+    \implies v_* = A^{-1} = \left(\frac{1}{\tau_0^2} + \frac{n}{\sigma_0^2}\right)^{-1}, \quad
+    m_* = \frac{B}{A} = v_* \left(\frac{\mu_0}{\tau_0^2} + \frac{n\bar x}{\sigma_0^2}\right)
+    $$
+
+    5. **직관 한 줄**: 사전 믿음과 데이터는 각각 자기 정밀도($1/\tau_0^2$ 와 $n/\sigma_0^2$)만큼의 무게추를 달아 평균을 끌어당기고, 정보를 합친 결과 사후 정밀도는 두 정밀도의 합이 됩니다.
+
+    - **관련 기초 문서**: [확률 변수](02-random-variables.md), [우도 추론](07-likelihood-inference.md), [볼록 최적화 개론](../convex-optimization/index.md)
 
 이 식은 **정밀도**(precision, 분산의 역수)로 읽으면 쉽습니다.
 
@@ -159,6 +223,41 @@ $$
 E(\theta \mid x) = \frac{n\bar x + \alpha}{n + \alpha + \beta}, \qquad
 \hat\theta_{\text{mode}} = \frac{n\bar x + \alpha - 1}{n + \alpha + \beta - 2}
 $$
+
+??? note "수식 배경과 전개: Beta($\alpha, \beta$) 사후 분포의 평균과 최빈값(MAP) 유도하기"
+
+    - **기호와 배경**: $\Gamma(z)$ 는 계승($!$)을 실수로 확장한 감마 함수로, $\Gamma(z+1) = z\,\Gamma(z)$ 라는 성질을 가집니다. $\hat\theta_{\text{mode}}$ 는 사후 밀도를 최대화하는 점(사후 최빈값, MAP)입니다. 계산을 간단히 하기 위해 사후 분포 Beta($\alpha', \beta'$) 의 두 모수를 $\alpha' = n\bar x + \alpha$, $\beta' = n(1-\bar x) + \beta$ 로 놓고 평균과 최빈값 공식을 유도합니다.
+    - **단계별 전개**:
+
+    1. 정규화 상수까지 모두 쓴 Beta($\alpha', \beta'$) 밀도 함수는 다음과 같습니다($\int_0^1 \theta^{\alpha'-1}(1-\theta)^{\beta'-1}\,d\theta = \frac{\Gamma(\alpha')\Gamma(\beta')}{\Gamma(\alpha'+\beta')}$ 이기 때문입니다).
+
+    $$
+    f(\theta \mid x) = \frac{\Gamma(\alpha' + \beta')}{\Gamma(\alpha')\,\Gamma(\beta')} \theta^{\alpha' - 1}(1 - \theta)^{\beta' - 1} \qquad (0 < \theta < 1)
+    $$
+
+    2. 사후 평균 $E(\theta \mid x)$ 는 $\theta$ 에 밀도를 곱해 $[0, 1]$ 에서 적분합니다. $\theta \cdot \theta^{\alpha'-1} = \theta^{(\alpha'+1)-1}$ 이므로, 안쪽 적분은 Beta($\alpha'+1, \beta'$) 의 정규화 상수 역수와 같습니다.
+
+    $$
+    E(\theta \mid x) = \frac{\Gamma(\alpha' + \beta')}{\Gamma(\alpha')\,\Gamma(\beta')} \int_0^1 \theta^{(\alpha'+1)-1}(1-\theta)^{\beta'-1}\, d\theta = \frac{\Gamma(\alpha' + \beta')}{\Gamma(\alpha')\,\Gamma(\beta')} \cdot \frac{\Gamma(\alpha' + 1)\,\Gamma(\beta')}{\Gamma(\alpha' + \beta' + 1)}
+    $$
+
+    3. 감마 함수 성질 $\Gamma(\alpha'+1) = \alpha'\Gamma(\alpha')$ 와 $\Gamma(\alpha'+\beta'+1) = (\alpha'+\beta')\Gamma(\alpha'+\beta')$ 를 대입해 약분한 뒤 원래의 $\alpha', \beta'$ 를 되돌려 넣습니다.
+
+    $$
+    E(\theta \mid x) = \frac{\alpha'}{\alpha' + \beta'} = \frac{n\bar x + \alpha}{n + \alpha + \beta}
+    $$
+
+    4. 최빈값은 $\alpha' > 1, \beta' > 1$ 일 때 밀도의 자연로그 $\ln f(\theta \mid x) = (\alpha'-1)\ln\theta + (\beta'-1)\ln(1-\theta) + \text{상수}$ 를 $\theta$ 로 미분해 $0$ 으로 놓고 구합니다.
+
+    $$
+    \frac{d}{d\theta} \ln f(\theta \mid x) = \frac{\alpha' - 1}{\theta} - \frac{\beta' - 1}{1 - \theta} = 0
+    \implies (\alpha' - 1)(1 - \theta) = (\beta' - 1)\theta
+    \implies \hat\theta_{\text{mode}} = \frac{\alpha' - 1}{\alpha' + \beta' - 2} = \frac{n\bar x + \alpha - 1}{n + \alpha + \beta - 2}
+    $$
+
+    5. **직관 한 줄**: 사후 평균은 '관측된 성공($n\bar x$) + 가상의 사전 성공($\alpha$)'을 '전체 시행($n$) + 가상의 전체 시행($\alpha+\beta$)'으로 나눈 비율이고, 최빈값은 밀도가 치우치는 효과를 반영해 양쪽 가상 횟수에서 $1$ 씩을 뺀 비율입니다.
+
+    - **관련 기초 문서**: [확률 변수](02-random-variables.md), [기댓값](03-expectation.md), [선형 분류](../../ai/d2l/02-linear-classification.md)
 
 균등 사전 분포에서 최빈값은 $\bar x$ 로 MLE와 같습니다. 평균은 $(n\bar x + 1)/(n + 2)$ 로, 라플라스의 연속 법칙(rule of succession)입니다.
 $n$ 이 크면 두 추정값과 MLE가 모두 가까워집니다.
@@ -235,6 +334,41 @@ $$
 BF_{H_0} = \frac{m_1(s)}{m_2(s)}, \qquad \Pi(H_0 \mid s) = \frac{r \cdot BF_{H_0}}{1 + r \cdot BF_{H_0}}, \quad r = \frac{p}{1-p}
 $$
 
+??? note "수식 배경과 전개: 베이즈 인자가 사전 예측 분포의 비 $m_1(s)/m_2(s)$ 와 같아지는 이유"
+
+    - **기호와 배경**: $\Pi(H_0)$ 와 $\Pi(H_0^c)$ 는 각각 가설 $H_0$ 과 그 여집합(대립 가설 $H_0^c$)이 참일 사전 확률($p$ 와 $1-p$)입니다. 오즈(odds) $r = p/(1-p)$ 는 '$H_0$ 이 아닐 확률 대비 맞을 확률의 비'입니다. $m_1(s)$ 는 $H_0$ 가설($\Pi_1$) 아래에서 데이터 $s$ 가 나올 주변 확률(사전 예측 밀도)이고, $m_2(s)$ 는 대립 가설($\Pi_2$) 아래에서의 주변 확률입니다. 왜 베이즈 인자 $BF_{H_0}$ 에 사전 비율 $p$ 가 전혀 섞여 들지 않는지 확인합니다.
+    - **단계별 전개**:
+
+    1. 혼합 사전 분포 $\Pi = p\,\Pi_1 + (1-p)\,\Pi_2$ 아래에서, 데이터 $s$ 가 관측될 전체 사전 예측 분포 $m(s)$ 는 두 가설의 예측 확률을 사전 가중치 $p, 1-p$ 로 가중 평균한 값입니다.
+
+    $$
+    m(s) = p\, m_1(s) + (1 - p)\, m_2(s)
+    $$
+
+    2. 베이즈 정리 $\Pi(A \mid s) = \frac{\Pi(A)\, P(s \mid A)}{m(s)}$ 를 사건 $H_0$ 과 $H_0^c$ 에 각각 적용하면 두 사후 확률을 얻습니다.
+
+    $$
+    \Pi(H_0 \mid s) = \frac{p\, m_1(s)}{m(s)}, \qquad
+    \Pi(H_0^c \mid s) = \frac{(1 - p)\, m_2(s)}{m(s)}
+    $$
+
+    3. 두 식을 나누어 **사후 오즈**를 구하면 분모 $m(s)$ 가 약분되어 사라집니다.
+
+    $$
+    \frac{\Pi(H_0 \mid s)}{\Pi(H_0^c \mid s)} = \frac{p}{1 - p} \cdot \frac{m_1(s)}{m_2(s)} = r \cdot \frac{m_1(s)}{m_2(s)}
+    $$
+
+    4. 정의에 따라 베이즈 인자는 사후 오즈를 사전 오즈 $r = p/(1-p)$ 로 나눈 값이므로 $r$ 도 약분되고 $m_1(s)/m_2(s)$ 만 남습니다. 또한 사후 확률 $P = \Pi(H_0 \mid s)$ 를 구하려면 $\frac{P}{1 - P} = r \cdot BF_{H_0}$ 를 $P$ 에 대해 풀어 줍니다($P = r\cdot BF_{H_0}(1 - P) \implies P(1 + r\cdot BF_{H_0}) = r\cdot BF_{H_0}$).
+
+    $$
+    BF_{H_0} = \frac{m_1(s)}{m_2(s)}, \qquad
+    \Pi(H_0 \mid s) = \frac{r \cdot BF_{H_0}}{1 + r \cdot BF_{H_0}}
+    $$
+
+    5. **직관 한 줄**: 베이즈 인자는 사전 비중 $p$ 와 무관하게 '두 가설 모형이 실제 관측 데이터를 얼마나 잘 예측했는가'를 1대1로 겨룬 점수 비율이며, 사후 오즈는 사전 오즈에 이 증거 비율을 곱해 갱신됩니다.
+
+    - **관련 기초 문서**: [확률 모형](01-probability-models.md), [우도 추론](07-likelihood-inference.md), [통계적 추론](06-statistical-inference.md)
+
 $BF$ 는 데이터가 $H_0$ 의 오즈를 몇 배로 바꿨는지를 나타냅니다. 1보다 크면 데이터가 $H_0$ 를 지지합니다.
 
 ### 예: 위치 정규 모형의 베이즈 인자 (예 7.2.12, 7.2.13)
@@ -295,6 +429,35 @@ $$
 \theta \mid x \ \approx\ N\!\left(\hat\theta(x),\ \hat\sigma^2(x)\right), \qquad
 \hat\sigma^{-2}(x) = -\frac{\partial^2}{\partial \theta^2} \ln\big(\pi(\theta) L(\theta \mid x)\big)\Big|_{\theta = \hat\theta}
 $$
+
+??? note "수식 배경과 전개: 로그 사후 밀도의 2차 테일러 전개에서 라플라스 근사 유도하기"
+
+    - **기호와 배경**: $\hat\theta = \hat\theta(x)$ 는 사후 밀도 $\pi(\theta \mid x) \propto \pi(\theta) L(\theta \mid x)$ 가 가장 높은 봉우리(사후 최빈값)입니다. $\frac{\partial^2}{\partial\theta^2}$ 는 두 번 미분해 그래프의 굽은 정도(곡률)를 구하라는 기호이며, $\big|_{\theta=\hat\theta}$ 는 미분을 마친 식에 $\theta = \hat\theta$ 를 대입하라는 뜻입니다. 사후 분포의 정확한 수식이 복잡해도 봉우리 주변에서 포물선으로 근사하면 왜 정규 분포가 튀어나오는지 확인합니다.
+    - **단계별 전개**:
+
+    1. 사후 밀도의 분자에 로그를 씌운 함수를 $g(\theta) = \ln\big(\pi(\theta)\, L(\theta \mid x)\big)$ 라고 둡니다. 그러면 $\pi(\theta \mid x) \propto \exp(g(\theta))$ 입니다.
+    2. $\theta$ 가 최빈값 $\hat\theta$ 근처에 있을 때, $g(\theta)$ 를 $\hat\theta$ 주변에서 2차 테일러 다항식으로 근사합니다.
+
+    $$
+    g(\theta) \approx g(\hat\theta) + g'(\hat\theta)(\theta - \hat\theta) + \frac{1}{2} g''(\hat\theta)(\theta - \hat\theta)^2
+    $$
+
+    3. $\hat\theta$ 은 $g(\theta)$ 의 최댓점이므로 1차 도함수(기울기)가 $g'(\hat\theta) = 0$ 이 되어 일차항이 사라지고, 위로 볼록하므로 2차 도함수는 음수($g''(\hat\theta) < 0$)입니다. 여기서 양수 $\hat\sigma^{-2}(x) = -g''(\hat\theta)$ 를 정의하면 2차 근사는 아래로 내려가는 포물선이 됩니다.
+
+    $$
+    g(\theta) \approx g(\hat\theta) - \frac{1}{2\hat\sigma^2(x)} (\theta - \hat\theta)^2
+    $$
+
+    4. 양변에 지수 함수 $\exp(\cdot)$ 을 취하면 $\exp(g(\hat\theta))$ 는 $\theta$ 와 무관한 상수이므로 $\propto$ 안으로 들어가고, 정규 분포 $N(\hat\theta(x), \hat\sigma^2(x))$ 의 밀도 형태만 남습니다.
+
+    $$
+    \pi(\theta \mid x) \propto \exp\big(g(\theta)\big) \approx \exp\big(g(\hat\theta)\big) \exp\!\left( -\frac{(\theta - \hat\theta)^2}{2\hat\sigma^2(x)} \right)
+    \propto \exp\!\left( -\frac{(\theta - \hat\theta)^2}{2\hat\sigma^2(x)} \right)
+    $$
+
+    5. **직관 한 줄**: 로그 사후 밀도의 꼭대기 근처를 2차 포물선으로 깎아 맞추면, 지수 함수를 되돌렸을 때 곧바로 평균이 최빈값이고 분산이 꼭대기 곡률의 역수인 종 모양 정규 분포가 됩니다.
+
+    - **관련 기초 문서**: [미적분학과 행렬 미분](../matrix-calculus/index.md), [수치 해석 개론](../numerical-analysis/index.md), [우도 추론](07-likelihood-inference.md)
 
 $\hat\theta$ 는 사후 최빈값입니다. 이 근사를 **라플라스 근사**(Laplace approximation)라고 부릅니다.
 최빈값 대신 MLE를, 곡률 대신 관측 피셔 정보를 써도 같은 극한이 나옵니다.

@@ -120,6 +120,41 @@ $$
 \lim_{n \to \infty} P(X = x) = \frac{\lambda^x}{x!} e^{-\lambda}
 $$
 
+??? note "수식 배경과 전개: 이항 분포에서 푸아송 분포로의 극한 유도"
+
+    **기호와 배경**
+
+    시행 횟수 $n$ 이 매우 크고 한 번당 성공 확률 $\theta$ 가 아주 작을 때, 평균 성공 횟수 $\lambda = n\theta$ 를 고정하면 이항 분포를 계산하기 훨씬 쉬운 푸아송 분포로 근사할 수 있습니다.
+
+    - $X \sim \text{Binomial}(n, \theta)$: 물결표 $\sim$ 는 "확률 변수 $X$ 가 오른쪽 분포를 따른다"는 뜻입니다.
+    - $\lambda$ (람다): 전체 시행 $n$ 번에서 기대되는 평균 성공 횟수($\lambda = n\theta$)입니다.
+    - $x!$: $1$ 부터 $x$ 까지의 곱입니다.
+    - $e \approx 2.71828$: 자연상수이며, $\lim_{n \to \infty} \left(1 + \frac{a}{n}\right)^n = e^a$ 라는 성질을 갖습니다.
+
+    **단계별 전개**
+
+    이항 분포의 확률 함수 $\binom{n}{x} \theta^x (1-\theta)^{n-x}$ 에 $\theta = \frac{\lambda}{n}$ 을 대입해 봅시다.
+
+    $$
+    P(X = x) = \frac{n!}{x!\,(n-x)!} \left(\frac{\lambda}{n}\right)^x \left(1 - \frac{\lambda}{n}\right)^{n-x}
+    $$
+
+    먼저 $\frac{n!}{(n-x)!}$ 는 $n(n-1)\cdots(n-x+1)$ 로 정확히 $x$ 개의 항을 곱한 식입니다. 분모의 $n^x$ 를 이 $x$ 개의 항에 하나씩 나누어 배분하고, 상수 $\frac{\lambda^x}{x!}$ 를 앞으로 빼낸 뒤, 지수 $(n-x)$ 를 $n$ 제곱과 $(-x)$ 제곱으로 분리합니다.
+
+    $$
+    P(X = x) = \frac{\lambda^x}{x!} \cdot \left(\frac{n}{n} \cdot \frac{n-1}{n} \cdots \frac{n-x+1}{n}\right) \cdot \left(1 - \frac{\lambda}{n}\right)^n \cdot \left(1 - \frac{\lambda}{n}\right)^{-x}
+    $$
+
+    이제 $x$ 와 $\lambda$ 를 고정한 채 $n \to \infty$ 극한을 취합니다. 첫째 괄호의 각 항 $1 - \frac{k}{n}$ ($0 \le k \le x-1$) 은 모두 $1$ 로 수렴하므로 $x$ 개를 곱해도 $1$ 입니다. 둘째 괄호 $\left(1 - \frac{\lambda}{n}\right)^n$ 은 자연상수 정의에 의해 $e^{-\lambda}$ 로 수렴하며, 마지막 괄호는 $\left(1 - 0\right)^{-x} = 1$ 로 수렴합니다.
+
+    $$
+    \lim_{n \to \infty} P(X = x) = \frac{\lambda^x}{x!} \cdot 1 \cdot e^{-\lambda} \cdot 1 = \frac{\lambda^x}{x!} e^{-\lambda}
+    $$
+
+    한 줄 직관: **시행을 아주 잘게 쪼개 횟수 $n$ 을 키우고 성공 확률 $\lambda/n$ 을 줄이면, 조합의 복잡한 곱이 깔끔한 지수 함수 $e^{-\lambda}$ 로 바뀝니다.**
+
+    - **관련 기초 문서**: [확률 모형](01-probability-models.md), [기댓값](03-expectation.md), [실해석학 개요](../real-analysis/index.md)
+
 **시행 수가 많고 성공 확률이 작으면 성공 횟수가 푸아송 분포를 따릅니다.** 화재 건수, 가이거 계수기의 계수, 웹 페이지 접속 수가 예입니다.
 Binomial$(100, 0.1)$ 과 Poisson$(10)$ 을 직접 비교하면 $P(X = 10)$ 은 각각 $0.1319$ 와 $0.1251$ 입니다. 모든 $x$ 에서 두 확률의 차이는 $0.0068$ 이하입니다.
 
@@ -169,6 +204,38 @@ $$
 $$
 P(T_1 > t) = \frac{(\lambda t)^0}{0!} e^{-\lambda t} = e^{-\lambda t}
 $$
+
+??? note "수식 배경과 전개: 지수 분포의 적분 계산과 푸아송 도착 시간 연결"
+
+    **기호와 배경**
+
+    연속형 분포에서는 특정 한 점의 확률이 $0$ 이므로, 구간에 들어갈 확률을 정적분(곡선 아래 넓이)으로 구합니다.
+
+    - $\int_a^b f(x)\, dx$: 구간 $[a, b]$ 아래에서 밀도 함수 $f(x)$ 가 만드는 넓이입니다.
+    - $\lambda > 0$: 단위 시간당 평균 사건 발생 횟수(비율, rate)입니다.
+    - $T_1$: 첫 번째 사건이 발생할 때까지 기다리는 연속적인 시간입니다.
+
+    **단계별 전개**
+
+    먼저 지수 분포의 밀도 $f(x) = \lambda e^{-\lambda x}$ ($x \ge 0$) 를 구간 $[a, b]$ ($0 \le a \le b$) 에서 적분해 봅시다. $e^{-\lambda x}$ 를 미분하면 $-\lambda e^{-\lambda x}$ 가 나오므로, 반대로 $\lambda e^{-\lambda x}$ 의 부정적분(원시함수)은 $-e^{-\lambda x}$ 입니다.
+
+    $$
+    P(a \le X \le b) = \int_a^b \lambda e^{-\lambda x}\, dx = \Big[-e^{-\lambda x}\Big]_a^b = (-e^{-\lambda b}) - (-e^{-\lambda a}) = e^{-\lambda a} - e^{-\lambda b}
+    $$
+
+    여기에 $a = x$, $b \to \infty$ 를 대입하면 $e^{-\lambda b} \to 0$ 이므로 꼬리 확률 $P(X \ge x) = e^{-\lambda x}$ 를 얻습니다. 또한 $a = 0, b \to \infty$ 를 넣으면 $e^0 - 0 = 1$ 이 되어 전체 적분이 $1$ 임도 확인됩니다.
+
+    이제 이 공식이 푸아송 도착 횟수와 어떻게 연결되는지 봅시다. 단위 시간당 평균 $\lambda$ 번 발생하는 사건이 길이 $t$ 인 구간 $[0, t]$ 동안 일어나는 횟수 $N_t$ 는 평균이 $\lambda t$ 인 $\text{Poisson}(\lambda t)$ 를 따릅니다. 첫 도착 시각 $T_1$ 이 $t$ 보다 크다는 사건은 "$[0, t]$ 동안 도착한 사건이 $0$ 번이다"라는 사건과 완전히 같습니다.
+
+    $$
+    P(T_1 > t) = P(N_t = 0) = \frac{(\lambda t)^0}{0!} e^{-\lambda t} = 1 \cdot e^{-\lambda t} = e^{-\lambda t}
+    $$
+
+    따라서 $T_1$ 의 누적 분포 함수는 $F_{T_1}(t) = P(T_1 \le t) = 1 - P(T_1 > t) = 1 - e^{-\lambda t}$ ($t \ge 0$) 이 되고, 이를 $t$ 로 미분하면 밀도 함수 $f_{T_1}(t) = \lambda e^{-\lambda t}$ 를 얻습니다.
+
+    한 줄 직관: **단위 시간당 평균 $\lambda$ 번 일어나는 일에서 첫 사건까지 기다리는 시간은, 그 시간 동안 발생 횟수가 $0$ 번일 확률로부터 지수 분포로 자연스럽게 결정됩니다.**
+
+    - **관련 기초 문서**: [확률 과정](05-stochastic-processes.md), [기댓값](03-expectation.md), [미분방정식 개요](../differential-equations/index.md)
 
 따라서 $T_1 \sim$ Exponential$(\lambda)$ 입니다. 일부 교재와 소프트웨어는 $\lambda$ 대신 평균 $1/\lambda$ 를 모수로 씁니다. 다른 자료를 쓸 때는 정의를 먼저 확인해야 합니다.
 
@@ -245,6 +312,47 @@ $$
 P(a \le X \le b) = \Phi\!\left(\frac{b - \mu}{\sigma}\right) - \Phi\!\left(\frac{a - \mu}{\sigma}\right)
 $$
 
+??? note "수식 배경과 전개: 정규 분포 표준화와 $\Phi$ 치환 적분"
+
+    **기호와 배경**
+
+    정규 분포 $N(\mu, \sigma^2)$ 는 중심 $\mu$ 와 퍼짐 $\sigma$ 가 무한히 다양하므로, 매번 새로운 적분표를 만들지 않고 표준 정규 분포 $N(0, 1)$ 하나로 환산해 계산합니다.
+
+    - $\mu$ (뮤): 분포의 중심(평균) 위치입니다.
+    - $\sigma$ (시그마): 표준 편차(퍼진 정도, $\sigma > 0$)이며, $\sigma^2$ 은 분산입니다.
+    - $\phi(t) = \frac{1}{\sqrt{2\pi}} e^{-t^2/2}$ (소문자 파이): 표준 정규 분포 $N(0, 1)$ 의 밀도 함수입니다.
+    - $\Phi(x) = \int_{-\infty}^x \phi(t)\, dt$ (대문자 파이): $-\infty$ 부터 $x$ 까지 표준 정규 밀도를 적분한 누적 분포 함수(cdf)입니다.
+
+    **단계별 전개**
+
+    $X \sim N(\mu, \sigma^2)$ 가 구간 $[a, b]$ 에 들어갈 확률은 밀도 함수를 직접 적분해 다음과 같이 씁니다.
+
+    $$
+    P(a \le X \le b) = \int_a^b \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x - \mu)^2}{2\sigma^2}\right) dx
+    $$
+
+    식 안의 $\frac{x - \mu}{\sigma}$ 를 새로운 변수 $t$ 로 치환합니다. 양변을 미분하면 $\frac{dt}{dx} = \frac{1}{\sigma}$ 이므로 $dx = \sigma\, dt$ 가 됩니다. 적분 구간도 $x = a$ 일 때 $t = \frac{a - \mu}{\sigma}$, $x = b$ 일 때 $t = \frac{b - \mu}{\sigma}$ 로 바뀝니다.
+
+    $$
+    P(a \le X \le b) = \int_{(a-\mu)/\sigma}^{(b-\mu)/\sigma} \frac{1}{\sigma\sqrt{2\pi}} e^{-t^2/2}\, (\sigma\, dt)
+    $$
+
+    분모와 분자의 $\sigma$ 가 깔끔하게 약분되어 표준 정규 밀도 $\phi(t)$ 의 적분만 남습니다.
+
+    $$
+    P(a \le X \le b) = \int_{(a-\mu)/\sigma}^{(b-\mu)/\sigma} \phi(t)\, dt = \int_{-\infty}^{(b-\mu)/\sigma} \phi(t)\, dt - \int_{-\infty}^{(a-\mu)/\sigma} \phi(t)\, dt
+    $$
+
+    $\Phi$ 의 정의를 대입하면 바로 표준화 공식이 됩니다.
+
+    $$
+    P(a \le X \le b) = \Phi\!\left(\frac{b - \mu}{\sigma}\right) - \Phi\!\left(\frac{a - \mu}{\sigma}\right)
+    $$
+
+    한 줄 직관: **값에서 중심 $\mu$ 를 빼고 폭 $\sigma$ 로 나누는 표준화는 적분 변수를 치환해 모든 정규 분포 곡선을 하나의 기준 곡선 $N(0, 1)$ 에 겹쳐 놓는 작업입니다.**
+
+    - **관련 기초 문서**: [표본 극한 정리](04-sampling-limits.md), [층 정규화](../../ai/llm-techniques/03-normalization.md), [확률론 개요](index.md)
+
 $\mu = 1.3$, $\sigma^2 = 4$ 이면 $P(-0.63 \le X \le 2.0) = \Phi(0.35) - \Phi(-0.965) = 0.6368 - 0.1673 = 0.4696$ 입니다.
 
 <figure markdown>
@@ -291,6 +399,48 @@ $h$ 가 미분 가능하고 **순증가 또는 순감소**이면 다음 공식�
 $$
 f_Y(y) = \frac{f_X(h^{-1}(y))}{|h'(h^{-1}(y))|}
 $$
+
+??? note "수식 배경과 전개: 1차원 변수 변환 공식의 미분 유도"
+
+    **기호와 배경**
+
+    확률 변수 $X$ 를 함수 $h$ 로 변환한 $Y = h(X)$ 의 밀도 함수를 구할 때는, $h$ 가 공간을 얼마나 늘리거나 줄이는지 보정해야 전체 넓이가 $1$ 로 유지됩니다.
+
+    - $h^{-1}(y)$: $h(x) = y$ 를 만족하는 원래 값 $x$ 를 되찾는 역함수입니다.
+    - $h'(x) = \frac{dh}{dx}$: $x$ 에서 함수 $h$ 의 기울기(미분계수)입니다.
+    - $|\cdot|$ (절댓값): 함수가 감소할 때 기울기가 음수여도 확률 밀도는 음수가 될 수 없으므로 크기만 취합니다.
+
+    **단계별 전개**
+
+    밀도 함수는 누적 분포 함수(cdf)를 미분해서 얻으므로, $F_Y(y) = P(Y \le y) = P(h(X) \le y)$ 에서 출발합니다. 먼저 $h$ 가 **순증가** 함수($h' > 0$)라고 가정하면, $h(X) \le y$ 라는 부등식은 양변에 역함수를 취해도 부등호 방향이 그대로 유지됩니다.
+
+    $$
+    F_Y(y) = P(h(X) \le y) = P\big(X \le h^{-1}(y)\big) = F_X\big(h^{-1}(y)\big)
+    $$
+
+    이제 양변을 $y$ 로 미분하면서 합성 함수 미분법(연쇄 법칙)과 역함수 미분법 $\frac{d}{dy}h^{-1}(y) = \frac{1}{h'(h^{-1}(y))}$ 를 적용합니다.
+
+    $$
+    f_Y(y) = F_Y'(y) = F_X'\big(h^{-1}(y)\big) \cdot \frac{d}{dy}h^{-1}(y) = \frac{f_X(h^{-1}(y))}{h'(h^{-1}(y))}
+    $$
+
+    반대로 $h$ 가 **순감소** 함수($h' < 0$)이면 부등호 방향이 반대로 뒤집힙니다.
+
+    $$
+    F_Y(y) = P(h(X) \le y) = P\big(X \ge h^{-1}(y)\big) = 1 - F_X\big(h^{-1}(y)\big)
+    $$
+
+    마찬가지로 양변을 $y$ 로 미분하면 앞에 마이너스 부호가 붙는데, 순감소이므로 $h'(h^{-1}(y)) < 0$ 이어서 $-h'(h^{-1}(y)) = |h'(h^{-1}(y))|$ 가 됩니다.
+
+    $$
+    f_Y(y) = -\frac{f_X(h^{-1}(y))}{h'(h^{-1}(y))} = \frac{f_X(h^{-1}(y))}{|h'(h^{-1}(y))|}
+    $$
+
+    두 경우를 하나로 합치면 분모에 절댓값이 붙은 공식이 됩니다.
+
+    한 줄 직관: **구간이 $h$ 에 의해 $k$ 배 길게 늘어나면 같은 확률이 더 넓은 폭에 흩어지므로 밀도 높이는 $1/k$ 배로 낮아져야 전체 넓이 $1$ 이 보존됩니다.**
+
+    - **관련 기초 문서**: [실해석학 개요](../real-analysis/index.md), [기댓값](03-expectation.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 분모는 $h$ 가 구간을 늘리거나 줄이는 비율입니다. 늘어난 구간에서는 같은 확률이 넓게 퍼지므로 밀도가 낮아집니다.
 
@@ -500,6 +650,48 @@ $$
 $$
 f_{X,Y}(x, y) = \frac{u_1}{2\pi} = \frac{1}{\sqrt{2\pi}} e^{-x^2/2} \cdot \frac{1}{\sqrt{2\pi}} e^{-y^2/2}
 $$
+
+??? note "수식 배경과 전개: 야코비안 행렬식과 박스-뮬러 변환 계산"
+
+    **기호와 배경**
+
+    2차원에서는 함수가 평면의 작은 직사각형을 얼마나 늘리거나 회전시키는지 재기 위해 미분계수 대신 편미분 행렬의 행렬식을 씁니다.
+
+    - $\frac{\partial h_1}{\partial u_1}$ (편미분, partial derivative): 다른 변수 $u_2$ 는 상수처럼 고정한 채 $u_1$ 에 대해서만 미분한 값입니다.
+    - $\det \begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc$: $2 \times 2$ 행렬이 단위 정사각형의 넓이를 몇 배로 바꾸는지 나타내는 행렬식(야코비안)입니다.
+    - $\ln$: 자연로그($\log_e$)이며, $\frac{d}{du}\ln(1/u) = -\frac{1}{u}$ 입니다.
+
+    **단계별 전개**
+
+    $X = \sqrt{2\ln(1/u_1)}\,\cos(2\pi u_2)$, $Y = \sqrt{2\ln(1/u_1)}\,\sin(2\pi u_2)$ 로 두고 편의를 위해 $r = \sqrt{2\ln(1/u_1)}$, $\theta = 2\pi u_2$ 라 씁시다. 먼저 $\frac{dr}{du_1}$ 을 연쇄 법칙으로 구합니다.
+
+    $$
+    \frac{dr}{du_1} = \frac{1}{2\sqrt{2\ln(1/u_1)}} \cdot \left(-\frac{2}{u_1}\right) = -\frac{1}{u_1 r}
+    $$
+
+    따라서 $X = r\cos\theta$, $Y = r\sin\theta$ 의 네 편미분은 다음과 같습니다.
+
+    $$
+    \frac{\partial X}{\partial u_1} = -\frac{\cos\theta}{u_1 r}, \quad \frac{\partial X}{\partial u_2} = -2\pi r\sin\theta, \quad \frac{\partial Y}{\partial u_1} = -\frac{\sin\theta}{u_1 r}, \quad \frac{\partial Y}{\partial u_2} = 2\pi r\cos\theta
+    $$
+
+    이제 $2 \times 2$ 야코비안 행렬식 $J(u_1, u_2) = \frac{\partial X}{\partial u_1}\frac{\partial Y}{\partial u_2} - \frac{\partial X}{\partial u_2}\frac{\partial Y}{\partial u_1}$ 을 계산하면 $\cos^2\theta + \sin^2\theta = 1$ 이 깔끔하게 나타납니다.
+
+    $$
+    J(u_1, u_2) = \left(-\frac{\cos\theta}{u_1 r}\right)(2\pi r\cos\theta) - (-2\pi r\sin\theta)\left(-\frac{\sin\theta}{u_1 r}\right) = -\frac{2\pi}{u_1}(\cos^2\theta + \sin^2\theta) = -\frac{2\pi}{u_1}
+    $$
+
+    한편 역변환은 $x^2 + y^2 = r^2(\cos^2\theta + \sin^2\theta) = r^2 = 2\ln(1/u_1)$ 이므로 $\ln(1/u_1) = \frac{x^2 + y^2}{2}$, 즉 $u_1 = e^{-(x^2+y^2)/2}$ 입니다. 균등 분포 $U_1, U_2$ 의 결합 밀도가 $f_{U_1, U_2}(u_1, u_2) = 1$ 이므로 다차원 변수 변환 공식에 $|J| = \frac{2\pi}{u_1}$ 를 대입합니다.
+
+    $$
+    f_{X,Y}(x, y) = \frac{1}{|J(u_1, u_2)|} = \frac{u_1}{2\pi} = \frac{1}{2\pi} e^{-(x^2 + y^2)/2} = \left(\frac{1}{\sqrt{2\pi}} e^{-x^2/2}\right)\left(\frac{1}{\sqrt{2\pi}} e^{-y^2/2}\right)
+    $$
+
+    결합 밀도가 $x$ 만의 표준 정규 밀도와 $y$ 만의 표준 정규 밀도의 곱으로 정확히 인수분해되므로 $X$ 와 $Y$ 는 서로 독립인 $N(0, 1)$ 이 됩니다.
+
+    한 줄 직관: **원 반지름 제곱이 지수 분포를 따르고 각도가 균등 분포를 따르는 극좌표 점 $(r, \theta)$ 를 직교좌표 $(x, y)$ 로 바꾸면, 넓이 보정 비율이 원의 둘레 $2\pi r$ 과 상쇄되어 두 독립 정규 분포가 됩니다.**
+
+    - **관련 기초 문서**: [행렬 미적분 개요](../matrix-calculus/index.md), [선형대수 개요](../linear-algebra/index.md), [확률 과정](05-stochastic-processes.md)
 
 $X$ 와 $Y$ 는 **독립인 표준 정규 변수**입니다. 균등 난수 두 개로 정규 난수 두 개를 만드는 방법입니다.
 

@@ -17,6 +17,39 @@ tags:
 이 탈출자들은 고전 추론의 초석이었던 **모수적 확률 모형**을 쓰지 않습니다.
 대신 방대한 데이터에서 상업적 가치가 큰 예측을 수행하며, 교차검증·순열 검정·부트스트랩 같은 비모수 도구와 스팸·숫자 데이터 같은 벤치마크 성능 비교(이른바 **공통 과제 프레임워크, Common Task Framework**)로 알고리즘의 우열을 가립니다.
 
+??? note "수식 배경과 전개: 모수적 우도 추론과 비모수 교차검증 오차"
+
+    - **기호와 배경**: 고전 통계학은 데이터가 특정 확률분포를 따른다고 가정하고 모수(분포의 모양을 결정하는 숫자)를 추정하지만, 21세기 대규모 예측 알고리즘은 분포 가정 없이 예측 오차 자체를 직접 줄입니다. 두 접근을 비교하기 위해 알아야 할 기호는 다음과 같습니다.
+      - $n$: 전체 데이터의 개수(표본 크기)입니다.
+      - $i$: 첫 번째부터 $n$번째까지 각 데이터를 가리키는 번호($1, 2, \dots, n$)입니다.
+      - $x_i, y_i$: $i$번째 데이터의 입력(특징)과 정답(목표값)입니다.
+      - $\theta$(세타): 모수적 모형에서 추정하려는 미지의 모수(예: 평균, 분산 등)입니다.
+      - $\sum_{i=1}^n$(시그마): $i=1$부터 $n$까지 모든 항을 전부 더하라는 합 기호입니다.
+      - $\prod_{i=1}^n$(파이): $i=1$부터 $n$까지 모든 항을 전부 곱하라는 곱 기호입니다.
+      - $\log$: 자연로그($\ln$)로, 곱셈을 덧셈으로 바꿔 계산을 편하게 만드는 함수입니다.
+      - $\arg\max_\theta$: 뒤따르는 식의 값을 가장 크게 만드는 $\theta$의 값을 찾으라는 기호입니다.
+      - $L(y, \hat{y})$: 실제값 $y$와 예측값 $\hat{y}$가 얼마나 다른지 재는 손실 함수(예: $(y - \hat{y})^2$)입니다.
+      - $\mathbb{E}[\cdot]$: 기댓값(긴 시행이나 전체 모집단에서의 평균)을 뜻합니다.
+
+    - **단계별 전개**:
+      1. **고전 모수적 추론의 출발점(최대우도법)**: 각 데이터가 독립적으로 확률밀도함수 $f(x_i; \theta)$에서 나왔다고 가정하면, 전체 데이터가 동시에 관측될 확률(우도)은 각 확률의 곱입니다. 여기에 자연로그를 씌우면 곱이 합으로 바뀝니다.
+
+      $$L(\theta) = \prod_{i=1}^n f(x_i; \theta) \implies \ell(\theta) = \log L(\theta) = \sum_{i=1}^n \log f(x_i; \theta)$$
+
+      2. 모수적 방법에서는 이 로그우도 $\ell(\theta)$를 가장 크게 만드는 모수를 찾아 추론을 진행합니다.
+
+      $$\hat{\theta}_{\mathrm{MLE}} = \arg\max_{\theta} \sum_{i=1}^n \log f(x_i; \theta)$$
+
+      3. **비모수 예측 알고리즘의 평가($K$-겹 교차검증)**: 반면 랜덤 포레스트나 딥러닝 같은 알고리즘은 $f(x; \theta)$라는 분포 식을 가정하지 않습니다. 대신 전체 데이터 $\mathcal{D}$를 $K$개의 묶음(폴드) $\mathcal{D}_1, \dots, \mathcal{D}_K$로 나눕니다.
+      4. $i$번째 데이터가 속한 묶음 $k(i)$를 빼고 나머지 데이터로 학습한 예측 함수를 $\hat{f}^{-k(i)}$라고 하면, 학습에 쓰지 않은 데이터로 예측 오차를 잰 교차검증 오차는 다음과 같습니다.
+
+      $$\widehat{\mathrm{Err}}_{\mathrm{CV}} = \frac{1}{n} \sum_{i=1}^n L\big(y_i, \hat{f}^{-k(i)}(x_i)\big)$$
+
+      5. 이 값 $\widehat{\mathrm{Err}}_{\mathrm{CV}}$은 새로운 미래 데이터 $(X, Y)$에 대한 실제 기대 예측 오차 $\mathbb{E}[L(Y, \hat{f}(X))]$를 모형 가정 없이 직접 근사합니다.
+      6. **직관**: 모수적 통계는 "데이터가 어떤 주사위에서 나왔는지"를 수식으로 맞히는 게임이고, 공통 과제 프레임워크와 교차검증은 "실전 시험지를 쪼개 모의고사를 치러 누가 가장 적게 틀리는지" 겨루는 방식입니다.
+
+    - **관련 기초 문서**: [01. 알고리즘과 추론](01-algorithms-inference.md), [12. 교차검증과 Cp](12-cross-validation-cp.md), [10. 잭나이프와 부트스트랩](10-jackknife-bootstrap.md)
+
 !!! info "원문과 자료"
 
     - 교재: Bradley Efron & Trevor Hastie, *Computer Age Statistical Inference*, Epilogue (p. 446–452)
@@ -31,9 +64,83 @@ tags:
 에딩턴은 정규 표본의 표준편차를 추정할 때 평균절대편차가 제곱근평균제곱(RMS)보다 우수하다고 주장했습니다.
 1919년 피셔(R. A. Fisher)는 수학적으로 RMS가 **최적(optimal)** 추정량임을 증명해 반박했고, 에딩턴이 이를 수용하면서 피셔는 충분성과 최적 추정 이론을 정립했습니다.
 
+??? note "수식 배경과 전개: 에딩턴(MAD) 대 피셔(RMS) — 정규 표본 표준편차 추정의 효율성"
+
+    - **기호와 배경**: 에딩턴은 이상치에 덜 민감해 보이는 평균절대편차(MAD)가 제곱근평균제곱(RMS)보다 표준편차를 더 정확히 추정한다고 보았습니다. 피셔는 데이터가 정규분포를 따를 때 두 추정량의 분산(추정치가 얼마나 흔들리는지)을 계산해 RMS가 더 정밀함을 보였습니다.
+      - $X_1, \dots, X_n \stackrel{\text{i.i.d.}}{\sim} \mathcal{N}(\mu, \sigma^2)$: 각 데이터 $X_i$가 서로 독립이고 같은(i.i.d.) 평균 $\mu$(뮤), 표준편차 $\sigma$(시그마)인 정규분포를 따른다는 뜻입니다.
+      - $\bar{X} = \frac{1}{n}\sum_{i=1}^n X_i$: 표본 평균입니다.
+      - $|a|$: $a$의 절댓값(부호를 떼고 크기만 남긴 값)입니다.
+      - $\pi$: 원주율(약 $3.14159$)입니다.
+      - $\int$: 연속적인 값을 모두 더하는 적분 기호입니다.
+      - $\mathrm{Var}(\cdot)$: 확률변수가 평균에서 얼마나 퍼져 있는지 나타내는 분산입니다. 추정량의 분산이 작을수록 더 정확한 추정량입니다.
+      - $\approx$: "대략 같다"는 근사 기호입니다.
+
+    - **단계별 전개**:
+      1. **표준정규분포로 절대편차의 기댓값 구하기**: $Z = \frac{X_i - \mu}{\sigma}$로 두면 $Z$는 평균 $0$, 표준편차 $1$인 표준정규분포를 따릅니다. 좌우 대칭이므로 $|Z|$의 평균은 $0$ 이상인 쪽 적분의 2배입니다.
+
+      $$\mathbb{E}[|X_i - \mu|] = \sigma \, \mathbb{E}[|Z|] = 2\sigma \int_0^\infty z \cdot \frac{1}{\sqrt{2\pi}} e^{-z^2/2} \, dz$$
+
+      2. $u = z^2 / 2$로 치환하면 미분 관계에서 $du = z \, dz$가 됩니다. 적분 구간은 $u=0$부터 $\infty$까지이며 $\int_0^\infty e^{-u} \, du = 1$이므로 다음을 얻습니다.
+
+      $$\mathbb{E}[|X_i - \mu|] = \frac{2\sigma}{\sqrt{2\pi}} \int_0^\infty e^{-u} \, du = \sigma \sqrt{\frac{2}{\pi}}$$
+
+      3. 따라서 평균절대편차(MAD)에 보정 상수 $\sqrt{\pi/2}$를 곱해야 평균적으로 $\sigma$를 맞히는 추정량 $\hat{\sigma}_{\mathrm{MAD}}$가 됩니다(표본이 크면 $\bar{X} \approx \mu$이므로 알려진 $\mu$로 계산해도 1차 점근 분산은 같습니다).
+
+      $$\hat{\sigma}_{\mathrm{MAD}} = \sqrt{\frac{\pi}{2}} \cdot \frac{1}{n} \sum_{i=1}^n |X_i - \bar{X}|$$
+
+      4. **MAD 추정량의 분산 계산**: $\mathrm{Var}(|Z|) = \mathbb{E}[Z^2] - (\mathbb{E}[|Z|])^2 = 1 - \frac{2}{\pi} = \frac{\pi - 2}{\pi}$입니다. 독립인 $n$개 항을 평균 내고 상수 $\sqrt{\pi/2}$를 곱하면 분산에는 상수의 제곱이 곱해지고 $n$으로 나뉩니다.
+
+      $$\mathrm{Var}(\hat{\sigma}_{\mathrm{MAD}}) \approx \frac{\pi}{2} \cdot \frac{1}{n} \cdot \sigma^2 \left(1 - \frac{2}{\pi}\right) = \frac{\pi - 2}{2} \cdot \frac{\sigma^2}{n} \approx 0.5708 \, \frac{\sigma^2}{n}$$
+
+      5. **RMS 추정량의 분산 계산**: 이제 표본분산 $S^2 = \frac{1}{n}\sum_{i=1}^n (X_i - \mu)^2$를 봅시다. 표준정규분포에서 $\mathbb{E}[Z^2] = 1$, $\mathbb{E}[Z^4] = 3$이므로 $\mathrm{Var}(Z^2) = 3 - 1^2 = 2$입니다. 따라서 $\mathrm{Var}(S^2) = \frac{2\sigma^4}{n}$입니다.
+      6. $\hat{\sigma}_{\mathrm{RMS}} = \sqrt{S^2}$는 함수 $g(v) = \sqrt{v}$를 $S^2$에 적용한 것입니다. $v = \sigma^2$ 근처에서 미분계수 $g'(\sigma^2) = \frac{1}{2\sigma}$를 쓰는 1차 테일러 근사(델타 방법)를 적용하면 제곱근의 분산은 원래 분산에 $(g'(\sigma^2))^2$를 곱한 값이 됩니다.
+
+      $$\mathrm{Var}(\hat{\sigma}_{\mathrm{RMS}}) \approx \left(\frac{1}{2\sigma}\right)^2 \cdot \frac{2\sigma^4}{n} = \frac{1}{2} \cdot \frac{\sigma^2}{n} = 0.5 \, \frac{\sigma^2}{n}$$
+
+      7. **두 추정량의 효율 비교**: 분산의 비율(점근 상대 효율)을 비교하면 다음과 같습니다.
+
+      $$\frac{\mathrm{Var}(\hat{\sigma}_{\mathrm{RMS}})}{\mathrm{Var}(\hat{\sigma}_{\mathrm{MAD}})} \approx \frac{1/2}{(\pi - 2)/2} = \frac{1}{\pi - 2} \approx 0.876$$
+
+      8. **직관**: 정규분포 데이터에서는 MAD가 RMS보다 약 $12.4\%$의 정보를 버리는 셈이어서, 같은 정밀도를 얻으려면 표본을 약 $14\%$ 더 모아야 합니다.
+
+    - **관련 기초 문서**: [04. 피셔의 최대우도 추정](04-fisherian-mle.md), [02. 빈도주의 추론](02-frequentist-inference.md), [기초 확률론](../probability/index.md)
+
 에프론과 헤이스티는 오늘날의 예측 알고리즘이 바로 피셔 이전의 추정 문제와 같은 상태라고 봅니다.
 딥러닝, 랜덤 포레스트, 부스팅이 테스트 문제에서 좋은 성적을 내고 있지만, 이들이 어떤 이론적 하한에 얼마나 가까운지, 혹은 더 나은 방법이 존재하는지는 아직 모릅니다.
 17.4절에서 에이다부스트(AdaBoost)를 로지스틱 회귀와 연결한 것처럼, 추론적 근거 없이 매달려 있는 알고리즘("dangling algorithms")을 잘 이해된 핵심 방법론과 잇는 일이 현대 통계 추론의 과제입니다.
+
+??? note "수식 배경과 전개: 에이다부스트의 지수 손실과 로지스틱 회귀의 로그 오즈"
+
+    - **기호와 배경**: 에이다부스트는 원래 약한 분류기들을 가중 합산해 오분류를 줄이는 순수 알고리즘으로 제안되었지만, 이후 통계학자들은 이 알고리즘이 사실상 로지스틱 회귀와 같은 목표 함수를 최적화한다는 사실을 증명했습니다.
+      - $Y \in \{-1, +1\}$: 두 범주 중 하나를 나타내는 정답 라벨입니다($+1$ 또는 $-1$).
+      - $x$: 입력 특징 벡터입니다.
+      - $f(x)$: 알고리즘이 출력하는 연속적인 점수입니다. 부호가 $+1$이면 양성, $-1$이면 음성으로 예측합니다.
+      - $e^{-Y f(x)}$: 지수 손실(exponential loss)입니다. 정답 $Y$와 예측 점수 $f(x)$의 부호가 같아 $Y f(x)$가 크면 손실이 $0$에 가까워지고, 부호가 틀려 $Y f(x) < 0$이면 손실이 기하급수적으로 커집니다.
+      - $p(x) = P(Y = +1 \mid X = x)$: 입력이 $x$로 주어졌을 때 정답이 $+1$일 조건부 확률입니다.
+      - $\mathbb{E}[\cdot \mid X = x]$: 입력 $X = x$로 고정했을 때의 조건부 기댓값(평균)입니다.
+      - $\frac{\partial}{\partial f}$: 변수 $f$에 대해 미분(변화율 계산)하라는 기호입니다.
+
+    - **단계별 전개**:
+      1. 입력 $x$가 주어졌을 때 지수 손실의 평균(기대 손실)을 확률 $p(x)$와 $1 - p(x)$로 풀어서 씁니다($Y=+1$일 때 $e^{-f(x)}$, $Y=-1$일 때 $e^{+f(x)}$).
+
+      $$\mathbb{E}\big[e^{-Y f(x)} \mid X = x\big] = p(x) e^{-f(x)} + \big(1 - p(x)\big) e^{f(x)}$$
+
+      2. 이 기대 손실을 최소로 만드는 최적의 함수 값 $f^*(x)$를 찾기 위해 $f = f(x)$에 대해 미분하고 기울기가 $0$이 되는 지점을 구합니다($e^{-f}$를 $f$로 미분하면 $-e^{-f}$, $e^{f}$를 미분하면 $e^{f}$입니다).
+
+      $$\frac{\partial}{\partial f}\Big[p(x) e^{-f} + \big(1 - p(x)\big) e^{f}\Big] = -p(x) e^{-f} + \big(1 - p(x)\big) e^{f} = 0$$
+
+      3. 음수 항을 오른쪽으로 넘겨 정리한 뒤, 양변에 $e^{f}$를 곱하고 $(1 - p(x))$로 나눕니다.
+
+      $$\big(1 - p(x)\big) e^{f^*(x)} = p(x) e^{-f^*(x)} \implies e^{2 f^*(x)} = \frac{p(x)}{1 - p(x)}$$
+
+      4. 양변에 자연로그($\log$)를 취하면 지수의 $2 f^*(x)$가 내려오며, 양변을 $2$로 나누면 최종 해를 얻습니다(이차 미분이 $p(x)e^{-f} + (1-p(x))e^f > 0$이므로 확실히 최솟값입니다).
+
+      $$f^*(x) = \frac{1}{2} \log \frac{p(x)}{1 - p(x)}$$
+
+      5. 우변의 $\log \frac{p(x)}{1 - p(x)}$는 바로 로지스틱 회귀가 추정하는 **로그 오즈(log-odds, 로짓)** 입니다.
+      6. **직관**: 알고리즘만 보고 출발한 에이다부스트도 결국 확률 모형인 로지스틱 회귀가 맞히려는 로그 오즈의 절반을 추정하고 있었으며, 이것이 "매달린 알고리즘"을 통계 추론과 잇는 전형적 사례입니다.
+
+    - **관련 기초 문서**: [17. 랜덤 포레스트와 부스팅](17-random-forests-boosting.md), [08. 일반화 선형 모형과 회귀 트리](08-glm-regression-trees.md), [05. 모수적 지수족 모형](05-parametric-exponential-families.md)
 
 ## 2. 응용–수학–계산 삼각형 위의 궤적
 
@@ -69,6 +176,39 @@ tags:
 | 2016a | 데이터 과학(Data Science) | 모수적 확률 모형이나 형식적 추론 없이 대규모 데이터의 알고리즘적 처리와 예측에 집중합니다. |
 | 2016b | 유전체학(GWAS)과 전통 추론의 응용 회귀 | 개인맞춤의학처럼 예측을 넘어 질병의 과학적 이해를 위해 추론 삼각형과 응용이 결합합니다. |
 
+??? note "수식 배경과 전개: 피셔 정보량과 크라메르–라오 하한 — 1절·2절의 '이론적 하한'"
+
+    - **기호와 배경**: 1절에서 저자들은 현대 예측 알고리즘이 "어떤 이론적 하한에 얼마나 가까운지 아직 모른다"고 했고, 2절 표에서는 피셔가 1925년 **피셔 정보(Fisher information)** 와 **효율성(efficiency)** 을 정립했다고 적었습니다. 어떤 추정량도 넘을 수 없는 정밀도의 절대 한계를 수학적으로 적은 것이 바로 **크라메르–라오 하한(Cramér–Rao Lower Bound)** 입니다.
+      - $f(x; \theta)$: 모수 $\theta$를 가진 확률밀도함수(데이터 $x$가 나올 가능성)입니다.
+      - $\ell(\theta; x) = \log f(x; \theta)$: 로그우도함수입니다.
+      - $s(\theta; X) = \frac{\partial}{\partial \theta} \log f(X; \theta)$: 모수 $\theta$가 조금 바뀔 때 로그우도가 얼마나 민감하게 변하는지 나타내는 **점수 함수(score function)** 입니다.
+      - $\hat{\theta}(X)$: 데이터 $X$로부터 계산한 추정량이며, 평균적으로 진짜 값을 맞힌다고 가정합니다($\mathbb{E}_\theta[\hat{\theta}(X)] = \theta$, 불편추정량).
+      - $\mathrm{Cov}_\theta(A, B)$: 두 확률변수 $A, B$가 함께 움직이는 정도를 재는 공분산입니다.
+      - $I(\theta)$: 데이터가 모수 $\theta$에 대해 품고 있는 정보의 양을 뜻하는 **피셔 정보량**입니다.
+
+    - **단계별 전개**:
+      1. **점수 함수의 기댓값은 $0$입니다**: 로그의 미분 공식 $\frac{\partial \log f}{\partial \theta} = \frac{1}{f}\frac{\partial f}{\partial \theta}$를 쓰고 적분과 미분의 순서를 바꾸면, 확률밀도의 전체 적분은 항상 $1$이므로 그 미분은 $0$이 됩니다.
+
+      $$\mathbb{E}_\theta[s(\theta; X)] = \int \frac{\partial \log f(x; \theta)}{\partial \theta} f(x; \theta) \, dx = \int \frac{\partial f(x; \theta)}{\partial \theta} \, dx = \frac{\partial}{\partial \theta} \int f(x; \theta) \, dx = 0$$
+
+      2. **불편성 조건을 미분해 공분산을 구합니다**: $\mathbb{E}_\theta[\hat{\theta}(X)] = \int \hat{\theta}(x) f(x; \theta) \, dx = \theta$의 양변을 $\theta$로 미분하면 좌변의 적분 안에서는 $f(x; \theta)$만 $\theta$에 의존하므로 다시 $s(\theta; x) f(x; \theta)$가 나타납니다.
+
+      $$1 = \int \hat{\theta}(x) \frac{\partial f(x; \theta)}{\partial \theta} \, dx = \int \hat{\theta}(x) s(\theta; x) f(x; \theta) \, dx = \mathbb{E}_\theta\big[\hat{\theta}(X) s(\theta; X)\big]$$
+
+      3. $\mathbb{E}_\theta[s(\theta; X)] = 0$이므로 $\mathrm{Cov}_\theta(\hat{\theta}, s) = \mathbb{E}_\theta[\hat{\theta} s] - \mathbb{E}_\theta[\hat{\theta}]\mathbb{E}_\theta[s] = 1 - 0 = 1$입니다.
+      4. **코시–슈바르츠 부등식 적용**: 어떤 두 확률변수 $A, B$에 대해서도 $(\mathrm{Cov}(A, B))^2 \le \mathrm{Var}(A)\mathrm{Var}(B)$가 항상 성립합니다. $A = \hat{\theta}(X)$, $B = s(\theta; X)$를 넣고, 피셔 정보량 $I(\theta) = \mathrm{Var}_\theta(s(\theta; X))$를 대입합니다.
+
+      $$1 = \big(\mathrm{Cov}_\theta(\hat{\theta}(X), s(\theta; X))\big)^2 \le \mathrm{Var}_\theta(\hat{\theta}(X)) \cdot I(\theta)$$
+
+      5. 양변을 $I(\theta)$로 나누면 어떠한 불편추정량도 이보다 더 작은 분산을 가질 수 없다는 하한 부등식이 나옵니다. 독립인 $n$개 표본이라면 정보량이 $n$배가 되어 $I_n(\theta) = n I_1(\theta)$가 됩니다.
+
+      $$\mathrm{Var}_\theta(\hat{\theta}(X)) \ge \frac{1}{n I_1(\theta)}$$
+
+      6. **1절 에딩턴–피셔 사례와의 연결**: 정규분포 $\mathcal{N}(\mu, \sigma^2)$에서 $\theta = \sigma$($\mu$ 고정)의 1개 표본 피셔 정보량은 $I_1(\sigma) = \frac{2}{\sigma^2}$이므로 하한은 $\frac{\sigma^2}{2n}$입니다. 앞서 구한 $\mathrm{Var}(\hat{\sigma}_{\mathrm{RMS}}) \approx \frac{\sigma^2}{2n}$이 바로 이 하한과 일치합니다.
+      7. **직관**: 데이터가 품은 정보량 $n I_1(\theta)$가 한계를 정해 주므로, 이 하한에 도달하는 추정량이 고전 추론이 말하는 '최적 추정량'이며, 현대 ML 알고리즘에는 아직 이런 보편적 하한 이론이 비어 있습니다.
+
+    - **관련 기초 문서**: [04. 피셔의 최대우도 추정](04-fisherian-mle.md), [14. 전후 추론 요약](14-postwar-inference-summary.md), [정보이론 기초](../information-theory/index.md)
+
 ## 3. 전망: 응집력과 확장력의 재결합
 
 20세기 전반은 응집력 있는 추론 이론을 세웠지만 실용적 영향력이 줄어드는 대가를 치렀습니다.
@@ -76,6 +216,36 @@ tags:
 
 에프론과 헤이스티는 삼각형 끝자락의 **2016a(데이터 과학)** 와 **2016b(응용 중심 통계 추론)** 가 서로 고립된 점이 아니라, 겹치는 분포의 중심이라고 해석합니다.
 두 영역의 중첩이 커질수록 데이터 과학은 견고한 추론적 토대 위에 서게 되고, 통계 추론 역시 더 넓은 일반 이론으로 확장되리라는 낙관적 전망으로 책은 마무리됩니다.
+
+??? note "수식 배경과 전개: 예측 오차의 편향–분산 분해(데이터 과학과 추론의 접점)"
+
+    - **기호와 배경**: 데이터 과학(2016a)은 예측 오차를 낮추는 데 집중하고, 통계 추론(2016b)은 추정치의 불확실성(편향과 분산)을 정밀하게 제어합니다. 두 관점이 하나의 방정식 안에서 만나는 기본 원리가 **편향–분산 분해(Bias–Variance Decomposition)** 입니다.
+      - $x_0$: 예측을 수행하려는 새로운 시험 입력점입니다.
+      - $Y = f(x_0) + \varepsilon$: 실제 관측값 $Y$가 진짜 신호 함수 $f(x_0)$와 예측 불가능한 무작위 잡음 $\varepsilon$(엡실론)의 합으로 이루어진다는 모형입니다.
+      - $\sigma^2$: 잡음 $\varepsilon$의 분산($\mathbb{E}[\varepsilon] = 0$, $\mathrm{Var}(\varepsilon) = \sigma^2$)으로, 훈련 데이터와 무관하게 발생하는 본질적 불확실성입니다.
+      - $\hat{f}(x_0)$: 유한한 훈련 데이터 $\mathcal{D}$로부터 알고리즘이 학습해 낸 예측 함수 값입니다. 훈련 데이터가 바뀔 때마다 값이 달라지는 확률변수입니다.
+      - $\bar{f}(x_0) = \mathbb{E}[\hat{f}(x_0)]$: 여러 훈련 데이터를 반복해 뽑아 학습했을 때 $\hat{f}(x_0)$가 평균적으로 가리키는 값입니다.
+
+    - **단계별 전개**:
+      1. 오차 $Y - \hat{f}(x_0)$에 $Y = f(x_0) + \varepsilon$를 대입하고 제곱을 전개합니다.
+
+      $$\big(Y - \hat{f}(x_0)\big)^2 = \big(f(x_0) - \hat{f}(x_0) + \varepsilon\big)^2 = \big(f(x_0) - \hat{f}(x_0)\big)^2 + 2\varepsilon\big(f(x_0) - \hat{f}(x_0)\big) + \varepsilon^2$$
+
+      2. 양변에 기댓값 $\mathbb{E}$를 취합니다. 새 관측의 잡음 $\varepsilon$은 훈련 데이터로 만든 $\hat{f}(x_0)$와 독립이고 $\mathbb{E}[\varepsilon] = 0$이므로 가운데 교차항은 $0$이 되며, $\mathbb{E}[\varepsilon^2] = \mathrm{Var}(\varepsilon) = \sigma^2$입니다.
+
+      $$\mathbb{E}\big[(Y - \hat{f}(x_0))^2\big] = \mathbb{E}\big[(f(x_0) - \hat{f}(x_0))^2\big] + \sigma^2$$
+
+      3. 이제 첫째 항의 괄호 안에 평균 예측값 $\bar{f}(x_0)$를 뺐다 더하여 제곱을 다시 전개합니다.
+
+      $$\big(f(x_0) - \hat{f}(x_0)\big)^2 = \big((f(x_0) - \bar{f}(x_0)) + (\bar{f}(x_0) - \hat{f}(x_0))\big)^2 = \big(f(x_0) - \bar{f}(x_0)\big)^2 + 2\big(f(x_0) - \bar{f}(x_0)\big)\big(\bar{f}(x_0) - \hat{f}(x_0)\big) + \big(\bar{f}(x_0) - \hat{f}(x_0)\big)^2$$
+
+      4. 다시 기댓값을 취하면 $f(x_0) - \bar{f}(x_0)$는 상수이고 $\mathbb{E}[\bar{f}(x_0) - \hat{f}(x_0)] = \bar{f}(x_0) - \bar{f}(x_0) = 0$이므로 가운데 교차항이 사라집니다. 그 결과 전체 예측 오차는 세 조각으로 깔끔히 나뉩니다.
+
+      $$\mathbb{E}\big[(Y - \hat{f}(x_0))^2\big] = \underbrace{\big(f(x_0) - \mathbb{E}[\hat{f}(x_0)]\big)^2}_{\text{편향}^2\text{ (Bias}^2\text{)}} + \underbrace{\mathbb{E}\big[\big(\hat{f}(x_0) - \mathbb{E}[\hat{f}(x_0)]\big)^2\big]}_{\text{분산 (Variance)}} + \underbrace{\sigma^2}_{\text{줄일 수 없는 잡음}}$$
+
+      5. **직관**: 단순한 모형은 평균이 진짜 값에서 벗어나는 '편향'이 크고, 복잡한 모형은 데이터마다 요동치는 '분산'이 크므로, 릿지·라쏘·배깅·부스팅 같은 현대 방법론은 모두 편향과 분산의 균형을 조절해 예측 오차를 줄이는 기술입니다.
+
+    - **관련 기초 문서**: [16. 희소 모형과 라쏘](16-sparse-modeling-lasso.md), [07. 제임스-스타인 추정과 릿지 회귀](07-james-stein-ridge.md), [18. 신경망과 딥러닝](18-neural-networks-deep-learning.md)
 
 ## 이 장의 요약
 

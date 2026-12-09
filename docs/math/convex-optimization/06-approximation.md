@@ -49,6 +49,51 @@ $$
 x^\star = (A^\top A)^{-1} A^\top b = A^\dagger b
 $$
 
+??? note "수식 배경과 전개: 최소 제곱 해 $x^\star = (A^\top A)^{-1} A^\top b$ 의 정규 방정식 유도"
+
+    **기호와 배경**
+
+    데이터의 방정식 개수 $m$ 이 미지수 개수 $n$ 보다 많아($m \ge n$) $Ax = b$ 를 정확히 만족하는 해가 없을 때, 오차 벡터 $Ax - b$ 의 길이를 가장 짧게 만드는 $x$ 를 찾는 공식입니다. 왜 행렬 역연산에 $A^\top A$ 가 튀어나오는지 행렬 미분으로 확인합니다.
+
+    - $\lVert Ax - b \rVert_2$: 유클리드($\ell_2$) 노름으로, 잔차 벡터 $r = Ax - b$ 의 각 성분을 제곱해 모두 더한 뒤 루트를 씌운 값($\sqrt{\sum_i r_i^2}$)입니다.
+    - $\top$: 행렬이나 벡터의 행과 열을 뒤바꾸는 전치(transpose) 기호입니다.
+    - $\nabla_x$: 스칼라 함수를 벡터 $x$ 의 각 성분 $x_1, \dots, x_n$ 으로 편미분해 모아 놓은 기울기(그래디언트) 벡터입니다.
+    - $(A^\top A)^{-1}$: 정사각 행렬 $A^\top A$ 의 역행렬입니다. $A$ 의 열들이 서로 독립이면 $A^\top A$ 는 항상 역행렬을 가집니다.
+
+    **단계별 전개**
+
+    1단계로, 제곱근 계산을 없애기 위해 $\lVert Ax - b \rVert_2$ 대신 그 제곱 $\lVert Ax - b \rVert_2^2$ 을 최소화합니다. 길이는 항상 $0$ 이상이고 제곱 함수는 $0$ 이상에서 계속 증가하므로 최솟값의 위치 $x^\star$ 는 똑같습니다. 이를 내적으로 풀면 다음과 같습니다.
+
+    $$
+    f(x) = \lVert Ax - b \rVert_2^2 = (Ax - b)^\top (Ax - b)
+    $$
+
+    2단계로, 전치 법칙 $(u - v)^\top = u^\top - v^\top$ 과 $(Ax)^\top = x^\top A^\top$ 을 써서 괄호를 전개합니다. ($b^\top A x$ 와 $x^\top A^\top b$ 는 둘 다 $1 \times 1$ 스칼라여서 전치해도 값이 같으므로 하나로 합칩니다.)
+
+    $$
+    \begin{aligned}
+    f(x) &= (x^\top A^\top - b^\top)(Ax - b) \\
+    &= x^\top A^\top A x - x^\top A^\top b - b^\top A x + b^\top b \\
+    &= x^\top (A^\top A) x - 2 (A^\top b)^\top x + b^\top b
+    \end{aligned}
+    $$
+
+    3단계로, 벡터 미분 공식 $\nabla_x (x^\top Q x) = 2Qx$ ($Q$ 가 대칭 행렬일 때; 여기서 $Q = A^\top A$ 는 대칭입니다)와 $\nabla_x (c^\top x) = c$ 를 적용하고 기울기를 $0$ 으로 놓습니다.
+
+    $$
+    \nabla_x f(x) = 2 A^\top A x - 2 A^\top b = 0 \implies A^\top A x = A^\top b
+    $$
+
+    이 식을 **정규 방정식(normal equation)** 이라고 부릅니다. 마지막으로 양변 왼쪽에 $(A^\top A)^{-1}$ 를 곱하면 최소 제곱 해가 나옵니다.
+
+    $$
+    x^\star = (A^\top A)^{-1} A^\top b
+    $$
+
+    한 줄 직관: **잔차 $Ax - b$ 를 $A$ 의 모든 열벡터와 수직이 되게 만들면($A^\top(Ax - b) = 0$) $b$ 에서 $A$ 의 열공간으로 수선의 발을 내린 최단 거리가 됩니다.**
+
+    - **관련 기초 문서**: [행렬 미적분 개요](../matrix-calculus/index.md), [선형대수 개요](../linear-algebra/index.md), [신경망 기초 1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
+
 **$\ell_\infty$ 노름** 을 쓰면 가장 큰 잔차를 최소화합니다. 이 문제를 **Chebyshev 근사**
 또는 미니맥스 근사라고 합니다. 보조 변수 $t$ 를 두면 선형 계획(LP)이 됩니다.
 
@@ -152,6 +197,53 @@ $$
 x^\star = A^\top (A A^\top)^{-1} b
 $$
 
+??? note "수식 배경과 전개: 최소 $\ell_2$ 노름 해 $x^\star = A^\top (A A^\top)^{-1} b$ 유도"
+
+    **기호와 배경**
+
+    방정식 개수 $m$ 보다 미지수 개수 $n$ 이 더 많으면($m \le n$) $Ax = b$ 를 만족하는 해가 무수히 많습니다. 그중 원점에서 가장 가까운 해(최소 에너지 해)를 찾기 위해 라그랑주 승수법을 쓰는 과정입니다. 앞선 최소 제곱 해 $(A^\top A)^{-1} A^\top b$ 와 $A$ 와 $A^\top$ 의 위치가 정확히 뒤집혀 있는 이유도 계산에서 드러납니다.
+
+    - $x^\top x$: 벡터 $x$ 의 길이 제곱 $\lVert x \rVert_2^2 = x_1^2 + \cdots + x_n^2$ 입니다.
+    - $\nu \in \mathbb{R}^m$: 등식 제약 $Ax - b = 0$ 에 붙이는 라그랑주 승수 벡터입니다.
+    - $A^\top$: $m \times n$ 행렬 $A$ 를 전치한 $n \times m$ 행렬입니다.
+    - $(AA^\top)^{-1}$: $m \times m$ 정사각 행렬 $AA^\top$ 의 역행렬입니다. $A$ 의 행들이 일차독립이면 항상 존재합니다.
+
+    **단계별 전개**
+
+    1단계로, 목적 함수 $x^\top x$ 에 등식 제약 $Ax - b = 0$ 을 묶어 Lagrangian 함수를 만듭니다.
+
+    $$
+    L(x, \nu) = x^\top x + \nu^\top (Ax - b) = x^\top x + (A^\top \nu)^\top x - \nu^\top b
+    $$
+
+    2단계로, $x$ 에 대해 미분해 기울기가 $0$ 이 되는 점을 찾습니다. ($\nabla_x (x^\top x) = 2x$ 이고 $\nabla_x ((A^\top \nu)^\top x) = A^\top \nu$ 입니다.)
+
+    $$
+    \nabla_x L(x, \nu) = 2x + A^\top \nu = 0 \implies x = -\frac{1}{2} A^\top \nu
+    $$
+
+    3단계로, 아직 모르는 승수 $\nu$ 를 구하기 위해 이 $x$ 를 원래의 등식 제약 $Ax = b$ 에 그대로 대입합니다.
+
+    $$
+    A \left(-\frac{1}{2} A^\top \nu\right) = b \implies -\frac{1}{2} (AA^\top) \nu = b
+    $$
+
+    양변에 $-2(AA^\top)^{-1}$ 를 곱해 $\nu$ 를 구합니다.
+
+    $$
+    \nu^\star = -2 (AA^\top)^{-1} b
+    $$
+
+    4단계로, 구한 $\nu^\star$ 를 2단계의 $x = -\frac{1}{2} A^\top \nu$ 에 다시 집어넣으면 계수 $-\frac{1}{2}$ 과 $-2$ 가 상쇄되어 최종 공식이 완성됩니다.
+
+    $$
+    x^\star = -\frac{1}{2} A^\top \big(-2 (AA^\top)^{-1} b\big) = A^\top (AA^\top)^{-1} b
+    $$
+
+    한 줄 직관: **제약 $Ax = b$ 와 수직인 방향(행공간 $A^\top \nu$)으로만 움직여서 원점에서 해 평면까지 최단 수직선으로 도달하는 해가 $A^\top(AA^\top)^{-1}b$ 입니다.**
+
+    - **관련 기초 문서**: [쌍대성](05-duality.md), [선형대수 개요](../linear-algebra/index.md), [행렬 미적분 개요](../matrix-calculus/index.md)
+
 $\ell_1$ 노름이면 LP가 되고, 해는 대부분의 성분이 0인 **희소(sparse)** 벡터가 되는 경향이 있습니다.
 이유는 1절의 꼭짓점 논리와 같습니다. $\ell_1$ 공은 좌표축 위에 꼭짓점이 있는 다면체입니다.
 해 집합 $\{x \mid Ax = b\}$ 는 대개 이 꼭짓점이나 낮은 차원의 면에서 공과 처음 만납니다.
@@ -200,6 +292,46 @@ $$
 $\delta > 0$ 이면 $A^\top A + \delta I$ 는 항상 양의 정부호입니다. 따라서 $A$ 의 열이 일차종속이어도 해가 유일합니다.
 딥러닝의 가중치 감쇠(weight decay)가 같은 항을 손실에 더합니다.
 
+??? note "수식 배경과 전개: Ridge 회귀의 블록 행렬 변환과 닫힌 형태 해 유도"
+
+    **기호와 배경**
+
+    데이터 오차 $\lVert Ax - b \rVert_2^2$ 에 해의 크기 벌점 $\delta \lVert x \rVert_2^2$ 을 더한 Ridge 회귀 문제는 새로운 문제가 아니라, 아래쪽에 가짜 데이터 행을 몇 줄 더 붙인 **보통의 최소 제곱 문제**와 완벽히 같습니다. 덕분에 기존 최소 제곱 공식을 그대로 재사용해 닫힌 형태 해를 얻습니다.
+
+    - $\delta > 0$: 해 $x$ 가 커지는 것을 얼마나 강하게 막을지 정하는 정규화 하이퍼파라미터입니다.
+    - $\sqrt{\delta} I$: 대각 성분만 모두 $\sqrt{\delta}$ 이고 나머지는 $0$ 인 $n \times n$ 크기 행렬입니다. ($I$ 는 단위 행렬입니다.)
+    - $\begin{bmatrix} A \\ \sqrt{\delta} I \end{bmatrix}$: $m \times n$ 행렬 $A$ 바로 아래에 $n \times n$ 행렬 $\sqrt{\delta} I$ 를 세로로 이어 붙인 $(m+n) \times n$ 블록 행렬입니다.
+
+    **단계별 전개**
+
+    1단계로, 확장된 블록 행렬에 $x$ 를 곱하고 목표 벡터 $\begin{bmatrix} b \\ 0 \end{bmatrix}$ 를 뺀 뒤, 제곱 노름을 위쪽 블록과 아래쪽 블록으로 쪼개 봅니다.
+
+    $$
+    \begin{bmatrix} A \\ \sqrt{\delta} I \end{bmatrix} x - \begin{bmatrix} b \\ 0 \end{bmatrix} = \begin{bmatrix} Ax - b \\ \sqrt{\delta} x \end{bmatrix}
+    $$
+
+    유클리드 노름의 제곱은 모든 성분의 제곱합이므로, 위쪽 $m$ 개 성분의 제곱합과 아래쪽 $n$ 개 성분의 제곱합을 따로 구해 더한 것과 같습니다.
+
+    $$
+    \left\lVert \begin{bmatrix} Ax - b \\ \sqrt{\delta} x \end{bmatrix} \right\rVert_2^2 = \lVert Ax - b \rVert_2^2 + \lVert \sqrt{\delta} x \rVert_2^2 = \lVert Ax - b \rVert_2^2 + \delta \lVert x \rVert_2^2
+    $$
+
+    2단계로, $\tilde{A} = \begin{bmatrix} A \\ \sqrt{\delta} I \end{bmatrix}$, $\tilde{b} = \begin{bmatrix} b \\ 0 \end{bmatrix}$ 로 치환하고 일반 최소 제곱 해 공식 $(\tilde{A}^\top \tilde{A})^{-1} \tilde{A}^\top \tilde{b}$ 에 대입합니다. 블록 행렬의 전치는 각 블록을 전치한 뒤 가로로 눕히는 것입니다.
+
+    $$
+    \tilde{A}^\top \tilde{A} = \begin{bmatrix} A^\top & \sqrt{\delta} I \end{bmatrix} \begin{bmatrix} A \\ \sqrt{\delta} I \end{bmatrix} = A^\top A + (\sqrt{\delta} I)(\sqrt{\delta} I) = A^\top A + \delta I
+    $$
+
+    $$
+    \tilde{A}^\top \tilde{b} = \begin{bmatrix} A^\top & \sqrt{\delta} I \end{bmatrix} \begin{bmatrix} b \\ 0 \end{bmatrix} = A^\top b + \sqrt{\delta} I \cdot 0 = A^\top b
+    $$
+
+    3단계로, 두 결과를 합치면 $x^\star = (A^\top A + \delta I)^{-1} A^\top b$ 를 얻습니다. 또한 $0$ 이 아닌 임의의 벡터 $v$ 에 대해 $v^\top (A^\top A + \delta I) v = \lVert Av \rVert_2^2 + \delta \lVert v \rVert_2^2 \ge \delta \lVert v \rVert_2^2 > 0$ 이므로, $A$ 의 열들이 서로 종속이어서 $A^\top A$ 에 역행렬이 없더라도 $\delta I$ 를 더한 행렬은 언제나 역행렬이 존재합니다.
+
+    한 줄 직관: **Ridge 회귀는 목표값 $0$ 을 향한 가상의 데이터 $\sqrt{\delta} I x \approx 0$ 를 추가한 최소 제곱 문제이며, $\delta I$ 가 0인 고윳값을 끌어올려 해를 언제나 유일하게 만듭니다.**
+
+    - **관련 기초 문서**: [선형대수 개요](../linear-algebra/index.md), [볼록 최적화 문제](04-convex-problems.md), [신경망 기초 1. 선형 회귀](../../ai/d2l/01-linear-regression.md)
+
 ### $\ell_1$ 정규화와 희소성
 
 $\ell_2$ 대신 $\ell_1$ 을 쓰면 **lasso** 가 됩니다. 두 정규화의 차이는 스칼라 문제 하나로 확인할 수 있습니다.
@@ -216,6 +348,52 @@ $$
 lasso의 해는 0에서 미분 불가능한 $|x|$ 의 최적성 조건 $0 \in x - b + \lambda\, \partial|x|$ 에서 나옵니다.
 $x = 0$ 에서 $\partial |x| = [-1, 1]$ 이므로 $|b| \le \lambda$ 인 모든 $b$ 에서 $x = 0$ 이 조건을 만족합니다.
 이 연산을 **soft thresholding** 이라고 합니다. 2절에서 본 "0 근처의 기울기"가 같은 현상을 만듭니다.
+
+??? note "수식 배경과 전개: 스칼라 Ridge와 Lasso(Soft Thresholding) 해의 단계별 유도"
+
+    **기호와 배경**
+
+    왜 $\ell_2$ 정규화(ridge)는 계수를 $0$ 으로 깎아 내지 못하고, $\ell_1$ 정규화(lasso)는 작은 계수를 정확히 $0$ 으로 만들어 버리는지 1차원 스칼라 식 하나를 직접 풀어서 눈으로 확인합니다.
+
+    - $b$: 정규화가 없을 때의 원래 관측값(또는 최소 제곱 추정치)입니다.
+    - $\lambda > 0$: 정규화(벌점) 세기를 조절하는 양의 상수입니다.
+    - $\partial |x|$: 꺾인 점 $x = 0$ 에서 정의되는 $|x|$ 의 부분 미분(subdifferential)입니다. $x = 0$ 에서 기울기 구간 $[-1, 1]$ 을 가집니다.
+    - $\operatorname{sign}(b)$: $b > 0$ 이면 $+1$, $b < 0$ 이면 $-1$, $b = 0$ 이면 $0$ 인 부호 함수입니다.
+    - $\max\{|b| - \lambda, 0\}$: $|b|$ 에서 $\lambda$ 를 빼되, 음수가 되면 $0$ 으로 자르는 연산입니다.
+
+    **단계별 전개**
+
+    먼저 **Ridge ($\psi(x) = \tfrac{1}{2}x^2$)** 는 전 구간에서 미분 가능하므로 목적 함수 $f(x) = \tfrac{1}{2}(x - b)^2 + \tfrac{1}{2}\lambda x^2$ 을 미분해 $0$ 으로 놓기만 하면 끝납니다.
+
+    $$
+    f'(x) = (x - b) + \lambda x = (1 + \lambda)x - b = 0 \implies x^\star = \frac{b}{1 + \lambda}
+    $$
+
+    분모 $1 + \lambda > 1$ 로 나눌 뿐이므로 $b \neq 0$ 이면 $x^\star$ 도 절대 $0$ 이 되지 않습니다.
+
+    이제 **Lasso ($\psi(x) = |x|$)** 목적 함수 $g(x) = \tfrac{1}{2}(x - b)^2 + \lambda |x|$ 를 세 구간으로 나누어 풉니다.
+
+    1. **$x > 0$ 구간**: $|x| = x$ 이므로 미분하면 $g'(x) = x - b + \lambda = 0$, 즉 $x = b - \lambda$ 입니다. 이 해가 실제로 $x > 0$ 구간 안에 있으려면 $b > \lambda$ 여야 합니다.
+
+    2. **$x < 0$ 구간**: $|x| = -x$ 이므로 미분하면 $g'(x) = x - b - \lambda = 0$, 즉 $x = b + \lambda$ 입니다. 이 해가 실제로 $x < 0$ 구간 안에 있으려면 $b < -\lambda$ 여야 합니다.
+
+    3. **$x = 0$ 인 경우 ($|b| \le \lambda$)**: $x = 0$ 에서 $|x|$ 는 왼쪽 기울기 $-1$ 과 오른쪽 기울기 $+1$ 사이의 모든 값 $[-1, 1]$ 을 부분 기울기(subgradient)로 가집니다. 따라서 $0$ 이 최솟값이 될 조건 $0 \in 0 - b + \lambda [-1, 1]$ 은 다음과 같습니다.
+
+    $$
+    b \in [-\lambda, \lambda] \iff |b| \le \lambda
+    $$
+
+    (직접 제곱식으로 확인해도, $|b| \le \lambda$ 일 때 $g(x) - g(0) = \tfrac{1}{2}x^2 - bx + \lambda |x| \ge \tfrac{1}{2}x^2 + (\lambda - |b|)|x| \ge 0$ 이므로 $x = 0$ 이 유일한 최솟값입니다.)
+
+    세 경우($b > \lambda$ 이면 $b - \lambda$, $b < -\lambda$ 이면 $b + \lambda$, $|b| \le \lambda$ 이면 $0$)를 하나의 식으로 묶어 쓰면 다음과 같습니다.
+
+    $$
+    x^\star = \operatorname{sign}(b)\max\{|b| - \lambda, 0\}
+    $$
+
+    한 줄 직관: **$\ell_1$ 벌점 $\lambda |x|$ 는 원점 $x = 0$ 에서 기울기 폭이 $\pm \lambda$ 만큼 버티고 있어서, 끌어당기는 힘 $|b|$ 가 문턱 $\lambda$ 를 넘지 못하면 해가 원점에서 한 발짝도 움직이지 못합니다.**
+
+    - **관련 기초 문서**: [볼록 함수](03-convex-functions.md), [볼록 최적화 문제](04-convex-problems.md)
 
 ### 신호 복원과 total variation
 
@@ -266,6 +444,49 @@ $$
 가운데 항은 $\mathbf{E}\,U = 0$ 이라 사라집니다. $P = \delta I$ 이면 정확히 Tikhonov 정규화입니다.
 **$A$ 의 불확실성이 클수록 $x$ 를 작게 유지해야 한다**는 뜻입니다. 큰 $x$ 는 $A$ 의 오차를 크게 증폭하기 때문입니다.
 
+??? note "수식 배경과 전개: 확률적 강건 최소 제곱의 기댓값 전개와 Tikhonov 정규화 일치 유도"
+
+    **기호와 배경**
+
+    데이터 행렬 $A$ 가 정확히 고정된 값이 아니라 평균 $\bar{A}$ 주변에서 무작위 잡음 $U$ 만큼 흔들릴 때, 평균적인 제곱 오차 $\mathbf{E}\lVert (\bar{A} + U)x - b \rVert_2^2$ 를 최소화하면 신기하게도 Ridge(Tikhonov) 정규화 항 $x^\top P x$ 가 자연스럽게 생겨납니다. 기댓값 기호 $\mathbf{E}$ 안에서 상수와 확률 변수를 분리하는 계산입니다.
+
+    - $\mathbf{E}[\cdot]$: 무작위 변수(여기서는 오차 행렬 $U$)의 가능한 모든 실현에 대한 평균(기댓값)입니다.
+    - $\bar{A}$: 무작위가 아닌 고정된 평균 행렬입니다. $x$ 와 $b$ 도 결정된(상수) 벡터입니다.
+    - $U$: 평균이 영행렬($\mathbf{E}\, U = 0$)인 무작위 오차 행렬입니다.
+    - $P = \mathbf{E}[U^\top U]$: 오차 행렬의 제곱 평균(공분산 행렬과 비례)으로, 오차가 어느 방향으로 얼마나 큰지 담고 있습니다.
+
+    **단계별 전개**
+
+    1단계로, 노름 안쪽을 확정 부분 $r_0 = \bar{A}x - b$ 와 무작위 부분 $Ux$ 의 합으로 묶은 뒤, 내적 $\lVert r_0 + Ux \rVert_2^2 = (r_0 + Ux)^\top (r_0 + Ux)$ 을 전개합니다.
+
+    $$
+    \begin{aligned}
+    \lVert (\bar{A} + U)x - b \rVert_2^2 &= \lVert r_0 + Ux \rVert_2^2 \\
+    &= r_0^\top r_0 + r_0^\top (Ux) + (Ux)^\top r_0 + (Ux)^\top (Ux) \\
+    &= \lVert \bar{A}x - b \rVert_2^2 + 2(\bar{A}x - b)^\top U x + x^\top U^\top U x
+    \end{aligned}
+    $$
+
+    (가운데 두 항 $r_0^\top (Ux)$ 와 $(Ux)^\top r_0$ 은 서로 전치 관계인 스칼라여서 값이 같으므로 $2 r_0^\top U x$ 로 합쳐집니다.)
+
+    2단계로, 양변에 기댓값 $\mathbf{E}[\cdot]$ 을 취합니다. 기댓값의 선형성에 의해 덧셈 항마다 $\mathbf{E}$ 를 따로 붙일 수 있고, 무작위가 아닌 $\bar{A}, x, b$ 는 상수처럼 $\mathbf{E}$ 밖으로 그대로 꺼낼 수 있습니다.
+
+    $$
+    \mathbf{E}\lVert (\bar{A} + U)x - b \rVert_2^2 = \lVert \bar{A}x - b \rVert_2^2 + 2(\bar{A}x - b)^\top \mathbf{E}[U]\, x + x^\top \mathbf{E}[U^\top U]\, x
+    $$
+
+    3단계로, 가정 $\mathbf{E}[U] = 0$ 과 $\mathbf{E}[U^\top U] = P$ 를 대입하면 가운데 교차항이 깔끔하게 사라지고 두 항만 남습니다.
+
+    $$
+    \mathbf{E}\lVert (\bar{A} + U)x - b \rVert_2^2 = \lVert \bar{A}x - b \rVert_2^2 + 0 + x^\top P x = \lVert \bar{A}x - b \rVert_2^2 + x^\top P x
+    $$
+
+    만약 $U$ 의 각 열이 서로 상관없고 분산이 $\delta$ 로 같아서 $P = \delta I$ 가 되면, 마지막 항은 $x^\top (\delta I) x = \delta \lVert x \rVert_2^2$ 이 되어 Tikhonov 정규화와 토씨 하나 틀리지 않고 같아집니다.
+
+    한 줄 직관: **정규화 항 $\delta \lVert x \rVert_2^2$ 은 단순한 경험적 트릭이 아니라, 입력 행렬 $A$ 에 섞인 평균 $0$ 의 무작위 잡음이 오차를 부풀리는 평균 분산 효과입니다.**
+
+    - **관련 기초 문서**: [확률론 개요](../probability/index.md), [행렬 미적분 개요](../matrix-calculus/index.md)
+
 ### 최악 경우: 노름 정규화
 
 불확실성 집합이 $\mathcal{A} = \{\bar{A} + U \mid \|U\|_2 \le \rho\}$ ($\|U\|_2$ 는 최대 특잇값)이면 최악 잔차를 직접 계산할 수 있습니다.
@@ -278,6 +499,56 @@ $$
 랭크 1 행렬 $U = \rho\, \dfrac{(\bar{A}x - b)}{\|\bar{A}x - b\|_2} \dfrac{x^\top}{\|x\|_2}$ 로 확인합니다.
 결과는 **제곱하지 않은 노름의 정규화 문제**입니다. 이 문제는 이차 원뿔 계획(SOCP)으로 풉니다.
 불확실성 집합이 타원체이면 최악 경우 강건 최소 제곱은 반정부호 계획(SDP)이 됩니다(교재 6.4.2절).
+
+??? note "수식 배경과 전개: 최악 경우 강건 최소 제곱의 상계·등호 달성($\sup_{\lVert U \rVert_2 \le \rho} \lVert (\bar{A} + U)x - b \rVert_2$) 유도"
+
+    **기호와 배경**
+
+    행렬 오차 $U$ 의 크기(최대 특잇값)가 $\rho$ 이하라는 것만 알고 분포는 모를 때, 가능한 모든 오차 $U$ 중 잔차를 가장 크게 키우는 최악의 시나리오를 계산하는 식입니다. 왜 확률적 평균일 때는 제곱 노름 $\delta \lVert x \rVert_2^2$ 이 붙고, 최악 경우일 때는 제곱하지 않은 노름 $\rho \lVert x \rVert_2$ 가 붙는지 두 방향 부등식으로 확인합니다.
+
+    - $\sup_{\lVert U \rVert_2 \le \rho}$: 행렬 노름이 $\rho$ 이하인 모든 오차 행렬 $U$ 를 다 시도해 보았을 때의 상한(최댓값)입니다.
+    - $\lVert U \rVert_2$: 행렬 $U$ 의 스펙트럴 노름(최대 특잇값)으로, 임의의 벡터 $z$ 에 $U$ 를 곱했을 때 길이가 최대 몇 배까지 늘어나는지($\max_{z \neq 0} \lVert Uz \rVert_2 / \lVert z \rVert_2$)를 뜻합니다.
+    - $\dfrac{r}{\lVert r \rVert_2} \dfrac{x^\top}{\lVert x \rVert_2}$: 두 단위 벡터의 외적(outer product)으로 만든 랭크 1 행렬입니다. 오른쪽에서 벡터 $x$ 를 받으면 방향을 $r$ 쪽으로 돌려줍니다.
+
+    **단계별 전개**
+
+    등식 $A = B$ 를 증명하기 위해 "좌변 $\le$ 우변" 과 "등호가 실제로 달성됨(좌변 $\ge$ 우변)" 두 가지를 보입니다.
+
+    1단계(상계 보이기, $\le$): 삼각 부등식 $\lVert v + w \rVert_2 \le \lVert v \rVert_2 + \lVert w \rVert_2$ 와 행렬 노름 성질 $\lVert Ux \rVert_2 \le \lVert U \rVert_2 \lVert x \rVert_2$ 를 차례로 적용합니다.
+
+    $$
+    \lVert (\bar{A} + U)x - b \rVert_2 = \lVert (\bar{A}x - b) + Ux \rVert_2 \le \lVert \bar{A}x - b \rVert_2 + \lVert Ux \rVert_2 \le \lVert \bar{A}x - b \rVert_2 + \lVert U \rVert_2 \lVert x \rVert_2
+    $$
+
+    조건 $\lVert U \rVert_2 \le \rho$ 를 대입하면 어떤 $U$ 를 가져와도 우변 $\lVert \bar{A}x - b \rVert_2 + \rho \lVert x \rVert_2$ 를 넘을 수 없습니다.
+
+    2단계(등호 달성 확인): 이제 이 상한값에 실제로 닿는 최악의 행렬 $U^\star$ 를 하나 직접 만듭니다. $r = \bar{A}x - b$ 라고 줄여 쓰겠습니다. (만약 $x = 0$ 이면 양변이 $\lVert b \rVert_2$ 로 자명하게 같고, $r = 0$ 이면 아무 단위 벡터 $q$ 와 $U^\star = \rho q x^\top / \lVert x \rVert_2$ 를 잡으면 됩니다.) $r \neq 0$ 이고 $x \neq 0$ 일 때, 다음 행렬을 생각합니다.
+
+    $$
+    U^\star = \rho \, \frac{r}{\lVert r \rVert_2} \frac{x^\top}{\lVert x \rVert_2}
+    $$
+
+    먼저 $\lVert U^\star \rVert_2 \le \rho$ 인지 확인합니다. 길이가 $1$ 인 임의의 벡터 $z$ 에 $U^\star$ 를 곱하면 코시-슈바르츠 부등식에 의해 $|x^\top z| \le \lVert x \rVert_2 \lVert z \rVert_2 = \lVert x \rVert_2$ 이므로 다음과 같습니다.
+
+    $$
+    \lVert U^\star z \rVert_2 = \rho \, \left\lVert \frac{r}{\lVert r \rVert_2} \right\rVert_2 \frac{|x^\top z|}{\lVert x \rVert_2} = \rho \cdot 1 \cdot \frac{|x^\top z|}{\lVert x \rVert_2} \le \rho
+    $$
+
+    따라서 $\lVert U^\star \rVert_2 = \rho$ 로 허용 범위 안에 들어옵니다. 이제 $U^\star x$ 를 계산하면 $x^\top x = \lVert x \rVert_2^2$ 이 되어 약분됩니다.
+
+    $$
+    U^\star x = \rho \, \frac{r}{\lVert r \rVert_2} \frac{x^\top x}{\lVert x \rVert_2} = \rho \, \frac{r}{\lVert r \rVert_2} \lVert x \rVert_2 = \left(\frac{\rho \lVert x \rVert_2}{\lVert r \rVert_2}\right) r
+    $$
+
+    $U^\star x$ 가 기존 잔차 $r$ 과 완전히 같은 방향을 가리키므로, 두 벡터를 더할 때 상쇄 없이 길이가 그대로 합쳐집니다.
+
+    $$
+    \lVert r + U^\star x \rVert_2 = \left\lVert \left(1 + \frac{\rho \lVert x \rVert_2}{\lVert r \rVert_2}\right) r \right\rVert_2 = \left(1 + \frac{\rho \lVert x \rVert_2}{\lVert r \rVert_2}\right) \lVert r \rVert_2 = \lVert \bar{A}x - b \rVert_2 + \rho \lVert x \rVert_2
+    $$
+
+    한 줄 직관: **최악의 행렬 오차 $U^\star$ 는 입력 벡터 $x$ 를 받아 정확히 기존 잔차 $\bar{A}x - b$ 와 같은 방향으로 오차를 덧붙여, 삼각 부등식이 등호가 되게 만듭니다.**
+
+    - **관련 기초 문서**: [선형대수 개요](../linear-algebra/index.md), [볼록 최적화 문제](04-convex-problems.md)
 
 ## 6. 함수 피팅과 보간
 

@@ -256,6 +256,60 @@ nav:
           - 20. 모형 선택 이후의 추론: math/statistical-inference/20-post-selection-inference.md
           - 21. 경험적 베이즈 추정 전략: math/statistical-inference/21-empirical-bayes-strategies.md
           - 에필로그. 통계학, 데이터 과학, 그리고 삼각형: math/statistical-inference/22-epilogue.md
+      - 다변수 미적분과 행렬 미분:
+          - math/matrix-calculus/index.md
+          - 1. 스칼라와 편미분, 그래디언트: math/matrix-calculus/01-scalar-partial-derivatives.md
+          - 2. 벡터 함수와 야코비안 행렬: math/matrix-calculus/02-vector-jacobian.md
+          - 3. 다변수 연쇄 법칙과 역전파: math/matrix-calculus/03-chain-rule-backprop.md
+          - 4. 행렬 미분과 아다마르 곱: math/matrix-calculus/04-matrix-derivatives.md
+          - 5. 헤시안 행렬과 2차 테일러 근사: math/matrix-calculus/05-hessian-taylor.md
+          - 6. 로그-미분 트릭과 소프트맥스 미분: math/matrix-calculus/06-log-derivative-softmax.md
+          - 7. 자동 미분과 딥러닝 적용: math/matrix-calculus/07-autodiff-deep-learning.md
+      - 정보 이론:
+          - math/information-theory/index.md
+          - 1. 정보량과 섀넌 엔트로피: math/information-theory/01-information-entropy.md
+          - 2. 소스 부호화 정리와 데이터 압축: math/information-theory/02-source-coding.md
+          - 3. 교차 엔트로피와 KL 발산: math/information-theory/03-cross-entropy-kl.md
+          - 4. 결합 엔트로피, 조건부 엔트로피, 상호정보량: math/information-theory/04-mutual-information.md
+          - 5. 잡음 채널 부호화 정리: math/information-theory/05-noisy-channel.md
+          - 6. 변분 자유 에너지와 ELBO: math/information-theory/06-variational-free-energy.md
+          - 7. 정보 이론과 머신러닝·LLM: math/information-theory/07-inference-learning.md
+      - 수치해석과 컴퓨터 산술:
+          - math/numerical-analysis/index.md
+          - 1. 부동소수점 표현과 IEEE 754: math/numerical-analysis/01-floating-point.md
+          - 2. 반올림 오차와 상쇄, 안정화 트릭: math/numerical-analysis/02-rounding-cancellation.md
+          - 3. 조건수와 수치적 안정성: math/numerical-analysis/03-condition-number.md
+          - 4. 선형 연립방정식 - LU와 QR 분해: math/numerical-analysis/04-linear-systems-lu-qr.md
+          - 5. 고윳값, SVD와 반복 직교화: math/numerical-analysis/05-eigen-svd-iterative.md
+          - 6. 비선형 방정식과 뉴턴법: math/numerical-analysis/06-nonlinear-roots-newton.md
+          - 7. 딥러닝과 LLM 양자화의 수치해석: math/numerical-analysis/07-quantization-numerical-ai.md
+      - 푸리에 해석과 회전 기하:
+          - math/fourier-analysis/index.md
+          - 1. 복소수, 오일러 공식과 회전 행렬: math/fourier-analysis/01-complex-rotation.md
+          - 2. 주기 함수와 푸리에 급수: math/fourier-analysis/02-fourier-series.md
+          - 3. 푸리에 변환과 성질: math/fourier-analysis/03-fourier-transform.md
+          - 4. 합성곱 정리와 필터링: math/fourier-analysis/04-convolution-theorem.md
+          - 5. 샘플링 정리와 에일리어싱: math/fourier-analysis/05-sampling-aliasing.md
+          - 6. 이산 푸리에 변환(DFT)과 FFT: math/fourier-analysis/06-dft-fft.md
+          - 7. AI의 회전 위치 인코딩과 주파수 기저: math/fourier-analysis/07-rope-frequency-ai.md
+      - 실해석학 기초:
+          - math/real-analysis/index.md
+          - 1. 실수의 완비성과 상한·하한: math/real-analysis/01-real-numbers-sup-inf.md
+          - 2. 수열의 극한과 급수 수렴: math/real-analysis/02-sequences-series.md
+          - 3. 연속성과 립시츠 연속, 평활도: math/real-analysis/03-continuity-lipschitz.md
+          - 4. 노름과 거리 공간, 완비성: math/real-analysis/04-norms-metric-spaces.md
+          - 5. 축약 사상과 바나흐 고정점 정리: math/real-analysis/05-contraction-banach.md
+          - 6. AI와 강화 학습의 핵심 부등식: math/real-analysis/06-key-inequalities.md
+          - 7. 함수열의 수렴과 해석학의 AI 연결: math/real-analysis/07-function-sequences-convergence.md
+      - 미분방정식과 상태 공간 모델:
+          - math/differential-equations/index.md
+          - 1. 1계 상미분방정식과 적분 인자: math/differential-equations/01-first-order-ode.md
+          - 2. 선형 미분방정식 계와 고유모드: math/differential-equations/02-linear-ode-systems.md
+          - 3. 행렬 지수와 상태 천이 행렬: math/differential-equations/03-matrix-exponential.md
+          - 4. 연속 시스템의 이산화 - ZOH와 쌍선형 변환: math/differential-equations/04-discretization-zoh.md
+          - 5. 라플라스 변환과 전달 함수: math/differential-equations/05-laplace-transfer.md
+          - 6. 비선형 계, 평형점과 리아푸노프 안정성: math/differential-equations/06-nonlinear-stability.md
+          - 7. 상태 공간 모델(SSM)과 Mamba의 수학: math/differential-equations/07-ssm-mamba-ai.md
   - 컴퓨터 과학:
       - cs/index.md
       - 알고리즘:

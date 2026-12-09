@@ -82,6 +82,56 @@ $$
 $A$ 의 열이 선형 독립이면 $A^\top A$ 가 가역이고, 해는 $x^\star = (A^\top A)^{-1} A^\top b$ 입니다.
 닫힌 해가 있다는 점이 최소제곱의 특징입니다.
 
+??? note "수식 배경과 전개: 최소제곱 목적 함수 $\lVert Ax - b \rVert_2^2$ 에서 정규 방정식 $(A^\top A)x = A^\top b$ 유도하기"
+
+    **기호와 배경**
+
+    최소제곱 문제는 데이터 오차들의 제곱합을 가장 작게 만드는 가중치 벡터 $x$ 를 찾는 문제입니다. 미분하여 기울기가 $0$ 이 되는 지점을 찾으면 한 번에 해를 구하는 방정식(정규 방정식)을 얻습니다.
+
+    - $A \in \mathbf{R}^{k \times n}$: 행이 $k$ 개, 열이 $n$ 개인 실수 행렬입니다. $k$ 개의 데이터 식에 $n$ 개의 미지수가 들어 있습니다.
+    - $a_i^\top$: 행렬 $A$ 의 $i$ 번째 가로줄(행 벡터)입니다. 위첨자 $\top$ (전치, transpose)는 세로 벡터를 가로 벡터로 눕히는 기호입니다.
+    - $\lVert v \rVert_2^2 = \sum_{i=1}^k v_i^2$: 벡터 $v$ 의 유클리드 노름 제곱으로, 각 성분을 제곱해 모두 더($\sum$)한 값입니다.
+    - $\nabla f_0(x)$: 함수 $f_0$ 를 변수 벡터 $x = (x_1, \dots, x_n)$ 의 각 성분으로 편미분한 값을 모아 놓은 벡터(그래디언트)입니다.
+    - $(A^\top A)^{-1}$: 정사각 행렬 $A^\top A$ 의 역행렬로, 곱했을 때 단위 행렬 $I$ 가 되는 행렬입니다.
+
+    **단계별 전개**
+
+    벡터의 크기 제곱 $\lVert v \rVert_2^2$ 은 자기 자신과의 내적 $v^\top v$ 와 같으므로, $v = Ax - b$ 를 대입해 괄호를 펼칩니다.
+
+    $$
+    f_0(x) = \lVert Ax - b \rVert_2^2 = (Ax - b)^\top (Ax - b)
+    $$
+
+    전치 연산의 규칙 $(XY)^\top = Y^\top X^\top$ 을 적용해 $(Ax - b)^\top = x^\top A^\top - b^\top$ 으로 바꾼 뒤 분배 법칙으로 전개합니다.
+
+    $$
+    f_0(x) = (x^\top A^\top - b^\top)(Ax - b) = x^\top A^\top A x - x^\top A^\top b - b^\top A x + b^\top b
+    $$
+
+    여기서 $x^\top A^\top b$ 는 하나의 숫자(스칼라)이므로 전치해도 값이 같습니다. 즉 $x^\top A^\top b = (x^\top A^\top b)^\top = b^\top A x$ 이므로 가운데 두 항이 하나로 합쳐집니다.
+
+    $$
+    f_0(x) = x^\top (A^\top A) x - 2 b^\top A x + b^\top b
+    $$
+
+    이제 $x$ 에 대해 그래디언트 $\nabla f_0(x)$ 를 구합니다. 대칭 행렬 $M = A^\top A$ 에 대해 $\nabla(x^\top M x) = 2Mx$ 이고, 일차항 $\nabla(-2 b^\top A x) = -2 A^\top b$ 이며, 상수항 $b^\top b$ 의 미분은 $0$ 입니다.
+
+    $$
+    \nabla f_0(x) = 2 A^\top A x - 2 A^\top b
+    $$
+
+    최솟점에서는 기울기가 $0$ 이 되어야 하므로 $\nabla f_0(x) = 0$ 으로 두고 양변을 $2$ 로 나누면 정규 방정식을 얻습니다.
+
+    $$
+    A^\top A x = A^\top b
+    $$
+
+    $A$ 의 열들이 서로 독립이면 $A^\top A$ 의 역행렬이 존재하므로 양변 왼쪽에 $(A^\top A)^{-1}$ 을 곱해 $x^\star = (A^\top A)^{-1} A^\top b$ 를 얻습니다. 또한 식을 $A^\top (Ax^\star - b) = 0$ 으로 다시 쓰면, 잔차 벡터 $r = Ax^\star - b$ 가 $A$ 의 모든 열과 수직(내적이 $0$)이라는 뜻이 됩니다.
+
+    한 줄 직관: **오차 벡터를 $A$ 의 열들로 만든 평면 위에 수직으로 떨어뜨리는 그림자가 곧 최소제곱의 해입니다.**
+
+    - **관련 기초 문서**: [선형대수 개관](../linear-algebra/index.md), [행렬 미적분 개관](../matrix-calculus/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+
 ### 작은 예
 
 $A$ 와 $b$ 를 다음과 같이 두겠습니다.
@@ -151,6 +201,48 @@ $$
 변수는 $(x, t)$ 이고 모든 식이 선형입니다. 이처럼 문제를 **표준형으로 바꾸는 기법**이 실제 응용에서
 가장 중요한 기술입니다. 4장에서 이 기법을 체계적으로 다룹니다.
 
+??? note "수식 배경과 전개: 절댓값 최댓값 문제 $\max_i |a_i^\top x - b_i|$ 가 선형 계획법으로 바뀌는 이유"
+
+    **기호와 배경**
+
+    데이터마다 오차의 크기가 다를 때, 가장 큰 오차 하나만이라도 최대한 줄이고 싶다면 최댓값 $\max$ 와 절댓값 $|\cdot|$ 이 식에 들어갑니다. 겉보기에는 꺾인 점이 있어 미분이 안 되지만, 보조 변수 하나를 추가하면 반듯한 선형 부등식들로 풀 수 있습니다.
+
+    - $\max_{i=1,\dots,k}$: $i$ 를 $1$ 부터 $k$ 까지 바꿀 때 나오는 값들 중 가장 큰 값을 고르는 기호입니다.
+    - $|u|$: 실수 $u$ 의 절댓값으로, 부호를 떼어 낸 크기($\max\{u, -u\}$)를 뜻합니다.
+    - $t$: 원래 문제에는 없었지만 최댓값의 상한 역할을 하도록 새로 도입한 실수 보조 변수입니다.
+
+    **단계별 전개**
+
+    먼저 어떤 함수 $g(x)$ 를 최소화하는 문제는 "값 $t$ 가 $g(x)$ 이상이 되도록 하면서 $t$ 자체를 최소화하는 문제"와 완전히 같습니다.
+
+    $$
+    \min_{x} g(x) \quad \Longleftrightarrow \quad \min_{x, t} t \quad \text{subject to} \quad g(x) \le t
+    $$
+
+    여기서 $g(x) = \max_{i=1,\dots,k} |a_i^\top x - b_i|$ 를 대입하면, "가장 큰 값이 $t$ 이하"라는 조건은 "모든 $i$ 의 값이 각각 $t$ 이하"라는 뜻과 같습니다.
+
+    $$
+    \max_{i=1,\dots,k} |a_i^\top x - b_i| \le t \quad \Longleftrightarrow \quad |a_i^\top x - b_i| \le t \quad (i = 1, \dots, k)
+    $$
+
+    이제 절댓값 부등식 $|u| \le t$ 를 풉니다. 절댓값이 $t$ 이하라는 것은 $u$ 가 $-t$ 와 $t$ 사이에 있다는 뜻입니다.
+
+    $$
+    -t \le a_i^\top x - b_i \le t
+    $$
+
+    이 양쪽 부등식을 두 개의 부등식으로 쪼개고, 미지수 $x, t$ 를 모두 왼쪽, 상수 $b_i$ 를 오른쪽으로 모읍니다.
+
+    $$
+    a_i^\top x - t \le b_i, \qquad -a_i^\top x - t \le -b_i
+    $$
+
+    총 $k$ 개의 식이 각각 $2$ 개의 부등식으로 나뉘므로 $2k$ 개의 선형 부등식이 만들어집니다. 목적 함수 $t$ 도 변수 $(x, t)$ 에 대한 선형식이므로 전체 문제가 완벽한 선형 계획법(LP)이 됩니다.
+
+    한 줄 직관: **미분할 수 없는 최댓값과 절댓값은 "상한 변수 $t$ 보다 작거나 같다"는 두 방향의 직선 울타리로 바꾸어 펼칠 수 있습니다.**
+
+    - **관련 기초 문서**: [4. 볼록 최적화 문제](04-convex-problems.md), [3. 볼록 함수](03-convex-functions.md)
+
 ## 4. 볼록 최적화
 
 ### 정의
@@ -170,6 +262,48 @@ $$
 | 최소제곱 | 볼록 이차 | 없음 | 닫힌 해 |
 | LP | 선형 | 선형 부등식 | simplex method, 내부점법 |
 | 볼록 최적화 | 볼록 | 볼록 부등식 | 내부점법 |
+
+??? note "수식 배경과 전개: 선형 함수와 최소제곱 $\lVert Ax - b \rVert_2^2$ 이 볼록 조건을 만족하는 확인"
+
+    **기호와 배경**
+
+    최소제곱과 선형 계획법이 모두 볼록 최적화에 포함된다는 주장을 수식으로 직접 확인합니다. 함수가 볼록하다는 것은 두 점을 잇는 선분 위의 값이 양 끝 함숫값의 가중 평균보다 항상 작거나 같다는 뜻입니다.
+
+    - $\alpha, \beta \ge 0,\ \alpha + \beta = 1$: 두 지점 $x, y$ 를 섞는 비율입니다. 예를 들어 $\alpha = 0.3, \beta = 0.7$ 이면 $x$ 와 $y$ 를 $3:7$ 로 내분하는 점을 뜻합니다.
+    - $c^\top x$: 벡터 $c$ 와 $x$ 의 내적 $\sum_{j=1}^n c_j x_j$ 로, 대표적인 선형 함수입니다.
+    - $\lVert u \rVert_2^2$: 벡터 $u$ 의 각 성분을 제곱해 더한 값입니다.
+
+    **단계별 전개**
+
+    먼저 선형 함수 $f(x) = c^\top x$ 에 내분점 $\alpha x + \beta y$ 를 대입하면 내적의 분배 법칙 때문에 그대로 갈라집니다.
+
+    $$
+    f(\alpha x + \beta y) = c^\top (\alpha x + \beta y) = \alpha c^\top x + \beta c^\top y = \alpha f(x) + \beta f(y)
+    $$
+
+    양쪽이 정확히 같으므로 부등호 $\le$ 를 당연히 만족합니다. 다음으로 최소제곱 함수 $f_0(x) = \lVert Ax - b \rVert_2^2$ 를 확인합니다. 계산을 깔끔하게 하려고 $u = Ax - b$, $v = Ay - b$ 로 둡니다. $\alpha + \beta = 1$ 이므로 $b = (\alpha + \beta)b$ 로 쓸 수 있습니다.
+
+    $$
+    A(\alpha x + \beta y) - b = \alpha Ax + \beta Ay - (\alpha + \beta)b = \alpha(Ax - b) + \beta(Ay - b) = \alpha u + \beta v
+    $$
+
+    이제 우변과 좌변의 차이 $\alpha f_0(x) + \beta f_0(y) - f_0(\alpha x + \beta y)$ 가 $0$ 이상인지 계산합니다.
+
+    $$
+    \alpha \lVert u \rVert_2^2 + \beta \lVert v \rVert_2^2 - \lVert \alpha u + \beta v \rVert_2^2
+    $$
+
+    마지막 항을 전개하면 $\lVert \alpha u + \beta v \rVert_2^2 = \alpha^2 \lVert u \rVert_2^2 + 2\alpha\beta u^\top v + \beta^2 \lVert v \rVert_2^2$ 입니다. 여기서 $\alpha - \alpha^2 = \alpha(1 - \alpha) = \alpha\beta$ 이고 $\beta - \beta^2 = \beta(1 - \beta) = \alpha\beta$ 임을 이용합니다.
+
+    $$
+    \alpha(1-\alpha)\lVert u \rVert_2^2 + \beta(1-\beta)\lVert v \rVert_2^2 - 2\alpha\beta u^\top v = \alpha\beta \left( \lVert u \rVert_2^2 - 2 u^\top v + \lVert v \rVert_2^2 \right) = \alpha\beta \lVert u - v \rVert_2^2 \ge 0
+    $$
+
+    $\alpha, \beta \ge 0$ 이고 거리의 제곱 $\lVert u - v \rVert_2^2$ 도 항상 $0$ 이상이므로, 우변이 좌변보다 항상 크거나 같습니다. 즉 $f_0(\alpha x + \beta y) \le \alpha f_0(x) + \beta f_0(y)$ 가 성립합니다.
+
+    한 줄 직관: **직선(선형 함수)은 휘어짐이 없어 등호가 성립하고, 포물선(제곱 오차)은 항상 아래로 볼록하게 처져 있어 가중 평균보다 작습니다.**
+
+    - **관련 기초 문서**: [2. 볼록 집합](02-convex-sets.md), [3. 볼록 함수](03-convex-functions.md), [최적화 알고리즘](../../ai/d2l/09-optimization.md)
 
 ### 왜 잘 풀리는가
 
@@ -204,6 +338,48 @@ f_0(z) \le (1 - \theta) f_0(x) + \theta f_0(y) < f_0(x)
 $$
 
 근방 안에 $x$ 보다 나은 점이 생겼으므로 지역 최적이라는 가정과 모순입니다. 따라서 그런 $y$ 는 없습니다.
+
+??? note "수식 배경과 전개: 지역 최적이 전역 최적인 증명의 거리 계산과 모순 과정 따라가기"
+
+    **기호와 배경**
+
+    "내 주변 작은 원 안에서는 내가 제일 낮다(지역 최적)"는 조건만으로 "전체 영역에서 내가 제일 낮다(전역 최적)"를 증명하는 논리입니다. 반대로 더 낮은 점 $y$ 가 멀리 있다고 가정한 뒤, $x$ 쪽으로 끌어당겨 모순을 보입니다.
+
+    - $R > 0$: $x$ 를 중심으로 잡은 작은 반경(거리)입니다. $\lVert z - x \rVert_2 \le R$ 은 $x$ 에서 거리가 $R$ 이하인 점 $z$ 들의 모임을 뜻합니다.
+    - $\theta = \frac{R}{2\lVert y - x \rVert_2}$: $x$ 에서 $y$ 쪽으로 얼마나 걸어갈지를 정하는 비율입니다.
+    - $z = (1 - \theta)x + \theta y$: $x$ 와 $y$ 를 잇는 선분 위에서 $x$ 로부터 비율 $\theta$ 만큼 떨어진 점입니다.
+
+    **단계별 전개**
+
+    $x$ 는 반경 $R$ 안에서는 가장 작은 점이라고 가정했으므로, $f_0(y) < f_0(x)$ 인 점 $y$ 가 있다면 $y$ 는 반경 $R$ 밖에 있어야 합니다. 즉 $\lVert y - x \rVert_2 > R$ 입니다. 따라서 $\theta$ 의 범위를 구할 수 있습니다.
+
+    $$
+    0 < \theta = \frac{R}{2\lVert y - x \rVert_2} < \frac{R}{2R} = \frac{1}{2}
+    $$
+
+    이제 새로 잡은 점 $z$ 가 실제로 $x$ 에서 얼마나 떨어져 있는지 계산합니다. $z - x$ 를 정리하면 다음과 같습니다.
+
+    $$
+    z - x = (1 - \theta)x + \theta y - x = \theta(y - x)
+    $$
+
+    양변에 거리(노름)를 취하면 $\theta > 0$ 이므로 그대로 밖으로 나옵니다.
+
+    $$
+    \lVert z - x \rVert_2 = \theta \lVert y - x \rVert_2 = \frac{R}{2\lVert y - x \rVert_2} \cdot \lVert y - x \rVert_2 = \frac{R}{2} \le R
+    $$
+
+    즉 $z$ 는 반지름 $R$ 인 $x$ 의 근방 안에 들어옵니다. 또한 실행 가능 영역이 볼록 집합이므로 두 가능점 $x, y$ 를 잇는 선분 위의 점 $z$ 도 규칙을 지키는 실현 가능 점입니다. 마지막으로 $f_0$ 의 볼록 부등식을 쓰고, 가정 $f_0(y) < f_0(x)$ 와 $\theta > 0$ 을 적용합니다.
+
+    $$
+    f_0(z) \le (1 - \theta) f_0(x) + \theta f_0(y) < (1 - \theta) f_0(x) + \theta f_0(x) = f_0(x)
+    $$
+
+    반경 $R$ 안에 $x$ 보다 값이 더 작은 점 $z$ 가 나타나 버렸으므로, $x$ 가 그 근방의 최솟값이라는 가정에 모순됩니다.
+
+    한 줄 직관: **멀리 더 낮은 골짜기 $y$ 가 있다면, 그쪽으로 반걸음만 내디딘 가까운 점 $z$ 도 이미 지금 위치 $x$ 보다 내려가 있어야 합니다.**
+
+    - **관련 기초 문서**: [2. 볼록 집합](02-convex-sets.md), [9. 제약 없는 최소화](09-unconstrained.md), [실해석학 개관](../real-analysis/index.md)
 
 <figure markdown>
 ![볼록 함수와 볼록이 아닌 함수의 최솟값](images/01-local-global.png)

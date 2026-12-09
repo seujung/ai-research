@@ -50,6 +50,42 @@ $$
 
 점수 6.2를 입력과 상관없이 늘 만들려면, BOS 쪽 키나 쿼리의 특정 성분이 늘 크게 유지되어야 합니다.
 
+??? note "수식 배경과 전개: 볼록 결합 제약과 어텐션 싱크 점수 계산"
+    - **기호와 배경**:
+    - $a_{ij}$: 쿼리 $i$가 키 $j$에 주는 어텐션 가중치입니다. 소프트맥스의 결과이므로 항상 $a_{ij} \ge 0$이고 모든 키에 대한 합 $\sum_j a_{ij} = 1$을 만족합니다.
+    - $\mathbf{o}_i = \sum_j a_{ij}\mathbf{v}_j$: 값 벡터 $\mathbf{v}_j$들에 음수가 아닌 가중치(합 $1$)를 곱해 더한 **볼록 결합(convex combination)**입니다.
+    - $\Rightarrow$: "따라서 다음 식이 성립한다"라는 논리적 화살표입니다.
+    - $\ln$: 자연로그($\log_e$)로, 지수 함수 $e^x$의 역함수입니다($\ln(e^s) = s$).
+    - 왜 BOS에 큰 점수 $s$가 필요할까요? "아무 정보도 가져오지 않는다($\mathbf{o}_i \approx \mathbf{0}$)"를 만들려면, $\mathbf{v}_{\text{BOS}} \approx \mathbf{0}$으로 둔 상태에서 가중치의 거의 전부를 BOS에 몰아 나머지 토큰의 비중 $1 - a_{i,\text{BOS}}$를 $0$에 가깝게 눌러야 하기 때문입니다.
+
+    - **단계별 전개**:
+    1. BOS 외의 5개 토큰 점수가 모두 $0$이라고 두면 $e^0 = 1$이므로 5개 토큰의 지수 값 합은 $1 + 1 + 1 + 1 + 1 = 5$가 됩니다. BOS의 점수를 $s$라고 두면 소프트맥스 분모는 $e^s + 5$입니다.
+
+    $$
+    a_{i,\text{BOS}} = \frac{e^s}{e^s + 1 + 1 + 1 + 1 + 1} = \frac{e^s}{e^s + 5}
+    $$
+
+    2. 이 가중치가 $0.99$가 되도록 방정식을 세우고 양변에 분모 $(e^s + 5)$를 곱합니다.
+
+    $$
+    \frac{e^s}{e^s + 5} = 0.99 \;\Rightarrow\; e^s = 0.99\,e^s + 0.99 \times 5 = 0.99\,e^s + 4.95
+    $$
+
+    3. $0.99\,e^s$를 왼쪽으로 넘겨 정리한 뒤 양변을 $0.01$로 나눕니다.
+
+    $$
+    (1 - 0.99)\,e^s = 4.95 \;\Rightarrow\; 0.01\,e^s = 4.95 \;\Rightarrow\; e^s = \frac{4.95}{0.01} = 495
+    $$
+
+    4. 마지막으로 양변에 자연로그 $\ln$을 취해 필요한 BOS 점수를 구합니다.
+
+    $$
+    s = \ln(495) \approx 6.2046
+    $$
+
+    - **직관**: 합이 1인 확률 분포에서 나머지 토큰 5개의 비중 합을 1% 미만으로 누르려면, 지수 함수의 성질 때문에 BOS 점수가 다른 점수들보다 $\ln(495) \approx 6.2$만큼 항상 커야 합니다.
+    - **관련 기초 문서**: [1. 스케일드 내적 어텐션](01-scaled-dot-product.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [3. 볼록 함수](../../math/convex-optimization/03-convex-functions.md)
+
 <figure markdown>
 ![싱크 토큰이 남는 가중치를 흡수하는 흐름](images/a08-flow.png)
 <figcaption markdown>
@@ -116,6 +152,39 @@ $$
 
 이제 $\sum_j a_{h,i,j} < 1$ 이 될 수 있습니다. 남은 몫은 아무 값도 가져오지 않습니다.
 $z'_h = 0$ 이면 분모에 1을 더하는 것과 같습니다. 이 형태는 "softmax에 1을 더하자"는 제안(Evan Miller, 2023)과 같습니다.
+
+??? note "수식 배경과 전개: 싱크 로짓이 가중치 합을 1 아래로 낮추는 원리"
+    - **기호와 배경**:
+    - $h$: 여러 어텐션 헤드 가운데 몇 번째 헤드인지 나타내는 번호입니다.
+    - $z_{h,i,j}$: 헤드 $h$에서 쿼리 $i$와 키 $j$가 만든 어텐션 점수(로짓)입니다.
+    - $z'_h$: 헤드 $h$가 하나씩 학습해 두는 스칼라 **싱크 로짓(sink logit)**입니다. 실제 토큰이 아니라 가상의 "빈 칸"에 주는 점수입니다.
+    - $\sum_k \exp(z_{h,i,k})$: $k$는 모든 실제 키 토큰 위치를 훑으며 각 점수의 지수 값을 전부 더한다는 합 기호입니다.
+    - 왜 분모에만 더할까요? 출력에 더하는 값 벡터가 $\mathbf{0}$인 가상 토큰이 하나 있다고 보면, 그 가상 토큰이 가져간 가중치만큼은 출력에 아무 값도 보태지 않고 버려지기 때문입니다.
+
+    - **단계별 전개**:
+    1. 실제 토큰들의 지수 합을 $Z = \sum_k \exp(z_{h,i,k})$라고 짧게 씁니다. 그러면 기존 소프트맥스의 가중치는 $p_j = \frac{\exp(z_{h,i,j})}{Z}$입니다.
+
+    2. 이제 분모에 싱크 로짓 항 $\exp(z'_h)$를 더하면 새 가중치는 기존 가중치에 공통 축소 비율 $\gamma$를 곱한 꼴이 됩니다.
+
+    $$
+    a_{h,i,j} = \frac{\exp(z_{h,i,j})}{Z + \exp(z'_h)} = \left(\frac{Z}{Z + \exp(z'_h)}\right)\frac{\exp(z_{h,i,j})}{Z} = \gamma\,p_j, \qquad \gamma = \frac{Z}{Z + \exp(z'_h)} < 1
+    $$
+
+    3. 모든 실제 토큰 $j$에 대해 $a_{h,i,j}$를 전부 더하면 합이 $1$보다 작아집니다($\sum_j p_j = 1$이기 때문입니다).
+
+    $$
+    \sum_j a_{h,i,j} = \sum_j \frac{\exp(z_{h,i,j})}{Z + \exp(z'_h)} = \frac{\sum_j \exp(z_{h,i,j})}{Z + \exp(z'_h)} = \frac{Z}{Z + \exp(z'_h)} = 1 - \frac{\exp(z'_h)}{Z + \exp(z'_h)} < 1
+    $$
+
+    4. 동시에 임의의 두 실제 토큰 $j_1, j_2$ 사이의 비율을 계산해 보면 공통 분모가 약분되어 원래와 똑같습니다.
+
+    $$
+    \frac{a_{h,i,j_1}}{a_{h,i,j_2}} = \frac{\exp(z_{h,i,j_1}) / (Z + \exp(z'_h))}{\exp(z_{h,i,j_2}) / (Z + \exp(z'_h))} = \frac{\exp(z_{h,i,j_1})}{\exp(z_{h,i,j_2})}
+    $$
+
+    5. 본문 표의 $z'_h = 0$인 경우는 $\exp(0) = 1$이므로 분모에 정확히 $1$을 더한 것과 같습니다.
+    - **직관**: 분모에 $\exp(z'_h)$를 더하는 것은 "값이 $\mathbf{0}$인 투명 토큰"을 하나 두고 남는 확률을 그리로 흘려보내는 것과 같아서, 실제 토큰 간 비율은 유지한 채 전체 출력 크기만 줄여 줍니다.
+    - **관련 기초 문서**: [확률 모형](../../math/probability/01-probability-models.md), [6. 로그-미분 트릭과 소프트맥스 미분](../../math/matrix-calculus/06-log-derivative-softmax.md), [7. 딥러닝과 LLM 양자화의 수치해석](../../math/numerical-analysis/07-quantization-numerical-ai.md)
 
 ### 수치 예제
 
@@ -187,6 +256,33 @@ $$
 $$
 
 $\mathbf{W}_O^{(i)}\mathbf{W}_V^{(i)}$ 는 랭크가 $d_h$ 이하인 선형 사상 하나입니다. 게이트는 두 행렬 사이에 입력에 따라 바뀌는 비선형성을 넣습니다.
+
+??? note "수식 배경과 전개: 출력 게이트와 $\mathbf{W}_O^{(i)}\mathbf{W}_V^{(i)}$ 저랭크 병목 깨기"
+    - **기호와 배경**:
+    - $\odot$(아다마르 곱): 크기가 같은 두 벡터에서 같은 자리의 원소끼리 곱하는 연산입니다.
+    - $\sigma(\mathbf{x}_t\mathbf{W}_g^{(i)})$: 현재 토큰 입력 $\mathbf{x}_t$에 헤드 $i$의 게이트 가중치 행렬 $\mathbf{W}_g^{(i)}$를 곱한 뒤, 각 원소에 시그모이드 함수 $\sigma(z) = \frac{1}{1+e^{-z}} \in (0, 1)$를 적용한 벡터입니다.
+    - $[\mathbf{o}_{t,1}; \ldots; \mathbf{o}_{t,h}]$: $h$개 헤드의 출력 벡터를 옆으로 이어 붙여 하나의 긴 벡터로 합치는 연결(concatenation) 기호입니다.
+    - $\mathbf{W}_V^{(i)}, \mathbf{W}_O^{(i)}$: 헤드 $i$가 입력을 값 공간($d_h$차원)으로 옮기는 값 사상 행렬과, 다시 모델 은닉 공간($d_{\text{model}}$차원)으로 되돌리는 출력 사상 행렬의 $i$번째 블록입니다.
+    - 랭크(rank): 행렬이 만들어 낼 수 있는 독립적인 방향의 개수입니다. 두 행렬을 곱한 $\mathbf{A}\mathbf{B}$의 랭크는 각각의 랭크보다 클 수 없습니다($\operatorname{rank}(\mathbf{A}\mathbf{B}) \le \min(\operatorname{rank}(\mathbf{A}), \operatorname{rank}(\mathbf{B}))$).
+
+    - **단계별 전개**:
+    1. 게이트가 없으면, 헤드 출력을 이어 붙인 벡터 $[\mathbf{o}_{t,1}; \dots; \mathbf{o}_{t,h}]$에 전체 출력 행렬 $\mathbf{W}_O$를 곱하는 것은 각 헤드 블록 $\mathbf{W}_O^{(i)}$를 곱해 모두 더하는 것과 같습니다(본문의 $\mathbf{W}_O^{(i)}, \mathbf{W}_V^{(i)}$는 열벡터 $\mathbf{x}_j$ 왼쪽에 곱하는 표기입니다).
+
+    $$
+    \mathbf{u}_t = \sum_{i=1}^h \mathbf{W}_O^{(i)}\mathbf{o}_{t,i} = \sum_{i=1}^h \mathbf{W}_O^{(i)}\left(\sum_j a_{tj}\,\mathbf{W}_V^{(i)}\mathbf{x}_j\right)
+    $$
+
+    2. 합 기호 $\sum_j$와 스칼라 가중치 $a_{tj}$는 선형 행렬 곱 $\mathbf{W}_O^{(i)}$와 순서를 바꿀 수 있으므로, $\mathbf{W}_O^{(i)}$를 안으로 들여보내 두 행렬을 바로 곱할 수 있습니다.
+
+    $$
+    \mathbf{W}_O^{(i)}\sum_j a_{tj}\,\mathbf{W}_V^{(i)}\mathbf{x}_j = \sum_j a_{tj}\,\big(\mathbf{W}_O^{(i)}\mathbf{W}_V^{(i)}\big)\mathbf{x}_j
+    $$
+
+    3. $\mathbf{W}_V^{(i)}$의 출력 차원이 $d_h$이므로 $\operatorname{rank}(\mathbf{W}_V^{(i)}) \le d_h$이고, 따라서 두 행렬을 합친 $\mathbf{W}_{OV}^{(i)} = \mathbf{W}_O^{(i)}\mathbf{W}_V^{(i)}$ 역시 랭크가 $d_h$ 이하인 **하나의 고정된 선형 사상**으로 합쳐져 버립니다.
+
+    4. 반면 시그모이드 게이트 $\mathbf{g}_{t,i} = \sigma(\mathbf{x}_t\mathbf{W}_g^{(i)})$를 중간에 끼워 $\mathbf{W}_O^{(i)}(\mathbf{o}_{t,i} \odot \mathbf{g}_{t,i})$로 만들면, $\mathbf{g}_{t,i}$가 현재 토큰 $\mathbf{x}_t$에 따라 비선형으로 변하기 때문에 $\mathbf{W}_O^{(i)}$가 $\mathbf{W}_V^{(i)}$와 하나로 합쳐지지 않습니다.
+    - **직관**: 게이트가 없으면 $\mathbf{W}_V$와 $\mathbf{W}_O$가 중간에 아무 방해 없이 한 덩어리 행렬로 합쳐지지만, 그 사이에 현재 토큰에 따라 열고 닫히는 시그모이드 밸브를 두면 비선형 표현력이 살아나고 원할 때 출력도 0으로 끌 수 있습니다.
+    - **관련 기초 문서**: [2. 멀티헤드 어텐션](02-multi-head.md), [선형대수 개관](../../math/linear-algebra/index.md), [3. 다변수 연쇄 법칙과 역전파](../../math/matrix-calculus/03-chain-rule-backprop.md)
 
 **2. 희소성.** 논문은 학습된 게이트 값이 대부분 0 근처라고 보고했습니다. 헤드가 쿼리에 따라 출력을 끄는 데 게이트를 씁니다.
 

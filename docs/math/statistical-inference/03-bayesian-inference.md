@@ -38,6 +38,42 @@ $$
 
 즉 **"사후 오즈비는 사전 오즈비와 우도비의 곱"**입니다.
 
+??? note "수식 배경과 전개: 조건부 확률에서 베이즈 정리와 오즈비 공식 유도"
+
+    **기호와 배경**
+
+    데이터를 본 뒤 미지의 모수 $\theta$ 에 대한 믿음을 갱신하려면 조건부 확률 공식이 필요합니다. 여기서 $\Omega$ 는 모수 $\theta$ 가 가질 수 있는 값들의 전체 집합(모수 공간), $g(\theta)$ 는 관측 전 믿음(사전 밀도), $f_\theta(x)$ 는 $\theta$ 일 때 데이터 $x$ 가 나올 확률 밀도입니다. 수직선 기호 $\mid$ 는 "~가 주어졌을 때"라는 조건을 뜻하므로, $g(\theta \mid x)$ 는 데이터 $x$ 를 관측한 뒤 $\theta$ 의 조건부 밀도(사후 밀도)입니다. 기호 $\int_\Omega \cdots d\theta$ 는 $\Omega$ 안의 모든 $\theta$ 값에 대해 넓이를 합산하는 적분입니다.
+
+    **단계별 전개**
+
+    1. 모수 $\theta$ 와 데이터 $x$ 가 함께 발생할 결합 확률 밀도 $p(\theta, x)$ 는 곱셈 법칙에 의해 두 가지 순서로 분해할 수 있습니다.
+
+    $$
+    p(\theta, x) = g(\theta) f_\theta(x) = f(x) g(\theta \mid x)
+    $$
+
+    2. 양변을 데이터의 주변 밀도 $f(x)$ 로 나누면 베이즈 정리를 얻습니다.
+
+    $$
+    g(\theta \mid x) = \frac{g(\theta) f_\theta(x)}{f(x)}
+    $$
+
+    3. 사후 밀도 $g(\theta \mid x)$ 도 확률 밀도이므로 $\Omega$ 전체에 대해 적분하면 반드시 $1$ 이 되어야 합니다. 이 조건을 이용하면 분모 $f(x)$ 가 자동으로 결정됩니다.
+
+    $$
+    1 = \int_\Omega g(\theta \mid x)\,d\theta = \frac{1}{f(x)} \int_\Omega f_\theta(x) g(\theta)\,d\theta \implies f(x) = \int_\Omega f_\theta(x) g(\theta)\,d\theta
+    $$
+
+    4. 이제 임의의 두 모수 $\theta_1, \theta_2$ 에 대한 사후 밀도 비율을 구하면, $\theta$ 에 의존하지 않는 정규화 상수 $f(x)$ 가 분자·분모에서 똑같이 들어 있어 약분됩니다.
+
+    $$
+    \frac{g(\theta_1 \mid x)}{g(\theta_2 \mid x)} = \frac{g(\theta_1) f_{\theta_1}(x) / f(x)}{g(\theta_2) f_{\theta_2}(x) / f(x)} = \frac{g(\theta_1)}{g(\theta_2)} \cdot \frac{f_{\theta_1}(x)}{f_{\theta_2}(x)}
+    $$
+
+    베이즈 정리는 전체 가능성의 합 $f(x)$ 로 나누어 확률의 총합을 $1$ 로 맞추는 공식이며, 두 가설을 비율(오즈비)로 비교할 때는 이 복잡한 분모가 깨끗하게 사라집니다.
+
+    - **관련 기초 문서**: [확률론 기초](../probability/index.md), [2장 빈도주의 추론](02-frequentist-inference.md)
+
 !!! info "원문과 자료"
 
     - 교재: Bradley Efron, Trevor Hastie, *Computer Age Statistical Inference*, 3장 Bayesian Inference (p. 22–37)
@@ -60,6 +96,33 @@ $$
 $$
 
 사전 오즈비 $1:2$ 가 우도비 $2:1$ 과 상쇄되어, 일란성과 이란성의 사후 확률은 각각 $0.5$ 가 됩니다.
+
+??? note "수식 배경과 전개: 오즈비 $1$ 에서 사후 확률 $0.5$ 구하기와 정규화"
+
+    **기호와 배경**
+
+    오즈비(odds ratio) $1$ 이라는 숫자를 실제 확률($0.5$)로 바꾸려면 전체 확률의 합이 $1$ 이 되도록 정규화해야 합니다. 여기서 $g(\text{일란성} \mid \text{동성})$ 은 쌍둥이가 동성(아들-아들 또는 딸-딸)이라는 사실이 주어졌을 때 일란성일 사후 확률이며, $f(\text{동성})$ 은 일란성과 이란성을 모두 합쳐 동성 쌍둥이가 태어날 전체(주변) 확률입니다.
+
+    **단계별 전개**
+
+    1. 먼저 이란성 쌍둥이가 동성일 우도를 구합니다. 이란성 쌍둥이는 두 아이의 성별이 서로 독립이므로 (아들, 아들)일 확률 $\frac{1}{2}\cdot\frac{1}{2} = \frac{1}{4}$ 과 (딸, 딸)일 확률 $\frac{1}{4}$ 을 더해 $f_{\text{이란성}}(\text{동성}) = \frac{1}{4} + \frac{1}{4} = \frac{1}{2}$ 이 됩니다.
+    2. 전체 확률의 법칙에 따라 분모인 주변 확률 $f(\text{동성})$ 을 계산합니다.
+
+    $$
+    f(\text{동성}) = g(\text{일란성}) f_{\text{일란성}}(\text{동성}) + g(\text{이란성}) f_{\text{이란성}}(\text{동성}) = \frac{1}{3}\cdot 1 + \frac{2}{3}\cdot \frac{1}{2} = \frac{2}{3}
+    $$
+
+    3. 이를 베이즈 정리에 그대로 대입하면 일란성일 사후 확률을 직접 얻습니다.
+
+    $$
+    g(\text{일란성} \mid \text{동성}) = \frac{(1/3) \cdot 1}{2/3} = \frac{1}{2} = 0.5
+    $$
+
+    4. 같은 결과를 오즈비에서도 바로 구할 수 있습니다. 일란성 확률을 $p$ 라 두면 이란성 확률은 $1 - p$ 이므로, 오즈비 식 $\frac{p}{1 - p} = 1$ 을 풀면 $p = 1 - p \implies 2p = 1 \implies p = 0.5$ 가 됩니다.
+
+    원래 이란성이 두 배 많지만 동성이 나올 가능성은 일란성의 절반뿐이므로, '동성'이라는 관측 정보가 두 배의 차이를 정확히 상쇄해 50:50이 됩니다.
+
+    - **관련 기초 문서**: [확률론 기초](../probability/index.md), [13장 객관적 베이즈와 MCMC](13-objective-bayes-mcmc.md)
 이는 과거 출산 기록 전체를 모은 큰 표에서 "동성" 열만 잘라 조건부 비율을 세는 것과 같습니다.
 
 ### 예시 2: 학생 22명의 시험 점수 상관 계수
@@ -91,6 +154,37 @@ $$
 연쇄 법칙에 따라 $\tilde{I}_{\tilde{\theta}} = (\partial\theta / \partial\tilde{\theta})^2 I_\theta$ 이므로, 제프리스 사전 분포는 매끄러운 변수 변환 $\theta \leftrightarrow \tilde{\theta}$ 에 대해 일관되게 변환됩니다.
 상관 계수 모형에서는 $\sigma_\theta \approx c(1 - \theta^2)$ 이므로 $g_{\mathrm{Jeff}}(\theta) = 1/(1 - \theta^2)$ 이 나옵니다.
 
+??? note "수식 배경과 전개: 제프리스 사전 분포의 변수 변환 불변성 증명"
+
+    **기호와 배경**
+
+    모수 $\theta$ 대신 $\tilde{\theta} = \log\theta$ 나 $\gamma = e^\theta$ 처럼 단위를 바꾸어 표현해도 추론 결론이 흔들리지 않아야 합니다. 여기서 $E_\theta[\cdot]$ 은 모수가 $\theta$ 일 때 데이터 $x$ 에 대한 기댓값, $\frac{\partial}{\partial \theta}\log f_\theta(x)$ 는 로그 우도의 미분(스코어 함수), $I_\theta$ 는 데이터가 $\theta$ 에 대해 담고 있는 정보량(피셔 정보량)입니다. 기호 $\propto$ 는 "비례한다"는 뜻이고, $\left|\frac{d\theta}{d\tilde{\theta}}\right|$ 는 변수 변환 시 밀도 넓이를 보정해 주는 미분 비율(야코비안 절댓값)입니다.
+
+    **단계별 전개**
+
+    1. 일대일 매끄러운 변환 $\theta = h(\tilde{\theta})$ 에서 구간 확률 $g(\theta)|d\theta| = \tilde{g}(\tilde{\theta})|d\tilde{\theta}|$ 가 보존되려면, 어떤 사전 밀도든 다음 변수 변환 법칙을 만족해야 합니다.
+
+    $$
+    \tilde{g}(\tilde{\theta}) = g(\theta)\left|\frac{d\theta}{d\tilde{\theta}}\right|
+    $$
+
+    2. 균등 사전 $g(\theta) = \text{상수}$ 는 우변의 $\left|\frac{d\theta}{d\tilde{\theta}}\right|$ 때문에 $\tilde{g}(\tilde{\theta})$ 가 상수가 되지 않아 모순이 생깁니다. 이제 제프리스 사전 분포 $g_{\mathrm{Jeff}}(\theta) = I_\theta^{1/2}$ 이 이 규칙을 만족하는지 확인합니다.
+    3. 미분의 연쇄 법칙(chain rule)을 쓰면 새 모수 $\tilde{\theta}$ 에 대한 로그 우도 미분은 다음과 같이 연결됩니다.
+
+    $$
+    \frac{\partial}{\partial \tilde{\theta}} \log f_{h(\tilde{\theta})}(x) = \frac{d\theta}{d\tilde{\theta}} \cdot \frac{\partial}{\partial \theta} \log f_\theta(x)
+    $$
+
+    4. 양변을 제곱하고 기댓값 $E_\theta[\cdot]$ 을 취하면, $x$ 에 무관한 상수 $\left(\frac{d\theta}{d\tilde{\theta}}\right)^2$ 가 기댓값 밖으로 나와 피셔 정보량의 변환 식 $\tilde{I}_{\tilde{\theta}} = \left(\frac{d\theta}{d\tilde{\theta}}\right)^2 I_\theta$ 를 얻습니다. 양변에 제곱근($1/2$ 제곱)을 취하면 다음과 같습니다.
+
+    $$
+    \tilde{g}_{\mathrm{Jeff}}(\tilde{\theta}) = \tilde{I}_{\tilde{\theta}}^{1/2} = I_\theta^{1/2} \left|\frac{d\theta}{d\tilde{\theta}}\right| = g_{\mathrm{Jeff}}(\theta)\left|\frac{d\theta}{d\tilde{\theta}}\right|
+    $$
+
+    피셔 정보량의 제곱근은 모수 단위를 바꿀 때 필요한 야코비안 미분 배율을 자동으로 생성하므로, 모수를 어떤 방식으로 변환하더라도 일관된 무정보 사전 분포를 유지합니다.
+
+    - **관련 기초 문서**: [4장 피셔 추론과 MLE](04-fisherian-mle.md), [13장 객관적 베이즈와 MCMC](13-objective-bayes-mcmc.md)
+
 일모수 모형에서 제프리스 사전 분포의 95% 신용 구간은 네이만의 95% 빈도주의 신뢰 구간과 잘 일치합니다.
 하지만 다모수 모형($\theta_1, \dots, \theta_{10}$ 등)에서는 결합 평탄 사전 분포 $g(\theta_1, \dots, \theta_{10}) = \text{상수}$ 가 심각한 과대 추정을 일으킬 수 있습니다(13장).
 
@@ -112,6 +206,38 @@ $$
 그런데 연구자가 20개월 차에 데이터를 몰래 엿보았고($Z_{20} = 0.79$), 유의하지 않아 30개월까지 계속했다는 사실이 밝혀지면 문제가 생깁니다.
 "20개월 또는 30개월 중 하나라도 $1.645$ 를 넘으면 중단"하는 규칙의 실제 제1종 오류 확률은 $0.05$ 가 아니라 $0.083$ 이기 때문입니다.
 반면 베이즈 사후 분포 $g(\theta \mid x)$ 는 전체 데이터 우도 $L_x(\theta) = \prod_{i=1}^{30} \frac{1}{\sqrt{2\pi}} e^{-\frac{1}{2}(x_i - \theta)^2}$ 에만 의존하므로 중단 규칙의 영향을 받지 않습니다.
+
+??? note "수식 배경과 전개: 정규 우도 곱셈이 표본 평균과 표본 수에만 의존하는 이유"
+
+    **기호와 배경**
+
+    왜 베이즈 사후 분포는 실험자가 20개월 차에 중간 엿보기를 했는지 여부와 전혀 무관할까요? 식에서 $\prod_{i=1}^{30}$ (대문자 파이)는 $i$ 가 $1$ 부터 $30$ 까지 변할 때 뒤의 항들을 모두 **곱하라**는 기호이고, $e^u$ (또는 $\exp(u)$)는 자연상수 $e \approx 2.718$ 을 밑으로 하는 지수 함수입니다. $\bar{x} = \frac{1}{n}\sum_{i=1}^n x_i$ 는 관측값들의 표본 평균입니다.
+
+    **단계별 전개**
+
+    1. 지수 법칙 $e^a \cdot e^b = e^{a+b}$ 를 쓰면, $n=30$ 개 정규 밀도의 곱셈 $\prod_{i=1}^n$ 은 지수 안에서의 덧셈 $\sum_{i=1}^n$ 으로 바뀝니다.
+
+    $$
+    L_x(\theta) = \prod_{i=1}^n \frac{1}{\sqrt{2\pi}} e^{-\frac{1}{2}(x_i - \theta)^2} = (2\pi)^{-n/2} \exp\!\left(-\frac{1}{2}\sum_{i=1}^n (x_i - \theta)^2\right)
+    $$
+
+    2. 지수 안의 제곱합 $\sum_{i=1}^n (x_i - \theta)^2$ 에 $\bar{x}$ 를 빼고 더하여 $(x_i - \bar{x}) + (\bar{x} - \theta)$ 로 쪼갠 뒤 제곱을 전개합니다.
+
+    $$
+    \sum_{i=1}^n (x_i - \theta)^2 = \sum_{i=1}^n (x_i - \bar{x})^2 + 2(\bar{x} - \theta)\sum_{i=1}^n (x_i - \bar{x}) + \sum_{i=1}^n (\bar{x} - \theta)^2
+    $$
+
+    3. 편차의 합은 항상 $\sum_{i=1}^n (x_i - \bar{x}) = 0$ 이므로 가운데 항이 사라지고, 마지막 항은 $\theta$ 가 $n$ 번 더해져 $n(\bar{x} - \theta)^2$ 이 됩니다. 첫째 항 $\sum_{i=1}^n (x_i - \bar{x})^2$ 은 $\theta$ 를 포함하지 않는 상수이므로 비례식에서는 정규화 상수에 흡수됩니다.
+
+    $$
+    L_x(\theta) \propto \exp\!\left(-\frac{n}{2}(\theta - \bar{x})^2\right)
+    $$
+
+    4. 여기에 평탄 사전 분포 $g(\theta) = \text{상수}$ 를 곱해 정규화하면 사후 분포는 평균 $\bar{x}$, 분산 $1/n$ 인 정규 분포 $N(\bar{x}, 1/n)$ 이 되며, 이 식에는 중단 규칙에 관한 항이 들어갈 자리가 없습니다.
+
+    정규 모형의 우도는 오직 최종 표본 수 $n$ 과 표본 평균 $\bar{x}$ 를 통해서만 모수 $\theta$ 와 연결되므로, 베이즈 사후 분포는 중간 엿보기 여부와 무관하게 동일하게 계산됩니다.
+
+    - **관련 기초 문서**: [5장 모수적 모형과 지수족](05-parametric-exponential-families.md), [6장 경험 베이즈](06-empirical-bayes.md)
 
 ### 선택 편향 (승자의 저주)
 

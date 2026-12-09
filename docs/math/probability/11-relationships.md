@@ -209,6 +209,36 @@ $$
 
 따라서 최소제곱 추정값은 **$E(Y)$ 의 가능한 값 중 $\bar y$ 에 가장 가까운 값**입니다. 가능한 값이 구간이면 $\bar y$ 자신입니다.
 
+??? note "수식 배경과 전개: 최소제곱 항등식 $\sum (y_i - t)^2 = \sum (y_i - \bar y)^2 + n(\bar y - t)^2$"
+
+    **기호와 배경**: $y_1, \dots, y_n$ 은 관측된 반응 값 $n$ 개이고, $\bar y = \frac{1}{n}\sum_{i=1}^n y_i$ 는 그 표본 평균입니다. $\sum_{i=1}^n$ 은 $i = 1$ 부터 $n$ 까지 모두 더한다는 합 기호이며, $t$ 는 우리가 고르려는 모평균 $E(Y)$ 의 후보 값입니다. 이 항등식은 어떤 $t$ 를 고르더라도 총 제곱 오차가 "표본 평균으로부터의 고정된 흩어짐"과 "$t$ 가 $\bar y$ 에서 벗어난 페널티"로 정확히 나뉜다는 것을 보여 줍니다.
+
+    **단계별 전개**:
+
+    1. **괄호 안에 $\bar y$ 를 빼고 더하기**: 각 항 $y_i - t$ 의 값을 바꾸지 않은 채 $\bar y$ 를 한 번 빼고 한 번 더해 두 덩어리로 쪼갭니다.
+
+    $$
+    y_i - t = (y_i - \bar y) + (\bar y - t)
+    $$
+
+    2. **완전제곱식 전개 후 합산하기**: 공식 $(a + b)^2 = a^2 + 2ab + b^2$ 을 적용하고 $i = 1, \dots, n$ 에 대해 더합니다. 이때 $\bar y - t$ 는 $i$ 에 의존하지 않는 상수이므로 합 기호 $\sum$ 밖으로 꺼낼 수 있습니다.
+
+    $$
+    \sum_{i=1}^n (y_i - t)^2 = \sum_{i=1}^n (y_i - \bar y)^2 + 2(\bar y - t)\sum_{i=1}^n (y_i - \bar y) + \sum_{i=1}^n (\bar y - t)^2
+    $$
+
+    3. **편차의 합 $\sum (y_i - \bar y) = 0$ 으로 교차항 지우기**: 가운데 합을 풀면 $\sum_{i=1}^n (y_i - \bar y) = \left(\sum_{i=1}^n y_i\right) - n\bar y = n\bar y - n\bar y = 0$ 이 되어 가운데 항 전체가 사라집니다. 마지막 항은 같은 값 $(\bar y - t)^2$ 을 $n$ 번 더하므로 $n(\bar y - t)^2$ 이 됩니다.
+
+    $$
+    \sum_{i=1}^n (y_i - t)^2 = \sum_{i=1}^n (y_i - \bar y)^2 + n(\bar y - t)^2
+    $$
+
+    첫째 항은 $t$ 에 무관한 상수이고 둘째 항 $n(\bar y - t)^2 \ge 0$ 이므로, 제곱합을 최소화하려면 가능한 후보 중 $\bar y$ 와의 거리 $|\bar y - t|$ 가 가장 작은 $t$ 를 고르면 됩니다.
+
+    **핵심 직관**: 기준점 $t$ 를 어디에 두든 총 제곱 오차는 "데이터 자체가 평균 주위에 퍼진 고유 변동"과 "기준점 $t$ 가 평균에서 빗나간 제곱 거리"의 합으로 분리됩니다.
+
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [7. 우도 추론](07-likelihood-inference.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
+
 **예제 10.3.1.** $E(Y)$ 의 가능한 값이 $1/2$ 과 $2/3$ 뿐이라고 합니다. 표본 $(0, 0, 1, 1, 1)$ 의 평균은 $3/5$ 입니다.
 $(3/5 - 2/3)^2 \approx 0.004$ 이고 $(3/5 - 1/2)^2 = 0.01$ 이므로 최소제곱 추정값은 $2/3$ 입니다.
 
@@ -235,6 +265,42 @@ $$
 $$
 b_2 = \frac{\sum_{i=1}^n (x_i - \bar x)(y_i - \bar y)}{\sum_{i=1}^n (x_i - \bar x)^2}, \qquad b_1 = \bar y - b_2 \bar x
 $$
+
+??? note "수식 배경과 전개: 단순 선형 회귀 최소제곱 해 $b_1, b_2$ (정리 10.3.1) 유도"
+
+    **기호와 배경**: $(x_i, y_i)$ 는 $n$ 개의 관측 데이터 쌍이고 $\bar x, \bar y$ 는 각각 $x, y$ 의 표본 평균입니다. 직선 $y = \beta_1 + \beta_2 x$ 에서 $\beta_1$ 은 절편, $\beta_2$ 는 기울기 변수이며, $b_1, b_2$ 는 잔차 제곱합을 최소로 만드는 최적 해입니다. $\frac{\partial S}{\partial \beta_1}, \frac{\partial S}{\partial \beta_2}$ 는 다른 변수를 상수로 고정하고 해당 변수에 대해서만 미분하는 **편미분** 기호입니다. 직선과 점들 사이의 세로 거리 제곱합이 가장 작아지는 지점은 두 방향의 기울기가 모두 $0$ 인 바닥점입니다.
+
+    **단계별 전개**:
+
+    1. **제곱합 함수 정의 및 편미분 조건 세우기**: 최소화할 함수를 $S(\beta_1, \beta_2) = \sum_{i=1}^n (y_i - \beta_1 - \beta_2 x_i)^2$ 로 둡니다. $S$ 는 아래로 볼록한 이차식이므로 두 편미분이 $0$ 이 되는 지점이 최솟값입니다. 합성 함수 미분 $\frac{d}{du}(u^2) = 2u$ 를 적용합니다.
+
+    $$
+    \frac{\partial S}{\partial \beta_1} = \sum_{i=1}^n 2(y_i - \beta_1 - \beta_2 x_i)(-1) = 0, \qquad \frac{\partial S}{\partial \beta_2} = \sum_{i=1}^n 2(y_i - \beta_1 - \beta_2 x_i)(-x_i) = 0
+    $$
+
+    2. **첫 번째 식에서 절편 $b_1$ 풀기**: 첫 번째 식의 양변을 $-2$ 로 나누고 최적 해 $(b_1, b_2)$ 를 대입하면 $\sum_{i=1}^n (y_i - b_1 - b_2 x_i) = 0$ 입니다. 이를 항별로 나누어 정리한 뒤 양변을 $n$ 으로 나눕니다.
+
+    $$
+    \sum_{i=1}^n y_i - n b_1 - b_2 \sum_{i=1}^n x_i = 0 \implies \bar y - b_1 - b_2 \bar x = 0 \implies b_1 = \bar y - b_2 \bar x
+    $$
+
+    3. **두 번째 식에 $b_1$ 을 대입해 기울기 $b_2$ 풀기**: 두 번째 식의 양변을 $-2$ 로 나누면 $\sum_{i=1}^n x_i (y_i - b_1 - b_2 x_i) = 0$ 입니다. 여기에 $b_1 = \bar y - b_2 \bar x$ 를 대입해 괄호 안을 평균 중심 편차로 묶습니다.
+
+    $$
+    \sum_{i=1}^n x_i \big((y_i - \bar y) - b_2 (x_i - \bar x)\big) = 0
+    $$
+
+    한편 $\sum_{i=1}^n \bar x \big((y_i - \bar y) - b_2(x_i - \bar x)\big) = \bar x (0 - b_2 \cdot 0) = 0$ 이므로 위 식에서 $x_i$ 대신 $(x_i - \bar x)$ 를 써도 값이 같습니다.
+
+    $$
+    \sum_{i=1}^n (x_i - \bar x)\big((y_i - \bar y) - b_2(x_i - \bar x)\big) = 0 \implies \sum_{i=1}^n (x_i - \bar x)(y_i - \bar y) = b_2 \sum_{i=1}^n (x_i - \bar x)^2
+    $$
+
+    분모 $\sum_{i=1}^n (x_i - \bar x)^2 > 0$ 이면 양변을 나누어 $b_2$ 공식을 얻습니다.
+
+    **핵심 직관**: 최적 직선은 항상 데이터의 무게중심 $(\bar x, \bar y)$ 를 통과하며($b_1 = \bar y - b_2 \bar x$), 기울기 $b_2$ 는 "$x$ 와 $y$ 가 함께 변하는 공분산 방향"을 "$x$ 가 혼자 퍼진 크기"로 나눈 비율입니다.
+
+    - **관련 기초 문서**: [볼록 최적화](../convex-optimization/index.md), [실해석학](../real-analysis/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 **예제 10.3.3.** 다음 10개 점을 씁니다.
 
@@ -289,6 +355,36 @@ $$
 
 **결정 계수**(coefficient of determination) $R^2 = \text{RSS} / \text{총제곱합}$ 은 반응의 변동 중 예측 변수로 설명되는 비율입니다.
 정리 10.3.5에 따라 $R^2$ 은 표본 상관 계수의 제곱 $r_{xy}^2$ 과 같습니다.
+
+??? note "수식 배경과 전개: 제곱합 분해(총제곱합 = RSS + ESS)와 $R^2 = r_{xy}^2$ 유도"
+
+    **기호와 배경**: $\hat y_i = b_1 + b_2 x_i$ 는 회귀 직선이 내놓은 예측값입니다. 총제곱합 $\text{TSS} = \sum_{i=1}^n (y_i - \bar y)^2$ 은 예측 전 $y$ 의 총 변동, 회귀 제곱합 $\text{RSS} = \sum_{i=1}^n (\hat y_i - \bar y)^2$ 은 직선이 설명한 변동, 오차 제곱합 $\text{ESS} = \sum_{i=1}^n (y_i - \hat y_i)^2$ 은 직선이 설명하지 못한 나머지 변동입니다. $r_{xy} = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sqrt{\sum (x_i - \bar x)^2 \sum (y_i - \bar y)^2}}$ 는 표본 상관 계수입니다. 이 분해는 모형의 설명력 $R^2 = \text{RSS}/\text{TSS}$ 와 F 검정의 바탕이 됩니다.
+
+    **단계별 전개**:
+
+    1. **예측값 편차 $\hat y_i - \bar y$ 정리 및 편차 분해**: $b_1 = \bar y - b_2 \bar x$ 를 이용하면 예측값이 $\bar y$ 에서 떨어진 양은 $\hat y_i - \bar y = (\bar y - b_2 \bar x + b_2 x_i) - \bar y = b_2(x_i - \bar x)$ 입니다. 이제 총 편차를 $y_i - \bar y = (\hat y_i - \bar y) + (y_i - \hat y_i)$ 로 가르고 제곱해 모두 더합니다.
+
+    $$
+    \sum_{i=1}^n (y_i - \bar y)^2 = \sum_{i=1}^n (\hat y_i - \bar y)^2 + 2\sum_{i=1}^n (\hat y_i - \bar y)(y_i - \hat y_i) + \sum_{i=1}^n (y_i - \hat y_i)^2
+    $$
+
+    2. **교차항이 $0$ 으로 사라짐을 확인하기**: 교차항에 $\hat y_i - \bar y = b_2(x_i - \bar x)$ 와 $y_i - \hat y_i = (y_i - \bar y) - b_2(x_i - \bar x)$ 를 대입합니다.
+
+    $$
+    \sum_{i=1}^n (\hat y_i - \bar y)(y_i - \hat y_i) = b_2 \left[ \sum_{i=1}^n (x_i - \bar x)(y_i - \bar y) - b_2 \sum_{i=1}^n (x_i - \bar x)^2 \right]
+    $$
+
+    $b_2 = \frac{\sum (x_i - \bar x)(y_i - \bar y)}{\sum (x_i - \bar x)^2}$ 이므로 대괄호 안 두 항이 정확히 같아 $0$ 이 됩니다. 또 첫째 항은 $\sum (\hat y_i - \bar y)^2 = b_2^2 \sum (x_i - \bar x)^2$ 이므로 총제곱합 = RSS + ESS 가 성립합니다.
+
+    3. **$R^2 = r_{xy}^2$ 보이기**: $R^2 = \frac{\text{RSS}}{\text{TSS}}$ 에 $b_2$ 의 공식을 대입해 약분하면 상관 계수의 제곱이 그대로 나옵니다.
+
+    $$
+    R^2 = \frac{b_2^2 \sum_{i=1}^n (x_i - \bar x)^2}{\sum_{i=1}^n (y_i - \bar y)^2} = \frac{\left(\sum_{i=1}^n (x_i - \bar x)(y_i - \bar y)\right)^2}{\left(\sum_{i=1}^n (x_i - \bar x)^2\right)^2} \cdot \frac{\sum_{i=1}^n (x_i - \bar x)^2}{\sum_{i=1}^n (y_i - \bar y)^2} = \frac{\left(\sum_{i=1}^n (x_i - \bar x)(y_i - \bar y)\right)^2}{\sum_{i=1}^n (x_i - \bar x)^2 \sum_{i=1}^n (y_i - \bar y)^2} = r_{xy}^2
+    $$
+
+    **핵심 직관**: 최소제곱선은 설명된 변동 벡터($\hat y - \bar y$)와 잔차 벡터($y - \hat y$)가 서로 수직이 되도록 데이터를 직각삼각형으로 쪼개기 때문에, 피타고라스 정리처럼 제곱합이 그대로 더해집니다.
+
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [선형대수](../linear-algebra/index.md), [선형 회귀](../../ai/d2l/01-linear-regression.md)
 
 **예제 10.3.5, 10.3.6.** 예제 10.3.3의 자료에서 총제곱합은 437.01, RSS는 428.55, ESS는 8.46입니다. $R^2 = 0.981$ 입니다.
 교재는 $F = 428.55 / 1.06 = 404.29$ 로 적습니다. 이 값은 반올림한 $s^2$ 로 나눈 값입니다. 정확한 $s^2 = 1.0570$ 으로 나누면 $F = 405.42$ 입니다.
@@ -357,6 +453,48 @@ $Vb$ 는 $y$ 를 $V$ 의 열 공간에 사영한 점입니다([선형대수 3장
 나머지 결과도 단순 회귀와 같은 꼴입니다. $\mathrm{Cov}(B_i, B_j) = \sigma^2 c_{ij}$ 이고 $c_{ij}$ 는 $(V^\top V)^{-1}$ 의 성분입니다.
 $\sigma^2$ 의 불편 추정량은 $s^2 = \lVert y - Vb \rVert^2 / (n - k)$ 입니다.
 
+??? note "수식 배경과 전개: 다중 선형 회귀의 정규 방정식 $b = (V^\top V)^{-1} V^\top y$ 유도"
+
+    **기호와 배경**: $V \in \mathbb{R}^{n \times k}$ 는 $n$ 개 관측값과 $k$ 개 예측 변수를 행과 열로 모아 놓은 **설계 행렬**, $y \in \mathbb{R}^n$ 는 반응 벡터, $\beta \in \mathbb{R}^k$ 는 구하려는 회귀 계수 벡터입니다. 위첨자 $\top$ 는 행과 열을 뒤집는 **전치** 연산(세로 벡터 $u$ 에 대해 $u^\top u = \sum_{i=1}^n u_i^2$), $\|u\| = \sqrt{u^\top u}$ 는 벡터의 길이를 재는 **유클리드 노름**(따라서 $\|u\|^2 = u^\top u$)입니다. $\nabla_\beta$ 는 함수값을 각 계수 $\beta_j$ 로 편미분해 세로로 묶은 **기울기 벡터(그래디언트)**이고, $(\cdot)^{-1}$ 은 행렬의 나눗셈 역할을 하는 **역행렬**입니다.
+
+    **단계별 전개**:
+
+    1. **목적 함수 $\|y - V\beta\|^2$ 을 행렬 곱으로 전개하기**: 벡터 길이의 제곱을 내적 $u^\top u$ 로 바꾼 뒤, 전치 규칙 $(A - B)^\top = A^\top - B^\top$ 과 $(V\beta)^\top = \beta^\top V^\top$ 을 적용해 분배 법칙으로 풉니다.
+
+    $$
+    S(\beta) = (y - V\beta)^\top (y - V\beta) = (y^\top - \beta^\top V^\top)(y - V\beta) = y^\top y - y^\top V\beta - \beta^\top V^\top y + \beta^\top V^\top V \beta
+    $$
+
+    여기서 $y^\top V \beta$ 는 $1 \times 1$ 스칼라 숫자이므로 전치해도 값이 같습니다: $y^\top V\beta = (y^\top V\beta)^\top = \beta^\top V^\top y$. 따라서 가운데 두 항을 하나로 합칩니다.
+
+    $$
+    S(\beta) = y^\top y - 2 y^\top V \beta + \beta^\top (V^\top V) \beta
+    $$
+
+    2. **$\beta$ 로 미분해 정규 방정식 세우기**: 벡터 미분 공식 $\nabla_\beta (a^\top \beta) = a$ 와 대칭 행렬 $A = V^\top V$ 에 대한 $\nabla_\beta (\beta^\top A \beta) = 2 A \beta$ 를 씁니다($y^\top y$ 는 상수라 미분 시 $0$, $(V^\top y)^\top = y^\top V$).
+
+    $$
+    \nabla_\beta S(\beta) = -2 V^\top y + 2 V^\top V \beta = 0
+    $$
+
+    양변을 $2$ 로 나누어 정리하면 최적 해 $b$ 가 만족해야 하는 **정규 방정식**을 얻습니다.
+
+    $$
+    V^\top V b = V^\top y
+    $$
+
+    3. **역행렬을 곱해 유일한 해 구하기**: $V$ 의 열들이 선형 독립이면 $0$ 이 아닌 임의의 벡터 $u \in \mathbb{R}^k$ 에 대해 $Vu \neq 0$ 이므로 $u^\top (V^\top V) u = \|Vu\|^2 > 0$ 입니다. 즉 $V^\top V$ 는 역행렬이 반드시 존재하는 양의 정부호 행렬입니다. 양변 왼쪽에 $(V^\top V)^{-1}$ 을 곱하면 해가 나옵니다.
+
+    $$
+    b = (V^\top V)^{-1} V^\top y
+    $$
+
+    정규 방정식 $V^\top (y - Vb) = 0$ 은 오차 벡터 $y - Vb$ 가 $V$ 의 모든 열과 내적이 $0$(직교)임을 뜻하므로, $Vb$ 는 $y$ 를 $V$ 의 열 공간에 정사영한 점입니다.
+
+    **핵심 직관**: 단순 회귀에서 $b_2 = S_{xy}/S_{xx}$ 로 나눈 것처럼, 다중 회귀에서도 특징과 반응의 내적($V^\top y$)을 특징끼리의 내적 행렬($V^\top V$)의 역행렬로 나누어 잔차가 특징 공간과 직각이 되게 만듭니다.
+
+    - **관련 기초 문서**: [선형대수](../linear-algebra/index.md), [행렬 미적분](../matrix-calculus/index.md), [볼록 최적화](../convex-optimization/index.md)
+
 ## 11.4 양적 반응과 범주형 예측 변수 (10.4절)
 
 ### 일원 분산 분석
@@ -373,6 +511,40 @@ $$
 $$
 F = \frac{\sum_i n_i (\bar y_i - \bar y)^2 / (a - 1)}{s^2} \sim F(a - 1, N - a), \qquad s^2 = \frac{1}{N - a} \sum_{i,j} (y_{ij} - \bar y_i)^2
 $$
+
+??? note "수식 배경과 전개: 일원 분산 분석의 총변동 분해와 $F$ 통계량 유도"
+
+    **기호와 배경**: $a$ 는 비교할 집단(수준)의 개수이고, $n_i$ 는 $i$ 번째 집단의 표본 크기, $N = \sum_{i=1}^a n_i$ 는 전체 표본 크기입니다. $y_{ij}$ 는 $i$ 번째 집단의 $j$ 번째 관측값, $\bar y_i = \frac{1}{n_i}\sum_{j=1}^{n_i} y_{ij}$ 는 $i$ 번째 집단 평균, $\bar y = \frac{1}{N}\sum_{i=1}^a \sum_{j=1}^{n_i} y_{ij}$ 는 전체 평균입니다. 이중 합 $\sum_{i=1}^a \sum_{j=1}^{n_i}$ 은 바깥에서 집단 $i$ 를, 안에서 그 집단의 개체 $j$ 를 모두 더하라는 뜻입니다. $F(a-1, N-a)$ 는 분자 자유도 $a-1$, 분모 자유도 $N-a$ 인 $F$ 분포입니다.
+
+    **단계별 전개**:
+
+    1. **집단 평균 $\bar y_i$ 를 끼워 넣어 편차 가르기**: 각 관측값이 전체 평균에서 벗어난 거리 $y_{ij} - \bar y$ 안에 해당 집단 평균 $\bar y_i$ 를 빼고 더합니다.
+
+    $$
+    y_{ij} - \bar y = (\bar y_i - \bar y) + (y_{ij} - \bar y_i)
+    $$
+
+    2. **제곱해 이중 합을 취하고 교차항 지우기**: 양변을 제곱한 뒤 모든 $i, j$ 에 대해 합산합니다.
+
+    $$
+    \sum_{i=1}^a \sum_{j=1}^{n_i} (y_{ij} - \bar y)^2 = \sum_{i=1}^a \sum_{j=1}^{n_i} (\bar y_i - \bar y)^2 + 2\sum_{i=1}^a (\bar y_i - \bar y) \sum_{j=1}^{n_i} (y_{ij} - \bar y_i) + \sum_{i=1}^a \sum_{j=1}^{n_i} (y_{ij} - \bar y_i)^2
+    $$
+
+    첫째 항의 $(\bar y_i - \bar y)^2$ 은 $j$ 에 의존하지 않으므로 $n_i$ 번 더해져 $n_i(\bar y_i - \bar y)^2$ 이 됩니다. 가운데 교차항에서는 각 집단 안에서 평균으로부터의 편차 합 $\sum_{j=1}^{n_i} (y_{ij} - \bar y_i) = n_i\bar y_i - n_i\bar y_i = 0$ 이므로 항 전체가 사라집니다.
+
+    $$
+    \underbrace{\sum_{i=1}^a \sum_{j=1}^{n_i} (y_{ij} - \bar y)^2}_{\text{총제곱합}} = \underbrace{\sum_{i=1}^a n_i (\bar y_i - \bar y)^2}_{\text{집단 간 제곱합}} + \underbrace{\sum_{i=1}^a \sum_{j=1}^{n_i} (y_{ij} - \bar y_i)^2}_{\text{집단 내 제곱합}}
+    $$
+
+    3. **두 평균 제곱의 비가 $F(a-1, N-a)$ 분포가 되는 이유**: 모든 집단의 평균이 같다는 귀무가설 $H_0: \beta_1 = \cdots = \beta_a$ 아래에서 오차 분산이 $\sigma^2$ 으로 일정한 정규 분포를 따르면, 집단 내 제곱합을 $\sigma^2$ 으로 나눈 값은 각 집단의 $\chi^2(n_i - 1)$ 이 독립으로 합쳐져 자유도 $\sum_{i=1}^a (n_i - 1) = N - a$ 인 $\chi^2(N - a)$ 를 따릅니다. 반면 집단 간 제곱합은 집단 평균들이 제약식 $\sum_{i=1}^a n_i (\bar y_i - \bar y) = 0$ 하나를 만족하므로 $\sigma^2 \chi^2(a-1)$ 을 따르며 집단 내 제곱합과 독립입니다. 각 제곱합을 자신의 자유도로 나눈 뒤 비율을 취하면 모르는 $\sigma^2$ 이 약분됩니다.
+
+    $$
+    F = \frac{\sum_{i=1}^a n_i (\bar y_i - \bar y)^2 / (a - 1)}{\sum_{i=1}^a \sum_{j=1}^{n_i} (y_{ij} - \bar y_i)^2 / (N - a)} = \frac{\sigma^2 \chi^2(a - 1) / (a - 1)}{\sigma^2 \chi^2(N - a) / (N - a)} \sim F(a - 1, N - a)
+    $$
+
+    **핵심 직관**: $F$ 통계량은 "집단 평균들이 서로 떨어진 정도(신호)"를 "집단 내부의 자연스러운 흔들림(잡음)"으로 나눈 신호 대 잡음비이므로, 집단 간 차이가 없다면 분자와 분모가 모두 $\sigma^2$ 을 추정해 값이 $1$ 근처에 머뭅니다.
+
+    - **관련 기초 문서**: [3. 기댓값](03-expectation.md), [4. 표본 분포와 극한](04-sampling-limits.md), [7. 우도 추론](07-likelihood-inference.md)
 
 $a = 2$ 이면 이 검정은 **이표본 t 검정**(two-sample t-test)과 같습니다.
 
@@ -497,6 +669,48 @@ $$
 $$
 L(\beta) = \prod_{i=1}^n p(x_i)^{y_i} \big(1 - p(x_i)\big)^{1 - y_i}
 $$
+
+??? note "수식 배경과 전개: 로지스틱 연결 역변환과 이진 교차 엔트로피 우도 유도"
+
+    **기호와 배경**: $p = P(Y = 1 \mid x_1, \dots, x_k)$ 는 값이 $0$ 과 $1$ 사이에 놓이는 성공 확률이고, $\frac{p}{1-p}$ 는 성공 확률을 실패 확률로 나눈 **오즈**(odds)입니다. $\ln(\cdot)$ 은 밑이 자연상수 $e$ 인 자연로그, $\exp(\eta) = e^\eta$ 는 그 역함수인 지수 함수, $\eta = \beta_1 x_1 + \cdots + \beta_k x_k$ 는 실수 전체 $(-\infty, \infty)$ 값을 가질 수 있는 선형식입니다. 곱 기호 $\prod_{i=1}^n$ 은 $i = 1$ 부터 $n$ 까지 모든 항을 차례로 곱하라는 뜻이며, $y_i \in \{0, 1\}$ 은 정답 레이블입니다. 이 두 식이 결합해 딥러닝의 시그모이드 출력층과 이진 교차 엔트로피 손실을 만듭니다.
+
+    **단계별 전개**:
+
+    1. **로짓 방정식을 확률 $p$ 에 대해 풀기**: 로짓 연결식 $\ln\frac{p}{1-p} = \eta$ 의 양변에 지수 함수 $\exp$ 를 적용해 로그를 벗깁니다.
+
+    $$
+    \frac{p}{1-p} = \exp(\eta)
+    $$
+
+    양변에 $(1 - p)$ 를 곱하고 $p$ 가 들어 있는 항을 왼쪽으로 모읍니다.
+
+    $$
+    p = (1 - p)\exp(\eta) = \exp(\eta) - p\exp(\eta) \implies p\big(1 + \exp(\eta)\big) = \exp(\eta)
+    $$
+
+    양변을 $1 + \exp(\eta)$ 로 나누면 항상 $(0, 1)$ 범위에 놓이는 로지스틱(시그모이드) 확률 공식이 나옵니다(분자·분모를 $\exp(\eta)$ 로 나누면 $\frac{1}{1 + \exp(-\eta)}$ 꼴이 됩니다).
+
+    $$
+    p(x) = \frac{\exp(\beta_1 x_1 + \cdots + \beta_k x_k)}{1 + \exp(\beta_1 x_1 + \cdots + \beta_k x_k)} = \frac{1}{1 + \exp\big(-(\beta_1 x_1 + \cdots + \beta_k x_k)\big)}
+    $$
+
+    2. **베르누이 우도를 지수 곱 꼴로 한 줄에 쓰기**: $i$ 번째 데이터에서 $y_i = 1$ 이면 확률은 $p(x_i)$ 이고 $y_i = 0$ 이면 확률은 $1 - p(x_i)$ 입니다. 어떤 수의 $0$ 제곱은 $1$ 이므로, 지수에 $y_i$ 와 $1 - y_i$ 를 올려 두 경우를 하나의 식으로 합칠 수 있습니다($y_i = 1$ 이면 $p(x_i)^1 (1-p(x_i))^0 = p(x_i)$, $y_i = 0$ 이면 $p(x_i)^0 (1-p(x_i))^1 = 1 - p(x_i)$). $n$ 개 데이터가 조건부 독립이므로 전체 우도 $L(\beta)$ 는 각 확률의 곱입니다.
+
+    $$
+    L(\beta) = \prod_{i=1}^n p(x_i)^{y_i} \big(1 - p(x_i)\big)^{1 - y_i}
+    $$
+
+    3. **음의 로그 우도와 이진 교차 엔트로피 손실 연결**: 곱셈 $\prod$ 을 다루기 쉬운 덧셈 $\sum$ 으로 바꾸기 위해 양변에 $-\ln$ 을 취합니다. 로그 규칙 $\ln(ab) = \ln a + \ln b$ 와 $\ln(a^y) = y \ln a$ 를 적용합니다.
+
+    $$
+    -\ln L(\beta) = -\sum_{i=1}^n \Big[ y_i \ln p(x_i) + (1 - y_i)\ln\big(1 - p(x_i)\big) \Big]
+    $$
+
+    이 식이 바로 딥러닝 이진 분류기에서 최소화하는 **이진 교차 엔트로피** 손실입니다.
+
+    **핵심 직관**: 로짓 변환은 $(0, 1)$ 구간에 갇힌 확률을 실수 전체로 펼쳐 선형식을 쓸 수 있게 해 주며, 로지스틱 회귀의 최대 우도 추정은 곧 교차 엔트로피 손실 최소화와 동일한 문제입니다.
+
+    - **관련 기초 문서**: [7. 우도 추론](07-likelihood-inference.md), [정보 이론](../information-theory/index.md), [선형 분류](../../ai/d2l/02-linear-classification.md)
 
 최대 우도 추정값은 닫힌 꼴이 없어서 수치 최적화로 구합니다. 표준 오차와 P-값은 [7장](07-likelihood-inference.md)의 대표본 근사를 씁니다.
 $H_0: \beta_i = 0$ 은 예측 변수 $X_i$ 가 반응과 관련이 없다는 가설입니다.
