@@ -243,6 +243,15 @@ $$
 
     후진 오일러가 허수축($\operatorname{Re}(z)=0$)을 단위원 안쪽($|w| < 1$)으로 밀어 넣어 진동을 감쇠시켜 버리는 것과 달리, 쌍선형 변환은 **허수축을 정확히 단위원 둘레($|w| = 1$)로 매핑**하므로 에너지 보존(진동) 성질까지 훼손하지 않습니다.
 
+<figure markdown>
+![전진 오일러, 후진 오일러, 쌍선형 변환의 안정 영역](images/04-stability-regions.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 이산화 방법별 안정 영역</span>
+
+$z = \Delta\lambda$ 평면에서 이산 고윳값의 크기가 $1$ 보다 작은 영역을 칠했습니다. 전진 오일러는 중심 $-1$, 반지름 $1$ 인 원 안에서만 안정합니다. 후진 오일러의 안정 영역은 좌반평면 전체를 포함하고, 쌍선형 변환과 ZOH 의 안정 영역은 좌반평면과 일치합니다. 검은 점 $z = -1$ 과 가위표 $z = -2.4$ 는 5절 예제 1, 파란 마름모 $z = \pm 0.5i$ 는 예제 2의 값입니다.
+</figcaption>
+</figure>
+
 ### 주파수 왜곡(Frequency Warping)
 
 쌍선형 변환에도 한 가지 특유의 현상이 있습니다. 순수 허수 연속 주파수 $s = i\omega_c$ 를 이산 주파수 $z = e^{i\omega_d \Delta}$ 와 연결해 보면(단, $z = \frac{1 + s\Delta/2}{1 - s\Delta/2}$ 를 역으로 풀면 $s = \frac{2}{\Delta}\frac{z-1}{z+1}$):
@@ -288,6 +297,15 @@ $$
    - $\bar{B}_{\text{GBL}} = \frac{\Delta B}{1 - \frac{\Delta}{2}A} = \frac{2}{1.5} = \frac{4}{3} \approx 1.333333$
    - 결과: $x_1 = \frac{1}{3}(1) + \frac{4}{3}(1) = \frac{5}{3} \approx \mathbf{1.666667}$ (오차 $+0.034546$ — 전진 오일러 오차의 $\frac{1}{10}$ 이하, 후진 오일러 오차의 약 $\frac{1}{4}$ 수준!)
 
+<figure markdown>
+![1계 시스템에서 네 이산화 방법의 궤적](images/04-scalar-comparison.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 예제 1의 이산 궤적 비교</span>
+
+왼쪽은 $\Delta = 0.5$ 일 때 네 방법의 값입니다. ZOH 는 연속 해 위에 놓이고, 전진 오일러는 첫 스텝에 $2$ 로 뛰며, 후진 오일러는 연속 해 아래에서 따라갑니다. 오른쪽은 $\Delta = 1.2$ 로 키운 경우입니다. 전진 오일러는 $\bar{A} = -1.4$ 가 되어 정상 상태 $2$ 를 중심으로 부호를 바꾸며 멀어집니다.
+</figcaption>
+</figure>
+
 ---
 
 ### 예제 2: 비감쇠 $2\times 2$ 회전 시스템의 에너지(노름) 보존 비교
@@ -323,6 +341,15 @@ $A$ 의 고윳값은 $\pm i$ (순허수, $\operatorname{Re}(\lambda) = 0$) 이�
     - 크기: $|\mu| = \frac{\sqrt{1 + 0.25^2}}{\sqrt{1 + 0.25^2}} = \mathbf{1.0000}$ (정확히 직교 회전 행렬!)
 
 이 예제는 왜 S4가 순허수에 가까운 장기 기억(HiPPO) 고유모드를 다루면서 전진/후진 오일러 대신 **쌍선형 변환** 을 선택했는지 한눈에 보여 줍니다.
+
+<figure markdown>
+![회전 시스템에서 네 이산화 방법의 궤적과 노름](images/04-rotation-norm.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 3.</b> 회전 시스템에서의 노름 변화</span>
+
+초기 상태 $(1, 0)^\top$ 에서 $\Delta = 0.5$ 로 12 스텝을 진행했습니다. 전진 오일러는 스텝마다 노름이 $1.1180$ 배가 되어 12 스텝 뒤 $3.81$ 이 됩니다. 후진 오일러는 $0.8944$ 배씩 줄어 $0.26$ 이 됩니다. ZOH 와 쌍선형 변환은 단위원 위에 머뭅니다.
+</figcaption>
+</figure>
 
 ---
 

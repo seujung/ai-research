@@ -170,6 +170,15 @@ $$
 3. **스케일 불변성 ($\kappa(cA) = \kappa(A)$)**: $0$ 이 아닌 스칼라 $c$ 를 곱해도 $\|cA\| \|(cA)^{-1}\| = |c|\|A\| \cdot \frac{1}{|c|}\|A^{-1}\| = \kappa(A)$ 로 변하지 않습니다. 즉 행렬 전체를 $10^{-10}$ 배 했다고 해서 특이(singular)에 가까워진 것은 아닙니다.
 4. **행렬이 특이에 얼마나 가까운가**: $\frac{1}{\kappa_2(A)} = \frac{\sigma_{\min}(A)}{\sigma_{\max}(A)}$ 은 행렬 $A$ 를 특이 행렬로 만들기 위해 가해야 하는 **상대 섭동의 최소 크기**($\min_{\det(A+\Delta A)=0} \frac{\|\Delta A\|_2}{\|A\|_2}$)와 같습니다(Eckart–Young 정리). $\kappa(A) = 10^{16}$ 이라면 FP64 저장 오차만으로도 행렬이 사실상 특이 행렬과 구별되지 않는다는 뜻입니다.
 
+<figure markdown>
+![단위원이 행렬에 의해 타원으로 변하는 모습](images/03-condition-ellipse.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 조건수는 단위원의 상이 얼마나 찌그러지는지를 잽니다</span>
+
+행렬 $A$ 는 단위원을 타원으로 보냅니다. 긴 반축이 $\sigma_{\max}$, 짧은 반축이 $\sigma_{\min}$ 이고 $\kappa_2(A)$ 는 두 길이의 비입니다. 왼쪽 행렬은 $\kappa_2 = 2.62$ 입니다. 오른쪽 행렬은 $\sigma_{\min} \approx 5 \times 10^{-5}$ 이어서 타원이 선분처럼 보이고 $\kappa_2 \approx 40002$ 입니다.
+</figcaption>
+</figure>
+
 ### 3.3 선형 연립방정식 $A\mathbf{x} = \mathbf{b}$ 의 오차 증폭 한계
 
 왜 $\kappa(A) = \|A\|\|A^{-1}\|$ 가 선형 연립방정식 $A\mathbf{x} = \mathbf{b}$ 의 조건수일까요? 우변 벡터 $\mathbf{b}$ 에 작은 오차 $\Delta \mathbf{b}$ 가 들어가거나 행렬 $A$ 에 작은 오차 $\Delta A$ 가 들어갈 때, 해 $\mathbf{x}$ 의 상대 오차가 정확히 $\kappa(A)$ 배만큼 증폭될 수 있기 때문입니다.
@@ -359,6 +368,15 @@ $$
 $$
 
 입력은 고작 $0.005\%$ 흔들렸을 뿐인데 해는 $(1, 1)$ 에서 $(0, 2)$ 로 $100\%$ 완전히 달라졌습니다. 조건수 상한 $\kappa_\infty(A) \frac{\|\Delta \mathbf{b}\|_\infty}{\|\mathbf{b}\|_\infty} \approx 40004 \times 5.0 \times 10^{-5} \approx 2.0$ 안에 정확히 들어맞지만, 실제 오차가 수만 배 증폭됨을 확인했습니다.
+
+<figure markdown>
+![거의 평행한 두 직선의 교점이 작은 섭동에 크게 움직이는 모습](images/03-nearly-parallel-lines.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 불량 조건 연립방정식은 거의 평행한 두 직선입니다</span>
+
+왼쪽은 실제 축척입니다. 두 직선과 섭동된 직선이 겹쳐 보입니다. 오른쪽은 첫째 직선에서 벗어난 양을 $10^4$ 배 확대한 그림입니다. 우변을 $2.0001$ 에서 $2.0002$ 로 바꾸면 교점이 $(1, 1)$ 에서 $(0, 2)$ 로 이동합니다. 틀린 해 $(2, 0)$ 의 잔차는 $0.0001$ 뿐입니다.
+</figcaption>
+</figure>
 
 ### 5.3 잔차 검사만 믿었을 때의 함정
 

@@ -169,6 +169,15 @@ $$
 
 주파수 영역 식 $\widehat{f_{\text{samp}}}(s) = f_s \sum_{k=-\infty}^{\infty} \hat{f}(s - k f_s)$ 을 다시 보면, 복사본 간격 $f_s$ 가 스펙트럼 폭 $2B$ 보다 좁기 때문에 **이웃한 복사본들의 꼬리가 서로 겹쳐서 더해집니다**. 고주파 성분 $|s| > f_s/2$ 가 $k = \pm 1, \pm 2, \dots$ 복사본을 타고 기저 대역(baseband) $[-f_s/2, f_s/2]$ 안으로 접혀 들어와, 원래 있던 저주파 성분과 뒤섞여 버립니다. 일단 표본열 $f(nT_s)$ 로 합쳐지고 나면, 원래 저주파였는지 고주파가 접혀 들어온 것인지 **수학적으로 구별하는 것이 원천적으로 불가능** 해집니다. 이 현상을 **에일리어싱(aliasing, 위신호 현상 또는 앨리어싱)** 이라고 합니다.
 
+<figure markdown>
+![샘플링 주파수에 따른 스펙트럼 복사본의 배치](images/05-spectrum-replicas.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 스펙트럼 복사본의 간격과 겹침</span>
+
+대역폭 $B = 70\,\text{Hz}$ 인 스펙트럼을 삼각형 모형으로 그렸습니다. $f_s = 200\,\text{Hz}$ 이면 복사본이 떨어져 있어 회색 기저 대역에 원래 스펙트럼만 남습니다. $f_s = 100\,\text{Hz}$ 이면 이웃 복사본이 $30 \sim 70\,\text{Hz}$ 에서 겹칩니다. $70\,\text{Hz}$ 성분은 $30\,\text{Hz}$ 자리로 들어옵니다.
+</figcaption>
+</figure>
+
 ### 정현파의 에일리어싱 주파수 공식
 
 원래 주파수가 $s_0 \ge 0$ ($\text{Hz}$) 인 실수 정현파 $\cos(2\pi s_0 t)$ 를 샘플링 속도 $f_s$ 로 표본 추출하면, 표본열은 다음과 같은 겉보기 주파수(aliased frequency) $s_{\text{alias}} \in [0, f_s/2]$ 의 정현파와 완전히 똑같은 숫자 열을 만듭니다.
@@ -246,6 +255,15 @@ $$
 
 $70\,\text{Hz}$ 코사인이 $30\,\text{Hz}$ 코사인과 완벽하게 겹쳐 버렸기 때문에, 이 표본열만 보고서는 원래 $70\,\text{Hz}$ 성분이 있었다는 사실을 영원히 복원할 수 없습니다.
 
+<figure markdown>
+![70 Hz 와 30 Hz 정현파가 같은 표본을 지나는 모습](images/05-aliasing-samples.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 서로 다른 두 신호가 만드는 같은 표본열</span>
+
+검은 점은 $f_s = 100\,\text{Hz}$ 로 뽑은 표본입니다. 위쪽에서 $70\,\text{Hz}$ 와 $30\,\text{Hz}$ 코사인은 모든 표본 시각에서 만납니다. 아래쪽은 예제의 $x(t)$ 와 $x_{\text{alias}}(t)$ 입니다. 표의 네 값 $1.000000,\ 0.166511,\ -1.102910,\ 0.515124$ 를 두 곡선이 함께 지납니다.
+</figcaption>
+</figure>
+
 ---
 
 ### 예제 2: 휘태커-섀넌 Sinc 보간으로 표본 사이의 값 복원하기
@@ -270,6 +288,15 @@ $t = 0.125$ 일 때 $f_s t = 4 \times 0.125 = 0.5$ 이므로 보간 항은 $f(n 
 - $n \in \{0, \pm 2, \pm 4\}$ 합: $0.721502 - 0.090946 + 0.070736 = 0.701292$
 
 실제로 무한 급수를 끝까지 더하면 $\frac{2}{\pi}\left(1 + \frac{1}{3} - \frac{1}{5} - \frac{1}{7} + \frac{1}{9} + \frac{1}{11} - \cdots\right) = \frac{\sqrt{2}}{2}$ 로 정확히 수렴합니다(이는 라이프니츠/마델룽 형 교대 급수 항등식과 일치합니다).
+
+<figure markdown>
+![표본별 sinc 항의 합으로 복원한 코사인](images/05-sinc-interpolation.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 3.</b> sinc 항을 더해 표본 사이를 메우는 과정</span>
+
+가는 파란 곡선은 $n = 0, \pm 2, \pm 4$ 의 표본별 sinc 항입니다. 각 항은 자기 표본에서만 값을 갖고 다른 표본 시각에서는 $0$ 입니다. 주황 곡선은 다섯 항의 합입니다. $t = 0.125$ 에서 합은 $0.701292$ 로, 참값 $0.707107$ 에 가깝습니다. 항을 쓰지 않은 바깥쪽($|t| > 1$)에서는 합이 참값에서 벗어납니다.
+</figcaption>
+</figure>
 
 ---
 

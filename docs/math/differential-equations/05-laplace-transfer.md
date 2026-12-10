@@ -293,6 +293,15 @@ $$
    - 만약 $\operatorname{Re}(p) < 0$ 이면 $t^{m-1}$ 의 다항식 성장보다 $e^{\operatorname{Re}(p)t}$ 의 지수 감쇠가 훨씬 빠르므로 여전히 $t \to \infty$ 일 때 $0$ 으로 수렴합니다.
    - 그러나 **허수축($\operatorname{Re}(p) = 0$) 위에 중복 극점**이 놓이면(예: $H(s) = \frac{1}{s^2}$, 이중 적분기), $e^{0 \cdot t} = 1$ 이므로 $t^{m-1}$ 항이 살아남아 $h(t) = t \to \infty$ 로 **발산**합니다!
 
+<figure markdown>
+![극점 위치와 그에 대응하는 임펄스 응답](images/05-poles-responses.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 극점 위치와 임펄스 응답</span>
+
+왼쪽은 $\frac{1}{s+1}$ 과 $\frac{1}{(s-\sigma)^2+4}$ ($\sigma = -1,\, 0,\, 0.3$) 의 극점이고, 오른쪽은 같은 색의 임펄스 응답입니다. 좌반평면의 극점 $-1$ 과 $-1 \pm 2i$ 는 감쇠하는 응답을 만듭니다. 허수축 위의 $\pm 2i$ 는 진폭이 일정한 진동을, 우반평면의 $0.3 \pm 2i$ 는 커지는 진동을 만듭니다.
+</figcaption>
+</figure>
+
 ### 안정성 판정 기준 (BIBO 안정성 vs 내부 점근 안정성)
 
 제어와 신호 처리에서는 두 가지 핵심 안정성 기준을 구분합니다.
@@ -383,6 +392,15 @@ y(t) = \frac{1}{5}\left(1 - e^{-t}\cos(2t) - \frac{1}{2}e^{-t}\sin(2t)\right) \q
 $$
 
 시간이 충분히 흐르면($t \to \infty$) 과도 진동 항이 모두 사라지고 직류 이득 $H(0) = \frac{1}{0^2 + 2(0) + 5} = \frac{1}{5} = 0.2$ 로 수렴합니다.
+
+<figure markdown>
+![감쇠 조화 진동자의 임펄스 응답과 단위 계단 응답](images/05-oscillator-response.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 감쇠 조화 진동자의 임펄스 응답과 계단 응답</span>
+
+극점 $-1 \pm 2i$ 의 실수부가 포락선 $e^{-t}$ 를, 허수부가 진동 주기 $\pi$ 를 정합니다. 계단 응답은 $t = \pi/2$ 에서 최댓값 $0.2416$ 에 이른 뒤 직류 이득 $H(0) = 0.2$ 로 수렴합니다.
+</figcaption>
+</figure>
 
 ??? note "수식 배경과 전개: 계단 응답의 부분분수 전개와 시간 영역 복원"
 

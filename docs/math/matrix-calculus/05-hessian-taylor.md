@@ -156,6 +156,15 @@ $$
 
 한편 정류점이 양의 정부호($H \succ 0$)일 때도, 가장 큰 고윳값 $\lambda_{\max}$ 와 가장 작은 고윳값 $\lambda_{\min}$ 의 비율인 **조건수(condition number)** $\kappa(H) = \frac{\lambda_{\max}}{\lambda_{\min}}$ 가 크면 등고선이 한쪽으로 길게 찌그러진 좁은 협곡 형태가 됩니다. 이런 지형에서는 경사 하강법이 가파른 벽을 따라 지그재그로 진동하며 느리게 수렴하고, 반대로 역헤시안을 곱해 보폭과 방향을 보정하는 **뉴턴 방법(Newton's method)** $\mathbf{x}_{k+1} = \mathbf{x}_k - H(\mathbf{x}_k)^{-1} \nabla f(\mathbf{x}_k)$ 은 $2$차 함수에 대해 단 한 번에 최솟점으로 수렴합니다.
 
+<figure markdown>
+![찌그러진 등고선 위에서 경사 하강법의 지그재그 경로와 뉴턴 방법의 한 걸음](images/05-gd-vs-newton.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 조건수가 큰 2차 함수에서의 경사 하강법과 뉴턴 방법</span>
+
+4절 예제의 극솟점 $\mathbf{p}_1 = (1, 1)$ 에서 헤시안으로 만든 2차 모형입니다. 조건수는 약 $5.83$ 이고 등고선은 긴 타원입니다. 경사 하강법은 $\eta = 0.27$ 로 $14$걸음을 걸으며 좌우로 흔들립니다. 뉴턴 방법은 같은 출발점에서 한 걸음에 $\mathbf{p}_1$ 에 닿습니다.
+</figcaption>
+</figure>
+
 ??? note "수식 배경과 전개: 고윳값 분해로 이차 형식이 주축(principal axes)으로 분리되는 이유"
     대칭 행렬 $H \in \mathbb{R}^{n \times n}$ 은 스펙트럼 정리에 의해 직교 행렬 $Q = [\mathbf{q}_1, \dots, \mathbf{q}_n]$ ($Q^\top Q = I$)과 대각 고윳값 행렬 $\Lambda = \operatorname{diag}(\lambda_1, \dots, \lambda_n)$ 으로 분해됩니다.
 
@@ -219,6 +228,15 @@ $$
 
 행렬식이 $\det(H) = (-2)(2) - (2)(2) = -8 < 0$ 이므로 두 고윳값의 부호가 서로 반대($\lambda = \pm 2\sqrt{2} \approx \pm 2.828$)입니다. 따라서 $\mathbf{p}_2$ 는 **안장점** 입니다.
 
+<figure markdown>
+![예제 함수의 등고선과 극솟점, 안장점의 고유 방향](images/05-stationary-points-contour.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 극솟점과 안장점 둘레의 등고선</span>
+
+$\mathbf{p}_1$ 둘레의 등고선은 닫힌 타원이고, 두 고유 방향 모두 곡률이 양수입니다. $\mathbf{p}_2$ 에서는 등고선 $f \approx -3.815$ 가 자기 자신과 교차합니다. 초록 방향으로는 값이 커지고 빨간 방향으로는 값이 작아집니다.
+</figcaption>
+</figure>
+
 ### 3단계: $\mathbf{p}_1 = (1, 1)$ 에서의 2차 테일러 근사 비교
 
 최솟점 $\mathbf{p}_1 = (1, 1)$ 에서 함숫값은 $f(1, 1) = 1 + 1 + 2 - 5 - 4 = -5$ 입니다. 이제 작은 변위 $\mathbf{v} = \begin{bmatrix} 0.1 \\ -0.2 \end{bmatrix}$ 만큼 이동한 점 $(1.1, 0.8)$ 의 함숫값을 2차 테일러 전개로 근사해 봅시다. $\nabla f(1, 1) = \mathbf{0}$ 이므로 일차항은 $0$ 입니다.
@@ -246,6 +264,15 @@ f(1.1, 0.8) = (1.1)^3 + (0.8)^2 + 2(1.1)(0.8) - 5(1.1) - 4(0.8) = 1.331 + 0.64 +
 $$
 
 $1$차 근사만 썼다면 $-5$ 로 예측해 오차가 $0.031$ 이었겠지만, 헤시안을 반영한 $2$차 테일러 근사는 $-4.970$ 으로 실제 값과의 오차가 단 $0.001$ (누락된 $3$차항 $(0.1)^3 = 0.001$)에 불과합니다.
+
+<figure markdown>
+![변위 방향 직선 위에서 실제 함수 값과 1차, 2차 테일러 근사](images/05-taylor-along-line.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 3.</b> 직선 $\mathbf{p}_1 + t\mathbf{v}$ 위의 1차·2차 테일러 근사</span>
+
+변위를 $t\mathbf{v}$ 로 늘려 가며 세 값을 비교했습니다. 본문의 점은 $t = 1$ 이고 2차 근사와 실제 값의 차이는 $0.001$ 입니다. 1차 근사는 수평선 $-5$ 에 머뭅니다. $t = \pm 6$ 에서는 빠진 3차항이 $\pm 0.216$ 까지 커집니다.
+</figcaption>
+</figure>
 
 ---
 

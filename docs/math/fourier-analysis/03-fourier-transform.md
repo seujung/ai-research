@@ -120,6 +120,15 @@ $$
 \mathcal{F}\big(\operatorname{sinc}(t)\big)(s) = \Pi(s)
 $$
 
+<figure markdown>
+![직사각 펄스와 sinc 함수](images/03-rect-sinc-pair.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 직사각 펄스와 sinc 변환 쌍</span>
+
+왼쪽 펄스 $\Pi(t)$ 는 폭 $1$ 인 구간 밖에서 $0$ 입니다. 오른쪽 변환 $\operatorname{sinc}(s)$ 는 $0$ 이 아닌 정수마다 $0$ 을 지나며 양쪽으로 계속 이어집니다. 쌍대성에 따라 두 그림의 가로축을 서로 바꾸어도 변환 쌍이 됩니다.
+</figcaption>
+</figure>
+
 ### 2.3 실수 신호의 켤레 대칭성 (Hermitian Symmetry)
 
 실제 데이터(음성·시계열·영상)처럼 $f(t)$ 가 **실수 함수($f(t) \in \mathbb{R}$)** 라면 $\overline{f(t)} = f(t)$ 이므로 다음 대칭이 성립합니다.
@@ -283,6 +292,15 @@ $$
 $$
 
 또한 가우시안은 불확정성 원리 $\Delta t \cdot \Delta s \ge \frac{1}{4\pi}$ 에서 **등호($\Delta t \cdot \Delta s = \frac{1}{4\pi}$)를 달성하는 유일한 함수족**입니다. 시간과 주파수를 동시에 가장 좁게 가두어야 할 때(예: 가보 필터, 단시간 푸리에 변환의 창 함수) 가우시안이 표준 선택이 되는 이유입니다.
+
+<figure markdown>
+![폭이 다른 가우시안과 그 푸리에 변환](images/03-gaussian-pairs.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 가우시안 쌍의 시간 폭과 주파수 폭</span>
+
+$a = \pi/4,\ \pi,\ 4\pi$ 인 $e^{-at^2}$ 과 그 변환입니다. 시간 영역에서 넓은 곡선(파랑)은 주파수 영역에서 좁고 높습니다. $a = \pi$ 인 초록 곡선은 양쪽에서 같은 모양입니다. 세 경우 모두 $\Delta t \cdot \Delta s = \frac{1}{4\pi} \approx 0.0796$ 입니다.
+</figcaption>
+</figure>
 
 ??? note "수식 배경과 전개: 가우시안 푸리에 변환의 미분방정식 유도"
 

@@ -147,6 +147,15 @@ $$
 
    고유값 하나의 부호가 양수($+0.561553 > 0$)이므로 $\mathbf{x}_B^* = (\pi, 0)^\top$ 은 **안장점(saddle point)** 이며 **불안정**입니다.
 
+<figure markdown>
+![감쇠 단진자의 위상 도표](images/06-pendulum-phase.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 감쇠 단진자의 위상 도표</span>
+
+검은 점 $(0, 0)$ 은 안정 마디이고 흰 점 $(\pm\pi, 0)$ 은 안장점입니다. 파란 궤적은 모두 $(0, 0)$ 으로 들어갑니다. 빨간 곡선은 안장점으로 들어가는 궤적(안정 다양체)이며, $(0, 0)$ 으로 끌리는 영역의 경계가 됩니다.
+</figcaption>
+</figure>
+
 ---
 
 ## 3. 리아푸노프 직접법과 에너지 함수
@@ -253,6 +262,15 @@ V(2, 1) = \frac{1}{2}(2^2 + 1^2) = 2.5, \qquad \dot{V}(2, 1) = -(2^4 + 1^4) = -1
 $$
 
 모든 $(x_1, x_2) \neq (0, 0)$ 에 대해 $\dot{V}(x_1, x_2) < 0$ 이고 $\|\mathbf{x}\|_2 \to \infty$ 일 때 $V \to \infty$ 이므로, 원점 $(0, 0)$ 은 **전역 점근 안정**입니다.
+
+<figure markdown>
+![리아푸노프 함수의 등위선과 비선형 계의 궤적](images/06-lyapunov-contours.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 리아푸노프 함수의 등위선과 궤적</span>
+
+회색 원은 $V$ 의 등위선입니다. 선형화한 계는 주황 점선 원 위를 돌지만, 비선형 계의 궤적은 등위선을 안쪽으로 넘으며 원점으로 감겨 듭니다. 점 $(2, 1)$ 에서 속도 $\mathbf{f} = (-9, 1)^\top$ 은 $\nabla V = (2, 1)^\top$ 과 둔각을 이루어 $\dot{V} = -17$ 입니다. 오른쪽에서 $V$ 는 $2.5$ 에서 출발해 $V(1) = 0.3302$, $V(15) = 0.0222$ 로 줄어듭니다.
+</figcaption>
+</figure>
 
 ---
 

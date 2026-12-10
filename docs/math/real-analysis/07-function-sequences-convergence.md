@@ -45,6 +45,15 @@ $$
 
 기하학적으로 균등 수렴이란 $f(x)$ 그래프 위아래로 폭이 $\pm \varepsilon$ 인 **균일한 튜브(band)** 를 그렸을 때, 충분히 큰 $n \ge N(\varepsilon)$ 부터 함수 $f_n$ 의 **전체 그래프**가 그 튜브 안에 쏙 들어온다는 뜻입니다.
 
+<figure markdown>
+![엡실론 띠를 벗어나는 두 함수열의 그래프](images/07-pointwise-not-uniform.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 점별 수렴하지만 균등 수렴하지 않는 두 함수열</span>
+
+회색 띠는 극한 함수에서 $\varepsilon=0.1$ 이내인 영역입니다. 왼쪽의 $x^n$ 은 $n=100$ 에서도 $x\approx 0.977$ 부터 띠를 벗어납니다. 오른쪽 함수열(4절 예제 1)은 높이 $0.5$ 인 봉우리가 $x=1/n$ 으로 옮겨 갈 뿐 사라지지 않습니다.
+</figcaption>
+</figure>
+
 ### 왜 두 수렴을 엄격히 구분해야 하는가?
 
 해석학과 AI 이론에서 극한($\lim_{n \to \infty}$)을 연속성, 적분($\int$), 미분($\frac{d}{dx}$) 안쪽으로 밀어 넣어야 할 때가 많습니다. 점별 수렴만으로는 이 교환 법칙들이 줄줄이 깨지지만, **균등 수렴은 연속성과 적분을 안전하게 보존**합니다.
@@ -230,6 +239,15 @@ $$
 $$
 \|S - S_{100}\|_\infty \le \sum_{k=101}^{\infty} \frac{1}{k^2} < \int_{100}^{\infty} \frac{1}{x^2}\,dx = \frac{1}{100} = 0.01
 $$
+
+<figure markdown>
+![사인 급수의 부분합이 균등한 띠 안에 들어가는 그림과 균등 오차의 감소](images/07-m-test.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> M-판정법이 보장하는 균등 띠와 오차 상계</span>
+
+왼쪽에서 부분합 $S_5(x)$ 는 모든 $x$ 에서 띠 $S(x)\pm 0.181$ 안에 있습니다. 띠의 폭 $0.181$ 은 꼬리 합 $\sum_{k>5}1/k^2$ 입니다. 오른쪽에서 실제 균등 오차는 항상 꼬리 합 아래에 있고, $n=100$ 에서 상계는 $0.00995$ 입니다.
+</figcaption>
+</figure>
 
 ### 예제 2: 2-상태 MDP 벨만 가치 반복의 균등 노름 수렴
 

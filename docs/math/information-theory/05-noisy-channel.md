@@ -40,6 +40,15 @@ $$
 - **이진 대칭 채널(Binary Symmetric Channel, BSC)**: 입력과 출력이 모두 $\{0, 1\}$ 이며, 비트가 확률 $f \in [0, 1]$ 로 반전되고 확률 $1 - f$ 로 그대로 전달됩니다.
 - **이진 소실 채널(Binary Erasure Channel, BEC)**: 입력은 $\{0, 1\}$ 이지만 출력은 $\{0, e, 1\}$ 입니다. 확률 $1 - \epsilon$ 으로 입력이 정확히 도착하고, 확률 $\epsilon$ 으로 수신기가 값을 읽지 못한 소실 기호 $e$ 가 도착합니다(단, $0$ 이 $1$ 로 뒤바뀌지는 않습니다).
 
+<figure markdown>
+![이진 대칭 채널과 이진 소실 채널의 전이 그림](images/05-bsc-bec.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 이진 대칭 채널과 이진 소실 채널</span>
+
+왼쪽 BSC 는 입력 비트를 확률 $f$ 로 뒤집습니다. 오른쪽 BEC 는 입력 비트를 확률 $\epsilon$ 으로 소실 기호 $e$ 로 바꿉니다. BEC 에서는 $0$ 이 $1$ 로 바뀌는 화살표가 없습니다.
+</figcaption>
+</figure>
+
 ---
 
 ## 2. 이진 대칭 채널(BSC)과 반복 부호의 한계
@@ -117,6 +126,15 @@ C_{\mathrm{BEC}}(\epsilon) = 1 - \epsilon
 $$
 
 전체 전송 중 비율 $\epsilon$ 만큼은 지워져서 버려지고, 나머지 $1 - \epsilon$ 비율만 손상 없이 도착하므로 채널 사용 1회당 최대 $1 - \epsilon$ 비트를 실어 나를 수 있다는 해석과 정확히 일치합니다.
+
+<figure markdown>
+![BSC와 BEC의 채널 용량 곡선과 입력 분포에 따른 상호정보량](images/05-capacity.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 채널 용량 곡선과 입력 분포</span>
+
+왼쪽은 두 채널의 용량입니다. BSC 의 용량은 $f=0.05$ 에서 $0.7136$, $f=0.1$ 에서 $0.5310$ 이고 $f=0.5$ 에서 $0$ 이 됩니다. $f>0.5$ 에서는 다시 커집니다. 오른쪽은 BSC 에서 입력 분포 $\pi$ 에 따른 $I(X;Y)$ 입니다. 어느 $f$ 에서나 $\pi=1/2$ 에서 최대이며, 그 최댓값이 용량입니다.
+</figcaption>
+</figure>
 
 ??? note "수식 배경과 전개: 이진 대칭 채널(BSC) 용량 유도"
 
@@ -234,6 +252,15 @@ $$
 $$
 
 고차원 공간에서는 대수의 법칙 덕분에 잡음이 $2^{N H(Y \mid X)}$ 크기의 얇은 껍질 안에 극도로 날카롭게 집중되기 때문에, 각 부호어가 차지하는 구가 서로 겹치지 않도록 빈 공간을 남기며 $2^{NR}$ 개를 배치할 수 있는 임계점이 정확히 $R = C$ 에서 나타납니다.
+
+<figure markdown>
+![출력 공간 안에서 잡음 구가 겹치지 않는 경우와 겹치는 경우](images/05-sphere-packing.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 3.</b> 구 채우기 직관</span>
+
+$N$ 차원 출력 공간을 평면에 옮긴 모식도입니다. 점은 부호어이고 원은 그 부호어를 보냈을 때 수신 벡터가 떨어지는 잡음 구입니다. $R<C$ 이면 구들이 겹치지 않아 수신 벡터가 속한 구의 부호어로 복호할 수 있습니다. $R>C$ 이면 부호어가 너무 많아 구가 겹치고, 겹친 곳의 수신 벡터(별표)는 복호할 수 없습니다.
+</figcaption>
+</figure>
 
 ??? note "수식 배경과 전개: 무작위 부호화(Random Coding)와 구 채우기 부피 증명"
 

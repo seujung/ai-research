@@ -147,6 +147,15 @@ $$
 \lim_{n \to \infty} x_n = L \iff \limsup_{n \to \infty} x_n = \liminf_{n \to \infty} x_n = L
 $$
 
+<figure markdown>
+![진동하는 수열과 꼬리의 상한, 하한 계단 그래프](images/02-limsup-liminf.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 꼬리의 상한과 하한으로 본 상극한·하극한</span>
+
+수열 $x_n=(-1)^n(1+1/n)$ 과 꼬리의 상한 $s_n$, 하한 $i_n$ 을 그렸습니다. $s_n$ 은 내려가며 $1$ 로, $i_n$ 은 올라가며 $-1$ 로 수렴합니다. 두 극한이 다르므로 이 수열은 수렴하지 않습니다.
+</figcaption>
+</figure>
+
 ---
 
 ## 3. 코시 수열과 실수의 완비성
@@ -307,6 +316,15 @@ $$
 
 일반적인 임의의 $\varepsilon > 0$ 에 대해서도 $N = \max\left\{1,\ \lfloor 5/\varepsilon - 3 \rfloor + 1\right\}$ 을 제시할 수 있으므로 $\lim_{n \to \infty} x_n = 2$ 가 엄밀히 증명됩니다.
 
+<figure markdown>
+![수열 (2n+1)/(n+3) 이 극한 2 주위의 엡실론 띠 안으로 들어가는 그림](images/02-epsilon-n-band.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> $\varepsilon$ 띠와 문턱 번호 $N$</span>
+
+왼쪽은 $\varepsilon=0.25$ 인 경우로, $N=18$ 부터 모든 항이 띠 $(1.75,\,2.25)$ 안에 있습니다. 오른쪽은 $\varepsilon=0.01$ 로 줄인 경우를 확대한 것입니다. $x_{497}=1.99$ 는 경계에 걸리고 $x_{498}$ 부터 띠 안으로 들어갑니다.
+</figcaption>
+</figure>
+
 ### 예제 2: 등비급수와 유한 절단 오차 (할인 보상 급수)
 
 강화 학습에서 매 스텝 보상 $r_t = 10$ 을 받고 할인율 $\gamma = 0.9$ 일 때, 총 할인 보상 급수 $S = \sum_{t=0}^{\infty} 10 \cdot (0.9)^t$ 의 정확한 값과 앞의 $T$ 개 항만 더한 부분합 $S_{T-1} = \sum_{t=0}^{T-1} 10 \cdot (0.9)^t$ 의 오차를 계산해 봅시다.
@@ -331,6 +349,15 @@ $$
 | $T = 100$ | $99.9973$ | $0.0027$ | $99.997\%$ |
 
 $\gamma = 0.9$ 는 유효 시야(effective horizon) $\frac{1}{1 - \gamma} = 10$ 스텝을 갖지만, 오차를 $1\%$ 아래로 줄이려면 약 $44$ 스텝($0.9^{44} \approx 0.0097$) 이상을 내다보아야 함을 알 수 있습니다.
+
+<figure markdown>
+![조화급수 부분합과 등비급수 부분합의 비교](images/02-harmonic-geometric.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 3.</b> 발산하는 조화급수와 수렴하는 등비급수의 부분합</span>
+
+왼쪽은 조화급수의 부분합 $H_n$ 을 로그 축에 그린 것입니다. $n$ 이 두 배가 될 때마다 $H_n$ 이 $0.5$ 이상 늘어나므로 끝없이 커집니다. 오른쪽의 할인 보상 부분합은 $100$ 에 다가가고, 꼬리는 $T=44$ 에서 $1$ 아래로 내려갑니다.
+</figcaption>
+</figure>
 
 ### 예제 3: 비판정법을 이용한 $\sum_{n=1}^{\infty} \frac{n^2}{2^n}$ 의 수렴 판정
 

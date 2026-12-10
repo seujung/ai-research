@@ -53,6 +53,15 @@ $$
 
 기하학적으로 $f(t, y)$ 는 $(t, y)$ 평면의 각 점마다 **기울기(접선의 방향)** 를 지정해 줍니다. 이 작은 화살표들을 평면 위에 그려 놓은 그림을 **방향장(slope field)** 이라고 하며, 초기값 문제의 해 $y(t)$ 는 $(t_0, y_0)$ 에서 출발해 매 순간 방향장의 화살표를 접선으로 삼아 따라가는 곡선입니다.
 
+<figure markdown>
+![방향장과 해 곡선](images/01-slope-field.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 방향장과 해 곡선</span>
+
+5.1절의 방정식 $y' = -2t\,y^2$ 의 방향장입니다. 회색 선분은 각 점의 기울기이고, 주황 곡선은 $y(0) = \frac{1}{2}$ 에서 출발한 해 $y = \frac{1}{t^2 + 2}$ 입니다. 초록 직선 $y \equiv 0$ 은 평형해이며, 다른 해 곡선은 이 직선과 만나지 않습니다.
+</figcaption>
+</figure>
+
 방향장을 따라가면 언제나 유일한 곡선이 존재할까요? [실해석학](../real-analysis/index.md)의 바나흐 고정점 정리에서 유도되는 **피카르-린델뢰프 정리(Picard–Lindelöf theorem)** 에 따르면, $(t_0, y_0)$ 근방에서 $f(t, y)$ 가 연속이고 $y$ 에 대해 립시츠 연속(예: $\frac{\partial f}{\partial y}$ 가 연속)이면, 충분히 작은 구간 $(t_0 - \delta, t_0 + \delta)$ 에서 IVP의 해는 **반드시 존재하며 유일**합니다.
 
 ---
@@ -284,6 +293,15 @@ $$
 $$
 y(t) = u_\infty + (y_0 - u_\infty)\,e^{-t/\tau}
 $$
+
+<figure markdown>
+![지수 감쇠와 계단 응답에서의 시정수](images/01-time-constant.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 시정수가 정하는 감쇠와 계단 응답</span>
+
+왼쪽은 자유 감쇠 곡선입니다. $t = \tau$ 에서 $0.3679$, $3\tau$ 에서 $0.0498$, $5\tau$ 에서 $0.0067$ 이 남습니다. 오른쪽은 5.3절 예제의 계단 응답 $h(t) = 12 - 11e^{-0.5t}$ 입니다. 처음 기울기의 접선은 $t = \tau = 2$ 에서 정상 상태 $12$ 에 닿고, $\Delta = 1$ 이산 재귀의 값(주황 점)은 연속 해 위에 놓입니다.
+</figcaption>
+</figure>
 
 ??? note "수식 배경과 전개: 시정수, 반감기 및 이산 지수 이동 평균(EMA)과의 연결"
 

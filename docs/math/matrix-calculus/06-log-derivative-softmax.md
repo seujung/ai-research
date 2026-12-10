@@ -7,7 +7,7 @@ tags:
 
 # 6. 로그-미분 트릭과 소프트맥스 미분
 
-딥러닝의 마지막 층에는 거의 언제나 **소프트맥스(softmax)**가 자리합니다. 신경망이 내놓은 임의의 실수 점수(로짓, logit)를 합이 $1$인 확률 분포로 바꾸어 주기 때문입니다. 그런데 지수 함수 $e^{z_i}$ 를 그대로 쓰면 $z_i$ 가 조금만 커져도 부동소수점 오버플로우가 발생하고, 교차 엔트로피 손실과 결합해 연쇄 법칙을 적용할 때는 $K \times K$ 야코비안 전체가 등장해 식이 복잡해 보입니다. 다행히 **로그-합-지수(Log-Sum-Exp)** 항등식이 수치 안정성을 해결해 주고, 소프트맥스 야코비안의 대칭 구조 덕분에 교차 엔트로피의 기울기는 놀랍도록 단순한 $\mathbf{p} - \mathbf{y}$ 로 붕괴합니다. 나아가 확률 분포에서 샘플링한 결과의 기댓값을 미분해야 할 때는 **로그-미분 트릭(log-derivative trick)**이 이산적 샘플링 너머로 기울기를 통과시키는 다리가 됩니다.
+딥러닝의 마지막 층에는 거의 언제나 <strong>소프트맥스(softmax)</strong>가 자리합니다. 신경망이 내놓은 임의의 실수 점수(로짓, logit)를 합이 $1$인 확률 분포로 바꾸어 주기 때문입니다. 그런데 지수 함수 $e^{z_i}$ 를 그대로 쓰면 $z_i$ 가 조금만 커져도 부동소수점 오버플로우가 발생하고, 교차 엔트로피 손실과 결합해 연쇄 법칙을 적용할 때는 $K \times K$ 야코비안 전체가 등장해 식이 복잡해 보입니다. 다행히 **로그-합-지수(Log-Sum-Exp)** 항등식이 수치 안정성을 해결해 주고, 소프트맥스 야코비안의 대칭 구조 덕분에 교차 엔트로피의 기울기는 놀랍도록 단순한 $\mathbf{p} - \mathbf{y}$ 로 붕괴합니다. 나아가 확률 분포에서 샘플링한 결과의 기댓값을 미분해야 할 때는 <strong>로그-미분 트릭(log-derivative trick)</strong>이 이산적 샘플링 너머로 기울기를 통과시키는 다리가 됩니다.
 
 !!! info "원문과 자료"
     - 교재 1: Terence Parr & Jeremy Howard, *The Matrix Calculus You Need For Deep Learning* ([arXiv:1802.01528](https://arxiv.org/pdf/1802.01528)), Section 4.4–4.6 (Softmax, Cross-Entropy, Vector Calculus)
@@ -30,6 +30,15 @@ $m = \max_{j \in \{1, \dots, K\}} z_j$ 라고 두면 모든 $j$ 에 대해 $e^{z
 $$
 \max_j z_j \le \operatorname{LSE}(\mathbf{z}) \le \max_j z_j + \log K
 $$
+
+<figure markdown>
+![두 로짓의 LSE 곡선과 최댓값 함수, 그리고 두 함수의 기울기](images/06-lse-smooth-max.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 로그-합-지수와 최댓값 함수 ($K = 2$)</span>
+
+$z_2 = 0$ 으로 두고 $z_1$ 만 움직였습니다. LSE 는 $\max$ 와 $\max + \log 2$ 사이에 놓이고, 두 로짓이 같을 때 차이가 $\log 2 \approx 0.693$ 으로 가장 큽니다. 오른쪽은 $z_1$ 방향 기울기입니다. $\max$ 의 계단이 소프트맥스 확률 $p_1$ 의 매끄러운 곡선으로 바뀝니다.
+</figcaption>
+</figure>
 
 또한 임의의 상수 $c \in \mathbb{R}$ 를 모든 로짓에 더해도 지수의 곱셈 규칙에 의해 상수 항이 로그 밖으로 빠져나옵니다.
 
@@ -59,7 +68,7 @@ $$
 \nabla_{\mathbf{z}}^2 \operatorname{LSE}(\mathbf{z}) = \operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top
 $$
 
-임의의 벡터 $\mathbf{v} \in \mathbb{R}^K$ 에 대해 $\mathbf{v}^\top (\operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top) \mathbf{v} = \sum_i p_i v_i^2 - (\sum_i p_i v_i)^2 = \operatorname{Var}_{i \sim \mathbf{p}}(v_i) \ge 0$ 이므로 헤시안은 항상 **양의 준정부호(positive semidefinite)**입니다. 따라서 [5장](05-hessian-taylor.md)의 2차 판정법과 [볼록 최적화](../convex-optimization/index.md)의 기준에 따라 $\operatorname{LSE}(\mathbf{z})$ 는 $\mathbb{R}^K$ 전체에서 **볼록 함수(convex function)**입니다.
+임의의 벡터 $\mathbf{v} \in \mathbb{R}^K$ 에 대해 $\mathbf{v}^\top (\operatorname{diag}(\mathbf{p}) - \mathbf{p}\mathbf{p}^\top) \mathbf{v} = \sum_i p_i v_i^2 - (\sum_i p_i v_i)^2 = \operatorname{Var}_{i \sim \mathbf{p}}(v_i) \ge 0$ 이므로 헤시안은 항상 <strong>양의 준정부호(positive semidefinite)</strong>입니다. 따라서 [5장](05-hessian-taylor.md)의 2차 판정법과 [볼록 최적화](../convex-optimization/index.md)의 기준에 따라 $\operatorname{LSE}(\mathbf{z})$ 는 $\mathbb{R}^K$ 전체에서 <strong>볼록 함수(convex function)</strong>입니다.
 
 ??? note "수식 배경과 전개: 로그-합-지수의 그래디언트와 헤시안 유도"
     먼저 $i$번째 로짓 $z_i$ 에 대한 편미분부터 계산합니다. 여기서 $K$ 는 클래스 개수, $z_j$ 는 $j$번째 클래스의 로짓이며, $\log$ 는 자연로그($\ln$)입니다. 합성 함수 $u(\mathbf{z}) = \sum_{j=1}^{K} e^{z_j}$ 를 도입하면 $\operatorname{LSE}(\mathbf{z}) = \log u(\mathbf{z})$ 입니다.
@@ -159,7 +168,7 @@ $$
 
 ## 3. 교차 엔트로피 손실과 $\mathbf{p} - \mathbf{y}$ 기울기
 
-다중 클래스 분류에서 정답 분포(보통 원-핫 벡터)를 $\mathbf{y} \in \mathbb{R}^K$ ($\sum_{i=1}^K y_i = 1, y_i \ge 0$)라 하면, 소프트맥스 출력 $\mathbf{p} = \operatorname{softmax}(\mathbf{z})$ 에 대한 **교차 엔트로피 손실(cross-entropy loss)**은 다음과 같습니다.
+다중 클래스 분류에서 정답 분포(보통 원-핫 벡터)를 $\mathbf{y} \in \mathbb{R}^K$ ($\sum_{i=1}^K y_i = 1, y_i \ge 0$)라 하면, 소프트맥스 출력 $\mathbf{p} = \operatorname{softmax}(\mathbf{z})$ 에 대한 <strong>교차 엔트로피 손실(cross-entropy loss)</strong>은 다음과 같습니다.
 
 $$
 L(\mathbf{z}, \mathbf{y}) = -\sum_{i=1}^{K} y_i \log p_i
@@ -277,7 +286,7 @@ $$
 \nabla_\theta \mathbb{E}_{x \sim p_\theta}[f(x)] = \sum_x \left(\nabla_\theta p_\theta(x)\right) f(x)
 $$
 
-이 식의 문제는 $\sum_x (\nabla_\theta p_\theta(x)) f(x)$ 가 더 이상 $p_\theta$ 에 대한 **기댓값 형태가 아니어서** 몬테카를로 샘플링으로 근사할 수 없다는 점입니다. 이때 로그 함수의 도함수 항등식 $(\log g)' = g' / g$ 를 거꾸로 쓴 **로그-미분 트릭(log-derivative trick)**이 핵심 역할을 합니다.
+이 식의 문제는 $\sum_x (\nabla_\theta p_\theta(x)) f(x)$ 가 더 이상 $p_\theta$ 에 대한 **기댓값 형태가 아니어서** 몬테카를로 샘플링으로 근사할 수 없다는 점입니다. 이때 로그 함수의 도함수 항등식 $(\log g)' = g' / g$ 를 거꾸로 쓴 <strong>로그-미분 트릭(log-derivative trick)</strong>이 핵심 역할을 합니다.
 
 $$
 \nabla_\theta p_\theta(x) = p_\theta(x) \nabla_\theta \log p_\theta(x) \qquad \left(p_\theta(x) > 0\right)
@@ -289,11 +298,11 @@ $$
 \nabla_\theta \mathbb{E}_{x \sim p_\theta}[f(x)] = \sum_x p_\theta(x) \, f(x) \nabla_\theta \log p_\theta(x) = \mathbb{E}_{x \sim p_\theta}\!\left[f(x) \nabla_\theta \log p_\theta(x)\right]
 $$
 
-연속 확률 변수에서도 합 $\sum_x$ 을 적분 $\int \cdot\, dx$ 로 바꾸면 동일한 공식이 성립합니다. 여기서 $\nabla_\theta \log p_\theta(x)$ 를 통계학에서는 **스코어 함수(score function)**라고 부르며, 이 추정기를 **스코어 함수 추정기(score function estimator)** 또는 강화 학습에서 **REINFORCE** 기울기라고 합니다.
+연속 확률 변수에서도 합 $\sum_x$ 을 적분 $\int \cdot\, dx$ 로 바꾸면 동일한 공식이 성립합니다. 여기서 $\nabla_\theta \log p_\theta(x)$ 를 통계학에서는 <strong>스코어 함수(score function)</strong>라고 부르며, 이 추정기를 **스코어 함수 추정기(score function estimator)** 또는 강화 학습에서 **REINFORCE** 기울기라고 합니다.
 
 ### 왜 로그를 취하는 것이 강력한가?
 
-1. **표본 평균으로 불편 추정 가능**: $x^{(1)}, \dots, x^{(M)} \sim p_\theta$ 를 뽑아 $\frac{1}{M} \sum_{m=1}^M f(x^{(m)}) \nabla_\theta \log p_\theta(x^{(m)})$ 를 계산하면 $\nabla_\theta J(\theta)$ 의 **불편 추정량(unbiased estimator)**이 됩니다. $f(x)$ 를 미분할 필요가 전혀 없습니다.
+1. **표본 평균으로 불편 추정 가능**: $x^{(1)}, \dots, x^{(M)} \sim p_\theta$ 를 뽑아 $\frac{1}{M} \sum_{m=1}^M f(x^{(m)}) \nabla_\theta \log p_\theta(x^{(m)})$ 를 계산하면 $\nabla_\theta J(\theta)$ 의 <strong>불편 추정량(unbiased estimator)</strong>이 됩니다. $f(x)$ 를 미분할 필요가 전혀 없습니다.
 2. **곱셈이 덧셈으로 분해**: 길이 $T$ 인 시퀀스 $\tau = (a_1, \dots, a_T)$ 의 확률 $p_\theta(\tau) = \prod_{t=1}^T p_\theta(a_t \mid a_{<t})$ 는 로그를 취하면 $\sum_{t=1}^T \log p_\theta(a_t \mid a_{<t})$ 로 쪼개져 역전파가 각 시점의 합으로 깔끔하게 계산됩니다.
 3. **기준선(Baseline)을 통한 분산 감소**: 스코어 함수의 기댓값은 항상 $\mathbf{0}$ 이므로, 임의의 상수(또는 $x$ 에 무관한 함수) $b$ 를 $f(x)$ 에서 빼주어도 기댓값은 바뀌지 않습니다.
 
@@ -366,6 +375,15 @@ $$
 $$
 
 직접 미분한 정확한 기울기와 소수점 아래까지 완벽히 일치합니다. 만약 기준선 $b = \mathbb{E}[R] \approx 1.4621$ 을 빼고 계산해 보아도 $(2 - 1.4621)(0.7311) + (0 - 1.4621)(0.2689)$ 에서 $a_1, a_2$ 항이 각각 $0.3932 \times [0.2689, -0.2689]^\top$ 과 $0.3932 \times [0.7311, -0.7311]^\top$ 꼴로 합쳐져 여전히 $[0.3932, -0.3932]^\top$ 이 나옵니다.
+
+<figure markdown>
+![표본 수에 따라 스코어 함수 추정값이 정확한 기울기로 모이는 모습](images/06-score-estimator-convergence.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 스코어 함수 추정값의 수렴</span>
+
+예제 2의 정책에서 행동을 $M$ 번 뽑아 $R(a)\nabla_\theta \log \pi_\theta(a)$ 의 첫 성분을 평균했습니다. 표본 하나의 값은 약 $0.538$ 또는 $0$ 뿐입니다. 독립 실행 6회 모두 직접 미분한 값 $0.3932$ 로 모입니다. 흩어진 폭은 표준오차 $0.239/\sqrt{M}$ 을 따라 줄어듭니다.
+</figcaption>
+</figure>
 
 ---
 

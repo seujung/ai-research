@@ -271,7 +271,25 @@ $$
 | **중심점 (Center)** | $\Delta > 0,\; \tau = 0$ | $\pm i\beta$ ($\alpha = 0,\, \beta \neq 0$) | 감쇠 없이 원점 주위를 타원형 폐곡선으로 영원히 주기 공전 (리아푸노프 안정이지만 점근 안정은 아닌 중립 안정) |
 | **퇴화·성상 결절점 (Degenerate / Star node)** | $\Delta > 0,\; \tau^2 - 4\Delta = 0$ | $\lambda_1 = \lambda_2 \neq 0$ (중근) | 고유벡터가 $2$ 개면 방사형 직선(성상점), $1$ 개면 $e^{\lambda t}(t\mathbf{v}+\mathbf{w})$ 의 S자형 굽은 궤적으로 $\tau$ 부호에 따라 수렴·발산 |
 
+<figure markdown>
+![대각합-행렬식 평면의 분류 영역](images/02-trace-det-plane.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 대각합-행렬식 평면의 분류</span>
+
+가로축은 대각합 $\tau$, 세로축은 행렬식 $\Delta$ 입니다. 포물선 $\Delta = \tau^2/4$ 가 결절점과 나선점을 가르고, $\Delta < 0$ 인 아래쪽은 모두 안장점입니다. 5절의 예제 1은 $(-4, 3)$ 으로 안정 결절점 영역에, 예제 2는 $(-2, 5)$ 로 안정 나선점 영역에 놓입니다.
+</figcaption>
+</figure>
+
 안정성 판단의 핵심 기준을 요약하면 **모든 고윳값의 실수부가 엄격히 음수($\operatorname{Re}(\lambda_i) < 0$)일 때만 계가 점근적으로 안정(asymptotically stable)** 하여 임의의 초기 상태가 결국 원점으로 돌아옵니다. 2차원에서는 이 조건이 $\tau < 0$ 이고 $\Delta > 0$ 인 제2사분면 전체에 해당합니다. 이러한 선형 안정성과 비선형 평형점의 국소 선형화(하트만-그로브만 정리)는 [6장 비선형 계와 리아푸노프 안정성](06-nonlinear-stability.md)에서 본격적으로 다룹니다.
+
+<figure markdown>
+![안정 결절점, 안장점, 중심점의 위상 도표](images/02-phase-portraits.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 세 가지 위상 도표</span>
+
+왼쪽은 5절 예제 1의 안정 결절점입니다. 궤적은 느린 방향 $\mathbf{v}_1$ 에 접하면서 원점으로 들어옵니다. 가운데는 $\dot{x}_1 = x_2,\ \dot{x}_2 = x_1$ 의 안장점으로, 파란 직선 위의 궤적만 원점에 닿습니다. 오른쪽은 $\dot{x}_1 = x_2,\ \dot{x}_2 = -4x_1$ 의 중심점으로, 궤적이 타원을 따라 돕니다.
+</figcaption>
+</figure>
 
 ---
 
@@ -339,6 +357,15 @@ $$
 $$
 
 $\mathbf{x}_1(0) = (1, 0)^\top = \mathbf{x}(0)$ 이므로 초기 조건을 만족하는 유일한 해는 곧바로 $\mathbf{x}(t) = e^{-t}(\cos 2t,\; \sin 2t)^\top$ 입니다. 반지름 $\|\mathbf{x}(t)\|_2 = e^{-t}$ 로 줄어들면서 각속도 $2\text{ rad/s}$ 로 반시계 방향으로 회전하며 원점으로 수렴합니다.
+
+<figure markdown>
+![예제 1과 예제 2의 궤적](images/02-examples-trajectories.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 3.</b> 두 예제의 궤적</span>
+
+왼쪽은 예제 1의 궤적입니다. 초기 상태 $(4, 0)^\top$ 은 $2\mathbf{v}_1 + 2\mathbf{v}_2$ 로 나뉘고, 빠른 모드가 먼저 사라져 궤적이 $\mathbf{v}_1$ 방향에 붙습니다. 오른쪽은 예제 2의 궤적입니다. 반지름이 $e^{-t}$ 로 줄면서 반시계 방향으로 돕니다.
+</figcaption>
+</figure>
 
 ---
 

@@ -7,7 +7,7 @@ tags:
 
 # 6. 변분 자유 에너지와 ELBO
 
-데이터 $x$ 를 설명하는 잠재 변수(latent variable) $z$ 가 있을 때, 베이즈 추론의 목표는 사후 확률 $p(z \mid x) = \frac{p(x, z)}{p(x)}$ 를 구하는 것입니다. 그러나 실제 모델에서는 분모에 있는 주변 우도(marginal likelihood) $p(x) = \int p(x, z)\, dz$ 가 고차원 적분이나 지수적으로 많은 이산 합의 조합 때문에 계산 불가능(intractable)한 경우가 대부분입니다. **변분 추론(variational inference)**은 풀 수 없는 사후 분포 $p(z \mid x)$ 를 직접 계산하는 대신, 다루기 쉬운 분포족(family)에서 근사 분포 $q(z)$ 를 골라 **증거 하한(ELBO, Evidence Lower Bound)** 을 최대화하거나, 같은 식의 부호만 뒤집은 **변분 자유 에너지(variational free energy) $F(q)$** 를 최소화하여 $q(z)$ 를 $p(z \mid x)$ 에 최대한 가깝게 맞추는 최적화 기법입니다.
+데이터 $x$ 를 설명하는 잠재 변수(latent variable) $z$ 가 있을 때, 베이즈 추론의 목표는 사후 확률 $p(z \mid x) = \frac{p(x, z)}{p(x)}$ 를 구하는 것입니다. 그러나 실제 모델에서는 분모에 있는 주변 우도(marginal likelihood) $p(x) = \int p(x, z)\, dz$ 가 고차원 적분이나 지수적으로 많은 이산 합의 조합 때문에 계산 불가능(intractable)한 경우가 대부분입니다. <strong>변분 추론(variational inference)</strong>은 풀 수 없는 사후 분포 $p(z \mid x)$ 를 직접 계산하는 대신, 다루기 쉬운 분포족(family)에서 근사 분포 $q(z)$ 를 골라 **증거 하한(ELBO, Evidence Lower Bound)** 을 최대화하거나, 같은 식의 부호만 뒤집은 **변분 자유 에너지(variational free energy) $F(q)$** 를 최소화하여 $q(z)$ 를 $p(z \mid x)$ 에 최대한 가깝게 맞추는 최적화 기법입니다.
 
 !!! info "원문과 자료"
     - 교재: David J. C. MacKay, *Information Theory, Inference, and Learning Algorithms* (Cambridge University Press, 2003, [공식 무료 PDF](http://www.inference.phy.cam.ac.uk/mackay/itila/)), Chapter 33 (*Variational Methods*), Chapter 2 (*Probability, Entropy, and Inference*)
@@ -56,6 +56,15 @@ $$
 $$
 
 이 부등식은 **어떤 분포 $q(z)$ 를 고르더라도** $\operatorname{ELBO}(q)$ 가 항상 모델 증거 $\log p(x)$ 의 하한임을 보장합니다.
+
+<figure markdown>
+![로그 함수의 오목성으로 본 젠센 부등식과 ELBO](images/06-jensen-elbo.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 젠센 부등식으로 본 ELBO</span>
+
+4절 수치 예제의 $q_1=(0.5, 0.5)$ 를 그렸습니다. 비율 $U=p(x,z)/q_1(z)$ 는 $0.14$ 와 $0.48$ 두 값을 가집니다. 평균 $0.31$ 에서 곡선의 높이가 $\ln p(x)=-1.1712$ 이고, 현의 높이가 $\operatorname{ELBO}(q_1)=-1.3500$ 입니다. 둘의 간격 $0.1789$ 는 3절에서 다룰 KL 발산과 같습니다.
+</figcaption>
+</figure>
 
 ??? note "수식 배경과 전개: 젠센 부등식과 등호 조건($q = p(\cdot \mid x)$) 확인"
     이산 잠재 변수 $z \in \mathcal{Z}$ 를 기준으로 단계별로 전개해 봅시다(연속 변수에서는 $\sum_z$ 를 $\int \cdot\, dz$ 로 바꾸면 동일합니다). 여기서 $\log$ 는 자연로그($\ln$)를 뜻하며, $q(z) > 0$ 이라고 가정합니다.
@@ -284,6 +293,15 @@ D_{\mathrm{KL}}(q_2 \| p(\cdot \mid x)) = 0.2 \ln \frac{0.2}{0.2258} + 0.8 \ln \
 $$
 
 확인해 보면 $-1.1731 + 0.0020 = -1.1712 = \ln p(x)$ 입니다. $q_1 \to q_2$ 로 이동하면서 $F(q)$ 가 $1.3500 \to 1.1731$ 로 내려왔고, 그만큼 ELBO가 올라가며 사후 KL 오차가 $0.1789 \to 0.0020$ 으로 줄어들었습니다.
+
+<figure markdown>
+![근사 분포에 따른 ELBO와 로그 증거의 간격, 자유 에너지의 분해](images/06-elbo-gap.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> ELBO 와 로그 증거의 간격</span>
+
+가로축은 근사 분포의 $q(z=1)$ 입니다. 왼쪽에서 $\operatorname{ELBO}(q)$ 곡선은 $\ln p(x)=-1.1712$ 를 넘지 못하고, 둘의 간격이 KL 발산입니다. 간격은 $q_1$ 에서 $0.1789$, $q_2$ 에서 $0.0020$ 이며 $q(z=1)=0.7742$ 에서 $0$ 이 됩니다. 오른쪽은 $F(q)$ 를 평균 에너지와 엔트로피로 나눈 것입니다. $F(q)$ 는 같은 점에서 최솟값 $1.1712$ 를 가집니다.
+</figcaption>
+</figure>
 
 ---
 

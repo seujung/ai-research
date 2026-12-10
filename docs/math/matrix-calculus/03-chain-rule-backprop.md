@@ -9,7 +9,7 @@ tags:
 
 딥러닝 모델은 선형 변환, 활성화 함수, 정규화, 손실 함수 등 수많은 벡터 함수가 차례로 이어진 거대한 합성 함수이다. [2. 벡터 함수와 야코비안 행렬](02-vector-jacobian.md)에서 개별 층의 미분이 야코비안 행렬임을 확인했다면, 이제 층을 여러 겹 쌓았을 때 전체 미분을 어떻게 계산할지가 핵심 문제가 된다.
 
-다변수 연쇄 법칙(multivariable chain rule)의 답은 놀랍도록 단순하다. **합성 함수의 야코비안은 각 단계 야코비안의 행렬 곱이다.** 게다가 행렬 곱셈의 결합 법칙 덕분에 곱셈 순서를 입력에서 출력 쪽으로 묶을지(**순방향 모드, JVP**), 출력에서 입력 쪽으로 묶을지(**역방향 모드, VJP**) 선택할 수 있으며, 수십억 개의 파라미터로부터 단 하나의 스칼라 손실을 계산하는 딥러닝에서는 역방향 모드인 **역전파(backpropagation)**가 압도적인 계산 효율을 발휘한다.
+다변수 연쇄 법칙(multivariable chain rule)의 답은 놀랍도록 단순하다. **합성 함수의 야코비안은 각 단계 야코비안의 행렬 곱이다.** 게다가 행렬 곱셈의 결합 법칙 덕분에 곱셈 순서를 입력에서 출력 쪽으로 묶을지(**순방향 모드, JVP**), 출력에서 입력 쪽으로 묶을지(**역방향 모드, VJP**) 선택할 수 있으며, 수십억 개의 파라미터로부터 단 하나의 스칼라 손실을 계산하는 딥러닝에서는 역방향 모드인 <strong>역전파(backpropagation)</strong>가 압도적인 계산 효율을 발휘한다.
 
 !!! info "원문과 자료"
     - Terence Parr & Jeremy Howard, *The Matrix Calculus You Need For Deep Learning* (arXiv:1802.01528), Sections 3–4 ([PDF 원문](https://arxiv.org/pdf/1802.01528))
@@ -131,7 +131,7 @@ $$
 \mathbf{v}_1 = \mathbf{J}_1 \mathbf{v}_0, \quad \mathbf{v}_2 = \mathbf{J}_2 \mathbf{v}_1, \quad \dots, \quad \mathbf{v}_K = \mathbf{J}_K \mathbf{v}_{K-1}
 $$
 
-각 단계에서 계산하는 연산 $\mathbf{v}_\ell = \mathbf{J}_\ell \mathbf{v}_{\ell-1}$ 을 **야코비안-벡터 곱(JVP, Jacobian-Vector Product)**이라고 부른다.
+각 단계에서 계산하는 연산 $\mathbf{v}_\ell = \mathbf{J}_\ell \mathbf{v}_{\ell-1}$ 을 <strong>야코비안-벡터 곱(JVP, Jacobian-Vector Product)</strong>이라고 부른다.
 - 한 번 순전파와 함께 JVP를 돌리면 입력 변화 $\mathbf{v}_0$ 에 대한 출력 변화 $\mathbf{J}\mathbf{v}_0 \in \mathbb{R}^m$ 을 얻는다.
 - 표준 기저 벡터 $\mathbf{v}_0 = \mathbf{e}_j$ 를 넣으면 전체 야코비안의 $j$ 번째 **열**을 구하므로, 전체 야코비안을 얻으려면 입력 차원 $n$ 번만큼 실행해야 한다.
 - 따라서 **입력 차원이 작고 출력 차원이 클 때**($n \ll m$) 유리하다.
@@ -144,7 +144,7 @@ $$
 \mathbf{u}_{K-1}^\top = \mathbf{u}_K^\top \mathbf{J}_K, \quad \mathbf{u}_{K-2}^\top = \mathbf{u}_{K-1}^\top \mathbf{J}_{K-1}, \quad \dots, \quad \mathbf{u}_0^\top = \mathbf{u}_1^\top \mathbf{J}_1
 $$
 
-각 단계의 연산 $\mathbf{u}_{\ell-1}^\top = \mathbf{u}_\ell^\top \mathbf{J}_\ell$ 을 **벡터-야코비안 곱(VJP, Vector-Jacobian Product)**이라고 부른다. 열벡터 **수반 변수(adjoint)** $\bar{\mathbf{z}}_\ell = \mathbf{u}_\ell = \left(\frac{\partial L}{\partial \mathbf{z}_\ell}\right)^\top$ 로 쓰면 다음과 같은 **역전파(backpropagation)** 점화식이 된다.
+각 단계의 연산 $\mathbf{u}_{\ell-1}^\top = \mathbf{u}_\ell^\top \mathbf{J}_\ell$ 을 <strong>벡터-야코비안 곱(VJP, Vector-Jacobian Product)</strong>이라고 부른다. 열벡터 **수반 변수(adjoint)** $\bar{\mathbf{z}}_\ell = \mathbf{u}_\ell = \left(\frac{\partial L}{\partial \mathbf{z}_\ell}\right)^\top$ 로 쓰면 다음과 같은 **역전파(backpropagation)** 점화식이 된다.
 
 $$
 \bar{\mathbf{z}}_{\ell-1} = \mathbf{J}_\ell^\top \bar{\mathbf{z}}_\ell
@@ -168,7 +168,7 @@ $$
     2. **순방향 모드 (JVP)**: 한 번 실행할 때 행렬-벡터 곱($O(d^2) = 10^6$)만 수행하지만, $1000$ 차원 입력의 모든 편미분을 얻으려면 기저 벡터 $1000$ 개를 각각 넣어 $1000$ 번 반복해야 하므로 총 비용은 $1000 \times O(d^2) = O(d^3) = 10^9$ 이 된다.
     3. **역방향 모드 (VJP)**: 마지막 $\mathbf{J}_3$ 가 $1 \times 1000$ 벡터이다. 왼쪽에서부터 곱하면 $(\mathbf{J}_3 \mathbf{J}_2)$ 는 $(1 \times 1000)$ 벡터가 되고, 여기에 다시 $\mathbf{J}_1$ 을 곱해도 벡터-행렬 곱만 일어난다. 총 연산량은 $O(d^2) \approx 2 \times 10^6$ 으로, 앞의 두 방법($10^9$)보다 **약 $500$ 배(차수로는 $d$ 배) 더 빠르다**.
 
-    더 나아가 $\mathbf{f}_\ell$ 이 요소별 활성화 함수나 희소/구조적 연산이라면 $\mathbf{J}_\ell$ 을 행렬로 만들지 않고도 VJP 함수(예: `v * sigma'(z)`)를 $O(d)$ 연산만으로 직접 실행할 수 있다. 이 때문에 현대 자동 미분 프레임워크(PyTorch, JAX 등)는 각 기본 연산마다 **순전파 함수**와 **VJP 규칙(backward 함수)**만 쌍으로 등록해 두고 그래프를 역순으로 순회한다.
+    더 나아가 $\mathbf{f}_\ell$ 이 요소별 활성화 함수나 희소/구조적 연산이라면 $\mathbf{J}_\ell$ 을 행렬로 만들지 않고도 VJP 함수(예: `v * sigma'(z)`)를 $O(d)$ 연산만으로 직접 실행할 수 있다. 이 때문에 현대 자동 미분 프레임워크(PyTorch, JAX 등)는 각 기본 연산마다 **순전파 함수**와 <strong>VJP 규칙(backward 함수)</strong>만 쌍으로 등록해 두고 그래프를 역순으로 순회한다.
 
 ## 3.4 역전파의 국소 규칙과 주요 연산의 VJP
 
@@ -176,7 +176,7 @@ $$
 
 자주 쓰이는 4가지 기본 노드의 VJP 규칙은 다음과 같다.
 
-1. **분기(Fan-out / 복사)**: 하나의 변수 $\mathbf{x}$ 가 여러 연산으로 동시에 들어갈 때($\mathbf{y}_1 = \mathbf{x},\; \mathbf{y}_2 = \mathbf{x}$), 다중 경로 연쇄 법칙에 의해 상류 그래디언트들이 **합산(accumulate)**된다.
+1. **분기(Fan-out / 복사)**: 하나의 변수 $\mathbf{x}$ 가 여러 연산으로 동시에 들어갈 때($\mathbf{y}_1 = \mathbf{x},\; \mathbf{y}_2 = \mathbf{x}$), 다중 경로 연쇄 법칙에 의해 상류 그래디언트들이 <strong>합산(accumulate)</strong>된다.
 
 $$
 \bar{\mathbf{x}} = \bar{\mathbf{y}}_1 + \bar{\mathbf{y}}_2
@@ -263,6 +263,15 @@ $$
 
 단 한 번의 역전파로 $\bar{\mathbf{w}}_2, \bar{\mathbf{b}}_1, \bar{\mathbf{W}}_1, \bar{\mathbf{x}}$ 를 모두 구했다.
 
+<figure markdown>
+![2층 미니 신경망의 순전파 값과 역전파 수반 변수를 적은 계산 그래프](images/03-backprop-graph.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 2층 미니 신경망의 계산 그래프</span>
+
+위 줄은 순전파 값이고 아래 줄은 역전파로 구한 수반 변수입니다. $\bar{L} = 1$ 에서 출발해 오른쪽에서 왼쪽으로 한 번만 지나갑니다. ReLU 에서 $\bar{\mathbf{h}} = (-12, 6)$ 의 첫 성분이 $0$ 으로 바뀝니다. 파라미터의 기울기는 각 노드에서 아래로 갈라져 나옵니다.
+</figcaption>
+</figure>
+
 ### 3단계: 순방향 모드(JVP)로 교차 검증
 
 이번에는 $x_2$ 방향의 단위 섭동 $\dot{\mathbf{x}} = \begin{bmatrix} 0 \\ 1 \end{bmatrix}$ 을 넣어 순방향 모드 JVP로 $\frac{\partial L}{\partial x_2}$ 를 직접 계산해 보자.
@@ -297,6 +306,6 @@ $$
 
 - 합성 함수 $\mathbf{y} = \mathbf{g}(\mathbf{f}(\mathbf{x}))$ 의 야코비안은 각 단계 야코비안의 행렬 곱 $\mathbf{J}_{\mathbf{g}}(\mathbf{f}(\mathbf{x}))\mathbf{J}_{\mathbf{f}}(\mathbf{x})$ 이다.
 - 입력 변수가 여러 중간 경로를 통해 출력에 영향을 미칠 때, 전체 편미분은 모든 경로의 편미분 곱을 더한 **다중 경로 연쇄 법칙**을 따른다.
-- 행렬 곱셈의 결합 방향에 따라 입력 $\to$ 출력 방향의 **순방향 모드(JVP)**와 출력 $\to$ 입력 방향의 **역방향 모드(VJP, 역전파)**로 나뉘며, 스칼라 손실을 수많은 파라미터로 미분하는 딥러닝에서는 단 1회 패스로 모든 그래디언트를 구하는 **VJP**가 핵심이다.
+- 행렬 곱셈의 결합 방향에 따라 입력 $\to$ 출력 방향의 <strong>순방향 모드(JVP)</strong>와 출력 $\to$ 입력 방향의 <strong>역방향 모드(VJP, 역전파)</strong>로 나뉘며, 스칼라 손실을 수많은 파라미터로 미분하는 딥러닝에서는 단 1회 패스로 모든 그래디언트를 구하는 **VJP**가 핵심이다.
 - 다음 장 [4. 행렬 미분과 아다마르 곱](04-matrix-derivatives.md)에서는 벡터를 넘어 행렬 자체($\mathbf{W} \in \mathbb{R}^{m \times n}$)를 변수로 취급해 미분하는 체계적인 규칙과 요소별 곱(아다마르 곱)의 미분을 다룬다.
 - 이전 장: [2. 벡터 함수와 야코비안 행렬](02-vector-jacobian.md) · 관련 장: [6. 로그-미분 트릭과 소프트맥스 미분](06-log-derivative-softmax.md), [7. 자동 미분과 딥러닝 적용](07-autodiff-deep-learning.md) · 전체 목차: [다변수 미적분과 행렬 미분](index.md)

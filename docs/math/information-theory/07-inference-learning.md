@@ -163,6 +163,15 @@ $$
 \mathrm{SQNR}_{\mathrm{dB}} = 10 \log_{10}\!\left(\frac{\mathbb{E}[w^2]}{\mathbb{E}[e^2]}\right) \approx 6.02\, b\text{ dB} \quad (\text{균등 분포 기준})
 $$
 
+<figure markdown>
+![3비트 균등 양자화의 계단 함수, 양자화 오차, 비트 수에 따른 SQNR](images/07-quantization-sqnr.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 균등 양자화와 비트당 6 dB 법칙</span>
+
+왼쪽은 구간 $[-1, 1]$ 을 $3$ 비트로 양자화한 계단 함수이고 간격은 $\Delta=0.25$ 입니다. 가운데는 오차이며 $\pm\Delta/2$ 사이를 오가고 평균 제곱이 $\Delta^2/12 \approx 0.00521$ 입니다. 오른쪽은 표본 $40$만 개로 잰 SQNR 입니다. 균등 분포 가중치는 $6.02\,b$ dB 선 위에 놓입니다. 가우시안 가중치는 $A=\max|w|$ 가 커서 약 $8.6$ dB 낮습니다.
+</figcaption>
+</figure>
+
 ??? note "수식 배경과 전개: 양자화 잡음 분산 $\Delta^2 / 12$ 와 $6.02 b\text{ dB}$ 유도"
     양자화 오차 $e = \hat{w} - w$ 가 구간 $[-\Delta/2, \Delta/2]$ 위의 균등 분포 $U(-\Delta/2, \Delta/2)$ 를 따른다고 가정합니다(고해상도 근사, high-rate approximation). 확률 밀도 함수는 $p(e) = \frac{1}{\Delta}$ 이고 평균은 $0$ 이므로 분산(MSE)은 적분으로 바로 구할 수 있습니다.
 
@@ -292,6 +301,15 @@ $$
    - 최적 정책: $\pi^*(y_1) \approx 0.7081$, $\pi^*(y_2) \approx 0.2919$
    - KL 발산: $D_{\mathrm{KL}}(\pi^* \| \pi_{\mathrm{ref}}) \approx 0.0239\text{ nats}$
    보상 이득을 조금 취하는 선에서 참조 정책 $\pi_{\mathrm{ref}} = (0.80, 0.20)$ 근처에 머무릅니다.
+
+<figure markdown>
+![KL 계수에 따른 최적 정책과 KL 발산, 엔트로피의 변화](images/07-kl-control.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> KL 계수 $\beta$ 에 따른 최적 정책</span>
+
+수치 예제 3의 최적 정책을 $\beta$ 전 구간에서 그렸습니다. 왼쪽에서 $\pi^*(y_2)$ 는 $\beta \to 0$ 일 때 $1$ 로, $\beta$ 가 커지면 참조 정책의 $0.20$ 으로 갑니다. $\beta=1$ 에서 $0.6488$, $\beta=4$ 에서 $0.2919$ 입니다. 오른쪽에서 KL 발산은 $\beta=1$ 에서 $0.4744$, $\beta=4$ 에서 $0.0239$ nat 이고, $\beta \to 0$ 이면 엔트로피가 $0$ 으로 무너집니다.
+</figcaption>
+</figure>
 
 ---
 

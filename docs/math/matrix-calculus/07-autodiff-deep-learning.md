@@ -7,7 +7,7 @@ tags:
 
 # 7. 자동 미분과 딥러닝 적용
 
-지금까지 우리는 편미분, 야코비안, 연쇄 법칙, 행렬 미분, 헤시안, 소프트맥스 미분을 손으로 직접 전개했습니다. 하지만 수십억 개의 파라미터를 가진 트랜스포머 모델에서는 매번 손으로 미분 공식을 유도할 수 없습니다. PyTorch와 JAX 같은 딥러닝 프레임워크는 모든 연산을 계산 그래프로 기록하고 **자동 미분(automatic differentiation, AD)**으로 기계 정밀도 수준의 정확한 기울기를 계산합니다. 이 마지막 장에서는 **정방향 모드(JVP)**와 **역방향 모드(VJP)**가 수학적으로 행렬 곱셈의 괄호 묶기 차이에 불과함을 보이고, 역방향 모드가 안고 있는 **메모리-연산 트레이드오프**와 체크포인팅 해법을 정리한 뒤, 선형층·RNN·스케일드 내적 어텐션의 실제 기울기 흐름을 끝까지 추적합니다.
+지금까지 우리는 편미분, 야코비안, 연쇄 법칙, 행렬 미분, 헤시안, 소프트맥스 미분을 손으로 직접 전개했습니다. 하지만 수십억 개의 파라미터를 가진 트랜스포머 모델에서는 매번 손으로 미분 공식을 유도할 수 없습니다. PyTorch와 JAX 같은 딥러닝 프레임워크는 모든 연산을 계산 그래프로 기록하고 <strong>자동 미분(automatic differentiation, AD)</strong>으로 기계 정밀도 수준의 정확한 기울기를 계산합니다. 이 마지막 장에서는 <strong>정방향 모드(JVP)</strong>와 <strong>역방향 모드(VJP)</strong>가 수학적으로 행렬 곱셈의 괄호 묶기 차이에 불과함을 보이고, 역방향 모드가 안고 있는 **메모리-연산 트레이드오프**와 체크포인팅 해법을 정리한 뒤, 선형층·RNN·스케일드 내적 어텐션의 실제 기울기 흐름을 끝까지 추적합니다.
 
 !!! info "원문과 자료"
     - 교재 1: Terence Parr & Jeremy Howard, *The Matrix Calculus You Need For Deep Learning* ([arXiv:1802.01528](https://arxiv.org/pdf/1802.01528)), Section 5–6 (Scalar & Vector Reverse-Mode AD, Neural Network Layers)
@@ -18,8 +18,8 @@ tags:
 컴퓨터로 도함수를 구하는 방법은 크게 세 가지로 나뉩니다.
 
 1. **수치 미분(numerical differentiation)**: 유한 차분 $\frac{f(\mathbf{x} + h\mathbf{e}_j) - f(\mathbf{x})}{h}$ 을 계산합니다. 구현이 단순하고 검증용으로 훌륭하지만, 입력 차원이 $n$ 일 때 함수를 $n + 1$ 번 평가해야 하므로 딥러닝에서는 너무 느리고, $h$ 가 너무 크면 절단 오차, 너무 작으면 반올림 오차가 커집니다([수치 해석](../numerical-analysis/index.md) 참고).
-2. **기호 미분(symbolic differentiation)**: 수식 자체를 대수적으로 변형해 닫힌 형태의 도함수 식을 만듭니다. 곱의 법칙과 연쇄 법칙이 중첩되면 식의 길이가 기하급수적으로 불어나는 **식 폭발(expression swell)**이 일어나며, `if` 분기나 `for` 반복문이 들어간 프로그램에는 적용하기 어렵습니다.
-3. **자동 미분(automatic differentiation, AD)**: 프로그램을 사칙연산, 지수, 로그, 행렬 곱 같은 **기본 연산(primitive)**들의 유향 비순환 그래프(DAG) 또는 **벤게르트 테이프(Wengert list)**로 분해한 뒤, 각 기본 연산에 국소 도함수를 적용하고 중간값을 재사용하면서 연쇄 법칙을 실행합니다. 수치 오차가 없는 정확한 값을 $O(1)$ 상수 배의 연산량으로 구할 수 있습니다.
+2. **기호 미분(symbolic differentiation)**: 수식 자체를 대수적으로 변형해 닫힌 형태의 도함수 식을 만듭니다. 곱의 법칙과 연쇄 법칙이 중첩되면 식의 길이가 기하급수적으로 불어나는 <strong>식 폭발(expression swell)</strong>이 일어나며, `if` 분기나 `for` 반복문이 들어간 프로그램에는 적용하기 어렵습니다.
+3. **자동 미분(automatic differentiation, AD)**: 프로그램을 사칙연산, 지수, 로그, 행렬 곱 같은 <strong>기본 연산(primitive)</strong>들의 유향 비순환 그래프(DAG) 또는 <strong>벤게르트 테이프(Wengert list)</strong>로 분해한 뒤, 각 기본 연산에 국소 도함수를 적용하고 중간값을 재사용하면서 연쇄 법칙을 실행합니다. 수치 오차가 없는 정확한 값을 $O(1)$ 상수 배의 연산량으로 구할 수 있습니다.
 
 ---
 
@@ -47,7 +47,7 @@ $$
 \dot{\mathbf{v}}_\ell = J_\ell \dot{\mathbf{v}}_{\ell-1} \qquad (\ell = 1, \dots, L)
 $$
 
-이를 **야코비안-벡터 곱(Jacobian-Vector Product, JVP)**이라고 합니다. 시드 벡터를 표준 기저 벡터 $\dot{\mathbf{x}} = \mathbf{e}_j$ 로 두면 한 번의 통과로 야코비안 행렬 $J$ 의 **$j$번째 열(입력 $x_j$ 가 모든 출력에 미치는 영향)**을 얻습니다. 따라서 $n_0$ 차원 입력에 대한 전체 야코비안을 구하려면 정방향 모드를 $n_0$ 번 실행해야 합니다. 반면 중간 활성화를 저장할 필요 없이 현재 상태 $\mathbf{v}_\ell$ 과 접선 $\dot{\mathbf{v}}_\ell$ 만 유지하면 되므로 **추가 메모리 비용이 $O(1)$** 입니다.
+이를 <strong>야코비안-벡터 곱(Jacobian-Vector Product, JVP)</strong>이라고 합니다. 시드 벡터를 표준 기저 벡터 $\dot{\mathbf{x}} = \mathbf{e}_j$ 로 두면 한 번의 통과로 야코비안 행렬 $J$ 의 <strong>$j$번째 열(입력 $x_j$ 가 모든 출력에 미치는 영향)</strong>을 얻습니다. 따라서 $n_0$ 차원 입력에 대한 전체 야코비안을 구하려면 정방향 모드를 $n_0$ 번 실행해야 합니다. 반면 중간 활성화를 저장할 필요 없이 현재 상태 $\mathbf{v}_\ell$ 과 접선 $\dot{\mathbf{v}}_\ell$ 만 유지하면 되므로 **추가 메모리 비용이 $O(1)$** 입니다.
 
 ### 역방향 모드: 벡터-야코비안 곱 (VJP)
 
@@ -63,7 +63,7 @@ $$
 \bar{\mathbf{v}}_{\ell-1} = J_\ell^\top \bar{\mathbf{v}}_\ell \qquad (\ell = L, L-1, \dots, 1)
 $$
 
-이를 **벡터-야코비안 곱(Vector-Jacobian Product, VJP)**이라고 합니다. 시드를 $\bar{\mathbf{y}} = \mathbf{e}_i$ 로 두면 한 번의 역전파로 $J$ 의 **$i$번째 행(모든 입력이 $i$번째 출력에 미치는 영향)**을 얻습니다. 특히 딥러닝처럼 입력 파라미터가 수억~수조 개($n_0 \gg 1$)이고 최종 손실은 스칼라 하나($n_L = 1$)인 경우, $\bar{v}_L = \frac{\partial L}{\partial L} = 1$ 로 두고 **단 한 번의 역방향 통과만으로 모든 파라미터의 그래디언트 $\nabla_{\mathbf{x}} L$ 을 동시에 얻습니다**.
+이를 <strong>벡터-야코비안 곱(Vector-Jacobian Product, VJP)</strong>이라고 합니다. 시드를 $\bar{\mathbf{y}} = \mathbf{e}_i$ 로 두면 한 번의 역전파로 $J$ 의 <strong>$i$번째 행(모든 입력이 $i$번째 출력에 미치는 영향)</strong>을 얻습니다. 특히 딥러닝처럼 입력 파라미터가 수억~수조 개($n_0 \gg 1$)이고 최종 손실은 스칼라 하나($n_L = 1$)인 경우, $\bar{v}_L = \frac{\partial L}{\partial L} = 1$ 로 두고 **단 한 번의 역방향 통과만으로 모든 파라미터의 그래디언트 $\nabla_{\mathbf{x}} L$ 을 동시에 얻습니다**.
 
 | 비교 항목 | 정방향 모드 (JVP) | 역방향 모드 (VJP) |
 | :--- | :--- | :--- |
@@ -127,6 +127,15 @@ $\frac{\partial y}{\partial x_2}$ 를 구하려면 $\dot{x}_1 = 0, \dot{x}_2 = 1
 
 단 한 번의 역방향 통과로 $\nabla f(2, 2) = [\bar{v}_1, \bar{v}_2]^\top = [9, 3]^\top$ 을 동시에 구했습니다. 직접 편미분 $\frac{\partial f}{\partial x_1} = 2x_1 x_2 + e^{x_1 - x_2} = 8 + 1 = 9$, $\frac{\partial f}{\partial x_2} = x_1^2 - e^{x_1 - x_2} = 4 - 1 = 3$ 과 정확히 일치합니다.
 
+<figure markdown>
+![같은 계산 그래프에서 정방향 모드와 역방향 모드가 미분을 전파하는 방향](images/07-forward-reverse-trace.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 같은 계산 그래프 위의 정방향·역방향 추적</span>
+
+위는 시드 $\dot{x}_1 = 1$ 을 넣은 정방향 추적이고 $\dot{v}_7 = 9$ 를 얻습니다. 아래는 시드 $\bar{v}_7 = 1$ 을 넣은 역방향 추적입니다. $v_1$ 과 $v_2$ 는 두 노드로 갈라지므로 수반 변수가 두 경로의 합이 됩니다. 한 번의 역방향 통과로 $(\bar{v}_1, \bar{v}_2) = (9, 3)$ 을 얻습니다.
+</figcaption>
+</figure>
+
 ---
 
 ## 3. 메모리-연산 트레이드오프와 활성화 체크포인팅
@@ -142,7 +151,7 @@ $\frac{\partial y}{\partial x_2}$ 를 구하려면 $\dot{x}_1 = 0, \dot{x}_2 = 1
 
 ### 활성화 체크포인팅 (Activation / Gradient Checkpointing)
 
-모든 활성화를 저장하는 대신, **역전파 도중에 필요한 구간만 순전파를 다시 계산(recomputation)**하면 연산량을 조금 더 쓰는 대가로 메모리를 극적으로 줄일 수 있습니다. 깊이 $L$ 인 직렬 네트워크를 세 가지 전략으로 비교하면 다음과 같습니다.
+모든 활성화를 저장하는 대신, <strong>역전파 도중에 필요한 구간만 순전파를 다시 계산(recomputation)</strong>하면 연산량을 조금 더 쓰는 대가로 메모리를 극적으로 줄일 수 있습니다. 깊이 $L$ 인 직렬 네트워크를 세 가지 전략으로 비교하면 다음과 같습니다.
 
 | 전략 | 활성화 메모리 | 총 연산량 (순전파 기준 배수) | 설명 |
 | :--- | :--- | :--- | :--- |
@@ -150,7 +159,7 @@ $\frac{\partial y}{\partial x_2}$ 를 구하려면 $\dot{x}_1 = 0, \dot{x}_2 = 1
 | 전부 재계산 (저장 없음) | $O(1)$ | 순전파 $O(L^2)$ + 역전파 $1\times$ | 매 층 역전파 때마다 $1$층부터 다시 계산 |
 | **$\sqrt{L}$ 체크포인팅** | **$O(\sqrt{L})$** | **순전파 $2\times$ + 역전파 $1\times$** | $\sqrt{L}$ 간격으로만 체크포인트 저장 후 구간별 재계산 |
 
-$\sqrt{L}$ 개마다 체크포인트를 두면, 역전파가 각 블록에 도달할 때 가장 가까운 체크포인트로부터 해당 블록의 $\sqrt{L}$ 개 층만 순전파를 한 번 더 돌리면 됩니다. 결과적으로 추가 순전파 비용은 전체 모델 기준 **정확히 1회분($\sim 33\%$ 총 연산 증가)**에 불과하지만 활성화 메모리는 $L$ 에서 $\sqrt{L}$ 로 급감합니다(예: $L = 100$ 층이면 메모리를 $10$배 절약).
+$\sqrt{L}$ 개마다 체크포인트를 두면, 역전파가 각 블록에 도달할 때 가장 가까운 체크포인트로부터 해당 블록의 $\sqrt{L}$ 개 층만 순전파를 한 번 더 돌리면 됩니다. 결과적으로 추가 순전파 비용은 전체 모델 기준 <strong>정확히 1회분($\sim 33\%$ 총 연산 증가)</strong>에 불과하지만 활성화 메모리는 $L$ 에서 $\sqrt{L}$ 로 급감합니다(예: $L = 100$ 층이면 메모리를 $10$배 절약).
 
 이 원리의 연산 특화 버전이 **FlashAttention**의 역전파입니다. 어텐션에서는 $N \times N$ 크기의 점수 행렬 $\mathbf{S}$ 와 확률 행렬 $\mathbf{P}$ 를 느린 HBM 메모리에 저장하지 않고($O(N^2)$ 메모리 절약), 역전파 시 빠른 온칩 SRAM 안에서 블록 단위로 $\mathbf{S}$ 와 $\mathbf{P}$ 를 즉석에서 재계산해 연산량은 조금 늘리면서 메모리 대역폭 병목을 없앱니다.
 
@@ -190,7 +199,16 @@ $$
 \frac{\partial L}{\partial \mathbf{W}_{hh}} = \sum_{t=1}^{T} \sum_{k=1}^{t} \left(\frac{\partial L_t}{\partial \mathbf{h}_t} \prod_{j=k+1}^{t} \frac{\partial \mathbf{h}_j}{\partial \mathbf{h}_{j-1}}\right) \frac{\partial^+ \mathbf{h}_k}{\partial \mathbf{W}_{hh}}
 $$
 
-여기서 $\frac{\partial^+ \mathbf{h}_k}{\partial \mathbf{W}_{hh}}$ 는 시점 $k$ 에서 직접 들어가는 미분이며, 한 스텝 전이 야코비안은 $\frac{\partial \mathbf{h}_j}{\partial \mathbf{h}_{j-1}} = \operatorname{diag}(\phi'(\mathbf{a}_j)) \mathbf{W}_{hh}$ 입니다. $t - k$ 가 길어지면 이 행렬 곱은 사실상 $\mathbf{W}_{hh}$ 의 $(t - k)$ 제곱처럼 작동합니다. 따라서 $\mathbf{W}_{hh}$ 의 최대 특잇값이 $1$ 보다 작고 $\lvert \phi' \rvert \le 1$ (예: $\tanh$)이면 기울기가 지수적으로 $0$ 에 수렴하는 **기울기 소실(vanishing gradient)**이 발생합니다. 최대 특잇값이 $1$ 보다 크면 기하급수적으로 커지는 **기울기 폭발(exploding gradient)**이 발생할 수 있습니다.
+여기서 $\frac{\partial^+ \mathbf{h}_k}{\partial \mathbf{W}_{hh}}$ 는 시점 $k$ 에서 직접 들어가는 미분이며, 한 스텝 전이 야코비안은 $\frac{\partial \mathbf{h}_j}{\partial \mathbf{h}_{j-1}} = \operatorname{diag}(\phi'(\mathbf{a}_j)) \mathbf{W}_{hh}$ 입니다. $t - k$ 가 길어지면 이 행렬 곱은 사실상 $\mathbf{W}_{hh}$ 의 $(t - k)$ 제곱처럼 작동합니다. 따라서 $\mathbf{W}_{hh}$ 의 최대 특잇값이 $1$ 보다 작고 $\lvert \phi' \rvert \le 1$ (예: $\tanh$)이면 기울기가 지수적으로 $0$ 에 수렴하는 <strong>기울기 소실(vanishing gradient)</strong>이 발생합니다. 최대 특잇값이 $1$ 보다 크면 기하급수적으로 커지는 <strong>기울기 폭발(exploding gradient)</strong>이 발생할 수 있습니다.
+
+<figure markdown>
+![RNN 에서 시점을 거슬러 올라갈수록 기울기 노름이 줄거나 커지는 모습](images/07-rnn-gradient-norm.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> BPTT 에서 기울기 노름의 변화</span>
+
+은닉 차원 $32$ 인 RNN 에서 전이 야코비안의 전치를 $59$번 곱한 결과입니다. $\mathbf{W}_{hh}$ 는 직교 행렬에 $0.9$ 또는 $1.1$ 을 곱해 만들었습니다. $0.9$ 일 때는 상한 $0.9^{t-k}$ 아래에서 지수적으로 줄어듭니다. $1.1$ 일 때 $\tanh$ 는 포화 때문에 커지지 않고, 항등 활성화는 $1.1^{59} \approx 277$ 배까지 커집니다.
+</figcaption>
+</figure>
 
 ??? note "수식 배경과 전개: RNN 시간 역전파(BPTT)와 야코비안 곱의 소실·폭주"
     시점 $t$ 의 손실 $L_t$ 만 떼어 놓고, 시간 $k < t$ 에서의 은닉 상태 $\mathbf{h}_k$ 에 대한 수반 기울기 $\bar{\mathbf{h}}_k^{(t)} = \left(\frac{\partial L_t}{\partial \mathbf{h}_k}\right)^\top$ 를 유도해 봅시다(여기서 기울기는 열벡터로 취급합니다).
@@ -216,7 +234,7 @@ $$
     - $\gamma \|\mathbf{W}_{hh}\|_2 < 1$ 이면 $t - k$ 가 커질수록 지수적으로 $0$ 으로 감쇠해 장기 의존성을 학습할 수 없습니다(기울기 소실).
     - 반대로 기울기가 지수적으로 커지려면 $\gamma \|\mathbf{W}_{hh}\|_2 > 1$ 이어야 합니다(기울기 폭발의 필요조건이며 충분조건은 아닙니다). 이 조건에서 활성화가 포화하지 않아 $\phi'$ 가 $\gamma$ 근처에 머물면 야코비안 곱이 지수적으로 커질 수 있습니다.
 
-    실무에서는 기울기 폭발을 **그래디언트 클리핑(gradient clipping)**으로 제어하고, 기울기 소실은 LSTM/GRU의 덧셈 기반 셀 상태 경로($\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \dots$, $\frac{\partial \mathbf{c}_t}{\partial \mathbf{c}_{t-1}} = \operatorname{diag}(\mathbf{f}_t)$)나 트랜스포머의 어텐션·잔차 연결처럼 시간 간 지름길을 만들어 해결합니다.
+    실무에서는 기울기 폭발을 <strong>그래디언트 클리핑(gradient clipping)</strong>으로 제어하고, 기울기 소실은 LSTM/GRU의 덧셈 기반 셀 상태 경로($\mathbf{c}_t = \mathbf{f}_t \odot \mathbf{c}_{t-1} + \dots$, $\frac{\partial \mathbf{c}_t}{\partial \mathbf{c}_{t-1}} = \operatorname{diag}(\mathbf{f}_t)$)나 트랜스포머의 어텐션·잔차 연결처럼 시간 간 지름길을 만들어 해결합니다.
 
 ### 3) 스케일드 내적 어텐션 (Scaled Dot-Product Attention)
 
@@ -249,6 +267,15 @@ $$
 $$
 
 이 식은 왜 $\frac{1}{\sqrt{d_k}}$ 스케일링이 필수적인지 미분 관점에서 명확히 설명합니다. $\mathbf{q}, \mathbf{k}$ 의 각 성분이 평균 $0$, 분산 $1$ 일 때 내적 $\mathbf{q}^\top \mathbf{k}$ 의 분산은 $d_k$ 가 됩니다. $\sqrt{d_k}$ 로 나누지 않으면 $d_k$ 가 클수록 점수 $\mathbf{S}$ 의 분산이 커져 $\mathbf{P}$ 가 한 위치에만 $1$ 이 몰리는 원-핫 분포로 포화합니다. 그러면 $\bar{\mathbf{S}} = \mathbf{P} \odot (\bar{\mathbf{P}} - \mathbf{d}\mathbf{1}^\top)$ 에서 $\mathbf{P}$ 가 $0$ 또는 $1$ 에 붙으면서($P_{ij} \approx 0$ 이거나 $\bar{P}_{ij} - D_i \approx 0$) **$\bar{\mathbf{S}} \approx \mathbf{0}$ 이 되어 $\mathbf{Q}, \mathbf{K}$ 로 흐르는 기울기가 소실**됩니다.
+
+<figure markdown>
+![점수 배율이 커질 때 어텐션 확률의 포화와 점수 기울기의 소실](images/07-attention-saturation.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 3.</b> 점수가 커질 때 소프트맥스 포화와 기울기 소실</span>
+
+아래 수치 예제 2의 2행 점수 $[1, 0]$ 을 $[c, 0]$ 으로 키웠습니다. 상류 기울기는 $\bar{\mathbf{P}}$ 의 2행 $[1, 0]$ 을 그대로 썼습니다. $c = 1$ 에서 $P_{21} \approx 0.7311$, $\bar{S}_{21} \approx 0.1966$ 입니다. $c = 10$ 이면 확률은 거의 $1$ 이 되고 기울기는 약 $4.5 \times 10^{-5}$ 로 줄어듭니다.
+</figcaption>
+</figure>
 
 ??? note "수식 배경과 전개: 어텐션 역전파의 행렬 미분 전체 유도"
     [4장](04-matrix-derivatives.md)의 프로베니우스 내적과 트레이스 트릭 $dL = \operatorname{tr}(\bar{\mathbf{O}}^\top d\mathbf{O})$ 를 사용해 3단계 역전파 공식을 처음부터 유도해 봅시다.

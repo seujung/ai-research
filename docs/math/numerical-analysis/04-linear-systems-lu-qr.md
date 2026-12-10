@@ -206,6 +206,15 @@ $$
 
 $A$ 가 풀 열 랭크($\operatorname{rank}(A) = n$)를 가지면 $A^\top A \in \mathbb{R}^{n \times n}$ 는 대칭 양의 정부호(symmetric positive definite, SPD) 행렬이 되어 **콜레스키 분해(Cholesky factorization)** $A^\top A = R^\top R$ 로 가우스 소거법 절반 비용($\approx \frac{1}{3}n^3$ flops)에 풀 수 있습니다.
 
+<figure markdown>
+![벡터 b를 열공간에 정사영한 최소제곱 해](images/04-least-squares-projection.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 최소제곱 해는 $\mathbf{b}$ 를 열공간에 정사영한 점입니다</span>
+
+파란 평면은 $\mathbf{a}_1 = (3, 4, 0)$ 과 $\mathbf{a}_2 = (0, 5, 4)$ 가 만드는 열공간 $\mathcal{R}(A)$ 입니다. $\mathbf{b} = (0, 0, 5)$ 는 이 평면 밖에 있습니다. 평면 위에서 $\mathbf{b}$ 에 가장 가까운 점이 $A\hat{\mathbf{x}} = (-1.92, 1.44, 3.2)$ 입니다. 잔차는 평면에 수직이고 길이는 $3$ 입니다.
+</figcaption>
+</figure>
+
 ### 왜 정규 방정식이 위험한가: 조건수 제곱 ($\kappa(A)^2$)
 
 속도만 보면 정규 방정식이 매력적이지만, 수치 정밀도 면에서는 치명적인 약점이 있습니다. [3장](03-condition-number.md)에서 정의한 $2$-노름 조건수 $\kappa_2(A) = \sigma_{\max}(A) / \sigma_{\min}(A)$ 를 $A^\top A$ 에 적용하면 특잇값이 제곱되면서 조건수도 정확히 제곱됩니다.
@@ -305,6 +314,15 @@ $$
 
 ($4 \times 3$ 로이클리 행렬 $A = \begin{bmatrix} \mathbf{1}^\top \\ \delta I_3 \end{bmatrix}$ 에서 $\delta = 10^{-4}, 10^{-6}, 10^{-8}$ 로 조건수를 키워 float64로 실험하면, CGS는 $\delta=10^{-6}$ 에서 $5.13 \times 10^{-5}$, $\delta=10^{-8}$ 에서 $0.50$ 으로 붕괴하고, MGS는 $6.29 \times 10^{-11} \to 7.07 \times 10^{-9}$ 로 선형 증가하지만, 하우스홀더 QR은 $\delta$ 와 무관하게 $5.55 \times 10^{-17}$ 즉 기계 엡실론 수준을 유지합니다.)
 
+<figure markdown>
+![조건수에 따른 CGS, MGS, 하우스홀더 QR의 직교성 오차](images/04-gram-schmidt-orthogonality.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 세 QR 방법의 직교성 오차</span>
+
+$4 \times 3$ 로이클리 행렬에서 $\delta$ 를 줄이며 $\hat{Q}_1^\top \hat{Q}_1 - I$ 의 최대 원소 크기를 측정했습니다. 고전적 그람-슈미트의 오차는 $\kappa_2(A)^2 u$ 를 따라 커집니다. 수정 그람-슈미트의 오차는 $\kappa_2(A)\, u$ 를 따라 커집니다. 하우스홀더 QR의 오차는 조건수와 무관하게 $u \approx 1.11 \times 10^{-16}$ 근처에 머뭅니다.
+</figcaption>
+</figure>
+
 ### 2) 하우스홀더 반사(Householder Reflection) QR
 
 그람-슈미트가 행렬 $A$ 에 비직교 변환(열을 빼서 정규화하는 사상, 즉 삼각 행렬 곱 $A R^{-1} = Q$)을 가해 $Q$ 를 만드는 방식이라면, **하우스홀더 QR** 은 반대로 $A$ 의 왼쪽에 **무조건 직교인 행렬들** $H_1, H_2, \dots, H_n$ 을 차례로 곱해 상삼각 행렬 $R$ 을 만드는 방식입니다.
@@ -366,6 +384,15 @@ $$
     그러므로 $H\mathbf{x} = \mathbf{x} - 2 \frac{\mathbf{v}^\top \mathbf{x}}{\|\mathbf{v}\|_2^2}\mathbf{v} = \mathbf{x} - \mathbf{v} = \mathbf{y}$ 가 성립합니다.
 
     그렇다면 두 부호 중 어느 것을 골라야 할까요? 만약 $\mathbf{x}$ 가 이미 $\mathbf{e}_1$ 에 아주 가까워 $x_1 > 0$ 이고 $x_2, \dots, x_m$ 이 극히 작다면($\|\mathbf{x}\|_2 \approx x_1$), $\mathbf{v} = \mathbf{x} - \|\mathbf{x}\|_2 \mathbf{e}_1$ 을 택했을 때 첫 성분 $v_1 = x_1 - \|\mathbf{x}\|_2$ 에서 **치명적 상쇄**가 발생해 유효숫자를 잃거나 $\mathbf{v} \approx \mathbf{0}$ 이 되어 $0$ 에 가까운 수로 나누는 사고가 납니다. 반대로 $v_1 = x_1 + \operatorname{sign}(x_1)\|\mathbf{x}\|_2$ 처럼 **$x_1$ 과 같은 부호**로 더하면 두 값의 절댓값이 합쳐지므로 상쇄가 전혀 일어나지 않고, 항상 $|v_1| \ge \|\mathbf{x}\|_2$ 를 보장해 나눗셈 $\frac{2}{\mathbf{v}^\top \mathbf{v}}$ 도 완벽하게 안정됩니다.
+
+<figure markdown>
+![하우스홀더 반사가 벡터를 축 위로 보내는 기하](images/04-householder-reflection.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 3.</b> 하우스홀더 반사의 기하</span>
+
+$\mathbf{x} = (3, 4)$ 를 법선 $\mathbf{v}$ 에 수직인 직선(거울)에 대해 반사합니다. $\mathbf{v}$ 방향 성분을 2배 빼면 $H\mathbf{x} = (-5, 0) = -\lVert \mathbf{x} \rVert_2 \mathbf{e}_1$ 이 됩니다. 반사는 길이를 보존하므로 두 벡터는 반지름 $5$ 인 같은 원 위에 있습니다.
+</figcaption>
+</figure>
 
 ### Worked Example 2: 하우스홀더 QR 분해와 최소제곱 풀이 손계산
 

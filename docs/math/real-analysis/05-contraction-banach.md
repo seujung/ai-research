@@ -247,6 +247,15 @@ $$
 
 사전 오차 한계 $0.5^{k+1}$ 은 최악의 경우($|T'| \equiv 0.5$)를 가정하므로 보수적이지만 절대 어기지 않으며, 실제 오차는 해 $x^* \approx 0.268$ 부근의 국소 미분계수 $|T'(x^*)| \approx 0.134$ 덕분에 매 스텝 약 $7.5$ 배씩 훨씬 빠르게 줄어드는 모습을 볼 수 있습니다.
 
+<figure markdown>
+![축약 사상의 거미줄 그림과 고정점이 없는 사상의 거미줄 그림](images/05-cobweb.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 거미줄 그림으로 본 고정점 반복</span>
+
+왼쪽은 $T(x)=\frac{x^2+1}{4}$ 의 반복을 $x_0=0$ 과 $x_0=1$ 에서 시작한 것입니다. 두 경로 모두 곡선과 직선 $y=x$ 의 교점 $x^*\approx 0.2679$ 로 모입니다. 오른쪽은 1.2절의 $T(x)=\ln(1+e^{x})$ 로, 곡선이 $y=x$ 와 만나지 않아 반복점이 끝없이 올라갑니다.
+</figcaption>
+</figure>
+
 ### 4.2 예제 2: 2-상태 마르코프 보상 과정의 벨만 연산자 $T(V) = r + \gamma P V$
 
 상태가 $2$ 개인 강화 학습 환경의 가치 함수 공간 $(\mathbb{R}^2, \|\cdot\|_\infty)$ 위에서 정책 평가 벨만 연산자(Bellman evaluation operator)를 계산해 봅시다. 할인율 $\gamma = 0.5$, 보상 벡터 $r = \begin{pmatrix} 1 \\ 0 \end{pmatrix}$, 전이 확률 행렬 $P = \begin{pmatrix} 0.6 & 0.4 \\ 0.2 & 0.8 \end{pmatrix}$ 에 대해 연산자 $T: \mathbb{R}^2 \to \mathbb{R}^2$ 는 다음과 같습니다.
@@ -269,6 +278,15 @@ $$
    - $V_3 = T(V_2) = \begin{pmatrix} 1 \\ 0 \end{pmatrix} + 0.5 \begin{pmatrix} 0.82 \\ 0.34 \end{pmatrix} = \begin{pmatrix} 1.41 \\ 0.17 \end{pmatrix} \implies \|V_3 - V^*\|_\infty = 0.09$
 
 초기 오차 $\|V_0 - V^*\|_\infty = 1.5$ 에 대해 $k = 1, 2, 3$ 의 실제 오차 $0.5,\; 0.2,\; 0.09$ 는 이론 상계 $\gamma^k \|V_0 - V^*\|_\infty = 0.75,\; 0.375,\; 0.1875$ 아래에서 매 스텝 안정적으로 $0$ 에 다가갑니다.
+
+<figure markdown>
+![벨만 반복점과 고정점을 둘러싼 줄어드는 정사각형, 오차의 로그 그래프](images/05-bellman-contraction.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> $L_\infty$ 공이 절반씩 줄어드는 벨만 반복</span>
+
+왼쪽은 $V^*=(1.5,\,0.25)$ 를 중심으로 반지름 $\gamma^k\cdot 1.5$ 인 $L_\infty$ 공(정사각형)을 그린 것입니다. $V_k$ 는 항상 $k$ 번째 정사각형 안에 있습니다. 오른쪽 로그 축에서 실제 오차 $0.5,\ 0.2,\ 0.09$ 는 상계 $0.75,\ 0.375,\ 0.1875$ 아래에 있습니다.
+</figcaption>
+</figure>
 
 ---
 

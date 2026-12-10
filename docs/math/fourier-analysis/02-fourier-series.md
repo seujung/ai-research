@@ -283,6 +283,15 @@ $$
     - **연속이지만 꺾인 함수** (삼각파): 1회 부분적분의 경계항은 사라지고 1차 도함수가 점프하므로 $|\hat{f}(n)| \sim \frac{1}{|n|^2}$ 로 감쇠해 $\sum \frac{1}{|n|^2} < \infty$ (균등 수렴)가 성립합니다.
     - **무한히 매끄러운 주기 함수** ($C^\infty$): 어떤 다항식 $1/|n|^k$ 보다도 빠르게 초다항식적으로(super-polynomially) 감쇠합니다.
 
+<figure markdown>
+![매끄러움에 따른 푸리에 계수 감쇠](images/02-coefficient-decay.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 매끄러움과 계수 감쇠 속도</span>
+
+주기 $T = 2$ 인 세 함수의 계수 크기 $|\hat{f}(n)|$ 를 로그-로그 축에 그렸습니다. 사각파는 기울기 $-1$, 삼각파는 기울기 $-2$ 인 직선을 따릅니다. 매끄러운 함수 $\frac{1}{4(1.25 - \cos\pi t)}$ 의 계수는 $\frac{1}{3}2^{-n}$ 으로, 어떤 직선보다 빨리 떨어집니다.
+</figcaption>
+</figure>
+
 ---
 
 ## 5. 구체적 수치 예제: 사각파의 푸리에 급수와 파르세발 검증
@@ -319,6 +328,15 @@ $S_N f(t) = \frac{4}{\pi}\left(\sin(\pi t) + \frac{\sin(3\pi t)}{3} + \frac{\sin
 | $N = 7$ | $\frac{4}{\pi}\left(1 - \frac{1}{3} + \frac{1}{5} - \frac{1}{7}\right)$ | $0.9216$ | $-0.0784$ |
 
 부분합은 참값 $1.0$ 주변을 교대로 진동하며 수렴하며, $N \to \infty$ 극한은 유명한 라이프니츠 급수 $\frac{4}{\pi}\left(1 - \frac{1}{3} + \frac{1}{5} - \cdots\right) = \frac{4}{\pi} \cdot \frac{\pi}{4} = 1$ 이 됩니다. 반면 불연속점 $t = 0$ 에서는 $\sin(0) = 0$ 이므로 모든 $N$ 에 대해 $S_N f(0) = 0 = \frac{f(0^+) + f(0^-)}{2}$ 가 성립합니다.
+
+<figure markdown>
+![사각파의 푸리에 부분합과 깁스 현상](images/02-square-wave-gibbs.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 사각파의 부분합과 깁스 현상</span>
+
+왼쪽은 부분합 $S_1, S_3, S_7$ 이고, 점은 표에 나온 $t = 0.5$ 의 값입니다. 오른쪽은 불연속점 근처를 확대한 그림입니다. $N$ 이 커지면 봉우리가 $t = 0$ 쪽으로 좁아집니다. 봉우리 높이는 $1.179$ 근처에 머뭅니다. 참값 $1$ 보다 점프 크기 $2$ 의 약 $9\%$ 만큼 높습니다.
+</figcaption>
+</figure>
 
 ### 5.3 파르세발 항등식과 에너지 누적 검증
 

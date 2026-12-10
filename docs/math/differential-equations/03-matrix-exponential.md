@@ -284,6 +284,15 @@ $$
 e^{0.5 A}e^{0.5 A} = e^{-0.5}\begin{pmatrix} 1 & 0.5 \\ 0 & 1 \end{pmatrix} \cdot e^{-0.5}\begin{pmatrix} 1 & 0.5 \\ 0 & 1 \end{pmatrix} = e^{-1}\begin{pmatrix} 1 & 0.5 + 0.5 \\ 0 & 1 \end{pmatrix} = e^{-1}\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix} = e^{A}
 $$
 
+<figure markdown>
+![행렬 지수가 단위 정사각형과 초기 상태를 옮기는 모습](images/03-flow-map.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 행렬 지수가 평면에 하는 일</span>
+
+왼쪽은 단위 정사각형을 $e^{At}$ 로 옮긴 모습입니다. 전체가 $e^{-t}$ 배로 줄면서 $x_1$ 방향으로 기울어집니다. 오른쪽은 $\mathbf{x}(0) = (2, 1)^\top$ 에서 출발한 영입력 궤적입니다. $e^{0.5A}$ 를 두 번 적용한 점과 $e^{A}$ 를 한 번 적용한 점이 $(1.1036, 0.3679)$ 로 같습니다.
+</figcaption>
+</figure>
+
 ### 5.2 영입력 응답(ZIR)과 영상태 응답(ZSR) 계산
 
 1. **영입력 응답**:
@@ -318,6 +327,15 @@ $$
 | $t = 0.5$ | $(1.5163,\; 0.6065)^\top$ | $(0.0902,\; 0.3935)^\top$ | $(1.6065,\; 1.0000)^\top$ |
 | $t = 1.0$ | $(1.1036,\; 0.3679)^\top$ | $(0.2642,\; 0.6321)^\top$ | $(1.3679,\; 1.0000)^\top$ |
 | $t \to \infty$ | $(0,\; 0)^\top$ | $(1,\; 1)^\top$ | $(1,\; 1)^\top$ (정상 상태) |
+
+<figure markdown>
+![영입력 응답과 영상태 응답, 그리고 전체 해](images/03-zir-zsr.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 영입력 응답과 영상태 응답의 합</span>
+
+파란 곡선은 영입력 응답, 주황 곡선은 영상태 응답, 검은 곡선은 둘의 합입니다. $x_1$ 의 합은 $1 + e^{-t}$ 이고 $x_2$ 의 합은 항상 $1$ 입니다. 흰 점은 표의 $t = 0.5$ 와 $t = 1$ 값입니다.
+</figcaption>
+</figure>
 
 ---
 

@@ -9,7 +9,7 @@ tags:
 
 [1. 스칼라와 편미분, 그래디언트](01-scalar-partial-derivatives.md)에서는 여러 개의 입력 변수를 받아 단 하나의 스칼라를 출력하는 함수 $f: \mathbb{R}^n \to \mathbb{R}$ 와 그 그래디언트(gradient)를 살펴보았다. 그러나 신경망의 은닉층(hidden layer)이나 어텐션(attention) 블록은 입력 벡터 $\mathbf{x} \in \mathbb{R}^n$ 을 받아 또 다른 출력 벡터 $\mathbf{y} \in \mathbb{R}^m$ 을 내놓는다.
 
-출력 성분이 여러 개이고 입력 성분도 여러 개일 때, 각 출력 성분이 각 입력 성분에 대해 얼마나 민감하게 변하는지를 빠짐없이 표로 정리하면 $m \times n$ 크기의 행렬이 된다. 이 행렬이 **야코비안 행렬(Jacobian matrix)**이며, 다변수 함수의 국소적인 1차 선형 근사(linear approximation)를 담당하는 핵심 도구다.
+출력 성분이 여러 개이고 입력 성분도 여러 개일 때, 각 출력 성분이 각 입력 성분에 대해 얼마나 민감하게 변하는지를 빠짐없이 표로 정리하면 $m \times n$ 크기의 행렬이 된다. 이 행렬이 <strong>야코비안 행렬(Jacobian matrix)</strong>이며, 다변수 함수의 국소적인 1차 선형 근사(linear approximation)를 담당하는 핵심 도구다.
 
 !!! info "원문과 자료"
     - Terence Parr & Jeremy Howard, *The Matrix Calculus You Need For Deep Learning* (arXiv:1802.01528), Sections 2–3 ([PDF 원문](https://arxiv.org/pdf/1802.01528))
@@ -143,7 +143,7 @@ $$
 
 ## 2.4 전미분과 1차 선형 근사
 
-단변수 미분에서 접선의 방정식 $f(x + \Delta x) \approx f(x) + f'(x)\Delta x$ 가 곡선을 직선으로 근사하듯, 야코비안 행렬은 다변수 벡터 함수 $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ 를 점 $\mathbf{x}$ 부근에서 가장 잘 근사하는 **선형 사상(linear map)**을 제공한다.
+단변수 미분에서 접선의 방정식 $f(x + \Delta x) \approx f(x) + f'(x)\Delta x$ 가 곡선을 직선으로 근사하듯, 야코비안 행렬은 다변수 벡터 함수 $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ 를 점 $\mathbf{x}$ 부근에서 가장 잘 근사하는 <strong>선형 사상(linear map)</strong>을 제공한다.
 
 입력 $\mathbf{x}$ 에서 작은 변위 $\Delta \mathbf{x} \in \mathbb{R}^n$ 만큼 이동했을 때 함수값의 변화량은 다음과 같이 1차 근사된다.
 
@@ -151,7 +151,7 @@ $$
 \mathbf{f}(\mathbf{x} + \Delta \mathbf{x}) \approx \mathbf{f}(\mathbf{x}) + \mathbf{J}_{\mathbf{f}}(\mathbf{x})\,\Delta \mathbf{x}
 $$
 
-이를 엄밀하게 정의하면 다음과 같다. 함수 $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ 가 점 $\mathbf{x}$ 에서 **미분 가능(differentiable)**하다는 것은 다음 극한을 만족하는 선형 변환(행렬) $\mathbf{J}_{\mathbf{f}}(\mathbf{x}) \in \mathbb{R}^{m \times n}$ 이 존재함을 뜻한다.
+이를 엄밀하게 정의하면 다음과 같다. 함수 $\mathbf{f}: \mathbb{R}^n \to \mathbb{R}^m$ 가 점 $\mathbf{x}$ 에서 <strong>미분 가능(differentiable)</strong>하다는 것은 다음 극한을 만족하는 선형 변환(행렬) $\mathbf{J}_{\mathbf{f}}(\mathbf{x}) \in \mathbb{R}^{m \times n}$ 이 존재함을 뜻한다.
 
 $$
 \lim_{\Delta \mathbf{x} \to \mathbf{0}} \frac{\left\|\mathbf{f}(\mathbf{x} + \Delta \mathbf{x}) - \mathbf{f}(\mathbf{x}) - \mathbf{J}_{\mathbf{f}}(\mathbf{x})\,\Delta \mathbf{x}\right\|_2}{\|\Delta \mathbf{x}\|_2} = 0
@@ -219,6 +219,15 @@ $$
 
 선형 근사값 $[0, 1.05, 1.3]^\top$ 은 실제값 $[0, 1.05519, 1.2975]^\top$ 과 오차 $0.005$ 이내로 매우 잘 일치한다.
 
+<figure markdown>
+![정사각형이 야코비안에 의해 평행사변형으로 옮겨지는 모습](images/02-jacobian-parallelogram.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 야코비안이 정사각형을 평행사변형으로 보내는 모습</span>
+
+예제 1의 출력 중 $f_2, f_3$ 두 성분만 그렸습니다. 이때 야코비안은 $\mathbf{J}_{\mathbf{f}}(0, 0)$ 의 2, 3행이고 행렬식은 $-3$ 입니다. 왼쪽 정사각형의 실제 상은 파란 휜 격자이고, 선형 근사의 상은 주황 평행사변형입니다. 평행사변형의 넓이는 정사각형의 $3$배인 $1.92$ 이고, 두 격자는 $\mathbf{x}_0$ 에 가까울수록 겹칩니다.
+</figcaption>
+</figure>
+
 ### 예제 2: 요소별 활성화 함수의 야코비안
 
 신경망 은닉층에서 선형 변환 $\mathbf{z} = \mathbf{W}\mathbf{x} + \mathbf{b}$ 뒤에 요소별(elementwise) 활성화 함수 $\mathbf{h} = \sigma(\mathbf{z})$ 를 적용하는 경우를 살펴보자. 여기서 $\sigma: \mathbb{R} \to \mathbb{R}$ 는 벡터의 각 성분에 독립적으로 적용된다($h_i = \sigma(z_i)$).
@@ -228,6 +237,15 @@ $$
 $$
 \frac{\partial \mathbf{h}}{\partial \mathbf{z}} = \operatorname{diag}\left(\sigma'(z_1), \sigma'(z_2)\right) = \begin{bmatrix} \sigma'(0) & 0 \\ 0 & \sigma'(2) \end{bmatrix} \approx \begin{bmatrix} 1 & 0 \\ 0 & 0.071 \end{bmatrix}
 $$
+
+<figure markdown>
+![tanh 곡선의 두 접선과 도함수 곡선](images/02-tanh-diagonal-jacobian.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> $\tanh$ 의 접선 기울기와 대각 야코비안</span>
+
+왼쪽은 $z_1 = 0$ 과 $z_2 = 2$ 에서 그은 접선입니다. 기울기는 각각 $1$ 과 약 $0.071$ 입니다. 오른쪽 곡선 $\sigma'(z)$ 위의 두 점이 대각 야코비안의 두 성분입니다. $|z|$ 가 커지면 기울기가 $0$ 에 가까워져 그 성분의 변화가 거의 전달되지 않습니다.
+</figcaption>
+</figure>
 
 ??? note "수식 배경과 전개: 요소별 활성화 함수 y = σ(x) 의 야코비안이 대각행렬인 이유"
     벡터 $\mathbf{x} \in \mathbb{R}^n$ 의 각 성분에 스칼라 함수 $\sigma: \mathbb{R} \to \mathbb{R}$ 를 적용한 벡터 함수를 $\mathbf{y} = \boldsymbol{\sigma}(\mathbf{x}) \in \mathbb{R}^n$ 이라 하자. 즉, $i$ 번째 출력 성분은 오직 $i$ 번째 입력 성분만 참조한다.

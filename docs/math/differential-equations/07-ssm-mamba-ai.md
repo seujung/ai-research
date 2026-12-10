@@ -125,6 +125,15 @@ $$
 
 두 계산 경로의 결과가 소수점 아래 마지막 자리까지 완전히 일치함을 확인할 수 있습니다.
 
+<figure markdown>
+![ZOH 로 이어지는 연속 상태와 합성곱 커널의 기여](images/07-zoh-duality.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 재귀 관점과 합성곱 관점</span>
+
+왼쪽은 구간마다 입력을 상수로 두고 푼 연속 상태입니다. 각 구간 끝의 점이 $\mathbf{h}_0, \dots, \mathbf{h}_3$ 입니다. 오른쪽은 같은 출력을 과거 입력의 기여 $\bar{K}_{k-j}\,x_j$ 로 쌓은 것입니다. 막대의 합(검은 마름모)은 재귀로 구한 $y_k$ 와 같습니다.
+</figcaption>
+</figure>
+
 ---
 
 ## 2. HiPPO 직관: 직교 다항식 투영으로 기억 행렬 $A$ 설계하기
@@ -291,6 +300,15 @@ $$
 $$
 
    마찬가지로 순차 계산의 $h_3 = 2.498756$ 과 정확히 일치합니다.
+
+<figure markdown>
+![선택적 스텝 크기가 상태 갱신에 주는 효과](images/07-selective-delta.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 선택적 스텝 크기 $\Delta_k$ 의 효과</span>
+
+왼쪽에서 상태는 토큰마다 목표 $x_k$ 를 향해 $\Delta_k$ 만큼만 움직입니다. $\Delta_2 = 0.01$ 인 둘째 토큰은 회색 띠만큼만 진행해 $h$ 가 $1.0$ 에서 $0.995025$ 로 거의 변하지 않습니다. 오른쪽은 $\Delta$ 에 따른 $\bar{A}$ 와 $\bar{B}$ 이고, 점은 세 토큰의 값입니다.
+</figcaption>
+</figure>
 
 ---
 

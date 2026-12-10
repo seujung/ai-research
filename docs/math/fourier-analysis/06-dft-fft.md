@@ -156,6 +156,15 @@ $$
 
    로 원래 값 $x_1 = 2$ 를 오차 없이 되찾습니다.
 
+<figure markdown>
+![8차 단위근과 DFT 계수의 벡터 합](images/06-roots-of-unity.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 단위근과 DFT 계수의 벡터 합</span>
+
+왼쪽은 $N = 8$ 단위근입니다. $n$ 이 $1$ 늘 때마다 점이 시계 방향으로 $45^\circ$ 씩 이동합니다. 오른쪽은 예제의 $X_1$ 계산입니다. 표본 $x_n$ 을 $\omega_4^n$ 방향의 화살표로 바꾸어 차례로 이어 붙입니다. 끝점이 $X_1 = 1 - 3i$ 입니다.
+</figcaption>
+</figure>
+
 ---
 
 ## 3. 순환 합성곱, 순환 행렬의 대각화와 영패딩(Zero-Padding)
@@ -359,6 +368,15 @@ X_1 = E_1 + (-3i) = 1 - 3i, \qquad X_3 = E_1 - (-3i) = 1 + 3i
 $$
 
 최종 결과 $\mathbf{X} = (2,\; 1 - 3i,\; 0,\; 1 + 3i)$ 는 행렬 곱 $W_4 \mathbf{x}$ 의 결과와 정확히 같지만, 비자명한 복소 곱셈이 **단 1번**($(-i)\cdot 3$)만 필요했습니다.
+
+<figure markdown>
+![N=4 쿨리-튜키 FFT의 나비 연산 흐름](images/06-fft-butterfly.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> $N = 4$ FFT 의 나비 연산 흐름</span>
+
+예제 3의 계산을 왼쪽에서 오른쪽으로 따라간 그림입니다. 실선은 더하기, 빨간 점선은 빼기입니다. 홀수 쪽 값 $O_k$ 는 회전 인자 $\omega_4^k$ 를 한 번 곱한 뒤 두 출력에 함께 쓰입니다. $1$ 이 아닌 곱셈은 $\omega_4^1 O_1 = -3i$ 하나뿐입니다.
+</figcaption>
+</figure>
 
 ---
 

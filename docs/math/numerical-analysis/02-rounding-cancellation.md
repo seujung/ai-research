@@ -190,6 +190,15 @@ $$
     즉, $|f(x)|$ 와 $|f''(x)|$ 가 $O(1)$ 수준이면 최적 간격은 $h^* \sim \sqrt{u}$ 입니다.
     FP64($u \approx 1.11 \times 10^{-16}$)에서는 $h^* \approx 10^{-8}$ 에서 최소 오차 $O(\sqrt{u}) \approx 10^{-8}$ 을 얻으며, $h = 10^{-16}$ 으로 줄이면 분자가 완전히 상쇄되어 도함수가 $0$ 이 되거나 엉뚱한 값이 나옵니다. FP32($u \approx 5.96 \times 10^{-8}$)에서는 $h^* \approx 2.4 \times 10^{-4}$ 부근이 한계입니다.
 
+<figure markdown>
+![전진 차분 오차의 V자 곡선](images/02-numerical-diff-v-curve.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> $f(x) = e^x$, $x = 1$ 에서 전진 차분의 오차</span>
+
+점은 실제 오차이고 선은 상한 $E(h) = \frac{|f''|}{2}h + \frac{2u|f|}{h}$ 입니다. $h$ 가 크면 절단 오차가 $h$ 에 비례해 줄어듭니다. $h$ 가 작으면 반올림·상쇄 오차가 $1/h$ 에 비례해 커집니다. 상한이 가장 작은 점은 $h^* = 2\sqrt{u}$ 이며, FP32에서 약 $4.9 \times 10^{-4}$, FP64에서 약 $2.1 \times 10^{-8}$ 입니다.
+</figcaption>
+</figure>
+
 ---
 
 ## 3. 오버플로, 언더플로와 정규화 트릭

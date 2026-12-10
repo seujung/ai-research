@@ -124,6 +124,15 @@ $$
 
 즉, $\theta$ 가 변할 때 점 $e^{i\theta}$ 는 복소평면에서 반지름이 $1$ 인 **단위 원(unit circle)** 위를 반시계 방향으로 도는 점의 자취를 그립니다. $\theta = \pi$ 를 대입하면 수학에서 가장 아름다운 등식 중 하나로 꼽히는 오일러 항등식 $e^{i\pi} + 1 = 0$ 을 얻습니다.
 
+<figure markdown>
+![단위원 위의 점과 i 곱셈의 회전](images/01-euler-unit-circle.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 1.</b> 단위원 위의 $e^{i\theta}$ 와 $i$ 곱셈</span>
+
+왼쪽은 $\theta = \pi/3$ 일 때 점 $e^{i\theta}$ 입니다. 가로 성분이 $\cos\theta$, 세로 성분이 $\sin\theta$ 입니다. 오른쪽은 $z = 2 + i$ 에 $i$ 를 거듭 곱한 결과입니다. 길이는 그대로이고 방향만 $90^\circ$ 씩 돕니다.
+</figcaption>
+</figure>
+
 ??? note "수식 배경과 전개: 테일러 급수로 오일러 공식 $e^{i\theta} = \cos\theta + i\sin\theta$ 유도하기"
 
     왜 지수 함수 $e^{i\theta}$ 가 삼각함수 $\cos\theta + i\sin\theta$ 와 정확히 같아지는지 멱급수(테일러 급수)를 통해 단계별로 확인합니다.
@@ -433,6 +442,15 @@ $$
 | $(2, 4)$ ($n-m=2$) | $\bigl(0,\, 1,\, \frac{\sqrt{3}}{2},\, \frac{1}{2}\bigr)^\top$ | $\bigl(-1,\, -1,\, -\frac{\sqrt{3}}{2},\, \frac{1}{2}\bigr)^\top$ | $\bigl(0(-1) + 1(-1)\bigr) + \bigl(-\frac{3}{4} + \frac{1}{4}\bigr) = -1 - 0.5 = -1.5$ |
 
 위치 $(1, 3)$ 에서의 회전된 벡터들과 위치 $(2, 4)$ 에서의 회전된 벡터들은 좌표값이 전혀 다르지만, 내적은 정확히 $-1.5$ 로 일치합니다.
+
+<figure markdown>
+![두 좌표 쌍에서 본 블록 대각 회전](images/01-block-rotation.png)
+<figcaption markdown>
+<span class="fig-title"><b>Figure 2.</b> 예제 2의 회전을 쌍별 평면에서 본 모습</span>
+
+파랑은 $(m, n) = (1, 3)$, 주황은 $(2, 4)$ 입니다. 화살표의 방향은 다르지만 쿼리와 키의 사잇각은 같습니다. 쌍 0 의 사잇각은 $135^\circ$, 쌍 1 은 $120^\circ$ 입니다. 쌍별 내적 $-1$ 과 $-0.5$ 를 더하면 두 경우 모두 $-1.5$ 입니다.
+</figcaption>
+</figure>
 
 ---
 
