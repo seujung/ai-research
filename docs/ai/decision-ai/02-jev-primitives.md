@@ -1,28 +1,16 @@
 ---
-date: 2026-10-18T10:00:00
-slug: jev-primitives
-authors:
-  - seujung
-categories:
-  - 의사결정 AI
+title: "2. 세 가지 질문: Choice, Noul, Score"
 tags:
   - jev
   - typesafe
   - api
-links:
-  - Jev 시리즈 1. 개요: trends/posts/2026-10-18-jev-overview.md
-  - Jev 시리즈 3. 확률과 보정: trends/posts/2026-10-18-jev-calibration.md
-  - Jev 시리즈 4. 설계 패턴: trends/posts/2026-10-18-jev-patterns.md
-  - Jev 시리즈 5. 한계와 생태계: trends/posts/2026-10-18-jev-limits.md
 ---
 
-# Jev 시리즈 2. 세 가지 질문: Choice, Noul, Score
+# 2. 세 가지 질문: Choice, Noul, Score
 
 Jev에게 묻는 방법은 세 가지뿐입니다. 여러 후보 중 하나를 고르는 **Choice**,
 명제가 참일 확률을 묻는 **Noul**, 순서가 있는 단계 위의 위치를 묻는 **Score**입니다.
 이 글은 각 질문의 요청과 응답 구조를 정리하고, 응답 숫자를 어떻게 읽는지 설명합니다.
-
-<!-- more -->
 
 !!! info "출처"
     Jev 튜토리얼 [예제 저장소](https://github.com/ady95/jev_tutorial)의 `ch02`, `ch03` 코드를 바탕으로 정리했습니다.

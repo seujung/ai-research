@@ -1,22 +1,12 @@
 ---
-date: 2026-10-18T09:00:00
-slug: jev-overview
-authors:
-  - seujung
-categories:
-  - 의사결정 AI
+title: "1. 글을 쓰지 않는 AI, Jev 개요"
 tags:
   - jev
   - typesafe
   - system-one
-links:
-  - Jev 시리즈 2. 세 가지 질문: trends/posts/2026-10-18-jev-primitives.md
-  - Jev 시리즈 3. 확률과 보정: trends/posts/2026-10-18-jev-calibration.md
-  - Jev 시리즈 4. 설계 패턴: trends/posts/2026-10-18-jev-patterns.md
-  - Jev 시리즈 5. 한계와 생태계: trends/posts/2026-10-18-jev-limits.md
 ---
 
-# Jev 시리즈 1. 글을 쓰지 않는 AI, Jev 개요
+# 1. 글을 쓰지 않는 AI, Jev 개요
 
 Jev는 TypeSafe AI가 2026. 9. 15. 얼리 액세스로 공개한 **판단 전용 모델**입니다.
 LLM처럼 자연어를 읽지만 글을 쓰지 않습니다.
@@ -24,16 +14,14 @@ LLM처럼 자연어를 읽지만 글을 쓰지 않습니다.
 회사는 이런 모델을 **System One 모델**이라고 부릅니다.
 이 글은 Jev가 무엇이고, 왜 등장했고, LLM과 무엇이 다른지 정리합니다.
 
-<!-- more -->
-
 !!! info "이 시리즈의 구성"
     | 편 | 주제 |
     | --- | --- |
     | 1. 개요 (이 글) | Jev는 무엇이고 왜 등장했는가 |
-    | [2. 세 가지 질문](2026-10-18-jev-primitives.md) | Choice, Noul, Score의 요청과 응답 |
-    | [3. 확률과 보정](2026-10-18-jev-calibration.md) | 보정 지표, 임계값, 기권 |
-    | [4. 설계 패턴](2026-10-18-jev-patterns.md) | 라우팅, 하이브리드, 가드레일, RAG, 에이전트 |
-    | [5. 한계와 생태계](2026-10-18-jev-limits.md) | 약점, 비판, 프롬프트와의 비교, 호환 모델 |
+    | [2. 세 가지 질문](02-jev-primitives.md) | Choice, Noul, Score의 요청과 응답 |
+    | [3. 확률과 보정](03-jev-calibration.md) | 보정 지표, 임계값, 기권 |
+    | [4. 설계 패턴](04-jev-patterns.md) | 라우팅, 하이브리드, 가드레일, RAG, 에이전트 |
+    | [5. 한계와 생태계](05-jev-limits.md) | 약점, 비판, 프롬프트와의 비교, 호환 모델 |
 
 ## 1. 한 문장 정의
 

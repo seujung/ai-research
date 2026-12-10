@@ -28,9 +28,9 @@ hide:
   <li class="entry">
     <div class="entry__meta">
       <time datetime="2026-12-08">2026년 12월 8일</time>
-      <span class="entry__cat">트렌드</span>
+      <span class="entry__cat">AI</span>
     </div>
-    <h3 class="entry__title"><a href="trends/2026/12/08/mcp/">Model Context Protocol(MCP): 아키텍처, 프로토콜 사양, 주요 논문 정리</a></h3>
+    <h3 class="entry__title"><a href="ai/agent/01-mcp/">Model Context Protocol(MCP): 아키텍처, 프로토콜 사양, 주요 논문 정리</a></h3>
     <p class="entry__desc">LLM과 외부 도구·데이터를 표준 인터페이스로 연결하는 Model Context Protocol(MCP)을 정리합니다. Host–Client–Server 아키텍처, Streamable HTTP와 OAuth 2.1, 여섯 가지 프리미티브, 그리고 2025–2026년 생태계 서베이·상호운용성·보안(Tool Poisoning, Rug Pull, MCPTox, ETDI) 논문을 다룹니다.</p>
   </li>
 
@@ -154,9 +154,9 @@ hide:
   <li class="entry">
     <div class="entry__meta">
       <time datetime="2026-10-18">2026년 10월 18일</time>
-      <span class="entry__cat">트렌드</span>
+      <span class="entry__cat">AI</span>
     </div>
-    <h3 class="entry__title"><a href="trends/2026/10/18/jev-overview/">Jev 시리즈: 글을 쓰지 않는 의사결정 AI</a></h3>
+    <h3 class="entry__title"><a href="ai/decision-ai/">Jev 시리즈: 글을 쓰지 않는 의사결정 AI</a></h3>
     <p class="entry__desc">TypeSafe AI의 판단 전용 모델 Jev를 다섯 편으로 정리합니다. Choice, Noul, Score의 응답 구조, 보정과 임계값 설계, 하이브리드와 에이전트 패턴, 한계와 호환 모델까지 다룹니다.</p>
   </li>
 

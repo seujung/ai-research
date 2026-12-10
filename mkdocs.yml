@@ -59,6 +59,7 @@ plugins:
   - blog:
       blog_dir: trends
       blog_toc: true
+      categories: false
       post_url_format: "{date}/{slug}"
       post_url_date_format: yyyy/MM/dd
       post_date_format: long
@@ -193,6 +194,16 @@ nav:
           - 7. Prefill과 Decode: ai/llm-techniques/07-prefill-decode.md
           - 8. 루프 아키텍처: ai/llm-techniques/08-loop-architecture.md
           - 9. 양자화: ai/llm-techniques/09-quantization.md
+      - 에이전트:
+          - ai/agent/index.md
+          - 1. Model Context Protocol(MCP): ai/agent/01-mcp.md
+      - 의사결정 AI:
+          - ai/decision-ai/index.md
+          - 1. 글을 쓰지 않는 AI, Jev 개요: ai/decision-ai/01-jev-overview.md
+          - 2. 세 가지 질문: ai/decision-ai/02-jev-primitives.md
+          - 3. 확률과 보정: ai/decision-ai/03-jev-calibration.md
+          - 4. 설계 패턴: ai/decision-ai/04-jev-patterns.md
+          - 5. 한계와 생태계: ai/decision-ai/05-jev-limits.md
   - 수학:
       - math/index.md
       - 선형대수:

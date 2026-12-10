@@ -1,29 +1,17 @@
 ---
-date: 2026-10-18T11:00:00
-slug: jev-calibration
-authors:
-  - seujung
-categories:
-  - 의사결정 AI
+title: "3. 확률을 믿어도 되는가: 보정, 임계값, 기권"
 tags:
   - jev
   - calibration
   - evaluation
-links:
-  - Jev 시리즈 1. 개요: trends/posts/2026-10-18-jev-overview.md
-  - Jev 시리즈 2. 세 가지 질문: trends/posts/2026-10-18-jev-primitives.md
-  - Jev 시리즈 4. 설계 패턴: trends/posts/2026-10-18-jev-patterns.md
-  - Jev 시리즈 5. 한계와 생태계: trends/posts/2026-10-18-jev-limits.md
 ---
 
-# Jev 시리즈 3. 확률을 믿어도 되는가: 보정, 임계값, 기권
+# 3. 확률을 믿어도 되는가: 보정, 임계값, 기권
 
 Jev가 LLM과 가장 크게 다른 점은 답과 함께 확률을 돌려준다는 점입니다.
 하지만 확률이 쓸모 있으려면 <strong>"0.9라고 말한 답이 실제로 90% 맞는가"</strong>가 성립해야 합니다.
 이 성질을 보정(calibration)이라고 합니다.
 이 글은 세 가지를 정리합니다. 보정을 재는 지표, 임계값을 고르는 방법, 결과를 숫자로 방어하는 방법입니다.
-
-<!-- more -->
 
 !!! info "출처와 데이터"
     Jev 튜토리얼 [예제 저장소](https://github.com/ady95/jev_tutorial)의 `ch04`, `ch09`, `ch11` 코드를 바탕으로 정리했습니다.

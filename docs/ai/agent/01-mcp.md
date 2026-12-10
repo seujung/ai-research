@@ -1,10 +1,5 @@
 ---
-date: 2026-12-08T09:00:00
-slug: mcp
-authors:
-  - seujung
-categories:
-  - 에이전트
+title: "1. Model Context Protocol(MCP): 아키텍처, 프로토콜 사양, 주요 논문 정리"
 tags:
   - mcp
   - agent
@@ -12,14 +7,12 @@ tags:
   - security
 ---
 
-# Model Context Protocol(MCP): 아키텍처, 프로토콜 사양, 주요 논문 정리
+# 1. Model Context Protocol(MCP): 아키텍처, 프로토콜 사양, 주요 논문 정리
 
 <strong>Model Context Protocol(MCP)</strong>은 대형 언어 모델(LLM) 애플리케이션과 외부 데이터·도구 사이의 연결을 표준화한 개방형 프로토콜입니다.
 Anthropic이 2024년 11월에 공개했고, 이후 Linux Foundation 산하 Agentic AI Foundation(AAIF)의 개방형 거버넌스로 이관되었습니다.
 이 글은 MCP의 공식 아키텍처와 2025년 확장 사양을 정리합니다.
 이어서 2025–2026년 학계에서 나온 생태계 서베이, 에이전트 상호운용성 비교, 보안 위협과 방어 논문을 함께 살핍니다.
-
-<!-- more -->
 
 ## 1. 배경: $N \times M$ 통합 문제
 

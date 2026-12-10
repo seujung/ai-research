@@ -1,29 +1,17 @@
 ---
-date: 2026-10-18T12:00:00
-slug: jev-patterns
-authors:
-  - seujung
-categories:
-  - 의사결정 AI
+title: "4. 설계 패턴: 판단은 모델이, 정책은 코드가"
 tags:
   - jev
   - architecture
   - agent
   - rag
-links:
-  - Jev 시리즈 1. 개요: trends/posts/2026-10-18-jev-overview.md
-  - Jev 시리즈 2. 세 가지 질문: trends/posts/2026-10-18-jev-primitives.md
-  - Jev 시리즈 3. 확률과 보정: trends/posts/2026-10-18-jev-calibration.md
-  - Jev 시리즈 5. 한계와 생태계: trends/posts/2026-10-18-jev-limits.md
 ---
 
-# Jev 시리즈 4. 설계 패턴: 판단은 모델이, 정책은 코드가
+# 4. 설계 패턴: 판단은 모델이, 정책은 코드가
 
 Jev를 시스템에 넣는 방법은 여러 가지이지만, 모든 패턴에 공통된 원칙이 하나 있습니다.
 **모델은 작은 판단만 돌려주고, 그 판단을 행동으로 바꾸는 정책은 코드에 둡니다.**
 이 글은 이 원칙을 먼저 설명하고, 라우팅, 하이브리드, 가드레일, RAG, 에이전트에 적용한 패턴을 차례로 정리합니다.
-
-<!-- more -->
 
 !!! info "출처"
     Jev 튜토리얼 [예제 저장소](https://github.com/ady95/jev_tutorial)의 `ch05`~`ch09`, `projects` 코드를 바탕으로 정리했습니다.

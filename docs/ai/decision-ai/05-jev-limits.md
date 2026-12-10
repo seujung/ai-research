@@ -1,28 +1,16 @@
 ---
-date: 2026-10-18T13:00:00
-slug: jev-limits
-authors:
-  - seujung
-categories:
-  - 의사결정 AI
+title: "5. 한계, 비판, 그리고 생태계"
 tags:
   - jev
   - limitations
   - open-models
-links:
-  - Jev 시리즈 1. 개요: trends/posts/2026-10-18-jev-overview.md
-  - Jev 시리즈 2. 세 가지 질문: trends/posts/2026-10-18-jev-primitives.md
-  - Jev 시리즈 3. 확률과 보정: trends/posts/2026-10-18-jev-calibration.md
-  - Jev 시리즈 4. 설계 패턴: trends/posts/2026-10-18-jev-patterns.md
 ---
 
-# Jev 시리즈 5. 한계, 비판, 그리고 생태계
+# 5. 한계, 비판, 그리고 생태계
 
 앞의 네 편은 Jev를 어떻게 쓰는지 다뤘습니다. 이 글은 반대 방향을 봅니다.
 Jev가 못하는 일, 외부 평가와 비판, 프롬프트만으로 충분한 경우를 정리합니다.
 마지막으로 출시 한 달 만에 생긴 호환 모델과 경쟁 모델을 정리합니다.
-
-<!-- more -->
 
 ## 1. 공식 문서가 밝힌 약점
 
