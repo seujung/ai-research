@@ -259,7 +259,7 @@ $$
 \mathbf{d} = (\bar{\mathbf{P}} \odot \mathbf{P}) \mathbf{1} \in \mathbb{R}^N, \qquad \bar{\mathbf{S}} = \mathbf{P} \odot \left(\bar{\mathbf{P}} - \mathbf{d}\mathbf{1}^\top\right)
 $$
 
-    소프트맥스 야코비안의 $J\mathbf{1} = \mathbf{0}$ 성질 때문에 **$\bar{\mathbf{S}}$ 의 모든 행 합은 항상 $0$** 이 됩니다. 이는 커스텀 어텐션 역전파 커널을 디버깅할 때 유용한 불변량 검산 기준입니다.
+소프트맥스 야코비안의 $J\mathbf{1} = \mathbf{0}$ 성질 때문에 **$\bar{\mathbf{S}}$ 의 모든 행 합은 항상 $0$** 이 됩니다. 이는 커스텀 어텐션 역전파 커널을 디버깅할 때 유용한 불변량 검산 기준입니다.
 3. **스케일링과 $\mathbf{Q}\mathbf{K}^\top$ 통과**:
 
 $$
